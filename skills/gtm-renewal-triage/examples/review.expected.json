@@ -1,0 +1,39 @@
+{
+  "review": {
+    "schema": "renewal-check/1",
+    "state": "REVIEW",
+    "reason": "CORRECTED",
+    "earlier": "FLAG",
+    "current": "BELOW_THRESHOLD",
+    "delta_bps": -2100,
+    "known_through": "2026-11-14",
+    "missing": [],
+    "next_review": "2026-11-17",
+    "evidence": [
+      "obs1",
+      "fix1",
+      "window1"
+    ],
+    "handoff": "Review the corrected threshold with the renewal owner. No outreach."
+  },
+  "hold": {
+    "schema": "renewal-check/1",
+    "state": "HOLD",
+    "reason": "MISSING_EVIDENCE",
+    "earlier": "FLAG",
+    "current": null,
+    "delta_bps": -2100,
+    "known_through": "2026-11-20",
+    "missing": [
+      "coverage",
+      "fresh_observation"
+    ],
+    "next_review": "2026-11-21",
+    "evidence": [
+      "obs1",
+      "fix1",
+      "window1"
+    ],
+    "handoff": "Ask operations to repair the missing window."
+  }
+}

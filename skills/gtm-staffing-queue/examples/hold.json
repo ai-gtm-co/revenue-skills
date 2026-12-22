@@ -1,0 +1,98 @@
+{
+  "schema": "gtm-staffing-queue/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "jobs": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "shifts": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "jobs": [
+      {
+        "id": "J1",
+        "lane": "desk",
+        "arrival_min": 0,
+        "due_min": 12,
+        "work_min": 10,
+        "priority": 2
+      },
+      {
+        "id": "J2",
+        "lane": "desk",
+        "arrival_min": 3,
+        "due_min": 24,
+        "work_min": 12,
+        "priority": 1
+      },
+      {
+        "id": "J3",
+        "lane": "desk",
+        "arrival_min": 1,
+        "due_min": 28,
+        "work_min": 5,
+        "priority": 4
+      },
+      {
+        "id": "J4",
+        "lane": "desk",
+        "arrival_min": 25,
+        "due_min": 36,
+        "work_min": 8,
+        "priority": 3
+      },
+      {
+        "id": "J5",
+        "lane": "desk",
+        "arrival_min": 40,
+        "due_min": 60,
+        "work_min": 15,
+        "priority": 1
+      }
+    ],
+    "shifts": [
+      {
+        "id": "S1",
+        "agent": "A",
+        "lane": "desk",
+        "start_min": 0,
+        "end_min": 23
+      },
+      {
+        "id": "S2",
+        "agent": "A",
+        "lane": "desk",
+        "start_min": 35,
+        "end_min": 65
+      },
+      {
+        "id": "S3",
+        "agent": "B",
+        "lane": "verify",
+        "start_min": 15,
+        "end_min": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "PARTIAL_SENTENCE": 1,
+      "QUOTE_DRIFT": 1
+    },
+    "metrics": {
+      "anchored": 5,
+      "drift": 0,
+      "range_errors": 1,
+      "repeated": 0
+    },
+    "next": "Ask the editor to verify the sentence in context, its exact range and both independent digests.",
+    "owner": "knowledge operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "PARTIAL_SENTENCE",
+          "QUOTE_DRIFT"
+        ],
+        "values": {
+          "anchored": false
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "anchored": true
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "anchored": true
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "anchored": true
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "anchored": true
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "anchored": true
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-quote-anchor",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

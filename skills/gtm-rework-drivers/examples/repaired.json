@@ -1,0 +1,109 @@
+{
+  "schema": "gtm-rework-drivers/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "tickets": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "repairs": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "tickets": [
+      {
+        "id": "J1",
+        "expected_s": 0,
+        "open": false
+      },
+      {
+        "id": "J2",
+        "expected_s": 120,
+        "open": false
+      },
+      {
+        "id": "J3",
+        "expected_s": 0,
+        "open": false
+      },
+      {
+        "id": "J4",
+        "expected_s": 0,
+        "open": false
+      },
+      {
+        "id": "J5",
+        "expected_s": 60,
+        "open": false
+      },
+      {
+        "id": "J6",
+        "expected_s": 30,
+        "open": false
+      }
+    ],
+    "repairs": [
+      {
+        "id": "L1",
+        "ticket": "J2",
+        "event": "E1",
+        "cause": "site",
+        "work_s": 75,
+        "confirmed": true
+      },
+      {
+        "id": "L2",
+        "ticket": "J2",
+        "event": "E2",
+        "cause": "identity",
+        "work_s": 45,
+        "confirmed": true
+      },
+      {
+        "id": "L3",
+        "ticket": "J5",
+        "event": "E3",
+        "cause": "site",
+        "work_s": 60,
+        "confirmed": true
+      },
+      {
+        "id": "L4",
+        "ticket": "J6",
+        "event": "E4",
+        "cause": "identity",
+        "work_s": 30,
+        "confirmed": true
+      },
+      {
+        "id": "L5",
+        "ticket": "J5",
+        "event": "E3",
+        "cause": "site",
+        "work_s": 60,
+        "confirmed": true
+      }
+    ]
+  }
+}

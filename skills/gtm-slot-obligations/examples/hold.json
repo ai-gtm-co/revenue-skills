@@ -1,0 +1,66 @@
+{
+  "schema": "gtm-slot-obligations/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "slots": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "attempts": [
+        "H1",
+        "H2"
+      ]
+    }
+  },
+  "parameters": {
+    "minute": 6
+  },
+  "tables": {
+    "slots": [
+      {
+        "id": "S1",
+        "available": true
+      },
+      {
+        "id": "S2",
+        "available": true
+      },
+      {
+        "id": "S3",
+        "available": true
+      }
+    ],
+    "attempts": [
+      {
+        "id": "H1",
+        "request": "C",
+        "slot": "S3",
+        "revision": "rev1",
+        "receipt_revision": null,
+        "status": "pending",
+        "until_min": 5
+      },
+      {
+        "id": "H2",
+        "request": "D",
+        "slot": "S4",
+        "revision": "rev2",
+        "receipt_revision": "rev2",
+        "status": "confirmed",
+        "until_min": 5
+      }
+    ]
+  }
+}

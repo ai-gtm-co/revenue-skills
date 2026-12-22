@@ -1,0 +1,196 @@
+{
+  "schema": "gtm-audience-pressure/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "campaigns": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "people": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "members": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "campaigns": [
+      {
+        "id": "A",
+        "channel": "social"
+      },
+      {
+        "id": "B",
+        "channel": "events"
+      },
+      {
+        "id": "C",
+        "channel": "email"
+      },
+      {
+        "id": "D",
+        "channel": "partners"
+      },
+      {
+        "id": "E",
+        "channel": "search"
+      }
+    ],
+    "people": [
+      {
+        "id": "P1",
+        "cap": 2,
+        "used": 0,
+        "holdout": false
+      },
+      {
+        "id": "P2",
+        "cap": 1,
+        "used": 0,
+        "holdout": false
+      },
+      {
+        "id": "P3",
+        "cap": 2,
+        "used": 1,
+        "holdout": false
+      },
+      {
+        "id": "P4",
+        "cap": 1,
+        "used": 0,
+        "holdout": false
+      },
+      {
+        "id": "P5",
+        "cap": 2,
+        "used": 1,
+        "holdout": false
+      },
+      {
+        "id": "P6",
+        "cap": 3,
+        "used": 0,
+        "holdout": false
+      },
+      {
+        "id": "P7",
+        "cap": 2,
+        "used": 0,
+        "holdout": false
+      }
+    ],
+    "members": [
+      {
+        "id": "M1",
+        "campaign": "A",
+        "person": "P1",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M2",
+        "campaign": "A",
+        "person": "P2",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M3",
+        "campaign": "B",
+        "person": "P3",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M4",
+        "campaign": "B",
+        "person": "P4",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M5",
+        "campaign": "C",
+        "person": "P3",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M6",
+        "campaign": "C",
+        "person": "P5",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M7",
+        "campaign": "D",
+        "person": "P1",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M8",
+        "campaign": "D",
+        "person": "P6",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      },
+      {
+        "id": "M9",
+        "campaign": "E",
+        "person": "P7",
+        "touches": 1,
+        "permitted": true,
+        "checked": "2026-11-27",
+        "valid_until": "2027-01-01"
+      }
+    ]
+  }
+}

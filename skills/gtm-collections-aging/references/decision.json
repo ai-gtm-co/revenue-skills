@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-collections-aging",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "open_minor",
+    "unapplied_minor",
+    "disputed_minor"
+  ],
+  "ask": "Could a payment in suspense be obscuring an overdue receivable?",
+  "verify": "Ask cash operations for allocation references and dispute status. Age only outstanding balances as of the cut.",
+  "protect": "Unapplied cash cannot settle a guessed invoice.",
+  "related": "gtm-renewal-triage"
+}

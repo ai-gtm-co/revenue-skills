@@ -1,0 +1,21 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "clusters": 12,
+    "estimated": true,
+    "interval": [
+      -0.8625103032696542,
+      0.8625103032696542
+    ],
+    "missing": 0,
+    "tiny_support": 0,
+    "unsupported": 0
+  },
+  "mode": "synthetic",
+  "next": "Review support, assignment integrity and the downside bound before changing policy.",
+  "owner": "Experiment owner",
+  "schema": "review-handoff/1",
+  "skill": "gtm-policy-review",
+  "state": "HOLD"
+}

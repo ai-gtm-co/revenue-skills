@@ -1,0 +1,5 @@
+Id,StageName,Amount,CurrencyIsoCode,CloseDate
+Q-9,Proposal Sent,"46,500.01",USD,2026-11-19
+Q-11,Discovery,999.99,USD,2026-12-21
+E-7,Proposal Sent,"2,100.24",EUR,2026-12-01
+E-9,Proposal Sent,75.19,EUR,2026-11-15

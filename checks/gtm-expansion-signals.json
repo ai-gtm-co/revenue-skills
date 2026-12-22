@@ -1,0 +1,56 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "OPEN_INCIDENT": 1
+    },
+    "metrics": {
+      "incidents": 1,
+      "signals": 0
+    },
+    "next": "Verify seat entitlements and resolve open service incidents before an account review.",
+    "owner": "customer growth operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [
+          "OPEN_INCIDENT"
+        ],
+        "values": {
+          "remaining": 2,
+          "signal": false,
+          "utilization_bps": [
+            9300,
+            9800
+          ]
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [],
+        "values": {
+          "remaining": 20,
+          "signal": false,
+          "utilization_bps": [
+            5000,
+            6000
+          ]
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-expansion-signals",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

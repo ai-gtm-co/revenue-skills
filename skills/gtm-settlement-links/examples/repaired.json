@@ -1,0 +1,169 @@
+{
+  "schema": "gtm-settlement-links/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "balances": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "ledger": [
+        "RA",
+        "RB",
+        "RC",
+        "RD",
+        "RE",
+        "XA",
+        "XB",
+        "XC"
+      ]
+    }
+  },
+  "parameters": {
+    "close_min": 900,
+    "cut_min": 960
+  },
+  "tables": {
+    "balances": [
+      {
+        "id": "A",
+        "hub": "HubA",
+        "currency": "USD",
+        "net_minor": 110000
+      },
+      {
+        "id": "B",
+        "hub": "HubB",
+        "currency": "EUR",
+        "net_minor": 40000
+      },
+      {
+        "id": "C",
+        "hub": "HubC",
+        "currency": "USD",
+        "net_minor": 12500
+      },
+      {
+        "id": "D",
+        "hub": "HubD",
+        "currency": "EUR",
+        "net_minor": 8400
+      },
+      {
+        "id": "E",
+        "hub": "HubE",
+        "currency": "USD",
+        "net_minor": 6000
+      },
+      {
+        "id": "F",
+        "hub": "HubF",
+        "currency": "EUR",
+        "net_minor": 0
+      }
+    ],
+    "ledger": [
+      {
+        "id": "RA",
+        "lane": "A",
+        "currency": "USD",
+        "kind": "receipt",
+        "parent": null,
+        "amount_minor": 120000,
+        "effective_min": 400,
+        "known_min": 415,
+        "verified": true
+      },
+      {
+        "id": "RB",
+        "lane": "B",
+        "currency": "EUR",
+        "kind": "receipt",
+        "parent": null,
+        "amount_minor": 47000,
+        "effective_min": 400,
+        "known_min": 415,
+        "verified": true
+      },
+      {
+        "id": "RC",
+        "lane": "C",
+        "currency": "USD",
+        "kind": "receipt",
+        "parent": null,
+        "amount_minor": 12500,
+        "effective_min": 400,
+        "known_min": 415,
+        "verified": true
+      },
+      {
+        "id": "RD",
+        "lane": "D",
+        "currency": "EUR",
+        "kind": "receipt",
+        "parent": null,
+        "amount_minor": 8400,
+        "effective_min": 400,
+        "known_min": 415,
+        "verified": true
+      },
+      {
+        "id": "RE",
+        "lane": "E",
+        "currency": "USD",
+        "kind": "receipt",
+        "parent": null,
+        "amount_minor": 6000,
+        "effective_min": 400,
+        "known_min": 415,
+        "verified": true
+      },
+      {
+        "id": "XA",
+        "lane": "A",
+        "currency": "USD",
+        "kind": "reversal",
+        "parent": "RA",
+        "amount_minor": 10000,
+        "effective_min": 660,
+        "known_min": 670,
+        "verified": true
+      },
+      {
+        "id": "XB",
+        "lane": "B",
+        "currency": "EUR",
+        "kind": "reversal",
+        "parent": "RB",
+        "amount_minor": 7000,
+        "effective_min": 880,
+        "known_min": 901,
+        "verified": true
+      },
+      {
+        "id": "XC",
+        "lane": "C",
+        "currency": "USD",
+        "kind": "reversal",
+        "parent": "RC",
+        "amount_minor": 100,
+        "effective_min": 900,
+        "known_min": 902,
+        "verified": true
+      }
+    ]
+  }
+}

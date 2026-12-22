@@ -1,0 +1,81 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "DISPUTED": 1,
+      "NEEDS_PROOF": 1
+    },
+    "metrics": {
+      "disputed": 1,
+      "expired_origins": 1,
+      "short_sources": 1,
+      "unavailable": 1
+    },
+    "next": "Ask the claim owner for current independent proof. Keep unresolved contradictions out of the draft.",
+    "owner": "commercial evidence steward",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "K1",
+        "issues": [
+          "NEEDS_PROOF"
+        ],
+        "values": {
+          "disputes": [],
+          "missing": 1,
+          "origins": [
+            "product"
+          ],
+          "owner": "product",
+          "review_by": "2026-12-20",
+          "revision": "r2"
+        }
+      },
+      {
+        "id": "K2",
+        "issues": [
+          "DISPUTED"
+        ],
+        "values": {
+          "disputes": [
+            "audit"
+          ],
+          "missing": 0,
+          "origins": [
+            "finance"
+          ],
+          "owner": "finance",
+          "review_by": "2026-12-20",
+          "revision": "r3"
+        }
+      },
+      {
+        "id": "K3",
+        "issues": [],
+        "values": {
+          "disputes": [],
+          "missing": 0,
+          "origins": [
+            "legal"
+          ],
+          "owner": "commercial",
+          "review_by": "2026-12-17",
+          "revision": "r2"
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-evidence-expiry",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

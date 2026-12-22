@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-hindsight-check",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "hindsight",
+    "reproducible",
+    "signed_minor",
+    "gross_minor"
+  ],
+  "ask": "Can the published line be explained without later evidence?",
+  "verify": "Check the exact cited version and freeze receipt against the forecast workbook before explaining any variance.",
+  "protect": "Withhold a reproducibility claim when the cited record cannot be established. Preserve the original forecast.",
+  "related": "gtm-crm-vintage"
+}

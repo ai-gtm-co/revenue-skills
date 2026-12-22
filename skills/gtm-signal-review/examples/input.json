@@ -1,0 +1,141 @@
+{
+  "schema": "gtm-signal-review/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "accounts": [
+        "C1",
+        "C2",
+        "C5"
+      ],
+      "rules": [
+        "freeze",
+        "growth",
+        "project"
+      ],
+      "signals": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    }
+  },
+  "parameters": {
+    "minimum_origins": 2,
+    "minimum_points": 60,
+    "max_age": 30
+  },
+  "tables": {
+    "accounts": [
+      {
+        "id": "C1"
+      },
+      {
+        "id": "C2"
+      },
+      {
+        "id": "C5"
+      }
+    ],
+    "rules": [
+      {
+        "id": "growth",
+        "points": 40,
+        "half_life": 14,
+        "direction": "positive"
+      },
+      {
+        "id": "project",
+        "points": 60,
+        "half_life": 14,
+        "direction": "positive"
+      },
+      {
+        "id": "freeze",
+        "points": 80,
+        "half_life": 10,
+        "direction": "negative"
+      }
+    ],
+    "signals": [
+      {
+        "id": "F1",
+        "account": "C1",
+        "origin": "company",
+        "rule": "growth",
+        "occurred": "2026-11-24",
+        "recorded": "2026-11-24"
+      },
+      {
+        "id": "F2",
+        "account": "C1",
+        "origin": "Company",
+        "rule": "growth",
+        "occurred": "2026-11-26",
+        "recorded": "2026-11-26"
+      },
+      {
+        "id": "F3",
+        "account": "C1",
+        "origin": "partner",
+        "rule": "project",
+        "occurred": "2026-11-14",
+        "recorded": "2026-11-16"
+      },
+      {
+        "id": "F4",
+        "account": "C2",
+        "origin": "filing",
+        "rule": "growth",
+        "occurred": "2026-11-24",
+        "recorded": "2026-11-25"
+      },
+      {
+        "id": "F5",
+        "account": "C2",
+        "origin": "market",
+        "rule": "freeze",
+        "occurred": "2026-11-09",
+        "recorded": "2026-11-10"
+      },
+      {
+        "id": "F6",
+        "account": "C2",
+        "origin": "partner",
+        "rule": "project",
+        "occurred": "2026-11-21",
+        "recorded": "2026-12-01"
+      },
+      {
+        "id": "F7",
+        "account": "C5",
+        "origin": "partner",
+        "rule": "project",
+        "occurred": "2026-11-28",
+        "recorded": "2026-11-28"
+      },
+      {
+        "id": "F8",
+        "account": "C5",
+        "origin": "filing",
+        "rule": "growth",
+        "occurred": "2026-11-28",
+        "recorded": "2026-11-30"
+      }
+    ]
+  }
+}

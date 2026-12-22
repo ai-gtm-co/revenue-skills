@@ -1,0 +1,165 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "OPEN_TICKET": 1,
+      "UNVERIFIED_REPAIR": 1
+    },
+    "metrics": {
+      "causes": 2,
+      "confirmed_s": 90,
+      "excluded_s": 120,
+      "leading_seconds": 60,
+      "leading_share_bps": 6666,
+      "replays": 1
+    },
+    "next": "Check the event identities, confirm each activity and resolve open tickets before sizing a fix.",
+    "owner": "data stewardship",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "J1",
+        "issues": [],
+        "values": {
+          "by_cause_s": {},
+          "events": 0,
+          "expected_s": 0,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 0
+        }
+      },
+      {
+        "id": "J2",
+        "issues": [
+          "OPEN_TICKET",
+          "UNVERIFIED_REPAIR"
+        ],
+        "values": {
+          "by_cause_s": {
+            "identity": 45,
+            "site": 75
+          },
+          "events": 2,
+          "expected_s": 120,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 120
+        }
+      },
+      {
+        "id": "J3",
+        "issues": [],
+        "values": {
+          "by_cause_s": {},
+          "events": 0,
+          "expected_s": 0,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 0
+        }
+      },
+      {
+        "id": "J4",
+        "issues": [],
+        "values": {
+          "by_cause_s": {},
+          "events": 0,
+          "expected_s": 0,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 0
+        }
+      },
+      {
+        "id": "J5",
+        "issues": [],
+        "values": {
+          "by_cause_s": {
+            "site": 60
+          },
+          "events": 1,
+          "expected_s": 60,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 60
+        }
+      },
+      {
+        "id": "J6",
+        "issues": [],
+        "values": {
+          "by_cause_s": {
+            "identity": 30
+          },
+          "events": 1,
+          "expected_s": 30,
+          "ranked_causes": [
+            [
+              "site",
+              60
+            ],
+            [
+              "identity",
+              30
+            ]
+          ],
+          "recorded_s": 30
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-rework-drivers",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

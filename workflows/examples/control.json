@@ -1,0 +1,166 @@
+{
+  "schema": "revenue-control/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "source": "operations",
+  "reference": "steward",
+  "valid_through": "2026-12-01",
+  "complete": true,
+  "expected_ids": {
+    "deals": [
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+    ],
+    "orders": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "lines": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "schedule": [
+      "S1",
+      "S2",
+      "S31",
+      "S32",
+      "S4"
+    ],
+    "postings": [
+      "I1",
+      "I2",
+      "C2",
+      "I31",
+      "I32",
+      "I4"
+    ],
+    "invoices": [
+      "I1",
+      "I2",
+      "I31",
+      "I32",
+      "I4"
+    ],
+    "receipts": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "allocations": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "milestones": [
+      "setup",
+      "train",
+      "go",
+      "launch2",
+      "launch3"
+    ],
+    "edges": [
+      "E1",
+      "E2"
+    ],
+    "accounts": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "usage": [
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5",
+      "u6"
+    ]
+  },
+  "contracts": [
+    {
+      "deal": "O1",
+      "account": "A1",
+      "order": "P1",
+      "revision": "v2",
+      "amount": 60000
+    },
+    {
+      "deal": "O2",
+      "account": "A2",
+      "order": "P2",
+      "revision": "v1",
+      "amount": 50000
+    },
+    {
+      "deal": "O3",
+      "account": "A3",
+      "order": "P3",
+      "revision": "v1",
+      "amount": 20000
+    },
+    {
+      "deal": "O4",
+      "account": "A3",
+      "order": "P4",
+      "revision": "v3",
+      "amount": 10000
+    }
+  ],
+  "billing": [
+    {
+      "schedule": "S1",
+      "order": "P1"
+    },
+    {
+      "schedule": "S2",
+      "order": "P2"
+    },
+    {
+      "schedule": "S31",
+      "order": "P3"
+    },
+    {
+      "schedule": "S32",
+      "order": "P3"
+    },
+    {
+      "schedule": "S4",
+      "order": "P4"
+    }
+  ],
+  "invoicing": [
+    {
+      "invoice": "I1",
+      "schedule": "S1"
+    },
+    {
+      "invoice": "I2",
+      "schedule": "S2"
+    },
+    {
+      "invoice": "I31",
+      "schedule": "S31"
+    },
+    {
+      "invoice": "I32",
+      "schedule": "S32"
+    },
+    {
+      "invoice": "I4",
+      "schedule": "S4"
+    }
+  ]
+}

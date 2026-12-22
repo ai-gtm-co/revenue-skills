@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-reference-rights",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "permitted",
+    "withdrawn",
+    "declined",
+    "mismatch",
+    "unknown"
+  ],
+  "ask": "Does this grant cover this exact version and use?",
+  "verify": "Ask the advocacy owner to check the current grant, explicit opt-outs, audience and planned use date.",
+  "protect": "An eligibility check is never consent to make contact or publish. Reconfirm the exact use before acting.",
+  "related": "gtm-outcome-basis"
+}

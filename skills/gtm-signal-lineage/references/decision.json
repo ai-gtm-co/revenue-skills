@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-signal-lineage",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "uncertain",
+    "confirmed",
+    "disputed",
+    "watch",
+    "copies"
+  ],
+  "ask": "How many independent observations are behind these headlines?",
+  "verify": "Trace each current report back to its independent origin and review any denial before relying on the signal.",
+  "protect": "Two independent observations do not imply permission, fit or purchase intent.",
+  "related": "gtm-research-queue"
+}

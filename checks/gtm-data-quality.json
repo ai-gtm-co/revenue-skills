@@ -1,0 +1,146 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "COMPLETE": 1,
+      "COVERAGE": 1,
+      "FRESH": 1,
+      "IDENTITY": 2
+    },
+    "metrics": {
+      "at_risk_minor": 47000,
+      "clean_bps": 7500,
+      "complete_bps": 8750,
+      "coverage_bps": 8750,
+      "duplicate_groups": 1,
+      "fresh_bps": 8750,
+      "identity_bps": 7500,
+      "missing_cells": 1,
+      "segment_bps": 10000,
+      "timeline_bps": 10000
+    },
+    "next": "Confirm duplicate clusters first, then repair incomplete, unmapped or stale attributes.",
+    "owner": "data steward",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [],
+        "values": {
+          "age_days": 2,
+          "duplicate_group": [],
+          "exposure_minor": 60000,
+          "first_repair": null,
+          "missing": []
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [],
+        "values": {
+          "age_days": 1,
+          "duplicate_group": [],
+          "exposure_minor": 50000,
+          "first_repair": null,
+          "missing": []
+        }
+      },
+      {
+        "id": "A3",
+        "issues": [],
+        "values": {
+          "age_days": 1,
+          "duplicate_group": [],
+          "exposure_minor": 30000,
+          "first_repair": null,
+          "missing": []
+        }
+      },
+      {
+        "id": "A4",
+        "issues": [
+          "COMPLETE",
+          "COVERAGE",
+          "FRESH",
+          "IDENTITY"
+        ],
+        "values": {
+          "age_days": 121,
+          "duplicate_group": [
+            "A4",
+            "A5"
+          ],
+          "exposure_minor": 22000,
+          "first_repair": "IDENTITY",
+          "missing": [
+            "owner"
+          ],
+          "rank": 2
+        }
+      },
+      {
+        "id": "A5",
+        "issues": [
+          "IDENTITY"
+        ],
+        "values": {
+          "age_days": 10,
+          "duplicate_group": [
+            "A4",
+            "A5"
+          ],
+          "exposure_minor": 25000,
+          "first_repair": "IDENTITY",
+          "missing": [],
+          "rank": 1
+        }
+      },
+      {
+        "id": "A6",
+        "issues": [],
+        "values": {
+          "age_days": 2,
+          "duplicate_group": [],
+          "exposure_minor": 125000,
+          "first_repair": null,
+          "missing": []
+        }
+      },
+      {
+        "id": "A7",
+        "issues": [],
+        "values": {
+          "age_days": 3,
+          "duplicate_group": [],
+          "exposure_minor": 15000,
+          "first_repair": null,
+          "missing": []
+        }
+      },
+      {
+        "id": "A8",
+        "issues": [],
+        "values": {
+          "age_days": 3,
+          "duplicate_group": [],
+          "exposure_minor": 48000,
+          "first_repair": null,
+          "missing": []
+        }
+      }
+    ],
+    "reviewable": 6,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-data-quality",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

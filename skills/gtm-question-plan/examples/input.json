@@ -1,0 +1,255 @@
+{
+  "market": {
+    "version": "mg.exchange/1",
+    "id": "cold-chain",
+    "revision": 1,
+    "worlds": [
+      {
+        "id": "harbor-east",
+        "mass": 1
+      },
+      {
+        "id": "harbor-west",
+        "mass": 1
+      },
+      {
+        "id": "beacon-east",
+        "mass": 1
+      },
+      {
+        "id": "beacon-west",
+        "mass": 1
+      },
+      {
+        "id": "cedar-east",
+        "mass": 1
+      },
+      {
+        "id": "cedar-west",
+        "mass": 1
+      }
+    ],
+    "resources": [
+      {
+        "id": "crew",
+        "units": 2,
+        "held": 1
+      },
+      {
+        "id": "desk",
+        "units": 45,
+        "held": 0
+      },
+      {
+        "id": "review",
+        "units": 6,
+        "held": 0
+      }
+    ],
+    "proofs": [
+      {
+        "id": "qualification",
+        "allowed": true,
+        "use": {
+          "review": 4
+        }
+      },
+      {
+        "id": "work-harbor",
+        "allowed": true,
+        "use": {
+          "review": 1
+        }
+      },
+      {
+        "id": "work-beacon",
+        "allowed": true,
+        "use": {
+          "review": 1
+        }
+      },
+      {
+        "id": "work-cedar",
+        "allowed": true,
+        "use": {
+          "review": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "serve-harbor",
+        "account": "harbor",
+        "agent": "desk-harbor",
+        "group": "harbor",
+        "allowed": true,
+        "use": {
+          "crew": 1,
+          "desk": 30
+        },
+        "requires": [
+          "qualification",
+          "work-harbor"
+        ],
+        "value": [
+          null,
+          null,
+          14000,
+          14000,
+          14000,
+          14000
+        ]
+      },
+      {
+        "id": "serve-beacon",
+        "account": "beacon",
+        "agent": "desk-beacon",
+        "group": "beacon",
+        "allowed": true,
+        "use": {
+          "crew": 1,
+          "desk": 30
+        },
+        "requires": [
+          "qualification",
+          "work-beacon"
+        ],
+        "value": [
+          14000,
+          14000,
+          null,
+          null,
+          14000,
+          14000
+        ]
+      },
+      {
+        "id": "serve-cedar",
+        "account": "cedar",
+        "agent": "desk-cedar",
+        "group": "cedar",
+        "allowed": true,
+        "use": {
+          "crew": 1,
+          "desk": 30
+        },
+        "requires": [
+          "qualification",
+          "work-cedar"
+        ],
+        "value": [
+          14000,
+          14000,
+          14000,
+          14000,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "standby",
+        "account": "delta",
+        "agent": "desk-delta",
+        "group": "delta",
+        "allowed": true,
+        "use": {
+          "crew": 1,
+          "desk": 15
+        },
+        "requires": [],
+        "value": [
+          9000,
+          9000,
+          9000,
+          9000,
+          9000,
+          9000
+        ]
+      }
+    ],
+    "views": [
+      {
+        "id": "check-harbor",
+        "allowed": true,
+        "cost": 400,
+        "use": {
+          "desk": 10
+        },
+        "answers": [
+          "offline",
+          "offline",
+          "ready",
+          "ready",
+          "ready",
+          "ready"
+        ]
+      },
+      {
+        "id": "check-beacon",
+        "allowed": true,
+        "cost": 450,
+        "use": {
+          "desk": 10
+        },
+        "answers": [
+          "ready",
+          "ready",
+          "offline",
+          "offline",
+          "ready",
+          "ready"
+        ]
+      },
+      {
+        "id": "check-cedar",
+        "allowed": true,
+        "cost": 500,
+        "use": {
+          "desk": 10
+        },
+        "answers": [
+          "ready",
+          "ready",
+          "ready",
+          "ready",
+          "offline",
+          "offline"
+        ]
+      },
+      {
+        "id": "detail",
+        "allowed": false,
+        "cost": 300,
+        "use": {
+          "desk": 10
+        },
+        "answers": [
+          "harbor-east",
+          "harbor-west",
+          "beacon-east",
+          "beacon-west",
+          "cedar-east",
+          "cedar-west"
+        ]
+      }
+    ],
+    "policy": {
+      "objective": "floor",
+      "minCell": 2,
+      "depth": 1
+    }
+  },
+  "target": 14000,
+  "extra": [
+    {
+      "crew": 1
+    },
+    {
+      "desk": 10
+    },
+    {
+      "crew": 1,
+      "desk": 10
+    }
+  ]
+}

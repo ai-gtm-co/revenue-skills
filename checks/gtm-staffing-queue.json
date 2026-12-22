@@ -1,0 +1,109 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 3,
+    "issues": {
+      "LATE": 2,
+      "NO_CONTIGUOUS_SLOT": 1
+    },
+    "metrics": {
+      "busy_min": 50,
+      "idle_min": 18,
+      "late": 2,
+      "on_time": 3,
+      "staffed_min": 68,
+      "uncovered_min": 20,
+      "unplaced": 1
+    },
+    "next": "Check the lane, net shift boundaries and uninterrupted handling time for each failed placement.",
+    "owner": "service operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "J1",
+        "issues": [],
+        "values": {
+          "agent": "A",
+          "finish_min": 10,
+          "late_min": 0,
+          "shift": "S1",
+          "start_min": 0,
+          "wait_min": 0
+        }
+      },
+      {
+        "id": "J2",
+        "issues": [],
+        "values": {
+          "agent": "A",
+          "finish_min": 22,
+          "late_min": 0,
+          "shift": "S1",
+          "start_min": 10,
+          "wait_min": 7
+        }
+      },
+      {
+        "id": "J3",
+        "issues": [
+          "LATE"
+        ],
+        "values": {
+          "agent": "A",
+          "finish_min": 63,
+          "late_min": 35,
+          "shift": "S2",
+          "start_min": 58,
+          "wait_min": 57
+        }
+      },
+      {
+        "id": "J4",
+        "issues": [
+          "LATE"
+        ],
+        "values": {
+          "agent": "A",
+          "finish_min": 43,
+          "late_min": 7,
+          "shift": "S2",
+          "start_min": 35,
+          "wait_min": 10
+        }
+      },
+      {
+        "id": "J5",
+        "issues": [],
+        "values": {
+          "agent": "A",
+          "finish_min": 58,
+          "late_min": 0,
+          "shift": "S2",
+          "start_min": 43,
+          "wait_min": 3
+        }
+      },
+      {
+        "id": "J6",
+        "issues": [
+          "NO_CONTIGUOUS_SLOT"
+        ],
+        "values": {
+          "wait_min": null
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-staffing-queue",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

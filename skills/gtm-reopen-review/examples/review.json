@@ -1,0 +1,43 @@
+{
+  "schema": "restrictions/1",
+  "account": "P1",
+  "allowed": true,
+  "now": 14,
+  "events": [
+    {
+      "id": "O1",
+      "tick": 1,
+      "kind": "owner",
+      "issuer": "territory",
+      "value": "east"
+    },
+    {
+      "id": "S1",
+      "tick": 4,
+      "kind": "suppress",
+      "issuer": "rights",
+      "value": null
+    },
+    {
+      "id": "O2",
+      "tick": 8,
+      "kind": "owner",
+      "issuer": "territory",
+      "value": "west"
+    },
+    {
+      "id": "R1",
+      "tick": 14,
+      "kind": "release",
+      "issuer": "rights",
+      "value": "S1"
+    },
+    {
+      "id": "S1",
+      "tick": 4,
+      "kind": "suppress",
+      "issuer": "rights",
+      "value": null
+    }
+  ]
+}

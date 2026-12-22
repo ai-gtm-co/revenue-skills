@@ -1,0 +1,141 @@
+{
+  "schema": "gtm-site-resolution/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "targets": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "directory": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "targets": [
+      {
+        "id": "A",
+        "domain": "atlas.example",
+        "region": "US",
+        "site": null,
+        "account": "C1"
+      },
+      {
+        "id": "B",
+        "domain": "bay.example",
+        "region": "US",
+        "site": "East",
+        "account": "C2"
+      },
+      {
+        "id": "C",
+        "domain": "cove.example",
+        "region": "US",
+        "site": "East",
+        "account": "C3"
+      },
+      {
+        "id": "D",
+        "domain": "dune.example",
+        "region": "US",
+        "site": "East",
+        "account": "C4"
+      },
+      {
+        "id": "E",
+        "domain": "elm.example",
+        "region": "US",
+        "site": "East",
+        "account": "C5"
+      }
+    ],
+    "directory": [
+      {
+        "id": "D0",
+        "account": "C1",
+        "domain": "Atlas.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D1",
+        "account": "C2",
+        "domain": "bay.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D2",
+        "account": "C3",
+        "domain": "cove.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D3",
+        "account": "C4",
+        "domain": "dune.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D4",
+        "account": "C5",
+        "domain": "elm.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D5",
+        "account": "C6",
+        "domain": "fern.example",
+        "region": "US",
+        "site": "East",
+        "active": true
+      },
+      {
+        "id": "D6",
+        "account": "C1",
+        "domain": "atlas.example",
+        "region": "US",
+        "site": "West",
+        "active": true
+      },
+      {
+        "id": "D7",
+        "account": "C3",
+        "domain": "cove.example",
+        "region": "US",
+        "site": "Old",
+        "active": false
+      }
+    ]
+  }
+}

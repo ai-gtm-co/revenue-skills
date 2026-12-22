@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-demo-margin",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unpriced",
+    "nonpositive",
+    "supported",
+    "highest_minor"
+  ],
+  "ask": "What is one qualified demo worth after delivery cost?",
+  "verify": "Reconcile the price window and cost basis with finance before ranking this route.",
+  "protect": "Do not add alternatives for one deal or present a scenario as booked revenue.",
+  "related": "gtm-demo-fit"
+}

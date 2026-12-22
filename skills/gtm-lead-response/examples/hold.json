@@ -1,0 +1,77 @@
+{
+  "schema": "gtm-lead-response/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "leads": [
+        "L1",
+        "L2"
+      ],
+      "shifts": [
+        "S1",
+        "S2"
+      ],
+      "replies": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_minute": 670,
+    "target_minutes": 20
+  },
+  "tables": {
+    "leads": [
+      {
+        "id": "L1",
+        "queue": "east",
+        "arrived": 590
+      }
+    ],
+    "shifts": [
+      {
+        "id": "S1",
+        "queue": "east",
+        "start": 480,
+        "end": 600
+      },
+      {
+        "id": "S2",
+        "queue": "east",
+        "start": 630,
+        "end": 900
+      }
+    ],
+    "replies": [
+      {
+        "id": "R1",
+        "lead": "L1",
+        "at": 591,
+        "kind": "bot"
+      },
+      {
+        "id": "R2",
+        "lead": "L1",
+        "at": 640,
+        "kind": "human"
+      },
+      {
+        "id": "R3",
+        "lead": "L2",
+        "at": 650,
+        "kind": "bot"
+      }
+    ]
+  }
+}

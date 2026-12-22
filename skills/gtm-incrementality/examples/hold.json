@@ -1,0 +1,129 @@
+{
+  "schema": "gtm-incrementality/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "assignments": [
+        "U1",
+        "U10",
+        "U11",
+        "U12",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9"
+      ]
+    }
+  },
+  "parameters": {
+    "window_days": 14,
+    "min_per_arm": 5,
+    "planned_bps": 5000,
+    "tolerance_bps": 500
+  },
+  "tables": {
+    "assignments": [
+      {
+        "id": "U1",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": false,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U2",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": true,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U3",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": false,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U4",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": true,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U5",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": false,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U6",
+        "arm": "holdout",
+        "assigned": "2026-11-01",
+        "converted": false,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U7",
+        "arm": "treatment",
+        "assigned": "2026-11-01",
+        "converted": true,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U8",
+        "arm": "treatment",
+        "assigned": "2026-11-01",
+        "converted": true,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U9",
+        "arm": "treatment",
+        "assigned": "2026-11-01",
+        "converted": false,
+        "recorded": "2026-11-22",
+        "crossed": false
+      },
+      {
+        "id": "U10",
+        "arm": "treatment",
+        "assigned": "2026-11-01",
+        "converted": true,
+        "recorded": "2026-11-22",
+        "crossed": true
+      },
+      {
+        "id": "U11",
+        "arm": "treatment",
+        "assigned": "2026-11-01",
+        "converted": null,
+        "recorded": null,
+        "crossed": false
+      }
+    ]
+  }
+}

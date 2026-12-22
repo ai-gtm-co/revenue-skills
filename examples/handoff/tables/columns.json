@@ -1,0 +1,30 @@
+{
+  "schema": "gtm-data-quality/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "parameters": {
+    "max_age_days": 60
+  },
+  "tables": {
+    "accounts": {
+      "id": "id",
+      "external": "external",
+      "area": "area",
+      "owner": "owner",
+      "segment": "segment",
+      "updated": "updated",
+      "permission": "permission",
+      "amount_minor": "amount_minor"
+    },
+    "owners": {
+      "id": "id",
+      "area": "area",
+      "active": "active"
+    },
+    "segments": {
+      "id": "id",
+      "enabled": "enabled"
+    }
+  }
+}

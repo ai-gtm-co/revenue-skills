@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-onboarding-risk",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "roots",
+    "blocked",
+    "overdue"
+  ],
+  "ask": "Which single prerequisite would release the most downstream work?",
+  "verify": "Check the unresolved parent milestone and ask the owner for dated completion evidence. Recompute descendants.",
+  "protect": "Do not count each blocked descendant as a separate root problem.",
+  "related": "gtm-product-activation"
+}

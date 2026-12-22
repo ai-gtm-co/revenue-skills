@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-renewal-triage",
+  "records": false,
+  "files": [
+    "renewals.json",
+    "usage.csv"
+  ],
+  "metrics": [
+    "service_and_measurement",
+    "contact_holds",
+    "earliest_days_left"
+  ],
+  "ask": "Is the usage decline still present after both observation windows are complete?",
+  "verify": "Request telemetry coverage and the service timeline before prioritizing adoption outreach.",
+  "protect": "Do not let a high-value renewal waive a contact hold or hide a service incident.",
+  "related": "gtm-renewal-calendar"
+}

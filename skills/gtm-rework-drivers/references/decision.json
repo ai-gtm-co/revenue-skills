@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-rework-drivers",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "excluded_s",
+    "confirmed_s",
+    "replays",
+    "leading_share_bps"
+  ],
+  "ask": "Which defect consumes the largest share of closed repair work?",
+  "verify": "Check the event identities, confirm each activity and resolve open tickets before sizing a fix.",
+  "protect": "A repeated export does not establish repeated labor.",
+  "related": "gtm-effort-budget"
+}

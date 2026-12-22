@@ -1,0 +1,62 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "INCOMPLETE_HISTORY": 1
+    },
+    "metrics": {
+      "grr_bps": null,
+      "nrr_bps": null,
+      "residual_minor": null
+    },
+    "next": "Confirm the missing balance or customer history and rerun the complete opening cohort.",
+    "owner": "revenue analytics",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [],
+        "values": {
+          "change_minor": 2000,
+          "movement": "expansion"
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [
+          "INCOMPLETE_HISTORY"
+        ],
+        "values": {}
+      },
+      {
+        "id": "A3",
+        "issues": [],
+        "values": {
+          "change_minor": 7000,
+          "movement": "reactivated"
+        }
+      },
+      {
+        "id": "A4",
+        "issues": [],
+        "values": {
+          "change_minor": 2000,
+          "movement": "new"
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-recurring-bridge",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

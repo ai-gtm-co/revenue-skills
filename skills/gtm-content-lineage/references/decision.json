@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-content-lineage",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "live_affected",
+    "affected",
+    "inherited",
+    "assets"
+  ],
+  "ask": "Which downstream assets need inspection after a revision?",
+  "verify": "Give live placements and their first outdated ancestor to each channel owner for inspection.",
+  "protect": "Never rewrite or unpublish a derivative automatically.",
+  "related": "gtm-feature-scope"
+}

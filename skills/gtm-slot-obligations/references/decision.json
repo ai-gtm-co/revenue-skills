@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-slot-obligations",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "uncertain",
+    "open_slots",
+    "protected_slots",
+    "calendar_conflicts"
+  ],
+  "ask": "Can an apparently empty slot still be owed to someone?",
+  "verify": "Look up the original attempt and confirm its outcome against the matching revision.",
+  "protect": "A timeout or an expired hold alone cannot release a slot.",
+  "related": "gtm-booking-handoff"
+}

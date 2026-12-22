@@ -1,0 +1,107 @@
+{
+  "schema": "gtm-response-window/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "windows": [
+        "Q6",
+        "Q10",
+        "Q12",
+        "QX",
+        "QN",
+        "QU",
+        "QS",
+        "QT",
+        "QF"
+      ]
+    }
+  },
+  "parameters": {
+    "max_age_min": 2
+  },
+  "tables": {
+    "windows": [
+      {
+        "id": "Q6",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "Q10",
+        "start_min": 10,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 10
+      },
+      {
+        "id": "Q12",
+        "start_min": 12,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 12
+      },
+      {
+        "id": "QX",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "QN",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "QU",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "QS",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "QT",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      },
+      {
+        "id": "QF",
+        "start_min": 6,
+        "delay_min": 2,
+        "standard_until": 12,
+        "premium_until": 14,
+        "checked_min": 6
+      }
+    ]
+  }
+}

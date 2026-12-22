@@ -1,0 +1,173 @@
+{
+  "schema": "gtm-touch-window/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "conversions": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "touches": [
+        "TA",
+        "TB",
+        "TC",
+        "TD",
+        "TE",
+        "TF",
+        "T2",
+        "T3"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 950,
+    "lookback_min": 120
+  },
+  "tables": {
+    "conversions": [
+      {
+        "id": "A",
+        "source": "web",
+        "event": "eA",
+        "subject": "PA",
+        "occurred_min": 500,
+        "evidence_min": 700
+      },
+      {
+        "id": "B",
+        "source": "web",
+        "event": "eB",
+        "subject": "PB",
+        "occurred_min": 510,
+        "evidence_min": 700
+      },
+      {
+        "id": "C",
+        "source": "store",
+        "event": "eA",
+        "subject": "PC",
+        "occurred_min": 520,
+        "evidence_min": 700
+      },
+      {
+        "id": "D",
+        "source": "web",
+        "event": "eD",
+        "subject": "PD",
+        "occurred_min": 530,
+        "evidence_min": 700
+      },
+      {
+        "id": "E",
+        "source": "web",
+        "event": "eE",
+        "subject": "PE",
+        "occurred_min": 540,
+        "evidence_min": 700
+      },
+      {
+        "id": "F",
+        "source": "web",
+        "event": "eF",
+        "subject": "PF",
+        "occurred_min": 550,
+        "evidence_min": 700
+      }
+    ],
+    "touches": [
+      {
+        "id": "TA",
+        "conversion": "A",
+        "subject": "PA",
+        "campaign": "Search",
+        "clicked_min": 460,
+        "known_min": 461,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "TB",
+        "conversion": "B",
+        "subject": "PB",
+        "campaign": "Email",
+        "clicked_min": 390,
+        "known_min": 392,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "TC",
+        "conversion": "C",
+        "subject": "PC",
+        "campaign": "Search",
+        "clicked_min": 470,
+        "known_min": 471,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "TD",
+        "conversion": "D",
+        "subject": "PD",
+        "campaign": "Email",
+        "clicked_min": 420,
+        "known_min": 425,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "TE",
+        "conversion": "E",
+        "subject": "PE",
+        "campaign": "Search",
+        "clicked_min": 510,
+        "known_min": 520,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "TF",
+        "conversion": "F",
+        "subject": "PF",
+        "campaign": "Email",
+        "clicked_min": 540,
+        "known_min": 541,
+        "allowed": false,
+        "verified": true
+      },
+      {
+        "id": "T2",
+        "conversion": "B",
+        "subject": "PB",
+        "campaign": "Search",
+        "clicked_min": 505,
+        "known_min": 705,
+        "allowed": true,
+        "verified": true
+      },
+      {
+        "id": "T3",
+        "conversion": "A",
+        "subject": "PA",
+        "campaign": "Video",
+        "clicked_min": 501,
+        "known_min": 502,
+        "allowed": true,
+        "verified": true
+      }
+    ]
+  }
+}

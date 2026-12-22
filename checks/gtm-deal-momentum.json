@@ -1,0 +1,117 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CLOSE_RISK": 1,
+      "COOLING": 1,
+      "NEXT_STEP": 1,
+      "QUIET": 1
+    },
+    "metrics": {
+      "cooling": 1,
+      "immature": 1,
+      "quiet": 1,
+      "unavailable_events": 1,
+      "watch_minor": 50000
+    },
+    "next": "Confirm buyer activity, close changes and the next dated commitment on each flagged deal.",
+    "owner": "pipeline manager",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "P1",
+        "issues": [],
+        "values": {
+          "amount_minor": 60000,
+          "buyer_events": [
+            "E1",
+            "E2"
+          ],
+          "comparable": false,
+          "full_window": true,
+          "prior_events": [],
+          "recent_buyers": 2,
+          "recent_internal": 0
+        }
+      },
+      {
+        "id": "P2",
+        "issues": [
+          "CLOSE_RISK",
+          "COOLING",
+          "NEXT_STEP",
+          "QUIET"
+        ],
+        "values": {
+          "amount_minor": 50000,
+          "buyer_events": [],
+          "comparable": true,
+          "full_window": true,
+          "prior_events": [
+            "E3"
+          ],
+          "recent_buyers": 0,
+          "recent_internal": 1
+        }
+      },
+      {
+        "id": "P3",
+        "issues": [],
+        "values": {
+          "amount_minor": 25000,
+          "buyer_events": [
+            "E6"
+          ],
+          "comparable": false,
+          "full_window": true,
+          "prior_events": [],
+          "recent_buyers": 1,
+          "recent_internal": 0
+        }
+      },
+      {
+        "id": "P4",
+        "issues": [],
+        "values": {
+          "amount_minor": 125000,
+          "buyer_events": [
+            "E7",
+            "E8",
+            "E9"
+          ],
+          "comparable": true,
+          "full_window": true,
+          "prior_events": [],
+          "recent_buyers": 2,
+          "recent_internal": 0
+        }
+      },
+      {
+        "id": "P5",
+        "issues": [],
+        "values": {
+          "amount_minor": 15000,
+          "buyer_events": [],
+          "comparable": false,
+          "full_window": false,
+          "prior_events": [],
+          "recent_buyers": 0,
+          "recent_internal": 0
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-deal-momentum",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

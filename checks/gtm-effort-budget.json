@@ -1,0 +1,110 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "MISSING_FOLLOW_UP": 1,
+      "PENDING_DUTY": 1
+    },
+    "metrics": {
+      "active_s": 1065,
+      "compute_minor": 16,
+      "entries": 6,
+      "final_per_entry_minor": null,
+      "inspection_s": 270,
+      "known_minor": 2391,
+      "labor_minor": 2375,
+      "missing": 1,
+      "observed_wait_minutes": 626,
+      "pending": 1,
+      "preparation_s": 290,
+      "refusals": 1,
+      "repair_s": 210,
+      "setup_s": 360,
+      "total_s": 1425,
+      "touch_s": 295,
+      "unserved": 1
+    },
+    "next": "Find the final status of each pending or missing request and record the work needed to obtain it.",
+    "owner": "revenue operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "J1",
+        "issues": [],
+        "values": {
+          "active_s": 170,
+          "arrival": "eligible",
+          "status": "closed",
+          "wait_minutes": 6
+        }
+      },
+      {
+        "id": "J2",
+        "issues": [
+          "PENDING_DUTY"
+        ],
+        "values": {
+          "active_s": 420,
+          "arrival": "eligible",
+          "status": "pending",
+          "wait_minutes": 480
+        }
+      },
+      {
+        "id": "J3",
+        "issues": [],
+        "values": {
+          "active_s": 30,
+          "arrival": "refused",
+          "status": "closed",
+          "wait_minutes": 0
+        }
+      },
+      {
+        "id": "J4",
+        "issues": [
+          "MISSING_FOLLOW_UP"
+        ],
+        "values": {
+          "active_s": 55,
+          "arrival": "unserved",
+          "status": "missing",
+          "wait_minutes": null
+        }
+      },
+      {
+        "id": "J5",
+        "issues": [],
+        "values": {
+          "active_s": 190,
+          "arrival": "eligible",
+          "status": "closed",
+          "wait_minutes": 20
+        }
+      },
+      {
+        "id": "J6",
+        "issues": [],
+        "values": {
+          "active_s": 200,
+          "arrival": "incomplete",
+          "status": "closed",
+          "wait_minutes": 120
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-effort-budget",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

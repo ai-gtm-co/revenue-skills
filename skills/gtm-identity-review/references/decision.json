@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-identity-review",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "ambiguous_masters",
+    "distinct_sites",
+    "source_records"
+  ],
+  "ask": "Could two branches with the same parent have exchanged accounts?",
+  "verify": "Compare the crosswalk with a separately governed site register. Trace affected and unrelated deals.",
+  "protect": "Keep every member of a conflicted cluster held until the steward resolves it.",
+  "related": "gtm-crm-migration"
+}

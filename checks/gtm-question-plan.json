@@ -1,0 +1,406 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "first": {
+      "state": "WAIT",
+      "view": "check-harbor"
+    },
+    "floor": 13600,
+    "mean": 13600,
+    "tree": {
+      "kind": "ask",
+      "view": "check-harbor",
+      "branches": [
+        {
+          "answer": "offline",
+          "then": {
+            "kind": "allocate",
+            "actions": [
+              "serve-beacon"
+            ],
+            "proofs": [
+              "qualification",
+              "work-beacon"
+            ],
+            "use": [
+              1,
+              30,
+              5
+            ]
+          }
+        },
+        {
+          "answer": "ready",
+          "then": {
+            "kind": "allocate",
+            "actions": [
+              "serve-harbor"
+            ],
+            "proofs": [
+              "qualification",
+              "work-harbor"
+            ],
+            "use": [
+              1,
+              30,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    "withoutQuestion": {
+      "view": null,
+      "status": "available",
+      "floor": 9000,
+      "weighted": 54000,
+      "mean": 9000
+    },
+    "comparison": [
+      {
+        "view": null,
+        "status": "available",
+        "floor": 9000,
+        "weighted": 54000,
+        "mean": 9000
+      },
+      {
+        "view": "check-harbor",
+        "status": "available",
+        "floor": 13600,
+        "weighted": 81600,
+        "mean": 13600
+      },
+      {
+        "view": "check-beacon",
+        "status": "available",
+        "floor": 13550,
+        "weighted": 81300,
+        "mean": 13550
+      },
+      {
+        "view": "check-cedar",
+        "status": "available",
+        "floor": 13500,
+        "weighted": 81000,
+        "mean": 13500
+      },
+      {
+        "view": "detail",
+        "status": "forbidden",
+        "floor": null,
+        "weighted": null,
+        "mean": null
+      }
+    ],
+    "check": {
+      "valid": true,
+      "peak": {
+        "crew": 1,
+        "desk": 40,
+        "review": 5
+      },
+      "outcomes": [
+        13600,
+        13600,
+        13600,
+        13600,
+        13600,
+        13600
+      ]
+    },
+    "information": {
+      "status": "partition",
+      "minimumCells": 2,
+      "example": [
+        {
+          "worlds": [
+            "harbor-east",
+            "harbor-west",
+            "cedar-east",
+            "cedar-west"
+          ],
+          "actions": [
+            "serve-beacon"
+          ]
+        },
+        {
+          "worlds": [
+            "beacon-east",
+            "beacon-west"
+          ],
+          "actions": [
+            "serve-cedar"
+          ]
+        }
+      ],
+      "obstructionCount": 8,
+      "witnesses": [
+        {
+          "worlds": [
+            "harbor-east",
+            "beacon-east",
+            "cedar-east"
+          ],
+          "removeOne": [
+            {
+              "without": "harbor-east",
+              "actions": [
+                "serve-harbor"
+              ]
+            },
+            {
+              "without": "beacon-east",
+              "actions": [
+                "serve-beacon"
+              ]
+            },
+            {
+              "without": "cedar-east",
+              "actions": [
+                "serve-cedar"
+              ]
+            }
+          ]
+        },
+        {
+          "worlds": [
+            "harbor-west",
+            "beacon-east",
+            "cedar-east"
+          ],
+          "removeOne": [
+            {
+              "without": "harbor-west",
+              "actions": [
+                "serve-harbor"
+              ]
+            },
+            {
+              "without": "beacon-east",
+              "actions": [
+                "serve-beacon"
+              ]
+            },
+            {
+              "without": "cedar-east",
+              "actions": [
+                "serve-cedar"
+              ]
+            }
+          ]
+        },
+        {
+          "worlds": [
+            "harbor-east",
+            "beacon-west",
+            "cedar-east"
+          ],
+          "removeOne": [
+            {
+              "without": "harbor-east",
+              "actions": [
+                "serve-harbor"
+              ]
+            },
+            {
+              "without": "beacon-west",
+              "actions": [
+                "serve-beacon"
+              ]
+            },
+            {
+              "without": "cedar-east",
+              "actions": [
+                "serve-cedar"
+              ]
+            }
+          ]
+        },
+        {
+          "worlds": [
+            "harbor-west",
+            "beacon-west",
+            "cedar-east"
+          ],
+          "removeOne": [
+            {
+              "without": "harbor-west",
+              "actions": [
+                "serve-harbor"
+              ]
+            },
+            {
+              "without": "beacon-west",
+              "actions": [
+                "serve-beacon"
+              ]
+            },
+            {
+              "without": "cedar-east",
+              "actions": [
+                "serve-cedar"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "resources": [
+      {
+        "increase": {
+          "crew": 1
+        },
+        "delta": 0,
+        "floor": 13600,
+        "mean": 13600,
+        "tree": {
+          "kind": "ask",
+          "view": "check-harbor",
+          "branches": [
+            {
+              "answer": "offline",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-beacon"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-beacon"
+                ],
+                "use": [
+                  1,
+                  30,
+                  5
+                ]
+              }
+            },
+            {
+              "answer": "ready",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-harbor"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-harbor"
+                ],
+                "use": [
+                  1,
+                  30,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "increase": {
+          "desk": 10
+        },
+        "delta": 0,
+        "floor": 13600,
+        "mean": 13600,
+        "tree": {
+          "kind": "ask",
+          "view": "check-harbor",
+          "branches": [
+            {
+              "answer": "offline",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-beacon"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-beacon"
+                ],
+                "use": [
+                  1,
+                  30,
+                  5
+                ]
+              }
+            },
+            {
+              "answer": "ready",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-harbor"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-harbor"
+                ],
+                "use": [
+                  1,
+                  30,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "increase": {
+          "crew": 1,
+          "desk": 10
+        },
+        "delta": 9000,
+        "floor": 22600,
+        "mean": 22600,
+        "tree": {
+          "kind": "ask",
+          "view": "check-harbor",
+          "branches": [
+            {
+              "answer": "offline",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-beacon",
+                  "standby"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-beacon"
+                ],
+                "use": [
+                  2,
+                  45,
+                  5
+                ]
+              }
+            },
+            {
+              "answer": "ready",
+              "then": {
+                "kind": "allocate",
+                "actions": [
+                  "serve-harbor",
+                  "standby"
+                ],
+                "proofs": [
+                  "qualification",
+                  "work-harbor"
+                ],
+                "use": [
+                  2,
+                  45,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

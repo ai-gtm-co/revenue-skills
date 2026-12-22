@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-04-01",
+  "roles": [
+    "sponsor",
+    "funding",
+    "safety",
+    "operations"
+  ],
+  "mandates": [
+    {
+      "person": "p1",
+      "role": "sponsor",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-0"
+    },
+    {
+      "person": "p1",
+      "role": "funding",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-1"
+    },
+    {
+      "person": "p2",
+      "role": "safety",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-2"
+    },
+    {
+      "person": "p3",
+      "role": "operations",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-3"
+    },
+    {
+      "person": "p4",
+      "role": "safety",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-4"
+    },
+    {
+      "person": "p5",
+      "role": "funding",
+      "state": "unknown",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-5"
+    },
+    {
+      "person": "p6",
+      "role": "sponsor",
+      "state": "revoked",
+      "valid": "2026-01-01",
+      "until": "2026-06-30",
+      "evidence": "record-6"
+    },
+    {
+      "person": "p7",
+      "role": "funding",
+      "state": "verified",
+      "valid": "2026-01-01",
+      "until": "2026-04-01",
+      "evidence": "record-7"
+    }
+  ]
+}

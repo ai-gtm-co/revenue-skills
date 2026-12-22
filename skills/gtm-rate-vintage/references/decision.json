@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-rate-vintage",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unpriced",
+    "converted",
+    "priced_minor",
+    "total_minor"
+  ],
+  "ask": "Which amounts have a current, reproducible rate at the freeze?",
+  "verify": "Verify the archived rate, its direction and first publication minute with the reporting owner before aggregating.",
+  "protect": "The calculation is an offline reconciliation. Keep the original rate book and reporting currency fixed.",
+  "related": "gtm-forecast-inclusion"
+}

@@ -1,0 +1,112 @@
+{
+  "commercial": {
+    "evidence": "Bring time-limited approvals, contribution, fulfillment capacity, billing schedules, cash receipts and contract changes.",
+    "playbooks": [
+      "commercial",
+      "close",
+      "subscriptions",
+      "clarifications"
+    ],
+    "procedures": [],
+    "question": "Which offer fits the constraints, and what should finance reconcile after booking?",
+    "stop": "Escalate expired terms and separate booked, billed, collected and recognized amounts.",
+    "title": "Deal desk and revenue accounting"
+  },
+  "data": {
+    "evidence": "Bring partition inventories, event and shipment keys, delivery evidence, staffing rates and workload estimates.",
+    "playbooks": [
+      "backfills",
+      "dispatches",
+      "economics",
+      "capacity"
+    ],
+    "procedures": [],
+    "question": "Can a workflow absorb late data, retries and manual review within its capacity?",
+    "stop": "Stop the backfill when coverage or idempotency is unproven. Budget for human rework separately.",
+    "title": "Revenue data and automation"
+  },
+  "forecast": {
+    "evidence": "Bring dated opportunity snapshots, stage policies, staffing limits and historical rate vintages.",
+    "playbooks": [
+      "pipeline",
+      "planning",
+      "vintages"
+    ],
+    "procedures": [
+      "gtm-review-calibration"
+    ],
+    "question": "Would the forecast survive the data cutoff and the same staffing budget?",
+    "stop": "Rebuild the comparison if any information arrived after its stated cutoff.",
+    "title": "Pipeline and forecast management"
+  },
+  "growth": {
+    "evidence": "Bring spend, audience membership, exclusions, delivery receipts, conversion history and the attribution window.",
+    "playbooks": [
+      "acquisition",
+      "journeys",
+      "placements",
+      "adjustments"
+    ],
+    "procedures": [
+      "gtm-campaign-diagnosis"
+    ],
+    "question": "Which campaigns deserve another dollar once the conversion window closes?",
+    "stop": "Withhold the rate if exposure, eligibility or the observation window is incomplete.",
+    "title": "Demand generation and lifecycle"
+  },
+  "inbound": {
+    "evidence": "Bring dated arrivals, available territories, access decisions, delivery records and the original response clock.",
+    "playbooks": [
+      "inbound",
+      "signals",
+      "intake"
+    ],
+    "procedures": [
+      "gtm-reply-triage",
+      "gtm-deal-suggestions"
+    ],
+    "question": "Can the right owner act before the original deadline?",
+    "stop": "Keep the restriction in force if reachability, permission or ownership is unclear.",
+    "title": "Inbound and territory operations"
+  },
+  "migration": {
+    "evidence": "Bring a source export, a staged export, a separately prepared roster and the site crosswalk.",
+    "playbooks": [
+      "migration",
+      "reliability",
+      "research"
+    ],
+    "procedures": [],
+    "question": "Can the team switch systems without changing account ownership or dropping an event?",
+    "stop": "Pause cutover when a population, site or replay cannot be reconciled.",
+    "title": "CRM migration and data quality"
+  },
+  "retention": {
+    "evidence": "Bring the renewal calendar, usage, onboarding evidence, entitlement history and permitted concessions.",
+    "playbooks": [
+      "retention",
+      "concessions",
+      "lifecycle"
+    ],
+    "procedures": [],
+    "question": "Where does a renewal need intervention before a commercial exception becomes necessary?",
+    "stop": "Hold an expansion recommendation if identity, contract scope or the renewal baseline is unresolved.",
+    "title": "Renewal and expansion"
+  },
+  "sales": {
+    "evidence": "Bring the buyer brief, permitted source editions, cited claims and current specialist availability.",
+    "playbooks": [
+      "discovery",
+      "presales",
+      "positioning",
+      "enablement",
+      "references"
+    ],
+    "procedures": [
+      "gtm-plan-fit"
+    ],
+    "question": "Can a seller make this claim to this account and still deliver the promised demo?",
+    "stop": "Withhold unsupported claims. Recheck permissions and capacity before making a commitment.",
+    "title": "Sales engineering and enablement"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "gtm-forecast-inclusion/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "calendar": [
+        "Dec"
+      ],
+      "lines": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "freeze_min": 600,
+    "cut_min": 900,
+    "floor_bps": 5000
+  },
+  "tables": {
+    "calendar": [
+      {
+        "id": "Dec",
+        "start": "2026-12-01",
+        "end": "2027-01-01"
+      }
+    ],
+    "lines": [
+      {
+        "id": "A",
+        "opportunity": "OA",
+        "version": "VA",
+        "stage": "commit",
+        "close": "2026-12-05",
+        "probability_bps": 8000,
+        "verified": true
+      },
+      {
+        "id": "B",
+        "opportunity": "OB",
+        "version": "VB",
+        "stage": "best",
+        "close": "2026-12-12",
+        "probability_bps": 7000,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "opportunity": "OC",
+        "version": "VC",
+        "stage": "commit",
+        "close": "2026-12-30",
+        "probability_bps": 6000,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "opportunity": "OD",
+        "version": "VD",
+        "stage": "best",
+        "close": "2026-12-10",
+        "probability_bps": 4000,
+        "verified": true
+      },
+      {
+        "id": "E",
+        "opportunity": "OE",
+        "version": "VE",
+        "stage": "won",
+        "close": "2026-12-15",
+        "probability_bps": 10000,
+        "verified": true
+      },
+      {
+        "id": "F",
+        "opportunity": "OF",
+        "version": "VF",
+        "stage": "commit",
+        "close": "2026-12-20",
+        "probability_bps": 9000,
+        "verified": true
+      }
+    ]
+  }
+}

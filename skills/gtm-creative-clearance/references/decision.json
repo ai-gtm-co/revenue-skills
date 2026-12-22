@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-creative-clearance",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mismatched",
+    "blocked",
+    "covered"
+  ],
+  "ask": "Was the current destination reviewed with this version of the creative?",
+  "verify": "Retrieve the approval for this exact asset, landing revision, market and flight interval.",
+  "protect": "Clearance is evidence for a reviewer and never starts a campaign.",
+  "related": "gtm-flight-window"
+}

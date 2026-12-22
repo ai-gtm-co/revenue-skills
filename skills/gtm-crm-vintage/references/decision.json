@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-crm-vintage",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "backdated",
+    "missing",
+    "subsequent"
+  ],
+  "ask": "Which opportunity version could the team have seen at the meeting?",
+  "verify": "Verify the source versions and warehouse receipts, then compare the original meeting snapshot with the backdated history.",
+  "protect": "Preserve both source clocks. Never backfill a later observation into the original forecast.",
+  "related": "gtm-rate-vintage"
+}

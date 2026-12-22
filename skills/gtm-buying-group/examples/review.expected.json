@@ -1,0 +1,33 @@
+{
+  "review": {
+    "schema": "coverage-review/1",
+    "state": "REVIEW",
+    "reason": "DOCUMENTED",
+    "site": "E",
+    "missing": [],
+    "question": null,
+    "evidence": [
+      "check-e",
+      "review-e"
+    ],
+    "handoff": "Check separate-person rules before sign-off."
+  },
+  "hold": {
+    "schema": "coverage-review/1",
+    "state": "HOLD",
+    "reason": "MISSING_ROLE",
+    "site": "E",
+    "missing": [
+      "signoff"
+    ],
+    "question": {
+      "site": "E",
+      "role": "signoff",
+      "ask": "Which current site record establishes this mandate?"
+    },
+    "evidence": [
+      "check-e"
+    ],
+    "handoff": "Ask the site steward for current mandates."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNIT_OR_MAGNITUDE": 1
+    },
+    "metrics": {
+      "changed_basis": 1,
+      "discrepancies": 1,
+      "supported": 2,
+      "too_small": 0
+    },
+    "next": "Reconcile the unit, comparison periods, cohort and denominators with the analyst who owns the query.",
+    "owner": "marketing analytics",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "UNIT_OR_MAGNITUDE"
+        ],
+        "values": {
+          "comparable": true,
+          "difference_bps": 500,
+          "enough": true,
+          "relative_bps": 2500,
+          "supported": false
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "comparable": true,
+          "difference_bps": 1000,
+          "enough": true,
+          "relative_bps": 5000,
+          "supported": true
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "comparable": false,
+          "difference_bps": -1000,
+          "enough": true,
+          "relative_bps": -4000,
+          "supported": false
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "comparable": true,
+          "difference_bps": 800,
+          "enough": true,
+          "relative_bps": 5000,
+          "supported": true
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-claim-math",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

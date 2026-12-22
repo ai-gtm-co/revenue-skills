@@ -1,0 +1,110 @@
+{
+  "schema": "gtm-owner-acceptance/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "accounts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "offers": [
+        "TA",
+        "TB",
+        "TC",
+        "TD"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 600
+  },
+  "tables": {
+    "accounts": [
+      {
+        "id": "A",
+        "site": "SA",
+        "initial": "North"
+      },
+      {
+        "id": "B",
+        "site": "SB",
+        "initial": "North"
+      },
+      {
+        "id": "C",
+        "site": "SC",
+        "initial": "North"
+      },
+      {
+        "id": "D",
+        "site": "SD",
+        "initial": "North"
+      },
+      {
+        "id": "E",
+        "site": "SE",
+        "initial": "North"
+      },
+      {
+        "id": "F",
+        "site": "SF",
+        "initial": "North"
+      }
+    ],
+    "offers": [
+      {
+        "id": "TA",
+        "request": "A",
+        "origin": "North",
+        "target": "South",
+        "offered_min": 560,
+        "accepted_min": null,
+        "known_min": null,
+        "verified": false
+      },
+      {
+        "id": "TB",
+        "request": "B",
+        "origin": "North",
+        "target": "South",
+        "offered_min": 555,
+        "accepted_min": 580,
+        "known_min": 605,
+        "verified": true
+      },
+      {
+        "id": "TC",
+        "request": "C",
+        "origin": "North",
+        "target": "South",
+        "offered_min": 560,
+        "accepted_min": 590,
+        "known_min": 590,
+        "verified": false
+      },
+      {
+        "id": "TD",
+        "request": "D",
+        "origin": "North",
+        "target": "West",
+        "offered_min": 570,
+        "accepted_min": 585,
+        "known_min": 589,
+        "verified": true
+      }
+    ]
+  }
+}

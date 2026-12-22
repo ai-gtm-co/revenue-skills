@@ -1,0 +1,96 @@
+{
+  "schema": "gtm-quote-anchor/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "anchors": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "anchors": [
+      {
+        "id": "A",
+        "work": "W1",
+        "edition": "e2",
+        "body": "Résumé · Overview. Pilot access begins in April.",
+        "start": 20,
+        "end": 48,
+        "body_hash": "a8c263a22c95c3a4a12651f28cf3d0be1e1ef9be98f063bd9ea75bf56de860a2",
+        "quote_hash": "05fbf84cf8db5d8f399c6c8c44950e38bbbba2a0af19a7a3705bf9da7689e08a",
+        "context_ok": true
+      },
+      {
+        "id": "B",
+        "work": "W2",
+        "edition": "e2",
+        "body": "Operations manual. Export limits renew on Monday.",
+        "start": 19,
+        "end": 49,
+        "body_hash": "4af7e634b9cb2d3074032faa43899149c38cd3c40189b1c5d79821e2f1909db3",
+        "quote_hash": "ecd69b0d3ad55e58d4efe3628bf7885b8277d3eeb6ce8750958fb1178063d5d4",
+        "context_ok": true
+      },
+      {
+        "id": "C",
+        "work": "W3",
+        "edition": "e2",
+        "body": "Procurement. Annual billing is available.",
+        "start": 13,
+        "end": 41,
+        "body_hash": "cbabaf97c7751dd6e04286578e3339b1818bd5d4b2e2ddaac81d0d79f72070f2",
+        "quote_hash": "6c7bc73081cbc64b9f534d731d665f61e0c98d1dca79d4296c45a35d89d5c8c6",
+        "context_ok": true
+      },
+      {
+        "id": "D",
+        "work": "W4",
+        "edition": "e2",
+        "body": "Support. Phone coverage ends at noon.",
+        "start": 9,
+        "end": 37,
+        "body_hash": "61a159d6b0fd8870fb9190ea3523fdeec3cf2c5b2843fd7d12bedafeb5a24e93",
+        "quote_hash": "a6785d1b8ecaf9926648a2e707a23429643b6aab304b7b7abcb7bcdf943f5ae7",
+        "context_ok": true
+      },
+      {
+        "id": "E",
+        "work": "W5",
+        "edition": "e2",
+        "body": "Plan notes. Analytics requires a team plan.",
+        "start": 12,
+        "end": 43,
+        "body_hash": "7d57171a2afcd93d5652b277eebdcdd11965914c187d958ae72e5745f16cd551",
+        "quote_hash": "a7a28a9028b65300a751c6fdb2f82a86d58f6200dba5a39df993da077e61373f",
+        "context_ok": true
+      },
+      {
+        "id": "F",
+        "work": "W6",
+        "edition": "e2",
+        "body": "Trial terms. Evaluation lasts fourteen days.",
+        "start": 13,
+        "end": 44,
+        "body_hash": "b78ee0202a4106db8760edc21bdb4e3baa74d4b6246bd603863375998635c08a",
+        "quote_hash": "3fa1d8fa471be056cf767c3a722a7d310ce06ba2fe28d69098297561efa2d553",
+        "context_ok": true
+      }
+    ]
+  }
+}

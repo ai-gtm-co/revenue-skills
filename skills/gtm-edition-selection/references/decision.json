@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-edition-selection",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "current",
+    "withdrawn",
+    "pending",
+    "expired",
+    "unverified"
+  ],
+  "ask": "Which revision was both known and effective at the time?",
+  "verify": "Check the edition sequence, effective window and receipt date with the content owner.",
+  "protect": "Do not treat a newer file timestamp as proof of supersession.",
+  "related": "gtm-quote-anchor"
+}

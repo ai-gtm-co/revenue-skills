@@ -1,0 +1,13 @@
+{
+  "schema": "planning-overlay/1",
+  "slip": [],
+  "stress_bps": 1500,
+  "seats": [
+    {
+      "id": "R5",
+      "slots": 0
+    }
+  ],
+  "enable_rules": [],
+  "disable_rules": []
+}

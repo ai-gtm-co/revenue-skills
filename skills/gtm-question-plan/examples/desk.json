@@ -1,0 +1,65 @@
+{
+  "schema": "deal-desk/1",
+  "authority": "none",
+  "external_actions": 0,
+  "unit": "USD-cent",
+  "state": "REVIEW",
+  "as_of": 7,
+  "review_before": 10,
+  "locked": [],
+  "deficits": [],
+  "flexible_minor": 302500,
+  "locked_evidence_due": [],
+  "selected": [
+    "NM",
+    "RF",
+    "XT"
+  ],
+  "single": [
+    {
+      "id": "RM",
+      "cost_minor": 0,
+      "unavailable": null
+    },
+    {
+      "id": "XT",
+      "cost_minor": 0,
+      "unavailable": null
+    }
+  ],
+  "required": [
+    "RM",
+    "XT"
+  ],
+  "keeping_all_minor": 223500,
+  "joint_cost_minor": 79000,
+  "unavailable": null,
+  "displaced_jobs": [
+    "Inbound"
+  ],
+  "minimum_releases": 1,
+  "releases": [
+    {
+      "release": [
+        "RM"
+      ],
+      "selection": [
+        "NM",
+        "RF",
+        "XT"
+      ]
+    },
+    {
+      "release": [
+        "XT"
+      ],
+      "selection": [
+        "NT",
+        "RM",
+        "XF"
+      ]
+    }
+  ],
+  "alternative_optima": 2,
+  "next": "Review the displaced work and the minimum releases with the approval owner."
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-conversion-revisions",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "net_change_minor",
+    "active",
+    "count_change",
+    "current_minor"
+  ],
+  "ask": "How much value changed after the report closed?",
+  "verify": "Get the missing receipt for each revision and reconcile both the active count and the signed value change.",
+  "protect": "Do not submit adjustments, reopen periods or alter source receipts.",
+  "related": "gtm-report-reopening"
+}

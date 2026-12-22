@@ -1,0 +1,91 @@
+{
+  "schema": "gtm-payment-recovery/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "invoices": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "attempts": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ]
+    }
+  },
+  "parameters": {
+    "cooldown_days": 5,
+    "attempt_cap": 3
+  },
+  "tables": {
+    "invoices": [
+      {
+        "id": "C1",
+        "invoiced_minor": 45000,
+        "credit_minor": 4500,
+        "due": "2026-11-23",
+        "disputed": false
+      },
+      {
+        "id": "C2",
+        "invoiced_minor": 30000,
+        "credit_minor": 0,
+        "due": "2026-11-20",
+        "disputed": false
+      },
+      {
+        "id": "C3",
+        "invoiced_minor": 5000,
+        "credit_minor": 0,
+        "due": "2026-11-25",
+        "disputed": true
+      }
+    ],
+    "attempts": [
+      {
+        "id": "A1",
+        "invoice": "C1",
+        "sequence": 1,
+        "day": "2026-11-23",
+        "result": "settled",
+        "amount_minor": 15000
+      },
+      {
+        "id": "A2",
+        "invoice": "C1",
+        "sequence": 2,
+        "day": "2026-11-25",
+        "result": "settled",
+        "amount_minor": 16000
+      },
+      {
+        "id": "A3",
+        "invoice": "C2",
+        "sequence": 1,
+        "day": "2026-11-24",
+        "result": "soft",
+        "amount_minor": 30000
+      },
+      {
+        "id": "A4",
+        "invoice": "C3",
+        "sequence": 1,
+        "day": "2026-11-25",
+        "result": "hard",
+        "amount_minor": 5000
+      }
+    ]
+  }
+}

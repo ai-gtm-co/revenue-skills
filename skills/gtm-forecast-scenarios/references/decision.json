@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-forecast-scenarios",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "downside_minor",
+    "base_minor",
+    "upside_minor",
+    "without_largest_minor"
+  ],
+  "ask": "Can the period still reach target if the largest weighted deal slips?",
+  "verify": "Disclose known wins and unknown outcomes at the same horizon for every relevant stage.",
+  "protect": "A scenario bound has no confidence level. Report the observation cut with it.",
+  "related": "gtm-forecast-backtest"
+}

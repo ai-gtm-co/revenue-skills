@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-stage-integrity",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "open_minor",
+    "held_minor",
+    "reviewable_minor"
+  ],
+  "ask": "Could the stage remain valid if its newest supporting event were revoked?",
+  "verify": "Review the exit criteria against dated source evidence and confirm the next customer commitment.",
+  "protect": "A seller-edited label alone cannot establish progression.",
+  "related": "gtm-deal-momentum"
+}

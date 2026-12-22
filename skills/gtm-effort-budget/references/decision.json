@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-effort-budget",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "known_minor",
+    "active_s",
+    "pending",
+    "missing"
+  ],
+  "ask": "Was the extra cost new work or just time waiting?",
+  "verify": "Find the final status of each pending or missing request and record the work needed to obtain it.",
+  "protect": "A shorter queue after dropping refusals cannot establish a saving.",
+  "related": "gtm-automation-payback"
+}

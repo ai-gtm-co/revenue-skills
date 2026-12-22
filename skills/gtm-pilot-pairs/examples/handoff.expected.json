@@ -1,0 +1,17 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "eligible": 7,
+    "excluded": 1,
+    "maximum_gap": 3,
+    "pairs": 3,
+    "unmatched": 1
+  },
+  "mode": "synthetic",
+  "next": "Check common ownership and exclusions before freezing the design for independent assignment.",
+  "owner": "Pilot design",
+  "schema": "review-handoff/1",
+  "skill": "gtm-pilot-pairs",
+  "state": "HOLD"
+}

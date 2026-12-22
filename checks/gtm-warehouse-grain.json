@@ -1,0 +1,78 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "FANOUT": 1,
+      "NO_VERSION": 1
+    },
+    "metrics": {
+      "inflation_minor": 60000,
+      "joined_minor": 150000,
+      "missing_minor": 50000,
+      "source_minor": 140000,
+      "unavailable": 0,
+      "unique_minor": 30000
+    },
+    "next": "Inspect the disputed intervals, preserve the original cut and replay only from the corrected history.",
+    "owner": "analytics engineering",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "O1",
+        "issues": [
+          "FANOUT"
+        ],
+        "values": {
+          "joined_minor": 120000,
+          "versions": [
+            "D1",
+            "D2"
+          ]
+        }
+      },
+      {
+        "id": "O2",
+        "issues": [
+          "NO_VERSION"
+        ],
+        "values": {
+          "joined_minor": 0,
+          "versions": []
+        }
+      },
+      {
+        "id": "O3",
+        "issues": [],
+        "values": {
+          "joined_minor": 20000,
+          "versions": [
+            "D4"
+          ]
+        }
+      },
+      {
+        "id": "O4",
+        "issues": [],
+        "values": {
+          "joined_minor": 10000,
+          "versions": [
+            "D4"
+          ]
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-warehouse-grain",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

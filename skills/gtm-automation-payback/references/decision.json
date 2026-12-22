@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-automation-payback",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "downside_net_minor",
+    "monthly_net_minor",
+    "payback_months",
+    "downside_payback_months"
+  ],
+  "ask": "Would the build still pay back at reduced volume?",
+  "verify": "Confirm repair time on slow exceptions, the realizable capacity and the full recurring charge.",
+  "protect": "Reclaimed minutes can support another task without lowering payroll.",
+  "related": "gtm-rework-drivers"
+}

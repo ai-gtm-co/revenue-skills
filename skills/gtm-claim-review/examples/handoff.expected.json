@@ -1,0 +1,16 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "held_lines": 3,
+    "lines": 3,
+    "total_findings": 3,
+    "unaffected_lines": 0
+  },
+  "mode": "synthetic",
+  "next": "Replace the affected line with current approved wording and recheck every dependent draft.",
+  "owner": "Content owner",
+  "schema": "review-handoff/1",
+  "skill": "gtm-claim-review",
+  "state": "HOLD"
+}

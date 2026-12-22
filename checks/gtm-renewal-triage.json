@@ -1,0 +1,127 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "currency": "USD",
+    "unit": "hundredths",
+    "exposureByQueue": {
+      "adoption": 17500000,
+      "service": 8000000,
+      "routine": 6400000,
+      "denominator": 5000000
+    },
+    "firstWeek": "2026-02-02",
+    "lastWeek": "2026-03-23",
+    "accounts": [
+      {
+        "account": "iron",
+        "owner": "north",
+        "daysLeft": 13,
+        "value": 15000000,
+        "queue": "adoption",
+        "contact": "verify-before-use",
+        "criticalIncidents": 0,
+        "badWeeks": [],
+        "windows": [
+          {
+            "active": 320,
+            "eligible": 400,
+            "rate": 0.8
+          },
+          {
+            "active": 100,
+            "eligible": 400,
+            "rate": 0.25
+          }
+        ],
+        "points": -55.0
+      },
+      {
+        "account": "rail",
+        "owner": "west",
+        "daysLeft": 23,
+        "value": 8000000,
+        "queue": "service",
+        "contact": "verify-before-use",
+        "criticalIncidents": 4,
+        "badWeeks": [
+          "2026-03-02",
+          "2026-03-09",
+          "2026-03-16",
+          "2026-03-23"
+        ],
+        "windows": [],
+        "points": null
+      },
+      {
+        "account": "farm",
+        "owner": "east",
+        "daysLeft": 30,
+        "value": 2500000,
+        "queue": "adoption",
+        "contact": "hold",
+        "criticalIncidents": 0,
+        "badWeeks": [],
+        "windows": [
+          {
+            "active": 320,
+            "eligible": 400,
+            "rate": 0.8
+          },
+          {
+            "active": 40,
+            "eligible": 400,
+            "rate": 0.1
+          }
+        ],
+        "points": -70.0
+      },
+      {
+        "account": "cold",
+        "owner": "south",
+        "daysLeft": 31,
+        "value": 6400000,
+        "queue": "routine",
+        "contact": "verify-before-use",
+        "criticalIncidents": 0,
+        "badWeeks": [],
+        "windows": [
+          {
+            "active": 320,
+            "eligible": 400,
+            "rate": 0.8
+          },
+          {
+            "active": 320,
+            "eligible": 400,
+            "rate": 0.8
+          }
+        ],
+        "points": 0.0
+      },
+      {
+        "account": "mine",
+        "owner": "west",
+        "daysLeft": 38,
+        "value": 5000000,
+        "queue": "denominator",
+        "contact": "verify-before-use",
+        "criticalIncidents": 0,
+        "badWeeks": [],
+        "windows": [
+          {
+            "active": 320,
+            "eligible": 400,
+            "rate": 0.8
+          },
+          {
+            "active": 320,
+            "eligible": 800,
+            "rate": 0.4
+          }
+        ],
+        "points": -40.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Holdout contribution bounds",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scope",
+    "as_of",
+    "currency",
+    "control",
+    "parameters",
+    "tables"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "gtm-campaign-margin/1"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "as_of",
+        "currency",
+        "source",
+        "reference",
+        "valid_through",
+        "complete",
+        "expected_ids"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "valid_through": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "expected_ids": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcomes"
+          ],
+          "properties": {
+            "outcomes": {
+              "type": "array",
+              "maxItems": 2000,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spend_minor",
+        "max_gain_minor",
+        "max_loss_minor"
+      ],
+      "properties": {
+        "spend_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999999
+        },
+        "max_gain_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999999
+        },
+        "max_loss_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999999
+        }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcomes"
+      ],
+      "properties": {
+        "outcomes": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "arm",
+              "gross_minor",
+              "refund_minor",
+              "service_minor",
+              "final_day"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "arm": {
+                "type": "string",
+                "enum": [
+                  "treatment",
+                  "control"
+                ]
+              },
+              "gross_minor": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 999999999999
+              },
+              "refund_minor": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 999999999999
+              },
+              "service_minor": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 999999999999
+              },
+              "final_day": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

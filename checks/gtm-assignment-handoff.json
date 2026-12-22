@@ -1,0 +1,92 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "CREDIT_CHANGE": 1,
+      "DUPLICATE_TASK": 1,
+      "OWNER_BYPASS": 1,
+      "TASK_MISMATCH": 1
+    },
+    "metrics": {
+      "credit_changes": 1,
+      "extra_tasks": 1,
+      "held_minor": 75000,
+      "proposed_temporary": 2
+    },
+    "next": "Resolve duplicate work, reinstate named ownership and confirm temporary coverage without changing quota.",
+    "owner": "sales operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "L1",
+        "issues": [
+          "CREDIT_CHANGE",
+          "DUPLICATE_TASK",
+          "TASK_MISMATCH"
+        ],
+        "values": {
+          "credit_owner": "R1",
+          "owner": "R1",
+          "proposed": "R5",
+          "task_ids": [
+            "T1",
+            "T2"
+          ],
+          "temporary": true
+        }
+      },
+      {
+        "id": "L2",
+        "issues": [],
+        "values": {
+          "credit_owner": "R2",
+          "owner": "R2",
+          "proposed": "R2",
+          "task_ids": [
+            "T3"
+          ],
+          "temporary": false
+        }
+      },
+      {
+        "id": "L7",
+        "issues": [
+          "OWNER_BYPASS"
+        ],
+        "values": {
+          "credit_owner": "R1",
+          "owner": "R1",
+          "proposed": "R5",
+          "task_ids": [
+            "T4"
+          ],
+          "temporary": true
+        }
+      },
+      {
+        "id": "L8",
+        "issues": [],
+        "values": {
+          "credit_owner": "R1",
+          "owner": "R1",
+          "proposed": null,
+          "task_ids": [],
+          "temporary": false
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-assignment-handoff",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

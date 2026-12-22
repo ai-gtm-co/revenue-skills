@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-audience-pressure",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "blocked",
+    "shared_people",
+    "over_cap",
+    "people"
+  ],
+  "ask": "Are two separately eligible campaigns safe to combine?",
+  "verify": "Confirm membership permission, the remaining cap and the control assignment at the same cut.",
+  "protect": "The proposal never opts anyone in, sends a message or removes an existing holdout.",
+  "related": "gtm-campaign-portfolio"
+}

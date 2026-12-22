@@ -1,0 +1,114 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "STALE_COPY": 1,
+      "STALE_PARENT": 1
+    },
+    "metrics": {
+      "affected": 2,
+      "assets": 7,
+      "inherited": 1,
+      "live_affected": 2
+    },
+    "next": "Give live placements and their first outdated ancestor to each channel owner for inspection.",
+    "owner": "content operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "a-es",
+        "issues": [
+          "STALE_COPY"
+        ],
+        "values": {
+          "current": false,
+          "depth": 1,
+          "first_stale": "a-es",
+          "live": true,
+          "root": "a-es"
+        }
+      },
+      {
+        "id": "a-fr",
+        "issues": [],
+        "values": {
+          "current": true,
+          "depth": 1,
+          "first_stale": null,
+          "live": false,
+          "root": "a-fr"
+        }
+      },
+      {
+        "id": "b-de",
+        "issues": [],
+        "values": {
+          "current": true,
+          "depth": 1,
+          "first_stale": null,
+          "live": true,
+          "root": "b-de"
+        }
+      },
+      {
+        "id": "c-de",
+        "issues": [],
+        "values": {
+          "current": true,
+          "depth": 1,
+          "first_stale": null,
+          "live": false,
+          "root": "c-de"
+        }
+      },
+      {
+        "id": "d-it",
+        "issues": [],
+        "values": {
+          "current": true,
+          "depth": 1,
+          "first_stale": null,
+          "live": true,
+          "root": "d-it"
+        }
+      },
+      {
+        "id": "e-es",
+        "issues": [
+          "STALE_PARENT"
+        ],
+        "values": {
+          "current": false,
+          "depth": 2,
+          "first_stale": "a-es",
+          "live": true,
+          "root": "a-es"
+        }
+      },
+      {
+        "id": "s-de",
+        "issues": [],
+        "values": {
+          "current": true,
+          "depth": 2,
+          "first_stale": null,
+          "live": false,
+          "root": "b-de"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-content-lineage",
+    "state": "HOLD",
+    "total": 7
+  },
+  "version": "gtm.review/1"
+}

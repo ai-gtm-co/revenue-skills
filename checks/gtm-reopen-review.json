@@ -1,0 +1,179 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "currency": "USD",
+    "unit": "whole",
+    "asOf": "2027-01-12",
+    "freeUnits": 6,
+    "committed": 2,
+    "excluded": [
+      {
+        "request": "canal",
+        "reasons": [
+          "expired"
+        ]
+      },
+      {
+        "request": "drydock",
+        "path": "path-1",
+        "reasons": [
+          "uncleared-change"
+        ]
+      },
+      {
+        "request": "port",
+        "reasons": [
+          "restricted"
+        ]
+      }
+    ],
+    "baseline": {
+      "paths": [
+        {
+          "request": "open-a",
+          "path": "path-1"
+        },
+        {
+          "request": "open-b",
+          "path": "path-1"
+        }
+      ],
+      "changes": [],
+      "spent": 0,
+      "units": 6,
+      "retained": 9000,
+      "recoveredAtFull": 0
+    },
+    "selected": {
+      "paths": [
+        {
+          "request": "forge",
+          "path": "path-1"
+        },
+        {
+          "request": "mill",
+          "path": "path-1"
+        }
+      ],
+      "changes": [
+        "night",
+        "rig"
+      ],
+      "spent": 5000,
+      "units": 6,
+      "retained": 0,
+      "recoveredAtFull": 26000
+    },
+    "displaced": [
+      "open-a",
+      "open-b"
+    ],
+    "at": {
+      "numerator": 4,
+      "denominator": 5
+    },
+    "value": {
+      "numerator": 15800,
+      "denominator": 1
+    },
+    "gain": {
+      "numerator": 6800,
+      "denominator": 1
+    },
+    "lockedGainIfZero": -14000,
+    "breakEvenLocked": {
+      "numerator": 7,
+      "denominator": 13
+    },
+    "firstStrictGainAbove": {
+      "numerator": 4,
+      "denominator": 9
+    },
+    "frontier": [
+      {
+        "from": {
+          "numerator": 0,
+          "denominator": 1
+        },
+        "includeFrom": true,
+        "through": {
+          "numerator": 4,
+          "denominator": 9
+        },
+        "paths": [
+          {
+            "request": "open-a",
+            "path": "path-1"
+          },
+          {
+            "request": "open-b",
+            "path": "path-1"
+          }
+        ],
+        "changes": [],
+        "spent": 0,
+        "units": 6,
+        "retained": 9000,
+        "recoveredAtFull": 0
+      },
+      {
+        "from": {
+          "numerator": 4,
+          "denominator": 9
+        },
+        "includeFrom": false,
+        "through": {
+          "numerator": 10,
+          "denominator": 17
+        },
+        "paths": [
+          {
+            "request": "open-a",
+            "path": "path-1"
+          },
+          {
+            "request": "yard",
+            "path": "path-1"
+          }
+        ],
+        "changes": [
+          "mobile"
+        ],
+        "spent": 1000,
+        "units": 6,
+        "retained": 6000,
+        "recoveredAtFull": 9000
+      },
+      {
+        "from": {
+          "numerator": 10,
+          "denominator": 17
+        },
+        "includeFrom": false,
+        "through": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "paths": [
+          {
+            "request": "forge",
+            "path": "path-1"
+          },
+          {
+            "request": "mill",
+            "path": "path-1"
+          }
+        ],
+        "changes": [
+          "night",
+          "rig"
+        ],
+        "spent": 5000,
+        "units": 6,
+        "retained": 0,
+        "recoveredAtFull": 26000
+      }
+    ]
+  }
+}

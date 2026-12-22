@@ -1,0 +1,94 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_SUBMISSION": 1
+    },
+    "metrics": {
+      "delayed": 0,
+      "hidden": 1,
+      "longest_min": 10,
+      "retries": 1
+    },
+    "next": "Compare the original form timestamp with the first accepted delivery and confirm both against the intake log.",
+    "owner": "Marketing operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "CHECK_SUBMISSION"
+        ],
+        "values": {
+          "lag_min": null,
+          "received_min": 542,
+          "retries": 1,
+          "slow": false
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "lag_min": 5,
+          "received_min": 540,
+          "retries": 0,
+          "slow": false
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "lag_min": 10,
+          "received_min": 550,
+          "retries": 0,
+          "slow": false
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "lag_min": 10,
+          "received_min": 560,
+          "retries": 0,
+          "slow": false
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "lag_min": 6,
+          "received_min": 581,
+          "retries": 0,
+          "slow": false
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "lag_min": null,
+          "received_min": null,
+          "retries": 0,
+          "slow": false
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-receipt-lag",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

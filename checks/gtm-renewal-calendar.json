@@ -1,0 +1,51 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "REVISION": 1
+    },
+    "metrics": {
+      "approaching_minor": 60000,
+      "due_today": 1,
+      "overdue_minor": 0
+    },
+    "next": "Confirm the operative amendment and notice convention with the agreement owner.",
+    "owner": "renewal operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "K1",
+        "issues": [],
+        "values": {
+          "days_left": 0,
+          "notice_day": "2026-11-30",
+          "owner": "cs1"
+        }
+      },
+      {
+        "id": "K2",
+        "issues": [
+          "REVISION"
+        ],
+        "values": {
+          "days_left": null,
+          "notice_day": null,
+          "owner": "cs2"
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-renewal-calendar",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

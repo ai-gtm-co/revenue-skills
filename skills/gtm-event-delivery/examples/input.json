@@ -1,0 +1,167 @@
+{
+  "schema": "gtm-event-delivery/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "outbox": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "prior": [
+        "C1",
+        "C6",
+        "C8"
+      ],
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  },
+  "parameters": {
+    "checkpoint": 40,
+    "now": 20,
+    "limit": 3,
+    "delay": 2
+  },
+  "tables": {
+    "outbox": [
+      {
+        "id": "M1",
+        "offset": 41,
+        "key": "K1",
+        "entity": "C1",
+        "version": 5,
+        "operation": "upsert",
+        "body": "V1"
+      },
+      {
+        "id": "M2",
+        "offset": 42,
+        "key": "K1",
+        "entity": "C1",
+        "version": 5,
+        "operation": "upsert",
+        "body": "V1"
+      },
+      {
+        "id": "M3",
+        "offset": 43,
+        "key": "K2",
+        "entity": "C2",
+        "version": 1,
+        "operation": "upsert",
+        "body": "V2"
+      },
+      {
+        "id": "M4",
+        "offset": 44,
+        "key": "K8",
+        "entity": "C8",
+        "version": 4,
+        "operation": "upsert",
+        "body": "V8"
+      },
+      {
+        "id": "M5",
+        "offset": 45,
+        "key": "K7",
+        "entity": "C7",
+        "version": 1,
+        "operation": "upsert",
+        "body": "V7"
+      },
+      {
+        "id": "M6",
+        "offset": 46,
+        "key": "K4",
+        "entity": "C4",
+        "version": 1,
+        "operation": "upsert",
+        "body": "V4"
+      },
+      {
+        "id": "M7",
+        "offset": 47,
+        "key": "K5",
+        "entity": "C5",
+        "version": 1,
+        "operation": "upsert",
+        "body": "V5"
+      },
+      {
+        "id": "M8",
+        "offset": 48,
+        "key": "K6",
+        "entity": "C6",
+        "version": 7,
+        "operation": "upsert",
+        "body": "V6"
+      }
+    ],
+    "prior": [
+      {
+        "id": "C1",
+        "version": 4,
+        "operation": "upsert"
+      },
+      {
+        "id": "C8",
+        "version": 3,
+        "operation": "upsert"
+      },
+      {
+        "id": "C6",
+        "version": 6,
+        "operation": "upsert"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "key": "K1",
+        "at": 2,
+        "result": "accepted",
+        "retry_after": 0
+      },
+      {
+        "id": "E2",
+        "key": "K2",
+        "at": 4,
+        "result": "busy",
+        "retry_after": 3
+      },
+      {
+        "id": "E3",
+        "key": "K2",
+        "at": 7,
+        "result": "accepted",
+        "retry_after": 0
+      },
+      {
+        "id": "E4",
+        "key": "K8",
+        "at": 8,
+        "result": "timeout",
+        "retry_after": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "SUPPRESSED": 1
+    },
+    "metrics": {
+      "requests": 2,
+      "suppressed": 1
+    },
+    "next": "Check the controlling source and obtain an independent permission review before any action.",
+    "owner": "the preference data steward",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "R1",
+        "issues": [],
+        "values": {
+          "latest_evidence_date": "2026-10-01"
+        }
+      },
+      {
+        "id": "R2",
+        "issues": [
+          "SUPPRESSED"
+        ],
+        "values": {
+          "latest_evidence_date": "2026-10-01"
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-contact-eligibility",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

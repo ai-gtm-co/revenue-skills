@@ -1,0 +1,95 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_HISTORY": 1
+    },
+    "metrics": {
+      "available": 3,
+      "capped": 0,
+      "opted_out": 1,
+      "paused": 0,
+      "pending": 1
+    },
+    "next": "Reconcile the complete cross-team request register with customer success before offering a match.",
+    "owner": "customer success",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "CHECK_HISTORY"
+        ],
+        "values": {
+          "available": false,
+          "recent": null,
+          "remaining": 0,
+          "status": "UNKNOWN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "available": true,
+          "recent": 1,
+          "remaining": 1,
+          "status": "AVAILABLE"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "available": true,
+          "recent": 0,
+          "remaining": 2,
+          "status": "AVAILABLE"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "available": true,
+          "recent": 0,
+          "remaining": 2,
+          "status": "AVAILABLE"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "available": false,
+          "recent": 0,
+          "remaining": 0,
+          "status": "OPT_OUT"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "available": false,
+          "recent": 0,
+          "remaining": 0,
+          "status": "PENDING"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-advocate-load",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

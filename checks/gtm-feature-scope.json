@@ -1,0 +1,70 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNVERIFIED_RELEASE": 1
+    },
+    "metrics": {
+      "full": 1,
+      "limited": 1,
+      "unavailable": 1,
+      "unknown": 1
+    },
+    "next": "Ask the release owner to confirm the dated rule, rollout key and covered audience.",
+    "owner": "product operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "UNVERIFIED_RELEASE"
+        ],
+        "values": {
+          "eligible": false,
+          "share_bps": null,
+          "status": "UNKNOWN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "eligible": true,
+          "share_bps": 10000,
+          "status": "FULL"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "eligible": false,
+          "share_bps": 10000,
+          "status": "AUDIENCE"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "eligible": true,
+          "share_bps": 9000,
+          "status": "PILOT"
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-feature-scope",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

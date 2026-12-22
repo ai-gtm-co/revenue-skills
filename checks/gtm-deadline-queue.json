@@ -1,0 +1,82 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "NEED_EFFORT": 1
+    },
+    "metrics": {
+      "missing": 1,
+      "points": null,
+      "selected": null,
+      "used_min": null
+    },
+    "next": "Confirm effort and suppression with the queue owner and compare the first displaced request before scheduling.",
+    "owner": "Inbound team lead",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "rank": null,
+          "suppressed": false
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "rank": null,
+          "suppressed": false
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "rank": null,
+          "suppressed": false
+        }
+      },
+      {
+        "id": "D",
+        "issues": [
+          "NEED_EFFORT"
+        ],
+        "values": {
+          "rank": null,
+          "suppressed": false
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "rank": null,
+          "suppressed": true
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "rank": null,
+          "suppressed": false
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-deadline-queue",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

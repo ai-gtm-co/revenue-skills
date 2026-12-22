@@ -1,0 +1,105 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "TERMS_MISMATCH": 1
+    },
+    "metrics": {
+      "held_outcomes": 1,
+      "reviewed_yes": 2,
+      "silent": 6
+    },
+    "next": "Reconcile the correlation key, observation time and current terms revision.",
+    "owner": "proposal review",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Q10",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "Q12",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "Q6",
+        "issues": [
+          "TERMS_MISMATCH"
+        ],
+        "values": {
+          "eligible_yes": false,
+          "outcome": null
+        }
+      },
+      {
+        "id": "QF",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "QN",
+        "issues": [],
+        "values": {
+          "eligible_yes": true,
+          "outcome": "yes"
+        }
+      },
+      {
+        "id": "QS",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "QT",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "QU",
+        "issues": [],
+        "values": {
+          "eligible_yes": false,
+          "outcome": "silence"
+        }
+      },
+      {
+        "id": "QX",
+        "issues": [],
+        "values": {
+          "eligible_yes": true,
+          "outcome": "yes"
+        }
+      }
+    ],
+    "reviewable": 8,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-reply-evidence",
+    "state": "HOLD",
+    "total": 9
+  },
+  "version": "gtm.review/1"
+}

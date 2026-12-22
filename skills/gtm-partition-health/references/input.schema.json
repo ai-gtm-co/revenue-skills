@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revenue partition health",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scope",
+    "as_of",
+    "currency",
+    "control",
+    "parameters",
+    "tables"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "gtm-partition-health/1"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "as_of",
+        "currency",
+        "source",
+        "reference",
+        "valid_through",
+        "complete",
+        "expected_ids"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+        },
+        "valid_through": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "expected_ids": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cuts",
+            "history"
+          ],
+          "properties": {
+            "cuts": {
+              "type": "array",
+              "maxItems": 2000,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "uniqueItems": true
+            },
+            "history": {
+              "type": "array",
+              "maxItems": 2000,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_weeks",
+        "min_rows",
+        "deviations"
+      ],
+      "properties": {
+        "min_weeks": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 52
+        },
+        "min_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "deviations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cuts",
+        "history"
+      ],
+      "properties": {
+        "cuts": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "day",
+              "expected",
+              "loaded",
+              "unique_valid",
+              "null_keys"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "day": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "expected": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "loaded": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "unique_valid": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "null_keys": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "slice",
+              "day",
+              "total",
+              "verified"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "slice": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "day": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

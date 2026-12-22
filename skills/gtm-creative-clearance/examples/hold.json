@@ -1,0 +1,146 @@
+{
+  "schema": "gtm-creative-clearance/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "placements": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "approvals": [
+        "RA",
+        "RB",
+        "RC",
+        "RD",
+        "RE"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "placements": [
+      {
+        "id": "A",
+        "channel": "social",
+        "market": "north",
+        "asset": "video",
+        "version": "v2",
+        "page": "pageA",
+        "revision": "r2",
+        "first": "2026-12-01",
+        "until": "2026-12-06",
+        "approval": "RA"
+      },
+      {
+        "id": "B",
+        "channel": "events",
+        "market": "north",
+        "asset": "roundtable",
+        "version": "v2",
+        "page": "pageB",
+        "revision": "r2",
+        "first": "2026-12-01",
+        "until": "2026-12-06",
+        "approval": "RB"
+      },
+      {
+        "id": "C",
+        "channel": "email",
+        "market": "north",
+        "asset": "webinar",
+        "version": "v2",
+        "page": "pageC",
+        "revision": "r2",
+        "first": "2026-12-01",
+        "until": "2026-12-06",
+        "approval": "RC"
+      },
+      {
+        "id": "D",
+        "channel": "partners",
+        "market": "north",
+        "asset": "field",
+        "version": "v2",
+        "page": "pageD",
+        "revision": "r2",
+        "first": "2026-12-01",
+        "until": "2026-12-04",
+        "approval": "RD"
+      }
+    ],
+    "approvals": [
+      {
+        "id": "RA",
+        "channel": "social",
+        "market": "north",
+        "asset": "video",
+        "version": "v2",
+        "page": "pageA",
+        "revision": "r2",
+        "issued": "2026-11-25",
+        "expires": "2026-12-10",
+        "withdrawn": false
+      },
+      {
+        "id": "RB",
+        "channel": "events",
+        "market": "north",
+        "asset": "roundtable",
+        "version": "v2",
+        "page": "pageB",
+        "revision": "r1",
+        "issued": "2026-11-25",
+        "expires": "2026-12-10",
+        "withdrawn": false
+      },
+      {
+        "id": "RC",
+        "channel": "email",
+        "market": "north",
+        "asset": "webinar",
+        "version": "v2",
+        "page": "pageC",
+        "revision": "r2",
+        "issued": "2026-11-25",
+        "expires": "2026-12-10",
+        "withdrawn": false
+      },
+      {
+        "id": "RD",
+        "channel": "partners",
+        "market": "north",
+        "asset": "field",
+        "version": "v2",
+        "page": "pageD",
+        "revision": "r2",
+        "issued": "2026-11-25",
+        "expires": "2026-12-10",
+        "withdrawn": false
+      },
+      {
+        "id": "RE",
+        "channel": "search",
+        "market": "north",
+        "asset": "brand",
+        "version": "v2",
+        "page": "pageE",
+        "revision": "r2",
+        "issued": "2026-11-25",
+        "expires": "2026-12-10",
+        "withdrawn": false
+      }
+    ]
+  }
+}

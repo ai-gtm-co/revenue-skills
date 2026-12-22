@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-contract-ramp",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "gross_gap_minor",
+    "net_gap_minor",
+    "unpriced",
+    "contracted_minor"
+  ],
+  "ask": "Did a mid-month upgrade transfer revenue between accounts?",
+  "verify": "Match the effective date, approved period price and service dates to the invoiced subscription.",
+  "protect": "Never treat an unpriced interval as free service.",
+  "related": "gtm-service-credits"
+}

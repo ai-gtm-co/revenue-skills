@@ -1,0 +1,7 @@
+id,owner,issued,probability,label,reported
+alpha,west,2026-01-01,0.9,1,2026-04-02
+beta,west,2026-01-01,0.7,0,2026-04-02
+gamma,east,2026-01-02,0.8,0,2026-05-10
+delta,east,2026-01-03,0.25,,
+epsilon,west,2026-01-01,0.1,0,2026-04-04
+zeta,east,2026-01-02,0.9,0,2026-04-02

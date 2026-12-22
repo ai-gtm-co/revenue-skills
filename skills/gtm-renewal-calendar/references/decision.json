@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-renewal-calendar",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "approaching_minor",
+    "due_today",
+    "overdue_minor"
+  ],
+  "ask": "Did a superseding agreement change the notice deadline?",
+  "verify": "Find the effective revision and re-evaluate the notice date against the planning cut. Preserve the superseded date for audit.",
+  "protect": "Never infer renewal consent from a missing cancellation record.",
+  "related": "gtm-renewal-triage"
+}

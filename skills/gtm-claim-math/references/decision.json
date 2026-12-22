@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-claim-math",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "supported",
+    "too_small",
+    "changed_basis",
+    "discrepancies"
+  ],
+  "ask": "Does the headline describe the change in the measured rate?",
+  "verify": "Reconcile the unit, comparison periods, cohort and denominators with the analyst who owns the query.",
+  "protect": "Keep descriptive differences separate from causal effects and guarantees.",
+  "related": "gtm-localization-parity"
+}

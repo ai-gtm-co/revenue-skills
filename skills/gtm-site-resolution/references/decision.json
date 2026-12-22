@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-site-resolution",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unresolved",
+    "resolved",
+    "collisions"
+  ],
+  "ask": "Can two locations share the same evidence?",
+  "verify": "Ask the CRM steward for the operating site and confirm the proposed account against its active branch.",
+  "protect": "A resolved site supplies no permission to contact the account.",
+  "related": "gtm-source-refresh"
+}

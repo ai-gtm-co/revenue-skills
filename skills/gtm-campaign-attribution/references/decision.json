@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-campaign-attribution",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "allocated_minor",
+    "unattributed_minor",
+    "residual_minor"
+  ],
+  "ask": "Who gets the residual cent when two eligible touches tie?",
+  "verify": "Trace one opportunity and each eligible campaign. Reassign the same budget under a second credit rule.",
+  "protect": "Conserved credit explains bookkeeping. It cannot establish incremental impact.",
+  "related": "gtm-incrementality"
+}

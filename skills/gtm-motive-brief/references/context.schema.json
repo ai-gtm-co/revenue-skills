@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Commercial context edition",
+  "description": "Run the semantic validator for cross-case relationships, purpose closure, authority and revision checks.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+    }
+  },
+  "type": "object",
+  "required": [
+    "version",
+    "workspace",
+    "edition",
+    "purposes",
+    "nodes",
+    "sources",
+    "claims",
+    "observations",
+    "copies",
+    "explanations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "mg.context/1"
+    },
+    "workspace": {
+      "$ref": "#/$defs/id"
+    },
+    "edition": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000000000
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "Organization",
+              "Site",
+              "Territory",
+              "Market",
+              "Segment",
+              "Product",
+              "Competitor",
+              "Channel",
+              "Partner",
+              "Initiative",
+              "Signal",
+              "Source",
+              "Event",
+              "Account",
+              "Campaign",
+              "Audience",
+              "Opportunity",
+              "Goal",
+              "Constraint",
+              "Concern",
+              "Question",
+              "Criterion",
+              "Alternative",
+              "Reason",
+              "Requirement",
+              "Observation",
+              "Choice",
+              "Experiment",
+              "Hypothesis",
+              "Outcome",
+              "Person",
+              "Role",
+              "Team",
+              "Committee",
+              "Mandate",
+              "Approval",
+              "Permission",
+              "Route",
+              "Purpose",
+              "Owner",
+              "Offer",
+              "Option",
+              "Term",
+              "Price",
+              "Currency",
+              "Invoice",
+              "Agreement",
+              "Asset",
+              "Claim",
+              "Proof",
+              "Menu",
+              "Proposal",
+              "Budget",
+              "Milestone",
+              "Review",
+              "Order",
+              "Service",
+              "Work",
+              "Device",
+              "Health",
+              "Window",
+              "Resource",
+              "Allocation",
+              "Commitment",
+              "Incident",
+              "Renewal",
+              "Usage",
+              "Ticket",
+              "Entitlement",
+              "Workspace",
+              "Policy",
+              "Agent",
+              "Session",
+              "Capability",
+              "Action",
+              "Receipt",
+              "Reservation",
+              "Provider",
+              "Assignment",
+              "Cohort",
+              "Metric",
+              "Model",
+              "Revision",
+              "Decision",
+              "View",
+              "Scenario",
+              "Cost",
+              "Answer",
+              "Template",
+              "Artifact",
+              "Trial"
+            ]
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2048,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "authority"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "authority": {
+            "enum": [
+              "registry",
+              "buyer",
+              "research",
+              "seller",
+              "finance",
+              "operations",
+              "governance"
+            ]
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8192,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "case",
+          "subject",
+          "predicate",
+          "object",
+          "purposes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "case": {
+            "$ref": "#/$defs/id"
+          },
+          "subject": {
+            "$ref": "#/$defs/id"
+          },
+          "predicate": {
+            "enum": [
+              "contains",
+              "identifies",
+              "managed_by",
+              "operated_by",
+              "inside",
+              "belongs_to",
+              "competes_with",
+              "part_of",
+              "represents_org",
+              "uses_channel",
+              "serves",
+              "sponsored_by",
+              "aimed_at",
+              "offers",
+              "includes",
+              "carries",
+              "for_account",
+              "concerns_site",
+              "driven_by",
+              "promoted_by",
+              "attributed_to",
+              "owned_by",
+              "evaluates",
+              "via",
+              "routed_to",
+              "represents",
+              "occupies",
+              "serves_on",
+              "holds",
+              "reachable_by",
+              "decides",
+              "reports_to",
+              "assigned_to",
+              "covers",
+              "seeks",
+              "constrained_by",
+              "cites",
+              "compares",
+              "reports",
+              "requires",
+              "judged_by",
+              "requests",
+              "prefers",
+              "rejects",
+              "accepts",
+              "objects_to",
+              "made_choice",
+              "sponsor_for",
+              "verifies",
+              "requests_evidence",
+              "prioritizes",
+              "endorses",
+              "declined",
+              "requires_signoff",
+              "accepted_proof",
+              "assessed_by",
+              "needs",
+              "satisfied_by",
+              "resolved_by",
+              "chosen",
+              "passed_on",
+              "justified_by",
+              "observed",
+              "generated",
+              "from_source",
+              "grounded_in",
+              "references",
+              "derived_from",
+              "supports",
+              "challenges",
+              "about",
+              "predicts",
+              "tested_by",
+              "compares_option",
+              "yields",
+              "measured_by",
+              "observed_after",
+              "benchmark",
+              "addressed_to",
+              "has_terms",
+              "depends_on",
+              "makes",
+              "checked_by",
+              "includes_option",
+              "presented_in",
+              "bundles",
+              "includes_term",
+              "includes_price",
+              "backed_by",
+              "denominated_in",
+              "supported_by",
+              "expressed_as",
+              "appears_in",
+              "offers_menu",
+              "responds_to",
+              "proposed",
+              "expected_at",
+              "lost_for",
+              "closed_as",
+              "has_limit",
+              "pursuing",
+              "accountable_for",
+              "covers_proposal",
+              "assigned_owner",
+              "accepts_offer",
+              "funds",
+              "draws_from",
+              "approved_by",
+              "restricted_to",
+              "denominated",
+              "issued_under",
+              "settled_as",
+              "approved_in",
+              "applies_to",
+              "grants",
+              "expires",
+              "extends",
+              "reviewed_in",
+              "recorded_for",
+              "in_currency",
+              "requires_service",
+              "serves_site",
+              "available_in",
+              "fulfilled_by",
+              "creates",
+              "reserves",
+              "due",
+              "owed_to",
+              "fulfilled_in",
+              "scheduled",
+              "requires_resource",
+              "blocked_by",
+              "qualified_by",
+              "consumes",
+              "protects",
+              "applies",
+              "deployed_at",
+              "last_health",
+              "emitted",
+              "used_at",
+              "recorded_under",
+              "instrumented_by",
+              "measured_during",
+              "affected",
+              "raised_by",
+              "concerns",
+              "covers_service",
+              "evidence",
+              "granted_to",
+              "limited_to",
+              "permits_route",
+              "signed_by",
+              "subject_to",
+              "approves",
+              "scoped_to",
+              "uses_session",
+              "granted",
+              "proposes",
+              "restricted_by",
+              "expires_at",
+              "under",
+              "requires_permission",
+              "invokes",
+              "uses_reservation",
+              "observed_as",
+              "implements",
+              "verifies_revision",
+              "holds_units_of",
+              "charges",
+              "supersedes",
+              "identifies_model",
+              "applies_for",
+              "grants_view",
+              "used_view",
+              "under_scenario",
+              "chose",
+              "based_on",
+              "protected_by",
+              "returned",
+              "reported_at",
+              "samples",
+              "tests",
+              "primary_metric",
+              "included_in",
+              "exposed_to",
+              "measured_as"
+            ]
+          },
+          "object": {
+            "$ref": "#/$defs/id"
+          },
+          "purposes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16384,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "source",
+          "op",
+          "valid",
+          "until",
+          "known"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "claim": {
+            "$ref": "#/$defs/id"
+          },
+          "source": {
+            "$ref": "#/$defs/id"
+          },
+          "op": {
+            "enum": [
+              "assert",
+              "withdraw"
+            ]
+          },
+          "valid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000000000
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000000000
+          },
+          "known": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000000000
+          }
+        }
+      }
+    },
+    "copies": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16384,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "observation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "observation": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "explanations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "case",
+          "actor",
+          "perspective",
+          "hypothesis",
+          "question",
+          "purposes",
+          "for",
+          "against"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "case": {
+            "$ref": "#/$defs/id"
+          },
+          "actor": {
+            "$ref": "#/$defs/id"
+          },
+          "perspective": {
+            "enum": [
+              "buyer",
+              "seller",
+              "partner"
+            ]
+          },
+          "hypothesis": {
+            "$ref": "#/$defs/id"
+          },
+          "question": {
+            "$ref": "#/$defs/id"
+          },
+          "purposes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "for": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          },
+          "against": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

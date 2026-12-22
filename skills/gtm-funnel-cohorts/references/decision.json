@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-funnel-cohorts",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mature",
+    "reentries",
+    "conversion_bps"
+  ],
+  "ask": "Would the conversion trend reverse if recycled leads kept their original entry month?",
+  "verify": "Reconcile first qualification and first downstream conversion on stable journey IDs. Inspect anomalous event order.",
+  "protect": "A return to the same stage does not start a fresh denominator.",
+  "related": "gtm-spend-efficiency"
+}

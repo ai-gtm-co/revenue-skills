@@ -1,0 +1,67 @@
+{
+  "schema": "gtm-identity-review/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "records": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "register": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "records": [
+      {
+        "id": "A1",
+        "source": "crm",
+        "external": "001",
+        "master": "M1"
+      },
+      {
+        "id": "A2",
+        "source": "crm",
+        "external": "002",
+        "master": "M1"
+      },
+      {
+        "id": "A3",
+        "source": "erp",
+        "external": "003",
+        "master": "M3"
+      }
+    ],
+    "register": [
+      {
+        "id": "A1",
+        "entity": "E1",
+        "site": "north"
+      },
+      {
+        "id": "A2",
+        "entity": "E1",
+        "site": "south"
+      },
+      {
+        "id": "A3",
+        "entity": "E3",
+        "site": "east"
+      }
+    ]
+  }
+}

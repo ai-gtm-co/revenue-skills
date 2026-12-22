@@ -1,0 +1,100 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "NO_CONFIRMATION": 1
+    },
+    "metrics": {
+      "complete": 1,
+      "conflicts": 0,
+      "cooling": 1,
+      "ready": 1,
+      "suppressed": 2,
+      "unavailable": 1,
+      "waiting": 1
+    },
+    "next": "Resolve missing subscription evidence and conflicting enrollments. Respect every exit and cooling period.",
+    "owner": "lifecycle operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "J1",
+        "issues": [],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": null,
+          "state": "EXIT_GOAL"
+        }
+      },
+      {
+        "id": "J2",
+        "issues": [],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": null,
+          "state": "SUPPRESS"
+        }
+      },
+      {
+        "id": "J3",
+        "issues": [],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": null,
+          "state": "SUPPRESS"
+        }
+      },
+      {
+        "id": "J4",
+        "issues": [],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": "2026-12-02",
+          "state": "WAIT"
+        }
+      },
+      {
+        "id": "J5",
+        "issues": [
+          "NO_CONFIRMATION"
+        ],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": null,
+          "state": "PREFERENCE_REVIEW"
+        }
+      },
+      {
+        "id": "J6",
+        "issues": [],
+        "values": {
+          "recent_contacts": 1,
+          "review_on": "2026-12-06",
+          "state": "COOLDOWN"
+        }
+      },
+      {
+        "id": "J7",
+        "issues": [],
+        "values": {
+          "recent_contacts": 0,
+          "review_on": null,
+          "state": "REVIEW_STEP"
+        }
+      }
+    ],
+    "reviewable": 6,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-lifecycle-journey",
+    "state": "HOLD",
+    "total": 7
+  },
+  "version": "gtm.review/1"
+}

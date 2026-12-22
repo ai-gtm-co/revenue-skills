@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-receipt-lag",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "hidden",
+    "delayed",
+    "retries",
+    "longest_min"
+  ],
+  "ask": "Did the routing team know about the request in time?",
+  "verify": "Compare the original form timestamp with the first accepted delivery and confirm both against the intake log.",
+  "protect": "A receipt establishes visibility only. It carries no permission to contact anyone.",
+  "related": "gtm-business-clock"
+}

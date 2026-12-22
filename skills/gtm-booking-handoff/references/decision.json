@@ -1,0 +1,15 @@
+{
+  "skill": "gtm-booking-handoff",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "held_minor",
+    "matched_minor"
+  ],
+  "ask": "Does an order still match after two line errors cancel at deal level?",
+  "verify": "Reconcile signed line IDs, quantities, owner and agreement revision before passing the record to billing.",
+  "protect": "A matched deal total never resolves an unsigned line or an incorrect destination.",
+  "related": "gtm-invoice-reconciliation"
+}

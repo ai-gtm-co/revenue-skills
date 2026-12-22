@@ -1,0 +1,89 @@
+{
+  "schema": "gtm-service-credits/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "subscriptions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "events": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    }
+  },
+  "parameters": {
+    "period_min": 43200,
+    "first_min": 60,
+    "second_min": 120,
+    "first_bps": 1000,
+    "second_bps": 2000
+  },
+  "tables": {
+    "subscriptions": [
+      {
+        "id": "C1",
+        "base_minor": 45000,
+        "credit_minor": 9000,
+        "complete": true
+      },
+      {
+        "id": "C2",
+        "base_minor": 30000,
+        "credit_minor": 0,
+        "complete": true
+      }
+    ],
+    "events": [
+      {
+        "id": "E1",
+        "subscription": "C1",
+        "kind": "outage",
+        "start_min": 100,
+        "end_min": 190
+      },
+      {
+        "id": "E2",
+        "subscription": "C1",
+        "kind": "outage",
+        "start_min": 130,
+        "end_min": 210
+      },
+      {
+        "id": "E3",
+        "subscription": "C1",
+        "kind": "maintenance",
+        "start_min": 180,
+        "end_min": 195
+      },
+      {
+        "id": "E4",
+        "subscription": "C2",
+        "kind": "outage",
+        "start_min": 50,
+        "end_min": 85
+      },
+      {
+        "id": "E5",
+        "subscription": "C3",
+        "kind": "outage",
+        "start_min": 70,
+        "end_min": 75
+      }
+    ]
+  }
+}

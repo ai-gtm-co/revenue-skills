@@ -1,0 +1,100 @@
+{
+  "schema": "gtm-advocate-load/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "advocates": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "contacts": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
+    }
+  },
+  "parameters": {
+    "window_days": 30,
+    "team_limit": 2
+  },
+  "tables": {
+    "advocates": [
+      {
+        "id": "A",
+        "limit": 2,
+        "opt_out": false,
+        "pause_through": null,
+        "verified": false
+      },
+      {
+        "id": "B",
+        "limit": 2,
+        "opt_out": false,
+        "pause_through": null,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "limit": 2,
+        "opt_out": false,
+        "pause_through": null,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "limit": 2,
+        "opt_out": false,
+        "pause_through": null,
+        "verified": true
+      },
+      {
+        "id": "E",
+        "limit": 2,
+        "opt_out": true,
+        "pause_through": null,
+        "verified": true
+      }
+    ],
+    "contacts": [
+      {
+        "id": "h1",
+        "advocate": "A",
+        "requested": "2026-10-01",
+        "state": "done"
+      },
+      {
+        "id": "h2",
+        "advocate": "B",
+        "requested": "2026-11-16",
+        "state": "done"
+      },
+      {
+        "id": "h3",
+        "advocate": "C",
+        "requested": "2026-10-31",
+        "state": "declined"
+      },
+      {
+        "id": "h4",
+        "advocate": "F",
+        "requested": "2026-10-11",
+        "state": "open"
+      }
+    ]
+  }
+}

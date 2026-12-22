@@ -1,0 +1,82 @@
+{
+  "schema": "gtm-claim-math/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "measures": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  },
+  "parameters": {
+    "minimum_base": 40
+  },
+  "tables": {
+    "measures": [
+      {
+        "id": "A",
+        "revision": "r2",
+        "audience": "ProNA",
+        "prior": 20,
+        "base": 100,
+        "later": 25,
+        "population": 100,
+        "unit": "points",
+        "direction": "rise",
+        "stated": 500,
+        "comparable": true
+      },
+      {
+        "id": "B",
+        "revision": "r1",
+        "audience": "TeamEU",
+        "prior": 40,
+        "base": 200,
+        "later": 60,
+        "population": 200,
+        "unit": "relative",
+        "direction": "rise",
+        "stated": 5000,
+        "comparable": true
+      },
+      {
+        "id": "C",
+        "revision": "r3",
+        "audience": "ProAP",
+        "prior": 50,
+        "base": 200,
+        "later": 30,
+        "population": 200,
+        "unit": "points",
+        "direction": "fall",
+        "stated": 1000,
+        "comparable": false
+      },
+      {
+        "id": "D",
+        "revision": "r4",
+        "audience": "TeamNA",
+        "prior": 8,
+        "base": 50,
+        "later": 12,
+        "population": 50,
+        "unit": "relative",
+        "direction": "rise",
+        "stated": 5000,
+        "comparable": true
+      }
+    ]
+  }
+}

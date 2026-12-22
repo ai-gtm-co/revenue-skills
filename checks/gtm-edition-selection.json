@@ -1,0 +1,89 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNCONFIRMED_EDITION": 1
+    },
+    "metrics": {
+      "current": 4,
+      "expired": 0,
+      "pending": 0,
+      "unverified": 1,
+      "withdrawn": 1
+    },
+    "next": "Check the edition sequence, effective window and receipt date with the content owner.",
+    "owner": "enablement operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "UNCONFIRMED_EDITION"
+        ],
+        "values": {
+          "deferred": 1,
+          "edition": null,
+          "state": "UNKNOWN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "deferred": 1,
+          "edition": "e2",
+          "state": "CURRENT"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "deferred": 0,
+          "edition": "e2",
+          "state": "CURRENT"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "deferred": 0,
+          "edition": "e2",
+          "state": "CURRENT"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "deferred": 0,
+          "edition": "e2",
+          "state": "CURRENT"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "deferred": 0,
+          "edition": null,
+          "state": "WITHDRAWN"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-edition-selection",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

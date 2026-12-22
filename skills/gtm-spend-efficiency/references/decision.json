@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-spend-efficiency",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mature_spend_minor",
+    "immature_minor",
+    "mature_cac_minor"
+  ],
+  "ask": "Does the apparent acquisition improvement survive the same follow-up horizon?",
+  "verify": "Freeze spend and wins by cohort. Inspect the last immature cohort again after its full conversion window.",
+  "protect": "A cohort with no wins has no finite acquisition cost. Keep it visible.",
+  "related": "gtm-funnel-cohorts"
+}

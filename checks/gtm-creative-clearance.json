@@ -1,0 +1,75 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "SUBJECT_MISMATCH": 1
+    },
+    "metrics": {
+      "blocked": 1,
+      "covered": 4,
+      "mismatched": 1
+    },
+    "next": "Retrieve the approval for this exact asset, landing revision, market and flight interval.",
+    "owner": "brand operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "changed": [],
+          "covered": true
+        }
+      },
+      {
+        "id": "B",
+        "issues": [
+          "SUBJECT_MISMATCH"
+        ],
+        "values": {
+          "changed": [
+            "revision"
+          ],
+          "covered": false
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "changed": [],
+          "covered": true
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "changed": [],
+          "covered": true
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "changed": [],
+          "covered": true
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-creative-clearance",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "gtm-territory-capacity/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "territories": [
+        "east",
+        "west"
+      ],
+      "seats": [
+        "R1",
+        "R2"
+      ],
+      "accounts": [
+        "A1",
+        "A2"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "territories": [
+      {
+        "id": "east"
+      }
+    ],
+    "seats": [
+      {
+        "id": "R1",
+        "territory": "east",
+        "scheduled": 500,
+        "ramp_bps": 5000,
+        "reserved": 50
+      },
+      {
+        "id": "R2",
+        "territory": "west",
+        "scheduled": 500,
+        "ramp_bps": 10000,
+        "reserved": 0
+      }
+    ],
+    "accounts": [
+      {
+        "id": "A1",
+        "territory": "east",
+        "touches": 10,
+        "minutes": 30
+      },
+      {
+        "id": "A2",
+        "territory": "west",
+        "touches": 2,
+        "minutes": 30
+      }
+    ]
+  }
+}

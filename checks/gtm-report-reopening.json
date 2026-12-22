@@ -1,0 +1,88 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_CLOSED_VERSION": 1
+    },
+    "metrics": {
+      "expired": 0,
+      "proposed": 3,
+      "proposed_minor": -7000,
+      "small": 1
+    },
+    "next": "Confirm the frozen version and amount with the controller, then review each count change and material variance.",
+    "owner": "Reporting controller",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "count_change": 0,
+          "delta_minor": -1500,
+          "status": "REOPEN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "count_change": -1,
+          "delta_minor": -7000,
+          "status": "REOPEN"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "count_change": 0,
+          "delta_minor": 200,
+          "status": "SMALL"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [
+          "CHECK_CLOSED_VERSION"
+        ],
+        "values": {
+          "count_change": null,
+          "delta_minor": null,
+          "status": "CHECK"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "count_change": 1,
+          "delta_minor": 1500,
+          "status": "REOPEN"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "count_change": 0,
+          "delta_minor": 0,
+          "status": "MATCH"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-report-reopening",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "gtm-feed-closure/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "lanes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "feeds": [
+        "A0",
+        "A1",
+        "A2",
+        "B0",
+        "B1",
+        "B2",
+        "C0",
+        "C1",
+        "C2",
+        "D0",
+        "D1",
+        "D2",
+        "E0",
+        "E1",
+        "E2",
+        "F0",
+        "F1",
+        "F2"
+      ]
+    }
+  },
+  "parameters": {
+    "close_min": 900,
+    "cut_min": 960,
+    "buffer_min": 0,
+    "ttl_min": 60
+  },
+  "tables": {
+    "lanes": [
+      {
+        "id": "A",
+        "hub": "HubA"
+      },
+      {
+        "id": "B",
+        "hub": "HubB"
+      },
+      {
+        "id": "C",
+        "hub": "HubC"
+      },
+      {
+        "id": "D",
+        "hub": "HubD"
+      },
+      {
+        "id": "E",
+        "hub": "HubE"
+      },
+      {
+        "id": "F",
+        "hub": "HubF"
+      }
+    ],
+    "feeds": [
+      {
+        "id": "A0",
+        "lane": "A",
+        "feed": "orders",
+        "through_min": 915,
+        "checked_min": 930,
+        "verified": true
+      },
+      {
+        "id": "A1",
+        "lane": "A",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 930,
+        "verified": true
+      },
+      {
+        "id": "A2",
+        "lane": "A",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 930,
+        "verified": true
+      },
+      {
+        "id": "B0",
+        "lane": "B",
+        "feed": "orders",
+        "through_min": 910,
+        "checked_min": 934,
+        "verified": true
+      },
+      {
+        "id": "B1",
+        "lane": "B",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 934,
+        "verified": true
+      },
+      {
+        "id": "B2",
+        "lane": "B",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 934,
+        "verified": true
+      },
+      {
+        "id": "C0",
+        "lane": "C",
+        "feed": "orders",
+        "through_min": 920,
+        "checked_min": 938,
+        "verified": true
+      },
+      {
+        "id": "C1",
+        "lane": "C",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 938,
+        "verified": true
+      },
+      {
+        "id": "C2",
+        "lane": "C",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 938,
+        "verified": true
+      },
+      {
+        "id": "D0",
+        "lane": "D",
+        "feed": "orders",
+        "through_min": 900,
+        "checked_min": 942,
+        "verified": true
+      },
+      {
+        "id": "D1",
+        "lane": "D",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 942,
+        "verified": true
+      },
+      {
+        "id": "D2",
+        "lane": "D",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 942,
+        "verified": false
+      },
+      {
+        "id": "E0",
+        "lane": "E",
+        "feed": "orders",
+        "through_min": 920,
+        "checked_min": 946,
+        "verified": true
+      },
+      {
+        "id": "E1",
+        "lane": "E",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 946,
+        "verified": true
+      },
+      {
+        "id": "E2",
+        "lane": "E",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 946,
+        "verified": true
+      },
+      {
+        "id": "F0",
+        "lane": "F",
+        "feed": "orders",
+        "through_min": 899,
+        "checked_min": 958,
+        "verified": true
+      },
+      {
+        "id": "F1",
+        "lane": "F",
+        "feed": "cash",
+        "through_min": 925,
+        "checked_min": 958,
+        "verified": true
+      },
+      {
+        "id": "F2",
+        "lane": "F",
+        "feed": "queue",
+        "through_min": 925,
+        "checked_min": 958,
+        "verified": true
+      }
+    ]
+  }
+}

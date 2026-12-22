@@ -1,0 +1,930 @@
+[
+  {
+    "id": "gtm-pipeline-bridge",
+    "title": "Pipeline bridge",
+    "short": "Reconcile two CRM snapshots down to the deal",
+    "prompt": "Use $gtm-pipeline-bridge to reconcile the two supplied pipeline snapshots for the quarter and separate slippage from missing records.",
+    "input": "before.csv after.csv period.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-reopen-review",
+    "title": "Declined work review",
+    "short": "Price a change that could reopen declined work",
+    "prompt": "Use $gtm-reopen-review to compare declined requests with the current workload. Show the investment, displacement and break-even contribution.",
+    "input": "window.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-forecast-audit",
+    "title": "Forecast audit",
+    "short": "Bound forecast error when outcomes are incomplete",
+    "prompt": "Use $gtm-forecast-audit to audit this frozen forecast and show how much the unresolved outcomes could change our conclusion.",
+    "input": "forecast.csv cut.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-buying-group",
+    "title": "Buying group coverage",
+    "short": "Find missing signers and overextended champions",
+    "prompt": "Use $gtm-buying-group to check whether each sign-off has its own current decision maker and explain any bottleneck.",
+    "input": "committee.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-renewal-triage",
+    "title": "Renewal triage",
+    "short": "Separate adoption change from broken telemetry",
+    "prompt": "Use $gtm-renewal-triage to review upcoming renewals for adoption changes, unresolved service issues and missing evidence.",
+    "input": "renewals.json usage.csv",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-route-audit",
+    "title": "Territory routing audit",
+    "short": "Route qualified accounts under capacity and ownership",
+    "prompt": "Use $gtm-route-audit to audit these inbound accounts against ownership, suppression and territory constraints before changing the CRM.",
+    "input": "routing.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-motive-brief",
+    "title": "Motive brief",
+    "short": "Challenge rival buyer and seller explanations",
+    "prompt": "Use $gtm-motive-brief to compare plausible explanations using only the supplied evidence and show what would change each one.",
+    "input": "context.json cut.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-question-plan",
+    "title": "Minimum useful question",
+    "short": "Find a permitted question worth the time it costs",
+    "prompt": "Use $gtm-question-plan to identify the least revealing permitted question that could improve this opportunity allocation and stress-test silence.",
+    "input": "input.json",
+    "engine": "node"
+  },
+  {
+    "id": "gtm-policy-review",
+    "title": "Policy experiment review",
+    "short": "Check support and uncertainty before promoting a policy",
+    "prompt": "Use $gtm-policy-review to audit the assignment log, compare both policies and explain whether the observed effect warrants another test.",
+    "input": "input.json",
+    "engine": "node"
+  },
+  {
+    "id": "gtm-claim-review",
+    "title": "Commercial claim review",
+    "short": "Catch unsupported claims before a draft leaves the desk",
+    "prompt": "Use $gtm-claim-review to review every line of this proposal against approved copy and evidence and show exactly what is on hold.",
+    "input": "proposal.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-pilot-pairs",
+    "title": "Pilot pairing",
+    "short": "Match comparable teams before a revenue experiment",
+    "prompt": "Use $gtm-pilot-pairs to pair comparable operating units for a pilot, preserving strata and listing unmatched teams before randomization.",
+    "input": "pilot.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-segment-fit",
+    "title": "Account fit review",
+    "short": "Bound fit scores when account evidence is incomplete",
+    "prompt": "Use $gtm-segment-fit to show which accounts still qualify when we remove unverified enrichment and what to check first.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-campaign-attribution",
+    "title": "Campaign credit reconciliation",
+    "short": "Split pipeline once across eligible campaigns",
+    "prompt": "Use $gtm-campaign-attribution to reconcile campaign credit to pipeline and isolate deals whose touch history cannot support attribution.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-spend-efficiency",
+    "title": "Acquisition cost by cohort",
+    "short": "Compare spend and wins only for mature acquisition cohorts",
+    "prompt": "Use $gtm-spend-efficiency to check which acquisition cohorts have enough follow-up for a defensible cost per new customer.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-lead-response",
+    "title": "Lead response clock",
+    "short": "Measure staffed minutes to the first human response",
+    "prompt": "Use $gtm-lead-response to measure staffed minutes to first human response and find unanswered leads past their service target.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-contact-eligibility",
+    "title": "Contact preference review",
+    "short": "Reconcile permission evidence and suppression by purpose",
+    "prompt": "Use $gtm-contact-eligibility to find requests with missing permission evidence or an active suppression before any outreach review.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-sequence-health",
+    "title": "Outbound sequence health",
+    "short": "Find recipient collisions and delivery risk in a sequence",
+    "prompt": "Use $gtm-sequence-health to identify overlapping outreach and separate final delivery outcomes from pending attempts.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-product-activation",
+    "title": "Trial activation review",
+    "short": "Check ordered activation milestones without penalizing new trials",
+    "prompt": "Use $gtm-product-activation to compare trial activation at a fixed horizon and identify accounts whose setup evidence arrives out of order.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-funnel-cohorts",
+    "title": "Funnel conversion by entry cohort",
+    "short": "Track conversion without double counting recycled leads",
+    "prompt": "Use $gtm-funnel-cohorts to separate mature conversion from recycled qualifications and incomplete follow-up.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-stage-integrity",
+    "title": "Opportunity stage evidence",
+    "short": "Check exit criteria, stale stages and dated next steps",
+    "prompt": "Use $gtm-stage-integrity to show the unverified amount by stage and the exact evidence needed to clear it.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-territory-capacity",
+    "title": "Territory workload and ramp",
+    "short": "Compare ramp-adjusted seats to account service demand",
+    "prompt": "Use $gtm-territory-capacity to compare staffed capacity to required account coverage by territory and show the effect of ramp.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-pipeline-coverage",
+    "title": "Pipeline coverage stress test",
+    "short": "Stress remaining target against timing and deal concentration",
+    "prompt": "Use $gtm-pipeline-coverage to calculate the remaining bookings gap and repeat the coverage test after removing the largest eligible deal.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-deal-desk",
+    "title": "Quote margin and approval review",
+    "short": "Check discount and margin exceptions on each quote",
+    "prompt": "Use $gtm-deal-desk to show which quotes breach our discount or margin thresholds and whether approvals cover this revision.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-partner-credit",
+    "title": "Partner registration and credit",
+    "short": "Reconcile partner claims without double crediting a deal",
+    "prompt": "Use $gtm-partner-credit to reconcile partner claims to eligible bookings and isolate conflicting registrations.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-booking-handoff",
+    "title": "Signed order handoff",
+    "short": "Match won deals to signed order lines and owners",
+    "prompt": "Use $gtm-booking-handoff to match won deals to signed orders, identify amount gaps and list the missing kickoff owners.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-invoice-reconciliation",
+    "title": "Billing schedule reconciliation",
+    "short": "Trace billed amounts and credits to each scheduled line",
+    "prompt": "Use $gtm-invoice-reconciliation to find missing, early, excess or misapplied invoice lines without netting exceptions across agreements.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-collections-aging",
+    "title": "Receivables and unapplied cash",
+    "short": "Age open invoices without losing unapplied receipts",
+    "prompt": "Use $gtm-collections-aging to show which balances are overdue, which remain disputed and how much cash is still unapplied.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-recurring-bridge",
+    "title": "Recurring revenue waterfall",
+    "short": "Reconcile recurring revenue and retention at customer grain",
+    "prompt": "Use $gtm-recurring-bridge to reconcile recurring revenue to the closing book and explain the retention denominator.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-compensation-check",
+    "title": "Commission statement review",
+    "short": "Audit marginal accelerators and reversal true-ups",
+    "prompt": "Use $gtm-compensation-check to reconstruct marginal commissions and isolate statement differences after reversals.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-onboarding-risk",
+    "title": "Implementation dependency review",
+    "short": "Find overdue dependencies before a customer launch",
+    "prompt": "Use $gtm-onboarding-risk to identify the earliest unresolved prerequisite that blocks each implementation milestone.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-expansion-signals",
+    "title": "Expansion readiness",
+    "short": "Separate sustained seat pressure from service exceptions",
+    "prompt": "Use $gtm-expansion-signals to find sustained seat pressure and remove accounts whose evidence or current service status needs review.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-renewal-calendar",
+    "title": "Renewal notice calendar",
+    "short": "Find notice deadlines against the current contract version",
+    "prompt": "Use $gtm-renewal-calendar to assemble the notice calendar and identify renewals whose effective amendment or owner is unclear.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-identity-review",
+    "title": "Account identity exceptions",
+    "short": "Flag conflicting site and CRM identity mappings",
+    "prompt": "Use $gtm-identity-review to isolate conflicting CRM identities without merging separate branches of the same customer.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-sync-replay",
+    "title": "CRM sync replay",
+    "short": "Detect gaps, replayed changes and unsafe resurrection",
+    "prompt": "Use $gtm-sync-replay to replay the supplied change window and identify the first event that prevents a safe checkpoint.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-metric-contract",
+    "title": "Metric definition bridge",
+    "short": "Separate performance movement from a metric definition change",
+    "prompt": "Use $gtm-metric-contract to restate both periods under both definitions and reconcile the headline rate change.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-data-freshness",
+    "title": "Revenue data readiness",
+    "short": "Check upstream watermarks and reconcile downstream dependencies",
+    "prompt": "Use $gtm-data-freshness to trace the first stale source through the reports that depend on it and separate job time from data freshness.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-data-quality",
+    "title": "CRM data quality",
+    "short": "Rank CRM defects by affected accounts and exposure",
+    "prompt": "Use $gtm-data-quality to identify affected accounts and size the deduplicated repair queue.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-crm-migration",
+    "title": "CRM migration planner",
+    "short": "Preview creates, protected fields and reversible changes",
+    "prompt": "Use $gtm-crm-migration to plan this CRM cutover and show which changes can be reversed safely.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-event-delivery",
+    "title": "Event delivery recovery",
+    "short": "Recover a checkpoint without replaying an uncertain write",
+    "prompt": "Use $gtm-event-delivery to locate the last contiguous receipt and distinguish lookup, backoff and dead-letter recovery.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-migration-parity",
+    "title": "Migration readback",
+    "short": "Trace equal-total swaps and unsafe permission changes",
+    "prompt": "Use $gtm-migration-parity to compare the approved after-images with the destination readback and explain the cutover holds.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-routing-simulation",
+    "title": "Routing and territory simulator",
+    "short": "Compare assignments under two maps and staffing plans",
+    "prompt": "Use $gtm-routing-simulation to compare the baseline with the proposed territory plan and identify displaced leads.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-deal-momentum",
+    "title": "Deal momentum",
+    "short": "Separate recent buyer evidence from seller activity",
+    "prompt": "Use $gtm-deal-momentum to review buyer momentum, late evidence and which commitments need another conversation.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-warehouse-grain",
+    "title": "Warehouse grain audit",
+    "short": "Catch SCD fanout and missing matches before aggregation",
+    "prompt": "Use $gtm-warehouse-grain to audit this as-of join and isolate revenue duplicated or dropped by dimension history.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-forecast-scenarios",
+    "title": "Forecast scenarios",
+    "short": "Bound the target gap with cutoff-safe stage cohorts",
+    "prompt": "Use $gtm-forecast-scenarios to build a period forecast, explain its uncertainty and show exposure to the largest deal.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-evidence-expiry",
+    "title": "Commercial evidence expiry",
+    "short": "Identify expired, disputed and superseded proof by claim",
+    "prompt": "Use $gtm-evidence-expiry to identify which proof needs renewal and which claims are contradicted at the review date.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-signal-review",
+    "title": "Buying signal review",
+    "short": "Discount stale signals and collapse syndicated evidence",
+    "prompt": "Use $gtm-signal-review to identify independent current account signals and show which accounts still lack corroboration.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-enrichment-plan",
+    "title": "Enrichment budget planner",
+    "short": "Compare provider order by incremental coverage and credits",
+    "prompt": "Use $gtm-enrichment-plan to compare two provider orders on the same account pool, reporting incremental verified coverage and credits.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-assignment-handoff",
+    "title": "Assignment handoff",
+    "short": "Catch duplicate tasks and quota changes under temporary coverage",
+    "prompt": "Use $gtm-assignment-handoff to reconcile assigned work, named ownership and temporary coverage with protected quota credit.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-lifecycle-journey",
+    "title": "Lifecycle journey simulator",
+    "short": "Rehearse exits, consent, waits and cross-campaign contact limits",
+    "prompt": "Use $gtm-lifecycle-journey to simulate the next optional lifecycle step and explain each exit, delay, restriction or conflict.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-incrementality",
+    "title": "Campaign holdout analysis",
+    "short": "Bound conversion lift with missing outcomes and crossover",
+    "prompt": "Use $gtm-incrementality to bound the treatment versus holdout difference and explain which missing outcomes could change it.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-forecast-backtest",
+    "title": "Rolling forecast backtest",
+    "short": "Score frozen forecasts and their baseline on identical periods",
+    "prompt": "Use $gtm-forecast-backtest to score the frozen period predictions against the baseline and identify any lookahead.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-usage-metering",
+    "title": "Usage metering reconciliation",
+    "short": "Reprice usage with allowances, marginal rates and replay protection",
+    "prompt": "Use $gtm-usage-metering to reprice the observed usage and separate duplicated events, quantity differences and pricing errors.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-effort-budget",
+    "title": "Cost of a complete review",
+    "short": "Separate setup, active labor and waiting on every request",
+    "prompt": "Use $gtm-effort-budget to estimate the cost of the current queue, keep unanswered requests visible and show which costs are still unknown.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-staffing-queue",
+    "title": "Shift coverage simulator",
+    "short": "Replay a priority queue against actual shift windows",
+    "prompt": "Use $gtm-staffing-queue to replay these arrivals against the staffed rota, then show which jobs would run late if the working window changed.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-rework-drivers",
+    "title": "Rework by root cause",
+    "short": "Trace repair time to a single cause without multiplying tickets",
+    "prompt": "Use $gtm-rework-drivers to reconcile repair activity to ticket totals and rank the root causes consuming the most verified time.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-automation-payback",
+    "title": "Automation break-even",
+    "short": "Price the work that remains after automation",
+    "prompt": "Use $gtm-automation-payback to model the automation at planned and downside volume and state when the setup cost could be recovered.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-audience-transition",
+    "title": "Audience change review",
+    "short": "Explain entries, exits and stale memberships at a campaign cutoff",
+    "prompt": "Use $gtm-audience-transition to rebuild expected audience changes, identify stale destination memberships and explain why each person entered or exited.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-journey-collision",
+    "title": "Cross-channel collision review",
+    "short": "Resolve competing journey steps within contact limits",
+    "prompt": "Use $gtm-journey-collision to resolve competing touchpoints for this campaign wave and show who needs a pause, exclusion or priority decision.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-holdout-integrity",
+    "title": "Experiment exposure audit",
+    "short": "Find cross-arm accounts and hidden campaign overlap",
+    "prompt": "Use $gtm-holdout-integrity to audit whether the holdout stayed isolated, including linked accounts, exposure timing and overlapping journeys.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-campaign-margin",
+    "title": "Holdout contribution bounds",
+    "short": "Bound campaign contribution after returns and delivery costs",
+    "prompt": "Use $gtm-campaign-margin to compare net campaign contribution with the original holdout and bound the result if some outcomes are unknown.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-contract-ramp",
+    "title": "Contract ramp and proration",
+    "short": "Rebuild a monthly charge across mid-period price changes",
+    "prompt": "Use $gtm-contract-ramp to calculate each subscription's prorated base charge, flag rate gaps and separate underbilling from overbilling.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-service-credits",
+    "title": "Service credit review",
+    "short": "Measure overlapping outages once before pricing credits",
+    "prompt": "Use $gtm-service-credits to merge incident intervals by subscription, exclude agreed maintenance and reconcile the calculated service credits.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-payment-recovery",
+    "title": "Payment recovery queue",
+    "short": "Separate settled cash, pending attempts and disputed balances",
+    "prompt": "Use $gtm-payment-recovery to sort these open invoices into lookup, pause, dispute and manual review queues with no collection actions.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-cohort-payback",
+    "title": "Acquisition payback cohorts",
+    "short": "Check whether contribution still covers acquisition after refunds",
+    "prompt": "Use $gtm-cohort-payback to compare full-cohort payback through the same age and show when a refund reverses an earlier crossing.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-schema-impact",
+    "title": "Downstream schema impact",
+    "short": "Trace a field change to the affected revenue reports",
+    "prompt": "Use $gtm-schema-impact to identify breaking field changes and trace the impact through downstream reports, including units and nullability.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-partition-health",
+    "title": "Revenue partition health",
+    "short": "Detect missing slices and unusual volumes by weekday",
+    "prompt": "Use $gtm-partition-health to audit each daily slice against its source and weekday history, including unusual matching counts and duplicate IDs.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-late-arrivals",
+    "title": "Late revenue restatement",
+    "short": "Compare an immutable close with later event evidence",
+    "prompt": "Use $gtm-late-arrivals to reconstruct each closed business date, show late adjustments hidden by the net total and identify the partitions to backfill.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-backfill-budget",
+    "title": "Backfill window planner",
+    "short": "Order partition repairs within a time and credit budget",
+    "prompt": "Use $gtm-backfill-budget to assemble a backfill plan, show the first blocking predecessor and price the extra window needed to complete it.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-demo-fit",
+    "title": "Technical demo eligibility",
+    "short": "Match skills, regions and uninterrupted demo time",
+    "prompt": "Use $gtm-demo-fit to show which demos actually fit each specialist window and why an apparently open slot is too short.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-slot-obligations",
+    "title": "Booking obligation reconciliation",
+    "short": "Protect held slots until a matching release arrives",
+    "prompt": "Use $gtm-slot-obligations to separate available demo slots from bound bookings and unconfirmed releases at the review minute.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-demo-margin",
+    "title": "Presales contribution by route",
+    "short": "Rebuild route value after prep, delivery and travel",
+    "prompt": "Use $gtm-demo-margin to rebuild each route’s contribution and flag stale assumptions before the presales meeting.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-specialist-matching",
+    "title": "Specialist slot matching",
+    "short": "Price a greedy choice and the cost of keeping approvals",
+    "prompt": "Use $gtm-specialist-matching to compare the best feasible demo roster with margin-first dispatch and price keeping the previous pair.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-flight-window",
+    "title": "Campaign flight feasibility",
+    "short": "Check pacing limits after lead time and blackout days",
+    "prompt": "Use $gtm-flight-window to show which flights can still deliver the planned spend after lead time and closure dates.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-creative-clearance",
+    "title": "Creative and destination clearance",
+    "short": "Bind each placement to the reviewed asset and landing page",
+    "prompt": "Use $gtm-creative-clearance to find placements whose latest creative and landing page no longer match the approved pair.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-audience-pressure",
+    "title": "Cross-campaign contact pressure",
+    "short": "Count shared recipients against one contact allowance",
+    "prompt": "Use $gtm-audience-pressure to show where combining two audiences exceeds a person’s remaining contact allowance without exposing their IDs in the summary.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-campaign-portfolio",
+    "title": "Campaign package allocation",
+    "short": "Compare indivisible campaign bundles under one budget",
+    "prompt": "Use $gtm-campaign-portfolio to compare the proposed channel plan with all affordable package combinations and identify the next useful budget threshold.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-concession-policy",
+    "title": "Renewal price guardrails",
+    "short": "Check the right price phase, authority and margin floor",
+    "prompt": "Use $gtm-concession-policy to identify which renewal offers need a new review and how much room remains under every price constraint.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-renewal-uplift",
+    "title": "Renewal offer economics",
+    "short": "Price the discount given to accounts that would stay",
+    "prompt": "Use $gtm-renewal-uplift to show the assumed contribution change in both scenarios, including savings given away to customers who would renew anyway.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-renewal-exposure",
+    "title": "Renewal forecast reconciliation",
+    "short": "Bridge recurring exposure to the current renewal book",
+    "prompt": "Use $gtm-renewal-exposure to reconcile the renewal book by contract and show the range of gross retention still possible.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-retention-portfolio",
+    "title": "Retention portfolio stress test",
+    "short": "Compare the best weighted offer set with the best downside",
+    "prompt": "Use $gtm-retention-portfolio to rank feasible renewal offer combinations by expected gain and by the lower of two common scenarios.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-response-window",
+    "title": "Clarification deadline map",
+    "short": "Find which options survive a clarification delay",
+    "prompt": "Use $gtm-response-window to identify the last minute to ask without losing the fallback, including what happens on an exact deadline.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-purpose-permission",
+    "title": "Clarification permission at use and reply",
+    "short": "Recheck purpose, scope and withdrawal on both clocks",
+    "prompt": "Use $gtm-purpose-permission to separate missing evidence, a known refusal and permission withdrawn between the question and response.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-clarification-value",
+    "title": "Clarification value under silence",
+    "short": "Compare the mean, guaranteed floor and no-question option",
+    "prompt": "Use $gtm-clarification-value to show the net answer branches, conditional mean, silence floor and exact threshold before considering a clarification.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-reply-evidence",
+    "title": "Response evidence review",
+    "short": "Bind a simulated reply to the right terms and question",
+    "prompt": "Use $gtm-reply-evidence to reconcile simulated replies to the original question and terms, preserving silence and late evidence.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-site-resolution",
+    "title": "Account and site resolution",
+    "short": "Check which CRM site a source actually supports",
+    "prompt": "Use $gtm-site-resolution to check which CRM site a source actually supports. A resolved site supplies no permission to contact the account.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-source-refresh",
+    "title": "Research source refresh",
+    "short": "Separate a source change from a parser change or failed read",
+    "prompt": "Use $gtm-source-refresh to separate a source change from a parser change or failed read. A successful read does not verify the extracted claim.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-signal-lineage",
+    "title": "Independent signal corroboration",
+    "short": "Count evidence origins and surface conflicting reports",
+    "prompt": "Use $gtm-signal-lineage to count evidence origins and surface conflicting reports. Two independent observations do not imply permission, fit or purchase intent.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-research-queue",
+    "title": "Research time allocation",
+    "short": "Fit independent account investigations into a fixed time budget",
+    "prompt": "Use $gtm-research-queue to fit independent account investigations into a fixed time budget. Queue priority is a planning assumption and never authorizes outreach.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-feature-scope",
+    "title": "Feature rollout eligibility",
+    "short": "Check the plan, market and rollout bucket behind a feature claim",
+    "prompt": "Use $gtm-feature-scope to check the plan, market and rollout bucket behind a feature claim. Keep every market and plan qualifier in downstream copy. A positive bucket result never authorizes a general launch.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-claim-math",
+    "title": "Claim arithmetic and denominators",
+    "short": "Check a stated percentage change against its numerator, base and unit",
+    "prompt": "Use $gtm-claim-math to check a stated percentage change against its numerator, base and unit. Keep descriptive differences separate from causal effects and guarantees.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-localization-parity",
+    "title": "Localized claim parity",
+    "short": "Compare localized proof points with the approved number, revision and audience",
+    "prompt": "Use $gtm-localization-parity to compare localized proof points with the approved number, revision and audience. Never infer translation fidelity or market permission from matching tokens.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-content-lineage",
+    "title": "Derivative content impact",
+    "short": "Trace an outdated product claim through its live and draft descendants",
+    "prompt": "Use $gtm-content-lineage to trace an outdated product claim through its live and draft descendants. Never rewrite or unpublish a derivative automatically.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-edition-selection",
+    "title": "Current playbook edition",
+    "short": "Select the newest effective edition known at the review date",
+    "prompt": "Use $gtm-edition-selection to select the newest effective edition known at the review date. Do not treat a newer file timestamp as proof of supersession.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-quote-anchor",
+    "title": "Exact quotation anchor",
+    "short": "Verify a complete sentence against a specific source and Unicode range",
+    "prompt": "Use $gtm-quote-anchor to verify a complete sentence against a specific source and Unicode range. Use authorized material only. A digest verifies identity against the reviewed reference and grants no reading permission.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-reader-access",
+    "title": "Reader and purpose check",
+    "short": "Recheck a reader’s work, workspace and purpose at citation time",
+    "prompt": "Use $gtm-reader-access to recheck a reader’s work, workspace and purpose at citation time. A prior successful retrieval cannot substitute for a current grant.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-answer-reuse",
+    "title": "Answer reuse and invalidation",
+    "short": "Distinguish a changed question, body, parser or reader from a reusable draft",
+    "prompt": "Use $gtm-answer-reuse to distinguish a changed question, body, parser or reader from a reusable draft. Never use a match as permission to retrieve, cite or send a saved answer.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-reference-rights",
+    "title": "Customer proof permissions",
+    "short": "Check permission for a specific story, market, audience and channel",
+    "prompt": "Use $gtm-reference-rights to check permission for a specific story, market, audience and channel. An eligibility check is never consent to make contact or publish. Reconfirm the exact use before acting.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-outcome-basis",
+    "title": "Customer outcome comparability",
+    "short": "Normalize effort per completed task and flag changes in how it was measured",
+    "prompt": "Use $gtm-outcome-basis to normalize effort per completed task and flag changes in how it was measured. The gap is a descriptive comparison. It cannot prove causality, released headcount or cash savings.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-reference-fit",
+    "title": "Buyer and reference matching",
+    "short": "Match buyer needs to relevant customer stories without assigning an advocate twice",
+    "prompt": "Use $gtm-reference-fit to match buyer needs to relevant customer stories without assigning an advocate twice. No customer introduction, invitation or booking is authorized by this ranking.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-advocate-load",
+    "title": "Advocate contact capacity",
+    "short": "Protect advocates from overlapping requests and repeated contact",
+    "prompt": "Use $gtm-advocate-load to protect advocates from overlapping requests and repeated contact. Keep open invitations, opt-outs and pause dates intact in every scenario.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-receipt-lag",
+    "title": "Inbound receipt lag",
+    "short": "Separate form occurrence from first visible receipt",
+    "prompt": "Use $gtm-receipt-lag to separate form occurrence from first visible receipt. A receipt establishes visibility only. It carries no permission to contact anyone.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-business-clock",
+    "title": "Business-time service deadlines",
+    "short": "Compute response deadlines across breaks and closed shifts",
+    "prompt": "Use $gtm-business-clock to compute response deadlines across breaks and closed shifts. Do not move a deadline to cover capture delay or missing calendar data.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-owner-acceptance",
+    "title": "Owner acceptance history",
+    "short": "Keep the prior owner until a handoff is acknowledged",
+    "prompt": "Use $gtm-owner-acceptance to keep the prior owner until a handoff is acknowledged. Leave live ownership and pending offers untouched.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-deadline-queue",
+    "title": "Response review scheduling",
+    "short": "Schedule one queue against individual working deadlines",
+    "prompt": "Use $gtm-deadline-queue to schedule one queue against individual working deadlines. Treat the schedule as internal preparation only. Never contact leads or reassign owners.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-conversion-receipts",
+    "title": "Conversion event deduplication",
+    "short": "Collapse matching deliveries by source and event ID",
+    "prompt": "Use $gtm-conversion-receipts to collapse matching deliveries by source and event ID. Do not replay callbacks or change platform conversion totals.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-touch-window",
+    "title": "Touchpoint eligibility at close",
+    "short": "Reconstruct last eligible touch from dated evidence",
+    "prompt": "Use $gtm-touch-window to reconstruct last eligible touch from dated evidence. Keep restricted touches out of attribution and never use the result as contact permission.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-conversion-revisions",
+    "title": "Conversion revision ledger",
+    "short": "Replay replacements and retractions against original value",
+    "prompt": "Use $gtm-conversion-revisions to replay replacements and retractions against original value. Do not submit adjustments, reopen periods or alter source receipts.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-report-reopening",
+    "title": "Closed-period adjustment review",
+    "short": "Triage material corrections against a frozen report",
+    "prompt": "Use $gtm-report-reopening to triage material corrections against a frozen report. Flag differences for a reporting owner. Do not amend any closed report.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-crm-vintage",
+    "title": "CRM version as of a meeting",
+    "short": "Recover only the CRM changes visible at forecast time",
+    "prompt": "Use $gtm-crm-vintage to recover only the CRM changes visible at forecast time. Preserve both source clocks. Never backfill a later observation into the original forecast.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-rate-vintage",
+    "title": "Exchange rates at forecast close",
+    "short": "Revalue a forecast with the last visible rate at close",
+    "prompt": "Use $gtm-rate-vintage to revalue a forecast with the last visible rate at close. The calculation is an offline reconciliation. Keep the original rate book and reporting currency fixed.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-forecast-inclusion",
+    "title": "Forecast period inclusion",
+    "short": "Check stage, confidence and fiscal boundaries at close",
+    "prompt": "Use $gtm-forecast-inclusion to check stage, confidence and fiscal boundaries at close. Do not update stage probabilities, opportunity dates or the forecast category.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-hindsight-check",
+    "title": "Forecast hindsight review",
+    "short": "Find published figures that rely on later CRM evidence",
+    "prompt": "Use $gtm-hindsight-check to find published figures that rely on later CRM evidence. Withhold a reproducibility claim when the cited record cannot be established. Preserve the original forecast.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-shipment-grain",
+    "title": "Shipments and service obligations",
+    "short": "Reconcile split shipments against promised quantities",
+    "prompt": "Use $gtm-shipment-grain to reconcile split shipments against promised quantities. Never close a job, release stock or infer settlement from a dispatch.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-settlement-links",
+    "title": "Receipt and reversal reconciliation",
+    "short": "Pair reversals to receipts without mixing currencies",
+    "prompt": "Use $gtm-settlement-links to pair reversals to receipts without mixing currencies. Do not post refunds, convert balances or offset mismatches across currencies.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-queue-bridge",
+    "title": "Weekly queue definition bridge",
+    "short": "Separate a measurement change from a smaller queue",
+    "prompt": "Use $gtm-queue-bridge to separate a measurement change from a smaller queue. Do not publish a benefit or percentage change when the basis changes or the starting count is zero.",
+    "input": "input.json",
+    "engine": "python"
+  },
+  {
+    "id": "gtm-feed-closure",
+    "title": "Operating feed closure",
+    "short": "Check each required partition before closing a week",
+    "prompt": "Use $gtm-feed-closure to check each required partition before closing a week. Do not mark partitions complete, run backfills or promote an incomplete result.",
+    "input": "input.json",
+    "engine": "python"
+  }
+]

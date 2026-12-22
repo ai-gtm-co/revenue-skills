@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-metric-contract",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "headline_bps",
+    "definition_bps",
+    "interaction_bps"
+  ],
+  "ask": "How much of the headline movement came from redefining the metric?",
+  "verify": "Recompute the old and new period under both definitions. Preserve their four numerators and denominators.",
+  "protect": "Keep interaction effects separate from operating changes.",
+  "related": "gtm-incrementality"
+}

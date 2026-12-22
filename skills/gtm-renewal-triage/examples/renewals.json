@@ -1,0 +1,49 @@
+{
+  "as_of": "2026-03-30",
+  "days": 45,
+  "weeks": 4,
+  "drop_points": 20,
+  "currency": "USD",
+  "contracts": [
+    {
+      "account": "iron",
+      "owner": "north",
+      "value": "150000",
+      "due": "2026-04-12",
+      "contact_allowed": true,
+      "incidents": 0
+    },
+    {
+      "account": "rail",
+      "owner": "west",
+      "value": "80000",
+      "due": "2026-04-22",
+      "contact_allowed": true,
+      "incidents": 4
+    },
+    {
+      "account": "farm",
+      "owner": "east",
+      "value": "25000",
+      "due": "2026-04-29",
+      "contact_allowed": false,
+      "incidents": 0
+    },
+    {
+      "account": "cold",
+      "owner": "south",
+      "value": "64000",
+      "due": "2026-04-30",
+      "contact_allowed": true,
+      "incidents": 0
+    },
+    {
+      "account": "mine",
+      "owner": "west",
+      "value": "50000",
+      "due": "2026-05-07",
+      "contact_allowed": true,
+      "incidents": 0
+    }
+  ]
+}

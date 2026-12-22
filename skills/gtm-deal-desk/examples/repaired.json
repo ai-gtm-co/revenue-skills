@@ -1,0 +1,89 @@
+{
+  "schema": "gtm-deal-desk/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "quotes": [
+        "Q1",
+        "Q2"
+      ],
+      "lines": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "approvals": [
+        "AD",
+        "AM"
+      ]
+    }
+  },
+  "parameters": {
+    "max_discount_bps": 2000,
+    "min_margin_bps": 4000
+  },
+  "tables": {
+    "quotes": [
+      {
+        "id": "Q1",
+        "revision": "v2",
+        "valid_through": "2026-12-20"
+      },
+      {
+        "id": "Q2",
+        "revision": "v1",
+        "valid_through": "2026-12-31"
+      }
+    ],
+    "lines": [
+      {
+        "id": "L1",
+        "quote": "Q1",
+        "list": 80000,
+        "net": 60000,
+        "cost": 40000
+      },
+      {
+        "id": "L2",
+        "quote": "Q1",
+        "list": 20000,
+        "net": 15000,
+        "cost": 8000
+      },
+      {
+        "id": "L3",
+        "quote": "Q2",
+        "list": 20000,
+        "net": 18000,
+        "cost": 8000
+      }
+    ],
+    "approvals": [
+      {
+        "id": "AD",
+        "quote": "Q1",
+        "revision": "v2",
+        "exception": "discount",
+        "issued": "2026-11-20",
+        "through": "2026-12-10"
+      },
+      {
+        "id": "AM",
+        "quote": "Q1",
+        "revision": "v2",
+        "exception": "margin",
+        "issued": "2026-11-24",
+        "through": "2026-12-10"
+      }
+    ]
+  }
+}

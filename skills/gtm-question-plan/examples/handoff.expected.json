@@ -1,0 +1,16 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "branches": 6,
+    "fallback": 9000,
+    "floor": 13600,
+    "guaranteed_delta": 4600
+  },
+  "mode": "synthetic",
+  "next": "Check the scope and assumptions with the decision owner before using the result.",
+  "owner": "Decision owner",
+  "schema": "review-handoff/1",
+  "skill": "gtm-question-plan",
+  "state": "REVIEW"
+}

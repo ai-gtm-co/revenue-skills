@@ -1,0 +1,128 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 4,
+    "issues": {
+      "UNKNOWN_OUTCOMES": 4
+    },
+    "metrics": {
+      "base_minor": 285005,
+      "booked_minor": 140000,
+      "deferred_minor": 25000,
+      "downside_gap_minor": 76250,
+      "downside_minor": 223750,
+      "gap_minor": 14995,
+      "immature": 1,
+      "late_bookings": 0,
+      "open_minor": 250000,
+      "target_minor": 300000,
+      "unknown_labels": 2,
+      "upside_gap_minor": 0,
+      "upside_minor": 336250,
+      "without_largest_minor": 201667
+    },
+    "next": "Inspect late evidence and under-supported stages. Present the scenario range with the period gap.",
+    "owner": "forecast owner",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "P1",
+        "issues": [
+          "UNKNOWN_OUTCOMES"
+        ],
+        "values": {
+          "base_bps": 6667,
+          "base_minor": 40002,
+          "high_bps": 8500,
+          "high_minor": 51000,
+          "known": 3,
+          "low_bps": 4000,
+          "low_minor": 24000,
+          "stage": "proposal",
+          "status": "IN_PERIOD",
+          "unknown": 1,
+          "wins": 2
+        }
+      },
+      {
+        "id": "P2",
+        "issues": [
+          "UNKNOWN_OUTCOMES"
+        ],
+        "values": {
+          "base_bps": 3333,
+          "base_minor": 16665,
+          "high_bps": 6000,
+          "high_minor": 30000,
+          "known": 3,
+          "low_bps": 1500,
+          "low_minor": 7500,
+          "stage": "discovery",
+          "status": "IN_PERIOD",
+          "unknown": 1,
+          "wins": 1
+        }
+      },
+      {
+        "id": "P3",
+        "issues": [],
+        "values": {
+          "base_minor": 0,
+          "high_minor": 0,
+          "low_minor": 0,
+          "status": "OUTSIDE"
+        }
+      },
+      {
+        "id": "P4",
+        "issues": [
+          "UNKNOWN_OUTCOMES"
+        ],
+        "values": {
+          "base_bps": 6667,
+          "base_minor": 83338,
+          "high_bps": 8500,
+          "high_minor": 106250,
+          "known": 3,
+          "low_bps": 4000,
+          "low_minor": 50000,
+          "stage": "proposal",
+          "status": "IN_PERIOD",
+          "unknown": 1,
+          "wins": 2
+        }
+      },
+      {
+        "id": "P5",
+        "issues": [
+          "UNKNOWN_OUTCOMES"
+        ],
+        "values": {
+          "base_bps": 3333,
+          "base_minor": 5000,
+          "high_bps": 6000,
+          "high_minor": 9000,
+          "known": 3,
+          "low_bps": 1500,
+          "low_minor": 2250,
+          "stage": "discovery",
+          "status": "IN_PERIOD",
+          "unknown": 1,
+          "wins": 1
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-forecast-scenarios",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

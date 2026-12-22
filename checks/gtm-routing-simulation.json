@@ -1,0 +1,190 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "TERRITORY_GAP": 1
+    },
+    "metrics": {
+      "baseline_placed": 3,
+      "changed_reps": 1,
+      "coverage_delta_minor": 115000,
+      "displaced": 1,
+      "excluded": 3,
+      "newly_placed": 2,
+      "proposed_placed": 4,
+      "unplaced_minor": 25000
+    },
+    "next": "Resolve uncovered territories and protected assignments. Compare the leads displaced by each change.",
+    "owner": "inbound operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "L1",
+        "issues": [],
+        "values": {
+          "account": "C1",
+          "baseline": {
+            "minute": 540,
+            "rep": "R1",
+            "status": "PLANNED"
+          },
+          "proposal": {
+            "minute": 540,
+            "rep": "R5",
+            "status": "PLANNED"
+          },
+          "rank": 1,
+          "slack": 10
+        }
+      },
+      {
+        "id": "L2",
+        "issues": [],
+        "values": {
+          "account": "C2",
+          "baseline": {
+            "minute": 555,
+            "rep": "R2",
+            "status": "PLANNED"
+          },
+          "proposal": {
+            "minute": 555,
+            "rep": "R2",
+            "status": "PLANNED"
+          },
+          "rank": 5,
+          "slack": 10
+        }
+      },
+      {
+        "id": "L3",
+        "issues": [],
+        "values": {
+          "account": "C3",
+          "baseline": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "proposal": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "rank": 7,
+          "slack": null
+        }
+      },
+      {
+        "id": "L4",
+        "issues": [],
+        "values": {
+          "account": "C4",
+          "baseline": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "proposal": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "rank": 6,
+          "slack": null
+        }
+      },
+      {
+        "id": "L5",
+        "issues": [
+          "TERRITORY_GAP"
+        ],
+        "values": {
+          "account": "C5",
+          "baseline": {
+            "minute": 540,
+            "rep": "R3",
+            "status": "PLANNED"
+          },
+          "proposal": {
+            "minute": null,
+            "rep": null,
+            "status": "TERRITORY_GAP"
+          },
+          "rank": 8,
+          "slack": null
+        }
+      },
+      {
+        "id": "L6",
+        "issues": [],
+        "values": {
+          "account": "C6",
+          "baseline": {
+            "minute": null,
+            "rep": null,
+            "status": "DEADLINE"
+          },
+          "proposal": {
+            "minute": 555,
+            "rep": "R4",
+            "status": "PLANNED"
+          },
+          "rank": 2,
+          "slack": 10
+        }
+      },
+      {
+        "id": "L7",
+        "issues": [],
+        "values": {
+          "account": "C7",
+          "baseline": {
+            "minute": null,
+            "rep": null,
+            "status": "CONTENDED"
+          },
+          "proposal": {
+            "minute": 540,
+            "rep": "R1",
+            "status": "PLANNED"
+          },
+          "rank": 3,
+          "slack": 25
+        }
+      },
+      {
+        "id": "L8",
+        "issues": [],
+        "values": {
+          "account": "C8",
+          "baseline": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "proposal": {
+            "minute": null,
+            "rep": null,
+            "status": "EXCLUDED"
+          },
+          "rank": 4,
+          "slack": null
+        }
+      }
+    ],
+    "reviewable": 7,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-routing-simulation",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,980 @@
+[
+  {
+    "id": "acquisition",
+    "title": "Acquisition quality",
+    "when": "The acquisition dashboard looks stronger, but the newest cohorts have barely started.",
+    "question": "Which audience and campaign findings survive the same observation window?",
+    "decision": "Retain a separate denominator for fit, conversion, attributed value and cost. Recheck immature spend at the next complete cut.",
+    "steps": [
+      {
+        "skill": "gtm-segment-fit",
+        "after": [],
+        "ask": "Can mandatory unknowns change the shortlist?"
+      },
+      {
+        "skill": "gtm-funnel-cohorts",
+        "after": [],
+        "ask": "Do reentries or reversed events distort the conversion rate?"
+      },
+      {
+        "skill": "gtm-campaign-attribution",
+        "after": [],
+        "ask": "How much opportunity value has no eligible source?"
+      },
+      {
+        "skill": "gtm-spend-efficiency",
+        "after": [
+          "gtm-funnel-cohorts",
+          "gtm-campaign-attribution"
+        ],
+        "ask": "Which channels have comparable costs and mature wins?"
+      }
+    ]
+  },
+  {
+    "id": "inbound",
+    "title": "Inbound response and routing",
+    "when": "Response times are slipping and multiple sequences may reach the same people.",
+    "question": "Is the problem service coverage, permission, or lack of an eligible owner?",
+    "decision": "Check missing shift coverage separately from owner capacity. A route review cannot permit outreach.",
+    "steps": [
+      {
+        "skill": "gtm-contact-eligibility",
+        "after": [],
+        "ask": "Which requests lack current scoped evidence or face a suppression?"
+      },
+      {
+        "skill": "gtm-lead-response",
+        "after": [],
+        "ask": "Which waits exceeded the staffed-time target, excluding automated replies?"
+      },
+      {
+        "skill": "gtm-sequence-health",
+        "after": [],
+        "ask": "Are contacts above a shared cap or still missing outcomes?"
+      },
+      {
+        "skill": "gtm-route-audit",
+        "after": [
+          "gtm-contact-eligibility",
+          "gtm-sequence-health"
+        ],
+        "ask": "Would a proposed assignment move a protected owner or displace another account?"
+      }
+    ]
+  },
+  {
+    "id": "discovery",
+    "title": "Buying committee review",
+    "when": "A deal has a champion, an unverified claim and a deadline.",
+    "question": "What can the team substantiate, and is another question worth the delay?",
+    "decision": "Record only supported facts. Preserve the fallback and keep any question internal until separately approved.",
+    "steps": [
+      {
+        "skill": "gtm-motive-brief",
+        "after": [],
+        "ask": "Which explanations depend on disputed or unavailable evidence?"
+      },
+      {
+        "skill": "gtm-buying-group",
+        "after": [],
+        "ask": "Who can supply independent approvals for all required roles?"
+      },
+      {
+        "skill": "gtm-claim-review",
+        "after": [],
+        "ask": "Can every exact draft line be traced to current permitted evidence?"
+      },
+      {
+        "skill": "gtm-question-plan",
+        "after": [
+          "gtm-motive-brief",
+          "gtm-buying-group",
+          "gtm-claim-review"
+        ],
+        "ask": "Does asking improve the guaranteed outcome even when there is no answer?"
+      }
+    ]
+  },
+  {
+    "id": "pipeline",
+    "title": "Pipeline and forecast",
+    "when": "A large deal moved stage just before the weekly forecast.",
+    "question": "How much coverage is reliable when close dates or labels change?",
+    "decision": "Separate evidence gaps from genuine movement. Preserve frozen forecasts when labels arrive late.",
+    "steps": [
+      {
+        "skill": "gtm-stage-integrity",
+        "after": [],
+        "ask": "Which amounts have current stage evidence and a dated next step?"
+      },
+      {
+        "skill": "gtm-pipeline-bridge",
+        "after": [],
+        "ask": "Can every material balance movement be traced by deal and currency?"
+      },
+      {
+        "skill": "gtm-pipeline-coverage",
+        "after": [
+          "gtm-stage-integrity",
+          "gtm-pipeline-bridge"
+        ],
+        "ask": "Would the period survive losing its largest supported deal?"
+      },
+      {
+        "skill": "gtm-forecast-audit",
+        "after": [],
+        "ask": "How wide is the error interval while outcomes remain unresolved?"
+      }
+    ]
+  },
+  {
+    "id": "capacity",
+    "title": "Capacity and experiment design",
+    "when": "A proposed change to coverage competes with protected commitments.",
+    "question": "Is there a feasible pilot, and what would justify a wider change?",
+    "decision": "Price displaced work first. Freeze the assignment unit and retain the possibility of harm in the decision record.",
+    "steps": [
+      {
+        "skill": "gtm-territory-capacity",
+        "after": [],
+        "ask": "Where is capacity scarce after ramp and protected commitments?"
+      },
+      {
+        "skill": "gtm-reopen-review",
+        "after": [
+          "gtm-territory-capacity"
+        ],
+        "ask": "What booked work would need to move to reopen a request?"
+      },
+      {
+        "skill": "gtm-pilot-pairs",
+        "after": [],
+        "ask": "How many independent units remain once shared parents and exclusions are checked?"
+      },
+      {
+        "skill": "gtm-policy-review",
+        "after": [
+          "gtm-pilot-pairs"
+        ],
+        "ask": "Does the logged design support the new policy and exclude a harmful effect?"
+      }
+    ]
+  },
+  {
+    "id": "commercial",
+    "title": "Quote to commission",
+    "when": "A discounted deal carries a partner claim and a revised booking.",
+    "question": "Does the proposed credit trace to the signed revision?",
+    "decision": "Keep partner allocation and modeled compensation distinct. Hold changes to payroll until the statement owner reconciles the dispute.",
+    "steps": [
+      {
+        "skill": "gtm-deal-desk",
+        "after": [],
+        "ask": "Did the right revision receive every required exception approval?"
+      },
+      {
+        "skill": "gtm-booking-handoff",
+        "after": [
+          "gtm-deal-desk"
+        ],
+        "ask": "Do signed lines, account keys and owners match the won deal?"
+      },
+      {
+        "skill": "gtm-partner-credit",
+        "after": [],
+        "ask": "Does a complete partner split conserve the pool without duplicate registrations?"
+      },
+      {
+        "skill": "gtm-compensation-check",
+        "after": [
+          "gtm-booking-handoff",
+          "gtm-partner-credit"
+        ],
+        "ask": "Do the marginal tiers and reversals reproduce the statement?"
+      }
+    ]
+  },
+  {
+    "id": "close",
+    "title": "Month-end close",
+    "when": "Net billing matches the plan, yet customers report discrepancies.",
+    "question": "Which balances and movements can be explained without netting away individual errors?",
+    "decision": "Reconcile invoices and cash separately from recurring revenue. Distinguish a changed metric rule from underlying business movement.",
+    "steps": [
+      {
+        "skill": "gtm-invoice-reconciliation",
+        "after": [],
+        "ask": "Which schedules show underbilling, excess or early billing even when the net is zero?"
+      },
+      {
+        "skill": "gtm-collections-aging",
+        "after": [
+          "gtm-invoice-reconciliation"
+        ],
+        "ask": "Which amounts remain disputed, open or unapplied?"
+      },
+      {
+        "skill": "gtm-metric-contract",
+        "after": [],
+        "ask": "Did a new definition move the reported result?"
+      },
+      {
+        "skill": "gtm-recurring-bridge",
+        "after": [
+          "gtm-metric-contract"
+        ],
+        "ask": "Can the opening cohort be followed through churn, contraction and expansion?"
+      }
+    ]
+  },
+  {
+    "id": "retention",
+    "title": "Activation to renewal",
+    "when": "An account shows high usage while onboarding work and a renewal deadline remain open.",
+    "question": "What needs service, measurement or contract review before an expansion conversation?",
+    "decision": "Preserve the notice calendar even while a commercial recommendation is on hold. Review service problems before expansion.",
+    "steps": [
+      {
+        "skill": "gtm-product-activation",
+        "after": [],
+        "ask": "Are setup and first value in order for trials with complete follow-up?"
+      },
+      {
+        "skill": "gtm-onboarding-risk",
+        "after": [],
+        "ask": "Which prerequisite is holding the launch, and who owns it?"
+      },
+      {
+        "skill": "gtm-renewal-calendar",
+        "after": [],
+        "ask": "Which deadlines are supported by the operative amendment?"
+      },
+      {
+        "skill": "gtm-renewal-triage",
+        "after": [],
+        "ask": "Is reduced utilization explained by the denominator or a service incident?"
+      },
+      {
+        "skill": "gtm-expansion-signals",
+        "after": [
+          "gtm-product-activation",
+          "gtm-onboarding-risk",
+          "gtm-renewal-triage"
+        ],
+        "ask": "Is seat pressure sustained across comparable usage windows?"
+      }
+    ]
+  },
+  {
+    "id": "reliability",
+    "title": "Revenue data incident",
+    "when": "An integration retried a deletion and a dashboard no longer agrees with the CRM.",
+    "question": "Where is the earliest trustworthy point in the data flow?",
+    "decision": "Preserve the checkpoint. Verify source mappings before considering replay and recheck dependent outputs after any repair.",
+    "steps": [
+      {
+        "skill": "gtm-identity-review",
+        "after": [],
+        "ask": "Did a CRM merge collapse two operating sites or split one site across records?"
+      },
+      {
+        "skill": "gtm-sync-replay",
+        "after": [],
+        "ask": "Where does the contiguous stream stop, and is a retry identical?"
+      },
+      {
+        "skill": "gtm-data-freshness",
+        "after": [
+          "gtm-identity-review",
+          "gtm-sync-replay"
+        ],
+        "ask": "Which dependent models still inherit a stale watermark or incomplete load?"
+      }
+    ]
+  },
+  {
+    "id": "migration",
+    "title": "CRM cutover",
+    "when": "A new CRM balances in total. Two accounts differ and one delivery lost its acknowledgement.",
+    "question": "Can the destination be reconciled without replaying an uncertain change?",
+    "decision": "Keep the old source available. Resolve the earliest hold, collect a fresh readback and verify protected preferences before considering a switch.",
+    "steps": [
+      {
+        "skill": "gtm-data-quality",
+        "after": [],
+        "ask": "Which source identities and assignments need repair?"
+      },
+      {
+        "skill": "gtm-crm-migration",
+        "after": [
+          "gtm-data-quality"
+        ],
+        "ask": "Which changes have exact before-images and valid target revisions?"
+      },
+      {
+        "skill": "gtm-event-delivery",
+        "after": [
+          "gtm-crm-migration"
+        ],
+        "ask": "How far can the receipt checkpoint advance?"
+      },
+      {
+        "skill": "gtm-migration-parity",
+        "after": [
+          "gtm-event-delivery"
+        ],
+        "ask": "Which destination fields drifted despite equal totals?"
+      }
+    ]
+  },
+  {
+    "id": "planning",
+    "title": "Territory and forecast review",
+    "when": "The proposed coverage plan looks better overall, but a territory loses its only rep and bookings do not tie.",
+    "question": "Which leads lose service and what evidence supports the period forecast?",
+    "decision": "Protect the uncovered territory and show the forecast range after reconciling the booking grain and checking buyer evidence.",
+    "steps": [
+      {
+        "skill": "gtm-routing-simulation",
+        "after": [],
+        "ask": "Which assignments disappear when coverage changes?"
+      },
+      {
+        "skill": "gtm-deal-momentum",
+        "after": [],
+        "ask": "Which deals lack timely buyer evidence?"
+      },
+      {
+        "skill": "gtm-warehouse-grain",
+        "after": [],
+        "ask": "Can every booking be counted exactly once?"
+      },
+      {
+        "skill": "gtm-forecast-scenarios",
+        "after": [
+          "gtm-deal-momentum",
+          "gtm-warehouse-grain"
+        ],
+        "ask": "What remains of the target after stressing the conversion rates?"
+      }
+    ]
+  },
+  {
+    "id": "signals",
+    "title": "From signal to sales owner",
+    "when": "A partner and two articles describe one change. An enriched list and a handoff are proposed.",
+    "question": "Do the original sources justify research, and who would own the next task?",
+    "decision": "Resolve disputed proof and compare incremental coverage before reviewing temporary assignments. Keep quota credit separate.",
+    "steps": [
+      {
+        "skill": "gtm-evidence-expiry",
+        "after": [],
+        "ask": "Which statements have current proof for the exact revision?"
+      },
+      {
+        "skill": "gtm-signal-review",
+        "after": [],
+        "ask": "Do separate sources still agree after stale observations lose weight?"
+      },
+      {
+        "skill": "gtm-enrichment-plan",
+        "after": [
+          "gtm-signal-review"
+        ],
+        "ask": "Which eligible accounts gain coverage under the same credit limit?"
+      },
+      {
+        "skill": "gtm-assignment-handoff",
+        "after": [
+          "gtm-evidence-expiry",
+          "gtm-enrichment-plan"
+        ],
+        "ask": "Is there one unambiguous task with protected ownership and credit?"
+      }
+    ]
+  },
+  {
+    "id": "lifecycle",
+    "title": "Lifecycle and revenue measurement",
+    "when": "A campaign looks successful. Some people already activated and historical outcomes are incomplete.",
+    "question": "Which follow-ups remain appropriate and what can the results support?",
+    "decision": "Separate optional contact decisions, randomized comparisons, model accuracy and realized charges. A conversion cannot settle a billing exception.",
+    "steps": [
+      {
+        "skill": "gtm-lifecycle-journey",
+        "after": [],
+        "ask": "Who should wait, exit or remain suppressed?"
+      },
+      {
+        "skill": "gtm-incrementality",
+        "after": [],
+        "ask": "How wide is the treatment contrast with missing outcomes?"
+      },
+      {
+        "skill": "gtm-usage-metering",
+        "after": [],
+        "ask": "Could duplicated consumption or price errors distort realized amounts?"
+      },
+      {
+        "skill": "gtm-forecast-backtest",
+        "after": [
+          "gtm-incrementality",
+          "gtm-usage-metering"
+        ],
+        "ask": "Which historic predictions beat their benchmark on comparable evidence?"
+      }
+    ]
+  },
+  {
+    "id": "economics",
+    "title": "Workflow economics",
+    "when": "The proposed automation shortens preparation, but the desk still carries a repair queue.",
+    "question": "How much of the old workload, queue and operating cost remains?",
+    "decision": "Count every arrival. Audit repairs and staff coverage before comparing the realized capacity value with the cost of a build.",
+    "steps": [
+      {
+        "skill": "gtm-effort-budget",
+        "after": [],
+        "ask": "Was the extra cost new work or just time waiting?"
+      },
+      {
+        "skill": "gtm-staffing-queue",
+        "after": [],
+        "ask": "Which deadline fails despite apparent spare capacity?"
+      },
+      {
+        "skill": "gtm-rework-drivers",
+        "after": [],
+        "ask": "Which defect consumes the largest share of closed repair work?"
+      },
+      {
+        "skill": "gtm-automation-payback",
+        "after": [
+          "gtm-effort-budget",
+          "gtm-staffing-queue",
+          "gtm-rework-drivers"
+        ],
+        "ask": "Would the build still pay back at reduced volume?"
+      }
+    ]
+  },
+  {
+    "id": "journeys",
+    "title": "Campaign decision review",
+    "when": "Audience membership is drifting across lists and multiple journeys can fire at once.",
+    "question": "What should stay out of the next wave and how much confidence does the prior holdout deserve?",
+    "decision": "Keep today's exclusions separate from earlier treatment assignment. Reconcile the groups before comparing margin.",
+    "steps": [
+      {
+        "skill": "gtm-audience-transition",
+        "after": [],
+        "ask": "Which destination members should have left the audience?"
+      },
+      {
+        "skill": "gtm-journey-collision",
+        "after": [
+          "gtm-audience-transition"
+        ],
+        "ask": "Which journey should wait when two triggers fire together?"
+      },
+      {
+        "skill": "gtm-holdout-integrity",
+        "after": [],
+        "ask": "Did a balanced split leave the two audiences independent?"
+      },
+      {
+        "skill": "gtm-campaign-margin",
+        "after": [
+          "gtm-holdout-integrity"
+        ],
+        "ask": "Could an unobserved control outcome erase the apparent profit?"
+      }
+    ]
+  },
+  {
+    "id": "subscriptions",
+    "title": "Subscription economics",
+    "when": "A customer changes plans, requests a service credit and has a failed payment.",
+    "question": "Which subscription amounts are defensible and which balances still need evidence?",
+    "decision": "Rebuild the base charge before applying credits. Distinguish pending payment evidence from a confirmed failure. Reconcile acquisition separately.",
+    "steps": [
+      {
+        "skill": "gtm-contract-ramp",
+        "after": [],
+        "ask": "Did a mid-month upgrade transfer revenue between accounts?"
+      },
+      {
+        "skill": "gtm-service-credits",
+        "after": [
+          "gtm-contract-ramp"
+        ],
+        "ask": "Did duplicate incident reports push the account into the wrong credit tier?"
+      },
+      {
+        "skill": "gtm-payment-recovery",
+        "after": [
+          "gtm-contract-ramp",
+          "gtm-service-credits"
+        ],
+        "ask": "Could another collection attempt double-charge the subscription?"
+      },
+      {
+        "skill": "gtm-cohort-payback",
+        "after": [],
+        "ask": "Was crossing payback a durable result in the observed window?"
+      }
+    ]
+  },
+  {
+    "id": "backfills",
+    "title": "Warehouse repair",
+    "when": "A field changes units, an old business day receives new events and the reporting load looks balanced.",
+    "question": "Which data can be trusted and which partition requires a controlled rebuild?",
+    "decision": "Locate affected consumers, recover the business-day differences, then plan the replay from confirmed revisions and a bounded window.",
+    "steps": [
+      {
+        "skill": "gtm-schema-impact",
+        "after": [],
+        "ask": "Which consumers will misread the same integer after a unit change?"
+      },
+      {
+        "skill": "gtm-partition-health",
+        "after": [],
+        "ask": "Does a balanced total hide a broken business day?"
+      },
+      {
+        "skill": "gtm-late-arrivals",
+        "after": [],
+        "ask": "Can a zero net change still require a partition repair?"
+      },
+      {
+        "skill": "gtm-backfill-budget",
+        "after": [
+          "gtm-schema-impact",
+          "gtm-partition-health",
+          "gtm-late-arrivals"
+        ],
+        "ask": "What has to clear before the report can be rebuilt?"
+      }
+    ]
+  },
+  {
+    "id": "presales",
+    "title": "Specialist scheduling",
+    "when": "Two technical demo requests compete for the same windows. A third appears bookable after a timeout.",
+    "question": "Which eligible assignments protect outstanding commitments, and what does keeping old choices cost?",
+    "decision": "Ask scheduling to confirm eligibility and release evidence. Compare the chosen roster with the prior pair before requesting new approvals.",
+    "steps": [
+      {
+        "skill": "gtm-demo-fit",
+        "after": [],
+        "ask": "Why can a free slot miss the customer deadline?"
+      },
+      {
+        "skill": "gtm-slot-obligations",
+        "after": [],
+        "ask": "Can an apparently empty slot still be owed to someone?"
+      },
+      {
+        "skill": "gtm-demo-margin",
+        "after": [],
+        "ask": "What is one qualified demo worth after delivery cost?"
+      },
+      {
+        "skill": "gtm-specialist-matching",
+        "after": [
+          "gtm-demo-fit",
+          "gtm-slot-obligations",
+          "gtm-demo-margin"
+        ],
+        "ask": "What does the best single booking displace?"
+      }
+    ]
+  },
+  {
+    "id": "placements",
+    "title": "Campaign allocation",
+    "when": "Several campaigns compete for one budget and reach some of the same people.",
+    "question": "Which combination fits the budget, approved assets, flight dates and contact limits?",
+    "decision": "Reconcile the shared audience first. Bring the conditional contribution, unused budget and displaced campaigns to the channel owners.",
+    "steps": [
+      {
+        "skill": "gtm-flight-window",
+        "after": [],
+        "ask": "Can the channel absorb the planned spend before the flight ends?"
+      },
+      {
+        "skill": "gtm-creative-clearance",
+        "after": [],
+        "ask": "Was the current destination reviewed with this version of the creative?"
+      },
+      {
+        "skill": "gtm-audience-pressure",
+        "after": [],
+        "ask": "Are two separately eligible campaigns safe to combine?"
+      },
+      {
+        "skill": "gtm-campaign-portfolio",
+        "after": [
+          "gtm-flight-window",
+          "gtm-creative-clearance",
+          "gtm-audience-pressure"
+        ],
+        "ask": "What is the next spend ceiling that would actually improve the plan?"
+      }
+    ]
+  },
+  {
+    "id": "concessions",
+    "title": "Renewal concessions",
+    "when": "The renewal team has more rescue offers than it can fund or review this month.",
+    "question": "Which concessions protect the portfolio if the optimistic take-up assumptions fail?",
+    "decision": "Take the downside, expected concession cost and renewal bridge to finance. Keep the standard renewal available and require a separate price approval.",
+    "steps": [
+      {
+        "skill": "gtm-concession-policy",
+        "after": [],
+        "ask": "Does the proposed concession satisfy every price condition at renewal?"
+      },
+      {
+        "skill": "gtm-renewal-uplift",
+        "after": [],
+        "ask": "What renewal rate would cover the concession?"
+      },
+      {
+        "skill": "gtm-renewal-exposure",
+        "after": [],
+        "ask": "How much of the expiring base remains exposed to a decision?"
+      },
+      {
+        "skill": "gtm-retention-portfolio",
+        "after": [
+          "gtm-concession-policy",
+          "gtm-renewal-uplift",
+          "gtm-renewal-exposure"
+        ],
+        "ask": "What does protecting the weaker demand scenario cost?"
+      }
+    ]
+  },
+  {
+    "id": "clarifications",
+    "title": "Discovery under a deadline",
+    "when": "A missing detail might improve an offer, but the buyer can decline or stay silent.",
+    "question": "When is a clarification worthwhile and still permitted at the response deadline?",
+    "decision": "Keep the no-question alternative visible. Send nothing. Only route an on-time permitted response to the terms reviewer.",
+    "steps": [
+      {
+        "skill": "gtm-response-window",
+        "after": [],
+        "ask": "When does a two-minute wait erase the fallback?"
+      },
+      {
+        "skill": "gtm-purpose-permission",
+        "after": [],
+        "ask": "Does the permission still cover this purpose when the answer arrives?"
+      },
+      {
+        "skill": "gtm-clarification-value",
+        "after": [
+          "gtm-response-window",
+          "gtm-purpose-permission"
+        ],
+        "ask": "Is the improvement worth losing the fallback?"
+      },
+      {
+        "skill": "gtm-reply-evidence",
+        "after": [
+          "gtm-response-window",
+          "gtm-purpose-permission",
+          "gtm-clarification-value"
+        ],
+        "ask": "Which answer can a reviewer rely on at this cut?"
+      }
+    ]
+  },
+  {
+    "id": "research",
+    "title": "Account research triage",
+    "when": "Similar domains and repeated news make a territory look busier than it is.",
+    "question": "Which accounts have fresh, independent evidence worth the available research minutes?",
+    "decision": "Give the prioritized accounts and next source checks to sales research. Keep restricted accounts out and investigate disagreements.",
+    "steps": [
+      {
+        "skill": "gtm-site-resolution",
+        "after": [],
+        "ask": "Can two locations share the same evidence?"
+      },
+      {
+        "skill": "gtm-source-refresh",
+        "after": [],
+        "ask": "Can an unchanged page support a new interpretation?"
+      },
+      {
+        "skill": "gtm-signal-lineage",
+        "after": [],
+        "ask": "How many independent observations are behind these headlines?"
+      },
+      {
+        "skill": "gtm-research-queue",
+        "after": [
+          "gtm-site-resolution",
+          "gtm-source-refresh",
+          "gtm-signal-lineage"
+        ],
+        "ask": "Which combination fits the research block?"
+      }
+    ]
+  },
+  {
+    "id": "positioning",
+    "title": "Product claims and localization",
+    "when": "A revised product fact is still quoted in localized sales and marketing content.",
+    "question": "Which claims survive rollout restrictions, numeric review and reuse across derivative content?",
+    "decision": "Route limited wording to product marketing. Have each channel owner review the affected copies and preserve every audience restriction.",
+    "steps": [
+      {
+        "skill": "gtm-feature-scope",
+        "after": [],
+        "ask": "Who can actually use this feature at the decision date?"
+      },
+      {
+        "skill": "gtm-claim-math",
+        "after": [],
+        "ask": "Does the headline describe the change in the measured rate?"
+      },
+      {
+        "skill": "gtm-localization-parity",
+        "after": [
+          "gtm-feature-scope",
+          "gtm-claim-math"
+        ],
+        "ask": "Which localized copies still carry the approved qualifiers?"
+      },
+      {
+        "skill": "gtm-content-lineage",
+        "after": [
+          "gtm-localization-parity"
+        ],
+        "ask": "Which downstream assets need inspection after a revision?"
+      }
+    ]
+  },
+  {
+    "id": "enablement",
+    "title": "Sales enablement evidence",
+    "when": "A buyer asks a question after the playbook, parser or reader permissions changed.",
+    "question": "Can the current reader cite a source, and can an earlier answer be reused?",
+    "decision": "Give the eligible answer references to the enablement reviewer. Rebuild outdated drafts from the current edition and remove denied references.",
+    "steps": [
+      {
+        "skill": "gtm-edition-selection",
+        "after": [],
+        "ask": "Which revision was both known and effective at the time?"
+      },
+      {
+        "skill": "gtm-quote-anchor",
+        "after": [
+          "gtm-edition-selection"
+        ],
+        "ask": "Does the cited sentence still exist in exactly that edition?"
+      },
+      {
+        "skill": "gtm-reader-access",
+        "after": [],
+        "ask": "Does the specific reader have an active grant for this use?"
+      },
+      {
+        "skill": "gtm-answer-reuse",
+        "after": [
+          "gtm-edition-selection",
+          "gtm-quote-anchor",
+          "gtm-reader-access"
+        ],
+        "ask": "What changed since the earlier answer was checked?"
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "title": "Customer reference selection",
+    "when": "Several opportunities need a customer story and the same advocates appear on multiple shortlists.",
+    "question": "Which reference requests have a suitable advocate with current permission, outcome evidence and remaining capacity?",
+    "decision": "Return a proposed match list for customer success to verify. Keep opt-outs, expired rights and unresolved invitations out of any new request.",
+    "steps": [
+      {
+        "skill": "gtm-reference-rights",
+        "after": [],
+        "ask": "Does this grant cover this exact version and use?"
+      },
+      {
+        "skill": "gtm-outcome-basis",
+        "after": [],
+        "ask": "Does the customer story compare like with like?"
+      },
+      {
+        "skill": "gtm-reference-fit",
+        "after": [],
+        "ask": "Which assignment covers the most requests with distinct advocates?"
+      },
+      {
+        "skill": "gtm-advocate-load",
+        "after": [
+          "gtm-reference-rights",
+          "gtm-outcome-basis",
+          "gtm-reference-fit"
+        ],
+        "ask": "Who has room for another request without violating the contact policy?"
+      }
+    ]
+  },
+  {
+    "id": "intake",
+    "title": "Inbound response coverage",
+    "when": "A form arrived late, a routing offer is still pending and the remaining shift has one review lane.",
+    "question": "Which requests can the team review before their business-time deadlines?",
+    "decision": "Give the proposed order, missed deadlines and current ownership gaps to the routing lead. Keep suppressed and unseen requests outside the queue.",
+    "steps": [
+      {
+        "skill": "gtm-receipt-lag",
+        "after": [],
+        "ask": "Did the routing team know about the request in time?"
+      },
+      {
+        "skill": "gtm-business-clock",
+        "after": [
+          "gtm-receipt-lag"
+        ],
+        "ask": "How many staffed minutes remain before each promise expires?"
+      },
+      {
+        "skill": "gtm-owner-acceptance",
+        "after": [
+          "gtm-receipt-lag"
+        ],
+        "ask": "Which owner had actually accepted responsibility at the cut?"
+      },
+      {
+        "skill": "gtm-deadline-queue",
+        "after": [
+          "gtm-receipt-lag",
+          "gtm-business-clock",
+          "gtm-owner-acceptance"
+        ],
+        "ask": "Which reviews fit before their respective deadlines?"
+      }
+    ]
+  },
+  {
+    "id": "adjustments",
+    "title": "Conversion correction review",
+    "when": "Conversion callbacks repeat, partial refunds arrive after close and the campaign report has already circulated.",
+    "question": "Which changes justify reopening a reported conversion, and what remains outside the attribution window?",
+    "decision": "Return one proposed correction per eligible order with its frozen amount, replacement and signed difference. Keep unsupported adjustments separate and ask the reporting owner to review each closed period.",
+    "steps": [
+      {
+        "skill": "gtm-conversion-receipts",
+        "after": [],
+        "ask": "Which callbacks describe the same economic event?"
+      },
+      {
+        "skill": "gtm-touch-window",
+        "after": [
+          "gtm-conversion-receipts"
+        ],
+        "ask": "Was the last qualifying touch actually available by the reporting cut?"
+      },
+      {
+        "skill": "gtm-conversion-revisions",
+        "after": [
+          "gtm-conversion-receipts"
+        ],
+        "ask": "How much value changed after the report closed?"
+      },
+      {
+        "skill": "gtm-report-reopening",
+        "after": [
+          "gtm-conversion-receipts",
+          "gtm-touch-window",
+          "gtm-conversion-revisions"
+        ],
+        "ask": "Does this difference warrant a closed-period review?"
+      }
+    ]
+  },
+  {
+    "id": "vintages",
+    "title": "Forecast reconstruction",
+    "when": "A CRM export was refreshed after the forecast meeting, and both rates and deal values have changed.",
+    "question": "Which published forecast lines can be reproduced using only evidence available at the meeting?",
+    "decision": "Give sales operations a reproducible forecast subset and a list of disputed or missing inputs. Preserve the original forecast, source versions and later corrections separately.",
+    "steps": [
+      {
+        "skill": "gtm-crm-vintage",
+        "after": [],
+        "ask": "Which opportunity version could the team have seen at the meeting?"
+      },
+      {
+        "skill": "gtm-rate-vintage",
+        "after": [
+          "gtm-crm-vintage"
+        ],
+        "ask": "Which amounts have a current, reproducible rate at the freeze?"
+      },
+      {
+        "skill": "gtm-forecast-inclusion",
+        "after": [
+          "gtm-crm-vintage"
+        ],
+        "ask": "Which frozen lines belong to the period under this forecast policy?"
+      },
+      {
+        "skill": "gtm-hindsight-check",
+        "after": [
+          "gtm-crm-vintage",
+          "gtm-rate-vintage",
+          "gtm-forecast-inclusion"
+        ],
+        "ask": "Can the published line be explained without later evidence?"
+      }
+    ]
+  },
+  {
+    "id": "dispatches",
+    "title": "Fulfillment and weekly reporting",
+    "when": "A service review mixes split shipments, refund postings and a changed definition of the open queue.",
+    "question": "Which operating lanes have a complete, comparable weekly result?",
+    "decision": "Return the service exceptions, per-currency receipts, incomplete feeds and definition changes to the weekly review. Withhold an improvement claim across a broken series.",
+    "steps": [
+      {
+        "skill": "gtm-shipment-grain",
+        "after": [],
+        "ask": "How many distinct promises did those shipments actually complete?"
+      },
+      {
+        "skill": "gtm-settlement-links",
+        "after": [
+          "gtm-shipment-grain"
+        ],
+        "ask": "Does every reversal belong to an earlier receipt in the same currency?"
+      },
+      {
+        "skill": "gtm-queue-bridge",
+        "after": [
+          "gtm-shipment-grain"
+        ],
+        "ask": "How much of the apparent change comes from the counting rule?"
+      },
+      {
+        "skill": "gtm-feed-closure",
+        "after": [
+          "gtm-shipment-grain",
+          "gtm-settlement-links",
+          "gtm-queue-bridge"
+        ],
+        "ask": "Have all required feeds covered the reporting window?"
+      }
+    ]
+  }
+]

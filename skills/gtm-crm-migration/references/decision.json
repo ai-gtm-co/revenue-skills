@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-crm-migration",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "creates",
+    "updates",
+    "quarantined_minor",
+    "protected"
+  ],
+  "ask": "Can a proposed update be reversed after another editor changes the destination?",
+  "verify": "Match both images and the expected target revision. Compare retained restrictions before any cutover review.",
+  "protect": "Keep a changed destination untouched and obtain a new extract.",
+  "related": "gtm-migration-parity"
+}

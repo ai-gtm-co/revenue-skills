@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-deal-momentum",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "watch_minor",
+    "quiet",
+    "unavailable_events"
+  ],
+  "ask": "How much recent activity came from buyers rather than internal notes?",
+  "verify": "Check the last external observation, recording date and next confirmed commitment. Review the age of the cohort.",
+  "protect": "An immature window cannot establish a quiet deal.",
+  "related": "gtm-forecast-scenarios"
+}

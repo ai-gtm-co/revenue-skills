@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-partner-credit",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "pool_minor",
+    "held_minor",
+    "credited_minor"
+  ],
+  "ask": "Do registrations and split claims refer to the same opportunity revision?",
+  "verify": "Trace the largest disputed pool to its eligible partners and check exact minor-unit conservation.",
+  "protect": "Hold overlapping claims together and keep commission eligibility separate.",
+  "related": "gtm-compensation-check"
+}

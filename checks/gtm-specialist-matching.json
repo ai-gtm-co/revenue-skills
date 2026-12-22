@@ -1,0 +1,98 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "STALE_APPROVAL": 1
+    },
+    "metrics": {
+      "best_minor": 248401,
+      "greedy_gap_minor": 28399,
+      "greedy_minor": 220002,
+      "legal_sets": 28,
+      "prior_cost_minor": null,
+      "retained": 0,
+      "scheduled": 4,
+      "tied_sets": 1
+    },
+    "next": "Confirm both the previous revision and current eligibility before preserving any proposed assignment.",
+    "owner": "presales manager",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "greedy": false,
+          "retained": false,
+          "selected": true
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [
+          "STALE_APPROVAL"
+        ],
+        "values": {
+          "forced_cost_minor": 28399,
+          "greedy": true,
+          "retained": false,
+          "selected": false
+        }
+      },
+      {
+        "id": "B1",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 28399,
+          "greedy": true,
+          "retained": false,
+          "selected": false
+        }
+      },
+      {
+        "id": "B2",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "greedy": false,
+          "retained": false,
+          "selected": true
+        }
+      },
+      {
+        "id": "C3",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "greedy": true,
+          "retained": false,
+          "selected": true
+        }
+      },
+      {
+        "id": "D4",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "greedy": true,
+          "retained": false,
+          "selected": true
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-specialist-matching",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

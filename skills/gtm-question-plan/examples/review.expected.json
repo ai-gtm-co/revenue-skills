@@ -1,0 +1,125 @@
+{
+  "review": {
+    "schema": "question-review/1",
+    "state": "REVIEW",
+    "reason": "WINDOW",
+    "evidence": [
+      "desk-window-4"
+    ],
+    "choice": "preserve",
+    "comparison": {
+      "version": "mg.timing-table/1",
+      "authority": "none",
+      "unit": "USD-cent",
+      "mass": 10,
+      "highestMean": "preserve",
+      "highestFloor": "act",
+      "rows": [
+        {
+          "mode": "act",
+          "blocked": null,
+          "minute": 6,
+          "fee": 0,
+          "standbyOpen": true,
+          "late": false,
+          "branches": [
+            {
+              "answer": "unobserved",
+              "draft": "standby",
+              "net": 60000,
+              "mass": 10
+            }
+          ],
+          "weighted": 600000,
+          "floor": 60000
+        },
+        {
+          "mode": "ask",
+          "blocked": null,
+          "minute": 10,
+          "fee": 2000,
+          "standbyOpen": false,
+          "late": false,
+          "branches": [
+            {
+              "answer": "yes",
+              "draft": "priority",
+              "net": 96000,
+              "mass": 5
+            },
+            {
+              "answer": "no",
+              "draft": null,
+              "net": -2000,
+              "mass": 3
+            },
+            {
+              "answer": "silence",
+              "draft": null,
+              "net": -2000,
+              "mass": 2
+            }
+          ],
+          "weighted": 470000,
+          "floor": -2000
+        },
+        {
+          "mode": "preserve",
+          "blocked": null,
+          "minute": 11,
+          "fee": 5000,
+          "standbyOpen": true,
+          "late": false,
+          "branches": [
+            {
+              "answer": "yes",
+              "draft": "priority",
+              "net": 93000,
+              "mass": 5
+            },
+            {
+              "answer": "no",
+              "draft": "standby",
+              "net": 55000,
+              "mass": 3
+            },
+            {
+              "answer": "silence",
+              "draft": "standby",
+              "net": 55000,
+              "mass": 2
+            }
+          ],
+          "weighted": 740000,
+          "floor": 55000
+        },
+        {
+          "mode": "wait",
+          "blocked": null,
+          "minute": 10,
+          "fee": 0,
+          "standbyOpen": false,
+          "late": false,
+          "branches": [
+            {
+              "answer": "unobserved",
+              "draft": null,
+              "net": 0,
+              "mass": 10
+            }
+          ],
+          "weighted": 0,
+          "floor": 0
+        }
+      ]
+    },
+    "handoff": "Recheck the clock and prior rights before any draft."
+  },
+  "hold": {
+    "schema": "question-review/1",
+    "state": "HOLD",
+    "reason": "DISCLOSURE",
+    "evidence": [],
+    "handoff": "Keep the question private. Request a permitted alternative."
+  }
+}

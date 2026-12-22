@@ -1,0 +1,84 @@
+{
+  "as_of": {
+    "current": "2026-11-13T18:00:00Z",
+    "previous": "2026-11-06T18:00:00Z"
+  },
+  "authority": "none",
+  "control": "sqlite-agrees",
+  "period": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "population": "paired-all-stages",
+  "result": {
+    "alternate_path_residual": 0,
+    "current_new": 1800000,
+    "current_old": 1000000,
+    "definition_effect_current": 800000,
+    "definition_effect_previous": 300000,
+    "headline_change": 600000,
+    "interaction": 500000,
+    "movement_under_new": 300000,
+    "movement_under_old": -200000,
+    "previous_new": 1500000,
+    "previous_old": 1200000,
+    "primary_path_details": [
+      {
+        "deal_id": "D17",
+        "definition_effect_current": 0,
+        "movement_under_old": -200000
+      },
+      {
+        "deal_id": "D42",
+        "definition_effect_current": 800000,
+        "movement_under_old": 0
+      }
+    ],
+    "primary_path_residual": 0,
+    "reason": "DEFINITION_CHANGED",
+    "status": "REVIEW"
+  },
+  "rows": [
+    {
+      "current_new": 1000000,
+      "current_old": 1000000,
+      "deal_id": "D17",
+      "definition_effect_current": 0,
+      "definition_effect_previous": 0,
+      "interaction": 0,
+      "movement_under_new": -200000,
+      "movement_under_old": -200000,
+      "previous_new": 1200000,
+      "previous_old": 1200000
+    },
+    {
+      "current_new": 800000,
+      "current_old": 0,
+      "deal_id": "D42",
+      "definition_effect_current": 800000,
+      "definition_effect_previous": 300000,
+      "interaction": 500000,
+      "movement_under_new": 500000,
+      "movement_under_old": 0,
+      "previous_new": 300000,
+      "previous_old": 0
+    }
+  ],
+  "rule_stages": {
+    "new": [
+      "discovery",
+      "qualified"
+    ],
+    "old": [
+      "qualified"
+    ]
+  },
+  "schema": "weekly-review/1",
+  "snapshot_hash": {
+    "current": "e046f63d1ea94fce726d183a7320571595ec0485893d0f1fc411ee96449b9c12",
+    "previous": "13fc6a2d305c6ff1a267db91ff5a6dfa6d7563ef39e8ef1e5777fe3fbcea98e9"
+  },
+  "source": "weekly-definition-change-v1",
+  "synthetic": true,
+  "unit": "USD-cent"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-conversion-receipts",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "duplicates",
+    "verified",
+    "conflicts"
+  ],
+  "ask": "Which callbacks describe the same economic event?",
+  "verify": "Check disputed delivery fields against the producer record and keep the original source and event pair intact.",
+  "protect": "Do not replay callbacks or change platform conversion totals.",
+  "related": "gtm-touch-window"
+}

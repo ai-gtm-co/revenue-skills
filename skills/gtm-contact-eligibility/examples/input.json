@@ -1,0 +1,74 @@
+{
+  "schema": "gtm-contact-eligibility/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "requests": [
+        "R1",
+        "R2"
+      ],
+      "permissions": [
+        "G1",
+        "G2"
+      ],
+      "blocks": [
+        "B1"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "requests": [
+      {
+        "id": "R1",
+        "person": "P1",
+        "channel": "email",
+        "purpose": "product"
+      },
+      {
+        "id": "R2",
+        "person": "P2",
+        "channel": "email",
+        "purpose": "product"
+      }
+    ],
+    "permissions": [
+      {
+        "id": "G1",
+        "person": "P1",
+        "channel": "email",
+        "purpose": "product",
+        "decision": "grant",
+        "start": "2026-10-01",
+        "end": "2026-12-30"
+      },
+      {
+        "id": "G2",
+        "person": "P2",
+        "channel": "email",
+        "purpose": "product",
+        "decision": "grant",
+        "start": "2026-10-01",
+        "end": "2026-12-30"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "B1",
+        "person": "P2",
+        "channel": "all",
+        "start": "2026-10-25",
+        "end": null
+      }
+    ]
+  }
+}

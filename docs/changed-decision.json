@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Have the steward regenerate scope and membership independently. Recheck table headers, counts and cutoff.",
+  "owner": "Data steward",
+  "reason": "SCOPE_UNPROVEN",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Source independence",
+    "Live permission",
+    "Authority to merge an account"
+  ],
+  "workflow": "revenue-skills"
+}

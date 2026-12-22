@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-signal-review",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "supported",
+    "fragile",
+    "repeated"
+  ],
+  "ask": "Which account loses its research priority when one origin is removed?",
+  "verify": "Inspect the contrary evidence and request corroboration from a different primary origin.",
+  "protect": "Interest is a research hypothesis and conveys no permission for outreach.",
+  "related": "gtm-enrichment-plan"
+}

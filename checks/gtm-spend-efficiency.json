@@ -1,0 +1,52 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "IMMATURE": 1
+    },
+    "metrics": {
+      "immature_minor": 12000,
+      "mature_cac_minor": 20000,
+      "mature_spend_minor": 20000,
+      "wins": 1
+    },
+    "next": "Reconcile included costs and wait for the same observation horizon before comparing channels.",
+    "owner": "growth operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "K1",
+        "issues": [],
+        "values": {
+          "cac_minor": 20000,
+          "mature": true,
+          "wins": 1
+        }
+      },
+      {
+        "id": "K2",
+        "issues": [
+          "IMMATURE"
+        ],
+        "values": {
+          "cac_minor": null,
+          "mature": false,
+          "wins": 1
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-spend-efficiency",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

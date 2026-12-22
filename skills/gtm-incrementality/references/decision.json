@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-incrementality",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "treatment",
+    "holdout",
+    "low_bps",
+    "high_bps"
+  ],
+  "ask": "Could unknown conversions change the sign of the observed difference?",
+  "verify": "Request a complete outcome window for both original randomized arms. Confirm crossover before interpreting the range.",
+  "protect": "Attribution weights cannot serve as treatment assignments.",
+  "related": "gtm-pilot-pairs"
+}

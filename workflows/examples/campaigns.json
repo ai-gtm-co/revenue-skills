@@ -1,0 +1,138 @@
+{
+  "schema": "campaign-paths/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "tables": {
+    "opportunities": [
+      {
+        "id": "O1",
+        "account": "A1",
+        "created": "2026-09-25"
+      },
+      {
+        "id": "O2",
+        "account": "A2",
+        "created": "2026-09-27"
+      },
+      {
+        "id": "O3",
+        "account": "A3",
+        "created": "2026-09-12"
+      },
+      {
+        "id": "O4",
+        "account": "A3",
+        "created": "2026-09-29"
+      }
+    ],
+    "touches": [
+      {
+        "id": "T1",
+        "account": "A1",
+        "campaign": "Search",
+        "at": "2026-08-26",
+        "recorded": "2026-08-26",
+        "eligible": true
+      },
+      {
+        "id": "T2",
+        "account": "A1",
+        "campaign": "Webinar",
+        "at": "2026-09-20",
+        "recorded": "2026-09-20",
+        "eligible": true
+      },
+      {
+        "id": "T3",
+        "account": "A1",
+        "campaign": "Webinar",
+        "at": "2026-09-21",
+        "recorded": "2026-09-21",
+        "eligible": true
+      },
+      {
+        "id": "T4",
+        "account": "A1",
+        "campaign": "Partner",
+        "at": "2026-09-24",
+        "recorded": "2026-10-01",
+        "eligible": true
+      },
+      {
+        "id": "T5",
+        "account": "A2",
+        "campaign": "Partner",
+        "at": "2026-09-20",
+        "recorded": "2026-10-02",
+        "eligible": true
+      },
+      {
+        "id": "T6",
+        "account": "A3",
+        "campaign": "Partner",
+        "at": "2026-09-05",
+        "recorded": "2026-09-05",
+        "eligible": true
+      },
+      {
+        "id": "T7",
+        "account": "A3",
+        "campaign": "Search",
+        "at": "2026-09-05",
+        "recorded": "2026-09-05",
+        "eligible": true
+      },
+      {
+        "id": "T8",
+        "account": "A3",
+        "campaign": "Webinar",
+        "at": "2026-09-25",
+        "recorded": "2026-09-25",
+        "eligible": true
+      },
+      {
+        "id": "T9",
+        "account": "A2",
+        "campaign": "Search",
+        "at": "2026-09-26",
+        "recorded": "2026-09-26",
+        "eligible": false
+      },
+      {
+        "id": "T10",
+        "account": "A2",
+        "campaign": "Webinar",
+        "at": "2026-09-28",
+        "recorded": "2026-09-28",
+        "eligible": true
+      },
+      {
+        "id": "T11",
+        "account": "A1",
+        "campaign": "Search",
+        "at": "2026-08-25",
+        "recorded": "2026-08-25",
+        "eligible": true
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "Search",
+        "spend_minor": 20000
+      },
+      {
+        "id": "Webinar",
+        "spend_minor": 15000
+      },
+      {
+        "id": "Partner",
+        "spend_minor": null
+      },
+      {
+        "id": "Email",
+        "spend_minor": 0
+      }
+    ]
+  }
+}

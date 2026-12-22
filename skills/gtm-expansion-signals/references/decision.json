@@ -1,0 +1,15 @@
+{
+  "skill": "gtm-expansion-signals",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "signals",
+    "incidents"
+  ],
+  "ask": "Would usage still indicate expansion after excluding the service disruption?",
+  "verify": "Compare consecutive complete usage periods and inspect seat limits and active incidents with customer success.",
+  "protect": "Keep recovery from an incident separate from sustained demand.",
+  "related": "gtm-usage-metering"
+}

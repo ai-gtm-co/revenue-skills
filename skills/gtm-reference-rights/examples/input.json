@@ -1,0 +1,186 @@
+{
+  "schema": "gtm-reference-rights/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "proposals": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "grants": [
+        "GA",
+        "GB",
+        "GC",
+        "GD",
+        "GE",
+        "GF"
+      ]
+    }
+  },
+  "parameters": {
+    "buffer_days": 0
+  },
+  "tables": {
+    "proposals": [
+      {
+        "id": "A",
+        "story": "SA",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GA"
+      },
+      {
+        "id": "B",
+        "story": "SB",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GB"
+      },
+      {
+        "id": "C",
+        "story": "SC",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GC"
+      },
+      {
+        "id": "D",
+        "story": "SD",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GD"
+      },
+      {
+        "id": "E",
+        "story": "SE",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GE"
+      },
+      {
+        "id": "F",
+        "story": "SF",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "grant": "GF"
+      }
+    ],
+    "grants": [
+      {
+        "id": "GA",
+        "advocate": "A",
+        "story": "SA",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "start": "2026-10-01",
+        "until": "2027-01-01",
+        "withdrawn": null,
+        "permission": "yes",
+        "verified": false
+      },
+      {
+        "id": "GB",
+        "advocate": "B",
+        "story": "SB",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "start": "2026-10-01",
+        "until": "2026-12-05",
+        "withdrawn": null,
+        "permission": "yes",
+        "verified": true
+      },
+      {
+        "id": "GC",
+        "advocate": "C",
+        "story": "SC",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "start": "2026-10-01",
+        "until": "2027-01-01",
+        "withdrawn": null,
+        "permission": "yes",
+        "verified": true
+      },
+      {
+        "id": "GD",
+        "advocate": "D",
+        "story": "SD",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "start": "2026-10-01",
+        "until": "2027-01-01",
+        "withdrawn": "2026-11-27",
+        "permission": "yes",
+        "verified": true
+      },
+      {
+        "id": "GE",
+        "advocate": "E",
+        "story": "SE",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "case",
+        "start": "2026-10-01",
+        "until": "2027-01-01",
+        "withdrawn": null,
+        "permission": "yes",
+        "verified": true
+      },
+      {
+        "id": "GF",
+        "advocate": "F",
+        "story": "SF",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "start": "2026-10-01",
+        "until": "2027-01-01",
+        "withdrawn": null,
+        "permission": "yes",
+        "verified": true
+      }
+    ]
+  }
+}

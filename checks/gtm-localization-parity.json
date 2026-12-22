@@ -1,0 +1,74 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "QUALIFIER_DRIFT": 1
+    },
+    "metrics": {
+      "affected_claims": 1,
+      "copies": 5,
+      "matched": 4,
+      "withheld": 2
+    },
+    "next": "Send only mismatched fields to a fluent reviewer and request a dated revision-specific readback.",
+    "owner": "localization operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "a-es",
+        "issues": [
+          "QUALIFIER_DRIFT"
+        ],
+        "values": {
+          "matched": false,
+          "withhold": true
+        }
+      },
+      {
+        "id": "a-fr",
+        "issues": [],
+        "values": {
+          "matched": true,
+          "withhold": false
+        }
+      },
+      {
+        "id": "b-de",
+        "issues": [],
+        "values": {
+          "matched": true,
+          "withhold": false
+        }
+      },
+      {
+        "id": "c-de",
+        "issues": [],
+        "values": {
+          "matched": true,
+          "withhold": true
+        }
+      },
+      {
+        "id": "d-it",
+        "issues": [],
+        "values": {
+          "matched": true,
+          "withhold": false
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-localization-parity",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

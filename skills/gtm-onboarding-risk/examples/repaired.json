@@ -1,0 +1,64 @@
+{
+  "schema": "gtm-onboarding-risk/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "milestones": [
+        "setup",
+        "train",
+        "go"
+      ],
+      "edges": [
+        "E1",
+        "E2"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "milestones": [
+      {
+        "id": "setup",
+        "account": "A1",
+        "owner": "eng",
+        "due": "2026-11-15",
+        "done": "2026-11-14"
+      },
+      {
+        "id": "train",
+        "account": "A1",
+        "owner": "cs",
+        "due": "2026-12-05",
+        "done": "2026-11-25"
+      },
+      {
+        "id": "go",
+        "account": "A1",
+        "owner": "cs",
+        "due": "2026-12-15",
+        "done": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "prior": "setup",
+        "later": "train"
+      },
+      {
+        "id": "E2",
+        "prior": "train",
+        "later": "go"
+      }
+    ]
+  }
+}

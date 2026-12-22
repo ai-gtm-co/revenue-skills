@@ -1,0 +1,9 @@
+id,external,area,owner,segment,updated,permission,amount_minor
+A1,OR-101,East,R1,MM,2026-11-28,allow,60000
+A2,OR-102,West,R2,SMB,2026-11-29,allow,50000
+A3,OR-103,West,R2,MM,2026-11-29,deny,30000
+A4,OR-104,East,,SMB,2026-08-01,unknown,22000
+A5,or-104,South,R3,MM,2026-11-20,allow,25000
+A6,OR-106,North,R4,ENT,2026-11-28,allow,125000
+A7,OR-107,East,R1,SMB,2026-11-27,allow,15000
+A8,OR-108,East,R1,MM,2026-11-27,allow,48000

@@ -1,0 +1,33 @@
+{
+  "review": {
+    "schema": "route-change/1",
+    "state": "REVIEW",
+    "reason": "CURRENT_REVIEW",
+    "newest": "east",
+    "latest_eligible": "east",
+    "dependency": null,
+    "held_minor": 0,
+    "unit": "USD-cent",
+    "evidence": [
+      "A1",
+      "G1"
+    ],
+    "handoff": "Verify capacity and suppression before review."
+  },
+  "hold": {
+    "schema": "route-change/1",
+    "state": "HOLD",
+    "reason": "OWNER_REVIEW_REQUIRED",
+    "newest": "central",
+    "latest_eligible": "east",
+    "dependency": "A2",
+    "held_minor": 42750,
+    "unit": "USD-cent",
+    "evidence": [
+      "A2",
+      "A1",
+      "G1"
+    ],
+    "handoff": "Obtain current assignment authority. Do not revert to the previous owner."
+  }
+}

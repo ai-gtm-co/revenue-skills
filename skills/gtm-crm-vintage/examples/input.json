@@ -1,0 +1,201 @@
+{
+  "schema": "gtm-crm-vintage/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "deals": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "history": [
+        "VA",
+        "VB",
+        "VC",
+        "VD",
+        "VE",
+        "VF",
+        "AA",
+        "AB",
+        "BB",
+        "FF"
+      ]
+    }
+  },
+  "parameters": {
+    "freeze_min": 600,
+    "cut_min": 900
+  },
+  "tables": {
+    "deals": [
+      {
+        "id": "A",
+        "opportunity": "OA"
+      },
+      {
+        "id": "B",
+        "opportunity": "OB"
+      },
+      {
+        "id": "C",
+        "opportunity": "OC"
+      },
+      {
+        "id": "D",
+        "opportunity": "OD"
+      },
+      {
+        "id": "E",
+        "opportunity": "OE"
+      },
+      {
+        "id": "F",
+        "opportunity": "OF"
+      }
+    ],
+    "history": [
+      {
+        "id": "VA",
+        "deal": "A",
+        "sequence": 1,
+        "effective_min": 420,
+        "known_min": 450,
+        "currency": "EUR",
+        "local_minor": 10000,
+        "stage": "commit",
+        "probability_bps": 8000,
+        "close": "2026-12-05",
+        "verified": false
+      },
+      {
+        "id": "VB",
+        "deal": "B",
+        "sequence": 1,
+        "effective_min": 421,
+        "known_min": 451,
+        "currency": "GBP",
+        "local_minor": 7000,
+        "stage": "best",
+        "probability_bps": 7000,
+        "close": "2026-12-12",
+        "verified": true
+      },
+      {
+        "id": "VC",
+        "deal": "C",
+        "sequence": 1,
+        "effective_min": 422,
+        "known_min": 452,
+        "currency": "EUR",
+        "local_minor": 12000,
+        "stage": "commit",
+        "probability_bps": 6000,
+        "close": "2026-12-30",
+        "verified": true
+      },
+      {
+        "id": "VD",
+        "deal": "D",
+        "sequence": 1,
+        "effective_min": 423,
+        "known_min": 453,
+        "currency": "CAD",
+        "local_minor": 4000,
+        "stage": "best",
+        "probability_bps": 4000,
+        "close": "2026-12-10",
+        "verified": true
+      },
+      {
+        "id": "VE",
+        "deal": "E",
+        "sequence": 1,
+        "effective_min": 424,
+        "known_min": 454,
+        "currency": "EUR",
+        "local_minor": 1500,
+        "stage": "won",
+        "probability_bps": 10000,
+        "close": "2026-12-15",
+        "verified": true
+      },
+      {
+        "id": "VF",
+        "deal": "F",
+        "sequence": 1,
+        "effective_min": 425,
+        "known_min": 455,
+        "currency": "GBP",
+        "local_minor": 4500,
+        "stage": "commit",
+        "probability_bps": 9000,
+        "close": "2026-12-20",
+        "verified": true
+      },
+      {
+        "id": "AA",
+        "deal": "A",
+        "sequence": 2,
+        "effective_min": 590,
+        "known_min": 640,
+        "currency": "EUR",
+        "local_minor": 13000,
+        "stage": "commit",
+        "probability_bps": 8000,
+        "close": "2026-12-05",
+        "verified": true
+      },
+      {
+        "id": "AB",
+        "deal": "A",
+        "sequence": 3,
+        "effective_min": 700,
+        "known_min": 710,
+        "currency": "EUR",
+        "local_minor": 16000,
+        "stage": "won",
+        "probability_bps": 10000,
+        "close": "2026-12-05",
+        "verified": true
+      },
+      {
+        "id": "BB",
+        "deal": "B",
+        "sequence": 2,
+        "effective_min": 601,
+        "known_min": 602,
+        "currency": "GBP",
+        "local_minor": 9500,
+        "stage": "best",
+        "probability_bps": 7000,
+        "close": "2026-12-12",
+        "verified": true
+      },
+      {
+        "id": "FF",
+        "deal": "F",
+        "sequence": 2,
+        "effective_min": 590,
+        "known_min": 901,
+        "currency": "GBP",
+        "local_minor": 0,
+        "stage": "lost",
+        "probability_bps": 0,
+        "close": "2026-12-20",
+        "verified": true
+      }
+    ]
+  }
+}

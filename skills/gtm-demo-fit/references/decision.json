@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-demo-fit",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "blocked_routes",
+    "uncovered_requests",
+    "eligible_routes",
+    "worst_shortfall_min"
+  ],
+  "ask": "Why can a free slot miss the customer deadline?",
+  "verify": "Confirm the required skill, routing region and first uninterrupted start with the rota owner.",
+  "protect": "An eligible window does not reserve the specialist.",
+  "related": "gtm-specialist-matching"
+}

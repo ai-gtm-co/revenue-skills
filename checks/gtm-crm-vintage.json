@@ -1,0 +1,87 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNVERIFIED_VERSION": 1
+    },
+    "metrics": {
+      "backdated": 0,
+      "missing": 0,
+      "subsequent": 1
+    },
+    "next": "Verify the source versions and warehouse receipts, then compare the original meeting snapshot with the backdated history.",
+    "owner": "CRM data stewardship",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "UNVERIFIED_VERSION"
+        ],
+        "values": {
+          "corrected": null,
+          "frozen": null,
+          "latest": null
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "corrected": "VB",
+          "frozen": "VB",
+          "latest": "BB"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "corrected": "VC",
+          "frozen": "VC",
+          "latest": "VC"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "corrected": "VD",
+          "frozen": "VD",
+          "latest": "VD"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "corrected": "VE",
+          "frozen": "VE",
+          "latest": "VE"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "corrected": "VF",
+          "frozen": "VF",
+          "latest": "VF"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-crm-vintage",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

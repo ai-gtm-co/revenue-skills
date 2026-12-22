@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-quote-anchor",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "anchored",
+    "drift",
+    "range_errors",
+    "repeated"
+  ],
+  "ask": "Does the cited sentence still exist in exactly that edition?",
+  "verify": "Ask the editor to verify the sentence in context, its exact range and both independent digests.",
+  "protect": "Use authorized material only. A digest verifies identity against the reviewed reference and grants no reading permission.",
+  "related": "gtm-reader-access"
+}

@@ -1,0 +1,28 @@
+{
+  "review": {
+    "schema": "queue-check/1",
+    "state": "REVIEW",
+    "reason": "CURRENT",
+    "failures": [],
+    "evidence": [
+      "b"
+    ],
+    "earliest_acceptable": 9,
+    "newest_acceptable": 12,
+    "handoff": "Return to the authorized host for a transactional recheck. This report cannot grant permission."
+  },
+  "hold": {
+    "schema": "queue-check/1",
+    "state": "HOLD",
+    "reason": "OUTSIDE_PERMIT",
+    "failures": [
+      "OUTSIDE_PERMIT"
+    ],
+    "evidence": [
+      "b"
+    ],
+    "earliest_acceptable": 10,
+    "newest_acceptable": 12,
+    "handoff": "Pause the draft. Ask the owner for fresh evidence and a new review."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "gtm-localization-parity/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "claims": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "copies": [
+        "a-es",
+        "a-fr",
+        "b-de",
+        "c-de",
+        "d-it"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "claims": [
+      {
+        "id": "A",
+        "revision": "r2",
+        "audience": "ProNA",
+        "qualifier": "pilot",
+        "unit": "points",
+        "direction": "rise",
+        "stated": 500
+      },
+      {
+        "id": "B",
+        "revision": "r1",
+        "audience": "TeamEU",
+        "qualifier": "full",
+        "unit": "relative",
+        "direction": "rise",
+        "stated": 5000
+      },
+      {
+        "id": "C",
+        "revision": "r3",
+        "audience": "ProAP",
+        "qualifier": "withhold",
+        "unit": "points",
+        "direction": "fall",
+        "stated": 1000
+      }
+    ],
+    "copies": [
+      {
+        "id": "a-es",
+        "claim": "A",
+        "locale": "es",
+        "revision": "r2",
+        "audience": "ProNA",
+        "qualifier": "full",
+        "unit": "points",
+        "direction": "rise",
+        "stated": 500,
+        "reviewed": true
+      },
+      {
+        "id": "a-fr",
+        "claim": "A",
+        "locale": "fr",
+        "revision": "r2",
+        "audience": "ProNA",
+        "qualifier": "pilot",
+        "unit": "points",
+        "direction": "rise",
+        "stated": 500,
+        "reviewed": true
+      },
+      {
+        "id": "b-de",
+        "claim": "B",
+        "locale": "de",
+        "revision": "r1",
+        "audience": "TeamEU",
+        "qualifier": "full",
+        "unit": "relative",
+        "direction": "rise",
+        "stated": 5000,
+        "reviewed": true
+      },
+      {
+        "id": "c-de",
+        "claim": "C",
+        "locale": "de",
+        "revision": "r3",
+        "audience": "ProAP",
+        "qualifier": "withhold",
+        "unit": "points",
+        "direction": "fall",
+        "stated": 1000,
+        "reviewed": true
+      },
+      {
+        "id": "d-it",
+        "claim": "D",
+        "locale": "it",
+        "revision": "r4",
+        "audience": "TeamNA",
+        "qualifier": "pilot",
+        "unit": "relative",
+        "direction": "rise",
+        "stated": 5000,
+        "reviewed": true
+      }
+    ]
+  }
+}

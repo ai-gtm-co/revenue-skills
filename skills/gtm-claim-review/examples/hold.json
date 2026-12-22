@@ -1,0 +1,48 @@
+{
+  "schema": "claim-history/1",
+  "site": "E",
+  "allowed": true,
+  "known": 15,
+  "observations": [
+    {
+      "id": "E1",
+      "site": "E",
+      "tick": 2,
+      "kind": "support",
+      "target": null,
+      "source": {
+        "resource": "fixture-e",
+        "revision": 1,
+        "start": 28,
+        "end": 57
+      }
+    },
+    {
+      "id": "F2",
+      "site": "E",
+      "tick": 11,
+      "kind": "missing",
+      "target": "E1",
+      "source": null
+    },
+    {
+      "id": "E2",
+      "site": "E",
+      "tick": 15,
+      "kind": "withdraw",
+      "target": "E1",
+      "source": {
+        "resource": "fixture-e",
+        "revision": 2,
+        "start": 28,
+        "end": 62
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "id": "offer-e",
+      "depends": "E1"
+    }
+  ]
+}

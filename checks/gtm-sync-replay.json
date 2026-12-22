@@ -1,0 +1,41 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "TOMBSTONE": 1
+    },
+    "metrics": {
+      "deleted": 1,
+      "duplicate_deliveries": 1,
+      "live": 0,
+      "safe_through": 41
+    },
+    "next": "Recover the earliest missing or conflicting source position and replay from the original checkpoint.",
+    "owner": "integration engineering",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "partition",
+        "issues": [
+          "TOMBSTONE"
+        ],
+        "values": {
+          "first_blocked": 42
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-sync-replay",
+    "state": "HOLD",
+    "total": 1
+  },
+  "version": "gtm.review/1"
+}

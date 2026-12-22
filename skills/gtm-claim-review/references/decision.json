@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-claim-review",
+  "records": false,
+  "files": [
+    "proposal.json"
+  ],
+  "metrics": [
+    "held_lines",
+    "unaffected_lines",
+    "total_findings"
+  ],
+  "ask": "Which sentence can survive an independent check without its surrounding context?",
+  "verify": "Trace each retained line to the exact source revision and the audience permitted to receive it.",
+  "protect": "Removing a line changes the draft. It does not establish the original claim.",
+  "related": "gtm-evidence-expiry"
+}

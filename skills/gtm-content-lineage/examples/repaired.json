@@ -1,0 +1,111 @@
+{
+  "schema": "gtm-content-lineage/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "roots": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "uses": [
+        "a-es",
+        "a-fr",
+        "e-es",
+        "b-de",
+        "s-de",
+        "c-de",
+        "d-it"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "roots": [
+      {
+        "id": "A",
+        "revision": "r2"
+      },
+      {
+        "id": "B",
+        "revision": "r1"
+      },
+      {
+        "id": "C",
+        "revision": "r3"
+      },
+      {
+        "id": "D",
+        "revision": "r4"
+      }
+    ],
+    "uses": [
+      {
+        "id": "a-es",
+        "claim": "A",
+        "parent": null,
+        "revision": "r2",
+        "channel": "web",
+        "live": true
+      },
+      {
+        "id": "a-fr",
+        "claim": "A",
+        "parent": null,
+        "revision": "r2",
+        "channel": "guide",
+        "live": false
+      },
+      {
+        "id": "e-es",
+        "claim": "A",
+        "parent": "a-es",
+        "revision": "r2",
+        "channel": "email",
+        "live": true
+      },
+      {
+        "id": "b-de",
+        "claim": "B",
+        "parent": null,
+        "revision": "r1",
+        "channel": "web",
+        "live": true
+      },
+      {
+        "id": "s-de",
+        "claim": "B",
+        "parent": "b-de",
+        "revision": "r1",
+        "channel": "deck",
+        "live": false
+      },
+      {
+        "id": "c-de",
+        "claim": "C",
+        "parent": null,
+        "revision": "r3",
+        "channel": "deck",
+        "live": false
+      },
+      {
+        "id": "d-it",
+        "claim": "D",
+        "parent": null,
+        "revision": "r4",
+        "channel": "web",
+        "live": true
+      }
+    ]
+  }
+}

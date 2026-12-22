@@ -1,0 +1,95 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNVERIFIED_ORIGIN": 1
+    },
+    "metrics": {
+      "confirmed": 3,
+      "copies": 1,
+      "disputed": 1,
+      "uncertain": 1,
+      "watch": 1
+    },
+    "next": "Trace each current report back to its independent origin and review any denial before relying on the signal.",
+    "owner": "account intelligence",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "UNVERIFIED_ORIGIN"
+        ],
+        "values": {
+          "copies": 0,
+          "origins": 1,
+          "reports": 2,
+          "status": "CHECK_ORIGIN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "copies": 0,
+          "origins": 2,
+          "reports": 2,
+          "status": "CONFIRMED"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "copies": 1,
+          "origins": 1,
+          "reports": 2,
+          "status": "WATCH"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "copies": 0,
+          "origins": 2,
+          "reports": 2,
+          "status": "CONFIRMED"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "copies": 0,
+          "origins": 2,
+          "reports": 2,
+          "status": "CONFIRMED"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "copies": 0,
+          "origins": 1,
+          "reports": 2,
+          "status": "DISPUTED"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-signal-lineage",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

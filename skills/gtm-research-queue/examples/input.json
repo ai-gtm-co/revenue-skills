@@ -1,0 +1,74 @@
+{
+  "schema": "gtm-research-queue/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "jobs": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "minutes": 30
+  },
+  "tables": {
+    "jobs": [
+      {
+        "id": "A",
+        "account": "C1",
+        "minutes": null,
+        "points": 70,
+        "restricted": false
+      },
+      {
+        "id": "B",
+        "account": "C2",
+        "minutes": 15,
+        "points": 62,
+        "restricted": false
+      },
+      {
+        "id": "C",
+        "account": "C3",
+        "minutes": 10,
+        "points": 45,
+        "restricted": false
+      },
+      {
+        "id": "D",
+        "account": "C4",
+        "minutes": 10,
+        "points": 100,
+        "restricted": true
+      },
+      {
+        "id": "E",
+        "account": "C5",
+        "minutes": 10,
+        "points": 43,
+        "restricted": false
+      },
+      {
+        "id": "F",
+        "account": "C6",
+        "minutes": 25,
+        "points": 97,
+        "restricted": false
+      }
+    ]
+  }
+}

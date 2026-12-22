@@ -1,0 +1,107 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 4,
+    "issues": {
+      "NULLABLE": 2,
+      "REMOVED": 2,
+      "TYPE": 2,
+      "UNIT": 2
+    },
+    "metrics": {
+      "affected_outputs": 4,
+      "breaking_fields": 4,
+      "removed": 1,
+      "unit_changes": 1
+    },
+    "next": "Review the source field, old units and every dependent owner before changing the contract.",
+    "owner": "analytics engineering",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "board",
+        "issues": [
+          "NULLABLE",
+          "REMOVED",
+          "TYPE",
+          "UNIT"
+        ],
+        "values": {
+          "owner": "leadership",
+          "roots": {
+            "F1": [
+              "TYPE"
+            ],
+            "F2": [
+              "NULLABLE"
+            ],
+            "F4": [
+              "REMOVED"
+            ],
+            "F5": [
+              "UNIT"
+            ]
+          }
+        }
+      },
+      {
+        "id": "bridge",
+        "issues": [
+          "NULLABLE",
+          "TYPE"
+        ],
+        "values": {
+          "owner": "finance",
+          "roots": {
+            "F1": [
+              "TYPE"
+            ],
+            "F2": [
+              "NULLABLE"
+            ]
+          }
+        }
+      },
+      {
+        "id": "channels",
+        "issues": [
+          "REMOVED"
+        ],
+        "values": {
+          "owner": "growth",
+          "roots": {
+            "F4": [
+              "REMOVED"
+            ]
+          }
+        }
+      },
+      {
+        "id": "forecast",
+        "issues": [
+          "UNIT"
+        ],
+        "values": {
+          "owner": "sales",
+          "roots": {
+            "F5": [
+              "UNIT"
+            ]
+          }
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-schema-impact",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

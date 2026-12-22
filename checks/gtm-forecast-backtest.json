@@ -1,0 +1,78 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "LEAKAGE": 1,
+      "MISSING_ACTUAL": 1
+    },
+    "metrics": {
+      "baseline_mean_absolute_minor": 10000,
+      "baseline_wape_bps": 900,
+      "better": 1,
+      "bias_minor": 8000,
+      "coverage_bps": 10000,
+      "mean_absolute_minor": 6000,
+      "paired": 2,
+      "skill_bps": 4000,
+      "wape_bps": 540
+    },
+    "next": "Retrieve the original prediction and feature cut. Keep unreported outcomes out of both scorecards.",
+    "owner": "forecast analytics",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "F1",
+        "issues": [],
+        "values": {
+          "baseline_error_minor": 2000,
+          "bias_minor": -2000,
+          "interval_hit": true,
+          "saved_error_minor": 0,
+          "scored": true
+        }
+      },
+      {
+        "id": "F2",
+        "issues": [],
+        "values": {
+          "baseline_error_minor": 18000,
+          "bias_minor": 10000,
+          "interval_hit": true,
+          "saved_error_minor": 8000,
+          "scored": true
+        }
+      },
+      {
+        "id": "F3",
+        "issues": [
+          "LEAKAGE"
+        ],
+        "values": {
+          "scored": false
+        }
+      },
+      {
+        "id": "F4",
+        "issues": [
+          "MISSING_ACTUAL"
+        ],
+        "values": {
+          "scored": false
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-forecast-backtest",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

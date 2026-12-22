@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-source-refresh",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "needs_check",
+    "expired",
+    "new_body",
+    "reparse",
+    "reusable"
+  ],
+  "ask": "Can an unchanged page support a new interpretation?",
+  "verify": "Recheck the same source and bind the observed content and rule to a new confirmation.",
+  "protect": "A successful read does not verify the extracted claim.",
+  "related": "gtm-signal-lineage"
+}

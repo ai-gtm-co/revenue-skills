@@ -1,0 +1,83 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_GRANT": 1
+    },
+    "metrics": {
+      "allowed": 4,
+      "denied": 1,
+      "revoked": 1,
+      "short": 0,
+      "unknown": 1
+    },
+    "next": "Reconcile the exact reader, membership and purpose with the current grant owner before sharing anything.",
+    "owner": "knowledge steward",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "CHECK_GRANT"
+        ],
+        "values": {
+          "allowed": false,
+          "status": "UNKNOWN"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "allowed": true,
+          "status": "ALLOWED"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "allowed": true,
+          "status": "ALLOWED"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "allowed": false,
+          "status": "REVOKED"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "allowed": true,
+          "status": "ALLOWED"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "allowed": true,
+          "status": "ALLOWED"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-reader-access",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-specialist-matching",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "greedy_gap_minor",
+    "best_minor",
+    "prior_cost_minor",
+    "tied_sets"
+  ],
+  "ask": "What does the best single booking displace?",
+  "verify": "Confirm both the previous revision and current eligibility before preserving any proposed assignment.",
+  "protect": "Leave confirmed bookings outside flexible value. A recommendation creates no calendar event.",
+  "related": "gtm-slot-obligations"
+}

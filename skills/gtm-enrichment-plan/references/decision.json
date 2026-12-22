@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-enrichment-plan",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "baseline_hits",
+    "proposed_hits",
+    "baseline_credits",
+    "proposed_credits"
+  ],
+  "ask": "Which account consumed the final credit without producing a usable result?",
+  "verify": "Inspect the first skipped provider, compare recorded alternatives and bound the value of another lookup.",
+  "protect": "Provider misses remain misses. An absent historical result is unknown.",
+  "related": "gtm-data-quality"
+}

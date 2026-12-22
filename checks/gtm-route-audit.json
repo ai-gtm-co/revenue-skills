@@ -1,0 +1,35 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "firstFit": {
+      "count": 1,
+      "totalFit": 90,
+      "assignment": {
+        "flex": "ada"
+      }
+    },
+    "proposed": {
+      "count": 2,
+      "totalFit": 177,
+      "assignment": {
+        "flex": "bob",
+        "mill": "ada"
+      }
+    },
+    "withheld": {
+      "stop": "deny",
+      "unknown": "hold",
+      "wait": "no-free-slot"
+    },
+    "changed": [
+      "flex",
+      "mill"
+    ],
+    "remaining": {
+      "ada": 0,
+      "bob": 0,
+      "cy": 0
+    }
+  }
+}

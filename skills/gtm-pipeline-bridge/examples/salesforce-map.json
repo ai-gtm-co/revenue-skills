@@ -1,0 +1,7 @@
+{
+  "id": "Id",
+  "status": "StatusNormalized",
+  "amount": "Amount",
+  "currency": "CurrencyIsoCode",
+  "close": "CloseDate"
+}

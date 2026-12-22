@@ -1,0 +1,88 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "PRICE": 2
+    },
+    "metrics": {
+      "deduplicated": 1,
+      "gross_gap_minor": 20,
+      "net_gap_minor": 0,
+      "outside_window": 0,
+      "unknown_at_cut": 0
+    },
+    "next": "Resolve conflicting usage IDs, then compare quantity and price separately on each subscription line.",
+    "owner": "billing engineering",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "B1",
+        "issues": [
+          "PRICE"
+        ],
+        "values": {
+          "allowance_used": 100,
+          "billed_minor": 190,
+          "billed_units": 175,
+          "delta_minor": -10,
+          "due_minor": 200,
+          "extra_units": 25,
+          "first_units": 50,
+          "included": 100,
+          "measured": 175,
+          "price_gap_minor": -10,
+          "quantity_gap_minor": 0
+        }
+      },
+      {
+        "id": "B2",
+        "issues": [
+          "PRICE"
+        ],
+        "values": {
+          "allowance_used": 100,
+          "billed_minor": 85,
+          "billed_units": 125,
+          "delta_minor": 10,
+          "due_minor": 75,
+          "extra_units": 0,
+          "first_units": 25,
+          "included": 100,
+          "measured": 125,
+          "price_gap_minor": 10,
+          "quantity_gap_minor": 0
+        }
+      },
+      {
+        "id": "B3",
+        "issues": [],
+        "values": {
+          "allowance_used": 2,
+          "billed_minor": 100,
+          "billed_units": 3,
+          "delta_minor": 0,
+          "due_minor": 100,
+          "extra_units": 0,
+          "first_units": 1,
+          "included": 2,
+          "measured": 3,
+          "price_gap_minor": 0,
+          "quantity_gap_minor": 0
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-usage-metering",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

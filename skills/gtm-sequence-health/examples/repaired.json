@@ -1,0 +1,61 @@
+{
+  "schema": "gtm-sequence-health/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "messages": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ]
+    }
+  },
+  "parameters": {
+    "max_messages": 2,
+    "max_bounce_bps": 200,
+    "max_complaint_bps": 10,
+    "window_days": 14
+  },
+  "tables": {
+    "messages": [
+      {
+        "id": "M1",
+        "person": "P1",
+        "sequence": "S1",
+        "at": "2026-11-25",
+        "outcome": "delivered"
+      },
+      {
+        "id": "M2",
+        "person": "P1",
+        "sequence": "S2",
+        "at": "2026-11-26",
+        "outcome": "delivered"
+      },
+      {
+        "id": "M3",
+        "person": "P3",
+        "sequence": "S1",
+        "at": "2026-11-27",
+        "outcome": "delivered"
+      },
+      {
+        "id": "M4",
+        "person": "P2",
+        "sequence": "S2",
+        "at": "2026-11-28",
+        "outcome": "delivered"
+      }
+    ]
+  }
+}

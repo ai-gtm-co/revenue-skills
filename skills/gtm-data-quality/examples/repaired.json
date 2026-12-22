@@ -1,0 +1,161 @@
+{
+  "schema": "gtm-data-quality/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "accounts": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "owners": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "segments": [
+        "ENT",
+        "MM",
+        "SMB"
+      ]
+    }
+  },
+  "parameters": {
+    "max_age_days": 60
+  },
+  "tables": {
+    "accounts": [
+      {
+        "id": "A1",
+        "external": "OR-101",
+        "area": "East",
+        "owner": "R1",
+        "segment": "MM",
+        "updated": "2026-11-28",
+        "permission": "allow",
+        "amount_minor": 60000
+      },
+      {
+        "id": "A2",
+        "external": "OR-102",
+        "area": "West",
+        "owner": "R2",
+        "segment": "SMB",
+        "updated": "2026-11-29",
+        "permission": "allow",
+        "amount_minor": 50000
+      },
+      {
+        "id": "A3",
+        "external": "OR-103",
+        "area": "West",
+        "owner": "R2",
+        "segment": "MM",
+        "updated": "2026-11-29",
+        "permission": "deny",
+        "amount_minor": 30000
+      },
+      {
+        "id": "A4",
+        "external": "OR-104",
+        "area": "East",
+        "owner": "R1",
+        "segment": "SMB",
+        "updated": "2026-11-30",
+        "permission": "unknown",
+        "amount_minor": 22000
+      },
+      {
+        "id": "A5",
+        "external": "OR-105",
+        "area": "South",
+        "owner": "R3",
+        "segment": "MM",
+        "updated": "2026-11-20",
+        "permission": "allow",
+        "amount_minor": 25000
+      },
+      {
+        "id": "A6",
+        "external": "OR-106",
+        "area": "North",
+        "owner": "R4",
+        "segment": "ENT",
+        "updated": "2026-11-28",
+        "permission": "allow",
+        "amount_minor": 125000
+      },
+      {
+        "id": "A7",
+        "external": "OR-107",
+        "area": "East",
+        "owner": "R1",
+        "segment": "SMB",
+        "updated": "2026-11-27",
+        "permission": "allow",
+        "amount_minor": 15000
+      },
+      {
+        "id": "A8",
+        "external": "OR-108",
+        "area": "East",
+        "owner": "R1",
+        "segment": "MM",
+        "updated": "2026-11-27",
+        "permission": "allow",
+        "amount_minor": 48000
+      }
+    ],
+    "owners": [
+      {
+        "id": "R1",
+        "area": "East",
+        "active": true
+      },
+      {
+        "id": "R2",
+        "area": "West",
+        "active": true
+      },
+      {
+        "id": "R3",
+        "area": "South",
+        "active": true
+      },
+      {
+        "id": "R4",
+        "area": "North",
+        "active": true
+      }
+    ],
+    "segments": [
+      {
+        "id": "SMB",
+        "enabled": true
+      },
+      {
+        "id": "ENT",
+        "enabled": true
+      },
+      {
+        "id": "MM",
+        "enabled": true
+      }
+    ]
+  }
+}

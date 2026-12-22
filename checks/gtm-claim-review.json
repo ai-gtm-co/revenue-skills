@@ -1,0 +1,30 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "state": "HOLD",
+    "checks": [
+      {
+        "line": 1,
+        "copy": "ops-v3",
+        "reasons": [
+          "runbook/withdrawn"
+        ]
+      },
+      {
+        "line": 2,
+        "copy": "price-v1",
+        "reasons": [
+          "wording-changed"
+        ]
+      },
+      {
+        "line": 3,
+        "copy": "unmatched",
+        "reasons": [
+          "unregistered"
+        ]
+      }
+    ]
+  }
+}

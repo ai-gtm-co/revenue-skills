@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-policy-review",
+  "records": false,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "clusters",
+    "unsupported",
+    "tiny_support",
+    "interval"
+  ],
+  "ask": "Is the apparent gain driven by one decision repeated across related rows?",
+  "verify": "Confirm the independent cluster key and inspect overlap in every eligible action. Repeat with thinly supported cases held back.",
+  "protect": "Unobserved alternatives and a wide interval block a rollout conclusion.",
+  "related": "gtm-pilot-pairs"
+}

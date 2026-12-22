@@ -1,0 +1,82 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_STAGE": 1
+    },
+    "metrics": {
+      "below": 1,
+      "open_lines": 3,
+      "outside": 0,
+      "won": 1
+    },
+    "next": "Ask sales operations to confirm the effective period and the frozen stage and probability for disputed lines.",
+    "owner": "Sales operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "bucket": "OPEN",
+          "weight_bps": 8000
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "bucket": "OPEN",
+          "weight_bps": 7000
+        }
+      },
+      {
+        "id": "C",
+        "issues": [
+          "CHECK_STAGE"
+        ],
+        "values": {
+          "bucket": "CHECK",
+          "weight_bps": 0
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "bucket": "BELOW",
+          "weight_bps": 0
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "bucket": "WON",
+          "weight_bps": 10000
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "bucket": "OPEN",
+          "weight_bps": 9000
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-forecast-inclusion",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

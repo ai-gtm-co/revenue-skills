@@ -1,0 +1,87 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_ENTRY": 1
+    },
+    "metrics": {
+      "currencies": 2,
+      "mismatched": 1,
+      "reversals": 2
+    },
+    "next": "Obtain the original receipt, currency and reversal reference and tie the lane back to the signed closing balance.",
+    "owner": "Revenue accounting",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "currency": "USD",
+          "net_minor": 110000,
+          "reversals": 1
+        }
+      },
+      {
+        "id": "B",
+        "issues": [
+          "CHECK_ENTRY"
+        ],
+        "values": {
+          "currency": "EUR",
+          "net_minor": null,
+          "reversals": 1
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "currency": "USD",
+          "net_minor": 12500,
+          "reversals": 0
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "currency": "EUR",
+          "net_minor": 8400,
+          "reversals": 0
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "currency": "USD",
+          "net_minor": 6000,
+          "reversals": 0
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "currency": "EUR",
+          "net_minor": 0,
+          "reversals": 0
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-settlement-links",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

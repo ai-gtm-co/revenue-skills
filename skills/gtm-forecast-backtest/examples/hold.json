@@ -1,0 +1,70 @@
+{
+  "schema": "gtm-forecast-backtest/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "windows": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  },
+  "parameters": {
+    "horizon_days": 30,
+    "min_windows": 2
+  },
+  "tables": {
+    "windows": [
+      {
+        "id": "F1",
+        "series": "east",
+        "origin": "2026-08-01",
+        "end": "2026-08-31",
+        "latest_input": "2026-08-01",
+        "estimate_minor": 100000,
+        "baseline_minor": 104000,
+        "low_minor": 90000,
+        "high_minor": 110000,
+        "actual_minor": 102000,
+        "recorded": "2026-09-02"
+      },
+      {
+        "id": "F2",
+        "series": "east",
+        "origin": "2026-09-01",
+        "end": "2026-10-01",
+        "latest_input": "2026-09-01",
+        "estimate_minor": 130000,
+        "baseline_minor": 102000,
+        "low_minor": 110000,
+        "high_minor": 145000,
+        "actual_minor": 120000,
+        "recorded": "2026-10-03"
+      },
+      {
+        "id": "F3",
+        "series": "east",
+        "origin": "2026-10-01",
+        "end": "2026-10-31",
+        "latest_input": "2026-10-02",
+        "estimate_minor": 120000,
+        "baseline_minor": 120000,
+        "low_minor": 105000,
+        "high_minor": 132000,
+        "actual_minor": 110000,
+        "recorded": "2026-11-02"
+      }
+    ]
+  }
+}

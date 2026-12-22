@@ -1,0 +1,51 @@
+{
+  "review": {
+    "schema": "brief-review/1",
+    "state": "REVIEW",
+    "reason": "SUPPORTED",
+    "changed": [],
+    "supported": [
+      {
+        "claim": "link",
+        "from": "job",
+        "predicate": "for_account",
+        "to": "account"
+      },
+      {
+        "claim": "location",
+        "from": "job",
+        "predicate": "concerns_site",
+        "to": "plant"
+      }
+    ],
+    "unknown": [],
+    "evidence": [
+      "r1",
+      "s1"
+    ],
+    "handoff": "Review supported relationships only. Buyer intent remains unknown."
+  },
+  "hold": {
+    "schema": "brief-review/1",
+    "state": "HOLD",
+    "reason": "PREMISE_LOST",
+    "changed": [
+      "location"
+    ],
+    "supported": [
+      {
+        "claim": "link",
+        "from": "job",
+        "predicate": "for_account",
+        "to": "account"
+      }
+    ],
+    "unknown": [
+      "location"
+    ],
+    "evidence": [
+      "r1"
+    ],
+    "handoff": "Wait for current evidence for the premise. Retain independently supported facts."
+  }
+}

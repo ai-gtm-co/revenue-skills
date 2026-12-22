@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-holdout-integrity",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mixed_groups",
+    "groups",
+    "crossover",
+    "incomplete"
+  ],
+  "ask": "Did a balanced split leave the two audiences independent?",
+  "verify": "Audit the shared account links, journey source tags and end-of-window coverage in both arms.",
+  "protect": "Retain the original labels even when exposure disagrees.",
+  "related": "gtm-campaign-margin"
+}

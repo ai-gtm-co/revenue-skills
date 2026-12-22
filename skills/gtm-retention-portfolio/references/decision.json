@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-retention-portfolio",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "protected_floor_minor",
+    "weighted_floor_minor",
+    "protection_cost_minor",
+    "protected_spend_minor"
+  ],
+  "ask": "What does protecting the weaker demand scenario cost?",
+  "verify": "Verify the common scenario definitions, funded concession ceiling and available review slots.",
+  "protect": "This protects only the two stated assumptions. It grants no discount or guarantee of realized retention.",
+  "related": "gtm-renewal-exposure"
+}

@@ -1,0 +1,52 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "MISSING_ATTRIBUTE": 1
+    },
+    "metrics": {
+      "certain_fits": 0,
+      "maximum_weight": 10
+    },
+    "next": "Verify mandatory gaps first, then the highest-weight unresolved attribute in the account record.",
+    "owner": "the segment owner",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [
+          "MISSING_ATTRIBUTE"
+        ],
+        "values": {
+          "ceiling": 10,
+          "disposition": "UNRESOLVED",
+          "floor": 7,
+          "verify_first": "region"
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [],
+        "values": {
+          "ceiling": 7,
+          "disposition": "EXCLUDED",
+          "floor": 7,
+          "verify_first": null
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-segment-fit",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

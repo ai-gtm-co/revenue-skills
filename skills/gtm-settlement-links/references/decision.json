@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-settlement-links",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mismatched",
+    "currencies",
+    "reversals"
+  ],
+  "ask": "Does every reversal belong to an earlier receipt in the same currency?",
+  "verify": "Obtain the original receipt, currency and reversal reference and tie the lane back to the signed closing balance.",
+  "protect": "Do not post refunds, convert balances or offset mismatches across currencies.",
+  "related": "gtm-queue-bridge"
+}

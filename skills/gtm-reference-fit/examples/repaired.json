@@ -1,0 +1,218 @@
+{
+  "schema": "gtm-reference-fit/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "requests": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "stories": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "candidates": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
+      ]
+    }
+  },
+  "parameters": {
+    "minimum_fit": 75
+  },
+  "tables": {
+    "requests": [
+      {
+        "id": "O1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Scale",
+        "language": "en"
+      },
+      {
+        "id": "O2",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Scale",
+        "language": "en"
+      },
+      {
+        "id": "O3",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Adopt",
+        "language": "en"
+      },
+      {
+        "id": "O4",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Audit",
+        "language": "en"
+      }
+    ],
+    "stories": [
+      {
+        "id": "A",
+        "story": "SA",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Scale",
+        "language": "en"
+      },
+      {
+        "id": "B",
+        "story": "SB",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Scale",
+        "language": "en"
+      },
+      {
+        "id": "C",
+        "story": "SC",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Adopt",
+        "language": "en"
+      },
+      {
+        "id": "D",
+        "story": "SD",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Audit",
+        "language": "en"
+      },
+      {
+        "id": "E",
+        "story": "SE",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Audit",
+        "language": "en"
+      },
+      {
+        "id": "F",
+        "story": "SF",
+        "edition": "v1",
+        "market": "NA",
+        "audience": "buyer",
+        "channel": "call",
+        "planned": "2026-12-02",
+        "use_case": "Scale",
+        "language": "en"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "r1",
+        "request": "O1",
+        "advocate": "A",
+        "points": 98,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r2",
+        "request": "O1",
+        "advocate": "B",
+        "points": 84,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r3",
+        "request": "O2",
+        "advocate": "A",
+        "points": 90,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r4",
+        "request": "O2",
+        "advocate": "F",
+        "points": 89,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r5",
+        "request": "O3",
+        "advocate": "C",
+        "points": 80,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r6",
+        "request": "O4",
+        "advocate": "D",
+        "points": 95,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r7",
+        "request": "O4",
+        "advocate": "E",
+        "points": 93,
+        "screened": true,
+        "conflict": false
+      },
+      {
+        "id": "r8",
+        "request": "O4",
+        "advocate": "A",
+        "points": 100,
+        "screened": true,
+        "conflict": true
+      }
+    ]
+  }
+}

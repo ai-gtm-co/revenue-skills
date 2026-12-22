@@ -1,0 +1,10 @@
+{
+  "schema": "planning-overlay/1",
+  "slip": [],
+  "stress_bps": null,
+  "seats": [],
+  "enable_rules": [
+    "Z4"
+  ],
+  "disable_rules": []
+}

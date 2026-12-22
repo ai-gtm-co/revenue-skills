@@ -1,0 +1,82 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "ECONOMICS_UNCONFIRMED": 1
+    },
+    "metrics": {
+      "best_net_minor": 157000,
+      "extra_budget_minor": 10000,
+      "feasible_sets": 9,
+      "proposed_gap_minor": 0,
+      "spend_minor": 100000,
+      "tied_sets": 1,
+      "unused_minor": 0
+    },
+    "next": "Confirm the package economics, common baseline and shared spend ceiling before comparing plans.",
+    "owner": "growth finance",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 6000,
+          "net_minor": 93000,
+          "selected": false
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "net_minor": 79000,
+          "selected": true
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 0,
+          "net_minor": 78000,
+          "selected": true
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "forced_cost_minor": 6000,
+          "net_minor": 58000,
+          "selected": false
+        }
+      },
+      {
+        "id": "E",
+        "issues": [
+          "ECONOMICS_UNCONFIRMED"
+        ],
+        "values": {
+          "forced_cost_minor": null,
+          "net_minor": null,
+          "selected": false
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-campaign-portfolio",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-route-audit",
+  "records": false,
+  "files": [
+    "routing.json"
+  ],
+  "metrics": [
+    "moved",
+    "withheld",
+    "no_slot",
+    "newly_covered"
+  ],
+  "ask": "Who was moved, who was withheld and who lost their only valid seat?",
+  "verify": "Reconcile account ownership with the roster. Remove one seat and compare both previously served and unserved accounts.",
+  "protect": "A valid rep match never reopens a suppressed request.",
+  "related": "gtm-routing-simulation"
+}

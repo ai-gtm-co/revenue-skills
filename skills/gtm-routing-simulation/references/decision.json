@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-routing-simulation",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "baseline_placed",
+    "proposed_placed",
+    "displaced",
+    "unplaced_minor"
+  ],
+  "ask": "Does the additional slot cost an existing customer its only valid owner?",
+  "verify": "Restore the first missing territory edge and compare gains and displaced leads before adding headcount.",
+  "protect": "Preserve the named account and contact exclusion rules in both plans.",
+  "related": "gtm-assignment-handoff"
+}

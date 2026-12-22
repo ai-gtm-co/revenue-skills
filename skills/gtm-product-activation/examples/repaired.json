@@ -1,0 +1,74 @@
+{
+  "schema": "gtm-product-activation/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "trials": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "events": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_minute": 10000,
+    "horizon_minutes": 1440
+  },
+  "tables": {
+    "trials": [
+      {
+        "id": "T1",
+        "start": 100
+      },
+      {
+        "id": "T2",
+        "start": 200
+      },
+      {
+        "id": "T3",
+        "start": 9600
+      }
+    ],
+    "events": [
+      {
+        "id": "E1",
+        "trial": "T1",
+        "kind": "setup",
+        "at": 150
+      },
+      {
+        "id": "E2",
+        "trial": "T1",
+        "kind": "value",
+        "at": 250
+      },
+      {
+        "id": "E3",
+        "trial": "T2",
+        "kind": "value",
+        "at": 380
+      },
+      {
+        "id": "E4",
+        "trial": "T2",
+        "kind": "setup",
+        "at": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "max_gap": 3,
+  "units": [
+    {
+      "id": "team-1",
+      "stratum": "north",
+      "baseline": 10,
+      "eligible": true
+    },
+    {
+      "id": "team-2",
+      "stratum": "north",
+      "baseline": 13,
+      "eligible": true
+    },
+    {
+      "id": "team-3",
+      "stratum": "north",
+      "baseline": 14,
+      "eligible": true
+    },
+    {
+      "id": "team-4",
+      "stratum": "north",
+      "baseline": 17,
+      "eligible": true
+    },
+    {
+      "id": "team-5",
+      "stratum": "south",
+      "baseline": 1,
+      "eligible": true
+    },
+    {
+      "id": "team-6",
+      "stratum": "south",
+      "baseline": 4,
+      "eligible": true
+    },
+    {
+      "id": "team-7",
+      "stratum": "south",
+      "baseline": 5,
+      "eligible": true
+    },
+    {
+      "id": "team-8",
+      "stratum": "south",
+      "baseline": 49,
+      "eligible": false
+    },
+    {
+      "id": "team-9",
+      "stratum": "south",
+      "baseline": 6,
+      "eligible": true
+    }
+  ]
+}

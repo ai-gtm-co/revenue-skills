@@ -1,0 +1,90 @@
+{
+  "schema": "gtm-business-clock/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "cases": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "shifts": [
+        "W1",
+        "W2"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 600
+  },
+  "tables": {
+    "cases": [
+      {
+        "id": "A",
+        "site": "SA",
+        "submitted_min": 525,
+        "calendar": "East",
+        "promise_min": 60,
+        "verified": true
+      },
+      {
+        "id": "B",
+        "site": "SB",
+        "submitted_min": 535,
+        "calendar": "East",
+        "promise_min": 52,
+        "verified": false
+      },
+      {
+        "id": "C",
+        "site": "SC",
+        "submitted_min": 540,
+        "calendar": "East",
+        "promise_min": 57,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "site": "SD",
+        "submitted_min": 550,
+        "calendar": "East",
+        "promise_min": 58,
+        "verified": true
+      },
+      {
+        "id": "E",
+        "site": "SE",
+        "submitted_min": 575,
+        "calendar": "East",
+        "promise_min": 40,
+        "verified": true
+      }
+    ],
+    "shifts": [
+      {
+        "id": "W1",
+        "calendar": "East",
+        "start_min": 540,
+        "end_min": 570
+      },
+      {
+        "id": "W2",
+        "calendar": "East",
+        "start_min": 585,
+        "end_min": 885
+      }
+    ]
+  }
+}

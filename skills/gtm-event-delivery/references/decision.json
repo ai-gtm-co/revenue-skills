@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-event-delivery",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "safe_through",
+    "confirmed",
+    "duplicate_offsets"
+  ],
+  "ask": "Did the timed-out request actually commit before the reply disappeared?",
+  "verify": "Request an observation under the same delivery key. Match the payload and revision before another attempt.",
+  "protect": "A retry is unsafe while an earlier effect is unresolved.",
+  "related": "gtm-sync-replay"
+}

@@ -1,0 +1,90 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "CHECK_RATE": 2
+    },
+    "metrics": {
+      "converted": 4,
+      "priced_minor": 28850,
+      "total_minor": null,
+      "unpriced": 2
+    },
+    "next": "Verify the archived rate, its direction and first publication minute with the reporting owner before aggregating.",
+    "owner": "Finance systems",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "age_min": 30,
+          "converted_minor": 11000,
+          "quote": "EU1"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [
+          "CHECK_RATE"
+        ],
+        "values": {
+          "age_min": 50,
+          "converted_minor": null,
+          "quote": null
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "age_min": 30,
+          "converted_minor": 13200,
+          "quote": "EU1"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "age_min": 80,
+          "converted_minor": 3000,
+          "quote": "CA1"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "age_min": 30,
+          "converted_minor": 1650,
+          "quote": "EU1"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [
+          "CHECK_RATE"
+        ],
+        "values": {
+          "age_min": 50,
+          "converted_minor": null,
+          "quote": null
+        }
+      }
+    ],
+    "reviewable": 4,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-rate-vintage",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

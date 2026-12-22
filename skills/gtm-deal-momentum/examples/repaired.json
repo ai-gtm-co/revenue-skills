@@ -1,0 +1,176 @@
+{
+  "schema": "gtm-deal-momentum/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "deals": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "events": [
+        "E1",
+        "E10",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    }
+  },
+  "parameters": {
+    "window_days": 14,
+    "push_limit": 2
+  },
+  "tables": {
+    "deals": [
+      {
+        "id": "P1",
+        "account": "C1",
+        "stage": "proposal",
+        "amount_minor": 60000,
+        "opened": "2026-11-10",
+        "close": "2026-12-09",
+        "next_step": "2026-12-04",
+        "pushes": 0
+      },
+      {
+        "id": "P2",
+        "account": "C2",
+        "stage": "discovery",
+        "amount_minor": 50000,
+        "opened": "2026-10-21",
+        "close": "2026-12-19",
+        "next_step": "2026-12-04",
+        "pushes": 1
+      },
+      {
+        "id": "P3",
+        "account": "C5",
+        "stage": "proposal",
+        "amount_minor": 25000,
+        "opened": "2026-11-05",
+        "close": "2027-01-15",
+        "next_step": "2026-12-08",
+        "pushes": 0
+      },
+      {
+        "id": "P4",
+        "account": "C6",
+        "stage": "proposal",
+        "amount_minor": 125000,
+        "opened": "2026-11-02",
+        "close": "2026-12-29",
+        "next_step": "2026-12-05",
+        "pushes": 1
+      },
+      {
+        "id": "P5",
+        "account": "C7",
+        "stage": "discovery",
+        "amount_minor": 15000,
+        "opened": "2026-11-27",
+        "close": "2026-12-26",
+        "next_step": "2026-12-09",
+        "pushes": 0
+      }
+    ],
+    "events": [
+      {
+        "id": "E1",
+        "deal": "P1",
+        "kind": "reply",
+        "person": "B1",
+        "occurred": "2026-11-26",
+        "recorded": "2026-11-27"
+      },
+      {
+        "id": "E2",
+        "deal": "P1",
+        "kind": "meeting",
+        "person": "B2",
+        "occurred": "2026-11-25",
+        "recorded": "2026-11-25"
+      },
+      {
+        "id": "E3",
+        "deal": "P2",
+        "kind": "reply",
+        "person": "B3",
+        "occurred": "2026-11-14",
+        "recorded": "2026-11-14"
+      },
+      {
+        "id": "E4",
+        "deal": "P2",
+        "kind": "note",
+        "person": null,
+        "occurred": "2026-11-28",
+        "recorded": "2026-11-28"
+      },
+      {
+        "id": "E5",
+        "deal": "P2",
+        "kind": "reply",
+        "person": "B3",
+        "occurred": "2026-11-27",
+        "recorded": "2026-12-03"
+      },
+      {
+        "id": "E6",
+        "deal": "P3",
+        "kind": "reply",
+        "person": "B4",
+        "occurred": "2026-11-29",
+        "recorded": "2026-11-29"
+      },
+      {
+        "id": "E7",
+        "deal": "P4",
+        "kind": "meeting",
+        "person": "B5",
+        "occurred": "2026-11-19",
+        "recorded": "2026-11-19"
+      },
+      {
+        "id": "E8",
+        "deal": "P4",
+        "kind": "reply",
+        "person": "B6",
+        "occurred": "2026-11-26",
+        "recorded": "2026-11-26"
+      },
+      {
+        "id": "E9",
+        "deal": "P4",
+        "kind": "reply",
+        "person": "B5",
+        "occurred": "2026-11-28",
+        "recorded": "2026-11-30"
+      },
+      {
+        "id": "E10",
+        "deal": "P2",
+        "kind": "meeting",
+        "person": "B3",
+        "occurred": "2026-11-29",
+        "recorded": "2026-11-29"
+      }
+    ]
+  }
+}

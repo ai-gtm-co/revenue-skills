@@ -1,0 +1,31 @@
+{
+  "authority": "none",
+  "checked": [
+    "Population of accounts, owners and segments",
+    "Duplicate groups and affected rows",
+    "Exposure counted once per row"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "affected_groups": 1,
+    "currency": "USD",
+    "distinct_affected": 2,
+    "duplicate_groups": 1,
+    "exposed_minor": 47000,
+    "multiple_defects": 1,
+    "total_issue_flags": 5
+  },
+  "input_sha256": "4db8cad16a0a9b5afa229d42002afdaa7da92fc314ff471cb83bad8c108a8eba",
+  "mode": "example",
+  "next": "Resolve the highest-exposure identity groups against the steward roster. Count each row once.",
+  "owner": "Data steward",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Source independence",
+    "Live permission",
+    "Authority to merge an account"
+  ],
+  "workflow": "revenue-skills"
+}

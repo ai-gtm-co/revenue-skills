@@ -1,0 +1,106 @@
+{
+  "schema": "gtm-usage-metering/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "charges": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "events": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ]
+    }
+  },
+  "parameters": {
+    "start": "2026-11-01",
+    "end": "2026-11-29"
+  },
+  "tables": {
+    "charges": [
+      {
+        "id": "B1",
+        "account": "C1",
+        "meter": "calls",
+        "included": 100,
+        "tier_units": 50,
+        "unit_minor": 3,
+        "extra_minor": 2,
+        "billed_units": 175,
+        "billed_minor": 190
+      },
+      {
+        "id": "B2",
+        "account": "C2",
+        "meter": "calls",
+        "included": 100,
+        "tier_units": 50,
+        "unit_minor": 3,
+        "extra_minor": 2,
+        "billed_units": 125,
+        "billed_minor": 85
+      }
+    ],
+    "events": [
+      {
+        "id": "D1",
+        "producer": "platform",
+        "event": "e1",
+        "line": "B1",
+        "occurred": "2026-11-01",
+        "received": "2026-11-02",
+        "quantity": 110
+      },
+      {
+        "id": "D2",
+        "producer": "platform",
+        "event": "e1",
+        "line": "B1",
+        "occurred": "2026-11-01",
+        "received": "2026-11-03",
+        "quantity": 110
+      },
+      {
+        "id": "D3",
+        "producer": "warehouse",
+        "event": "e1",
+        "line": "B1",
+        "occurred": "2026-11-04",
+        "received": "2026-11-04",
+        "quantity": 65
+      },
+      {
+        "id": "D4",
+        "producer": "platform",
+        "event": "e2",
+        "line": "B2",
+        "occurred": "2026-11-10",
+        "received": "2026-11-11",
+        "quantity": 125
+      },
+      {
+        "id": "D5",
+        "producer": "billing",
+        "event": "e1",
+        "line": "B3",
+        "occurred": "2026-11-01",
+        "received": "2026-11-01",
+        "quantity": 3
+      }
+    ]
+  }
+}

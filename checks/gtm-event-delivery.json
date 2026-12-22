@@ -1,0 +1,140 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 5,
+    "issues": {
+      "BLOCKED": 4,
+      "LOOKUP": 1
+    },
+    "metrics": {
+      "attempts_observed": 4,
+      "blocked_at": 44,
+      "confirmed": 2,
+      "duplicate_offsets": 1,
+      "safe_through": 43
+    },
+    "next": "Resolve the first blocked offset. Require evidence of absence before retrying a timed-out request.",
+    "owner": "integration owner",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "M1",
+        "issues": [],
+        "values": {
+          "attempts": 1,
+          "blocked_at": null,
+          "delivery_key": "K1",
+          "earliest": null,
+          "offset": 41,
+          "state": "DONE"
+        }
+      },
+      {
+        "id": "M2",
+        "issues": [],
+        "values": {
+          "attempts": 0,
+          "blocked_at": null,
+          "delivery_key": "K1",
+          "earliest": null,
+          "offset": 42,
+          "state": "DUPLICATE"
+        }
+      },
+      {
+        "id": "M3",
+        "issues": [],
+        "values": {
+          "attempts": 2,
+          "blocked_at": null,
+          "delivery_key": "K2",
+          "earliest": null,
+          "offset": 43,
+          "state": "DONE"
+        }
+      },
+      {
+        "id": "M4",
+        "issues": [
+          "LOOKUP"
+        ],
+        "values": {
+          "attempts": 1,
+          "blocked_at": 44,
+          "delivery_key": "K8",
+          "earliest": null,
+          "offset": 44,
+          "state": "LOOKUP"
+        }
+      },
+      {
+        "id": "M5",
+        "issues": [
+          "BLOCKED"
+        ],
+        "values": {
+          "attempts": 0,
+          "blocked_at": 44,
+          "delivery_key": "K7",
+          "earliest": null,
+          "offset": 45,
+          "state": "BLOCKED"
+        }
+      },
+      {
+        "id": "M6",
+        "issues": [
+          "BLOCKED"
+        ],
+        "values": {
+          "attempts": 0,
+          "blocked_at": 44,
+          "delivery_key": "K4",
+          "earliest": null,
+          "offset": 46,
+          "state": "BLOCKED"
+        }
+      },
+      {
+        "id": "M7",
+        "issues": [
+          "BLOCKED"
+        ],
+        "values": {
+          "attempts": 0,
+          "blocked_at": 44,
+          "delivery_key": "K5",
+          "earliest": null,
+          "offset": 47,
+          "state": "BLOCKED"
+        }
+      },
+      {
+        "id": "M8",
+        "issues": [
+          "BLOCKED"
+        ],
+        "values": {
+          "attempts": 0,
+          "blocked_at": 44,
+          "delivery_key": "K6",
+          "earliest": null,
+          "offset": 48,
+          "state": "BLOCKED"
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-event-delivery",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

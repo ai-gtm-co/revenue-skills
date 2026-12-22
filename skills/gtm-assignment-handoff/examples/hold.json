@@ -1,0 +1,136 @@
+{
+  "schema": "gtm-assignment-handoff/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "accounts": [
+        "C1",
+        "C2",
+        "C7",
+        "C8"
+      ],
+      "requests": [
+        "L1",
+        "L2",
+        "L7",
+        "L8"
+      ],
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "accounts": [
+      {
+        "id": "C1",
+        "owner": "R1",
+        "cover": "R5",
+        "through": "2026-12-02",
+        "credit_owner": "R1",
+        "permission": "allow"
+      },
+      {
+        "id": "C2",
+        "owner": "R2",
+        "cover": null,
+        "through": null,
+        "credit_owner": "R2",
+        "permission": "allow"
+      },
+      {
+        "id": "C7",
+        "owner": "R1",
+        "cover": null,
+        "through": null,
+        "credit_owner": "R1",
+        "permission": "allow"
+      }
+    ],
+    "requests": [
+      {
+        "id": "L1",
+        "account": "C1",
+        "created": "2026-11-30",
+        "due": "2026-12-01",
+        "assignee": "R5",
+        "credited": "R5",
+        "value_minor": 60000
+      },
+      {
+        "id": "L2",
+        "account": "C2",
+        "created": "2026-11-29",
+        "due": "2026-11-30",
+        "assignee": "R2",
+        "credited": "R2",
+        "value_minor": 50000
+      },
+      {
+        "id": "L7",
+        "account": "C7",
+        "created": "2026-11-30",
+        "due": "2026-12-01",
+        "assignee": "R5",
+        "credited": "R1",
+        "value_minor": 15000
+      },
+      {
+        "id": "L8",
+        "account": "C8",
+        "created": "2026-11-30",
+        "due": "2026-12-01",
+        "assignee": null,
+        "credited": "R1",
+        "value_minor": 48000
+      }
+    ],
+    "tasks": [
+      {
+        "id": "T1",
+        "request": "L1",
+        "rep": "R1",
+        "status": "open",
+        "opened": "2026-11-30",
+        "closed": null
+      },
+      {
+        "id": "T2",
+        "request": "L1",
+        "rep": "R5",
+        "status": "open",
+        "opened": "2026-11-30",
+        "closed": null
+      },
+      {
+        "id": "T3",
+        "request": "L2",
+        "rep": "R2",
+        "status": "done",
+        "opened": "2026-11-29",
+        "closed": "2026-11-30"
+      },
+      {
+        "id": "T4",
+        "request": "L7",
+        "rep": "R5",
+        "status": "open",
+        "opened": "2026-11-30",
+        "closed": null
+      }
+    ]
+  }
+}

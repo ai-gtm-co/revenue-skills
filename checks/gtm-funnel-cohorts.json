@@ -1,0 +1,80 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "STAGE_ORDER": 1
+    },
+    "metrics": {
+      "conversion_bps": null,
+      "immature": 1,
+      "mature": 2,
+      "monthly": {
+        "2026-10": {
+          "conversion_bps": null,
+          "converted": 1,
+          "disputed": 1,
+          "entries": 2,
+          "mature": 2
+        },
+        "2026-11": {
+          "conversion_bps": null,
+          "converted": 0,
+          "disputed": 0,
+          "entries": 1,
+          "mature": 0
+        }
+      },
+      "reentries": 1
+    },
+    "next": "Reconstruct disputed event order from source history and compare equal follow-up periods.",
+    "owner": "funnel analytics",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "J1",
+        "issues": [],
+        "values": {
+          "conversion": "2026-10-14",
+          "entry": "2026-10-01",
+          "in_window": true,
+          "mature": true
+        }
+      },
+      {
+        "id": "J2",
+        "issues": [
+          "STAGE_ORDER"
+        ],
+        "values": {
+          "conversion": "2026-10-10",
+          "entry": "2026-10-14",
+          "in_window": null,
+          "mature": true
+        }
+      },
+      {
+        "id": "J3",
+        "issues": [],
+        "values": {
+          "conversion": null,
+          "entry": "2026-11-28",
+          "in_window": false,
+          "mature": false
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-funnel-cohorts",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

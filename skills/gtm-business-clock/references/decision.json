@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-business-clock",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unverified",
+    "exhausted",
+    "earliest_min"
+  ],
+  "ask": "How many staffed minutes remain before each promise expires?",
+  "verify": "Verify the service calendar and ask the territory owner to supply any missing intervals through the deadline.",
+  "protect": "Do not move a deadline to cover capture delay or missing calendar data.",
+  "related": "gtm-owner-acceptance"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-territory-capacity",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "shortfall_minutes",
+    "spare_minutes",
+    "overcommitted_minutes"
+  ],
+  "ask": "Can the overloaded territory use spare time elsewhere without breaking a promise?",
+  "verify": "Ask for authorized cross-coverage, actual ramp and reserved minutes. Recalculate by local territory.",
+  "protect": "Aggregate headcount cannot offset shortages across an ineligible boundary.",
+  "related": "gtm-routing-simulation"
+}

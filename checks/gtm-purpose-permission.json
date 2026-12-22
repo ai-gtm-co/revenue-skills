@@ -1,0 +1,114 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "UNVERIFIED_GRANT": 1
+    },
+    "metrics": {
+      "blocked_at_use": 2,
+      "lost_at_reply": 1,
+      "unresolved": 1
+    },
+    "next": "Confirm the exact subject, purpose, channel and grant evidence for both moments.",
+    "owner": "data stewardship",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Q10",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "Q12",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "Q6",
+        "issues": [
+          "UNVERIFIED_GRANT"
+        ],
+        "values": {
+          "at_reply": false,
+          "at_use": false,
+          "disposition": "CHECK_PROOF"
+        }
+      },
+      {
+        "id": "QF",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "QN",
+        "issues": [],
+        "values": {
+          "at_reply": false,
+          "at_use": false,
+          "disposition": "DO_NOT_ASK"
+        }
+      },
+      {
+        "id": "QS",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "QT",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "QU",
+        "issues": [],
+        "values": {
+          "at_reply": true,
+          "at_use": true,
+          "disposition": "SCENARIO_ONLY"
+        }
+      },
+      {
+        "id": "QX",
+        "issues": [],
+        "values": {
+          "at_reply": false,
+          "at_use": true,
+          "disposition": "REPLY_CLOSED"
+        }
+      }
+    ],
+    "reviewable": 8,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-purpose-permission",
+    "state": "HOLD",
+    "total": 9
+  },
+  "version": "gtm.review/1"
+}

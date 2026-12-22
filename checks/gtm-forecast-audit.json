@@ -1,0 +1,125 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "cut": {
+      "freeze": "2026-01-03",
+      "horizon": "2026-03-31",
+      "as_of": "2026-04-10"
+    },
+    "all": {
+      "n": 6,
+      "resolved": 4,
+      "forecastMean": 0.6083333333333333,
+      "winRate": [
+        0.16666666666666666,
+        0.5
+      ],
+      "brier": [
+        0.23708333333333334,
+        0.42041666666666666
+      ],
+      "direction": "over"
+    },
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.2,
+        "n": 1,
+        "resolved": 1,
+        "forecastMean": 0.1,
+        "winRate": [
+          0.0,
+          0.0
+        ],
+        "brier": [
+          0.01,
+          0.01
+        ],
+        "direction": "over"
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "n": 1,
+        "resolved": 0,
+        "forecastMean": 0.25,
+        "winRate": [
+          0.0,
+          1.0
+        ],
+        "brier": [
+          0.0625,
+          0.5625
+        ],
+        "direction": "undetermined"
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "n": 1,
+        "resolved": 1,
+        "forecastMean": 0.7,
+        "winRate": [
+          0.0,
+          0.0
+        ],
+        "brier": [
+          0.49,
+          0.49
+        ],
+        "direction": "over"
+      },
+      {
+        "from": 0.8,
+        "to": 1.0,
+        "n": 3,
+        "resolved": 2,
+        "forecastMean": 0.8666666666666667,
+        "winRate": [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        "brier": [
+          0.2866666666666667,
+          0.4866666666666667
+        ],
+        "direction": "over"
+      }
+    ],
+    "owners": {
+      "east": {
+        "n": 3,
+        "resolved": 1,
+        "forecastMean": 0.65,
+        "winRate": [
+          0.0,
+          0.6666666666666666
+        ],
+        "brier": [
+          0.30416666666666664,
+          0.6708333333333333
+        ],
+        "direction": "undetermined"
+      },
+      "west": {
+        "n": 3,
+        "resolved": 3,
+        "forecastMean": 0.5666666666666667,
+        "winRate": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "brier": [
+          0.17,
+          0.17
+        ],
+        "direction": "over"
+      }
+    },
+    "unresolved": [
+      "delta",
+      "gamma"
+    ]
+  }
+}

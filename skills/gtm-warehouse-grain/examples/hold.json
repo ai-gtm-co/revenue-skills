@@ -1,0 +1,89 @@
+{
+  "schema": "gtm-warehouse-grain/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "facts": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "versions": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "facts": [
+      {
+        "id": "O1",
+        "account": "C1",
+        "effective": "2026-11-08",
+        "recorded": "2026-11-10",
+        "amount_minor": 60000
+      },
+      {
+        "id": "O2",
+        "account": "C2",
+        "effective": "2026-11-12",
+        "recorded": "2026-11-12",
+        "amount_minor": 50000
+      },
+      {
+        "id": "O3",
+        "account": "C3",
+        "effective": "2026-11-21",
+        "recorded": "2026-11-27",
+        "amount_minor": 20000
+      }
+    ],
+    "versions": [
+      {
+        "id": "D1",
+        "account": "C1",
+        "valid_from": "2026-01-01",
+        "valid_to": "2026-11-10",
+        "recorded": "2026-01-01",
+        "area": "East"
+      },
+      {
+        "id": "D2",
+        "account": "C1",
+        "valid_from": "2026-11-08",
+        "valid_to": null,
+        "recorded": "2026-11-08",
+        "area": "Central"
+      },
+      {
+        "id": "D3",
+        "account": "C2",
+        "valid_from": "2026-11-13",
+        "valid_to": null,
+        "recorded": "2026-11-13",
+        "area": "West"
+      },
+      {
+        "id": "D4",
+        "account": "C3",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "recorded": "2026-01-01",
+        "area": "West"
+      }
+    ]
+  }
+}

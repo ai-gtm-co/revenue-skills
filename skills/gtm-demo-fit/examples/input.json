@@ -1,0 +1,140 @@
+{
+  "schema": "gtm-demo-fit/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "requests": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "slots": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "routes": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C3",
+        "D4"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "requests": [
+      {
+        "id": "A",
+        "region": "east",
+        "need": "cloud",
+        "ready_min": 0,
+        "due_min": 60,
+        "minutes": 45
+      },
+      {
+        "id": "B",
+        "region": "east",
+        "need": "cloud",
+        "ready_min": 10,
+        "due_min": 60,
+        "minutes": 30
+      },
+      {
+        "id": "C",
+        "region": "west",
+        "need": "audit",
+        "ready_min": 10,
+        "due_min": 45,
+        "minutes": 30
+      },
+      {
+        "id": "D",
+        "region": "west",
+        "need": "audit",
+        "ready_min": 0,
+        "due_min": 60,
+        "minutes": 60
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "specialist": "R1",
+        "region": "east",
+        "skill": "cloud",
+        "start_min": 0,
+        "end_min": 60
+      },
+      {
+        "id": "S2",
+        "specialist": "R2",
+        "region": "east",
+        "skill": "cloud",
+        "start_min": 0,
+        "end_min": 60
+      },
+      {
+        "id": "S3",
+        "specialist": "R3",
+        "region": "west",
+        "skill": "audit",
+        "start_min": 20,
+        "end_min": 60
+      },
+      {
+        "id": "S4",
+        "specialist": "R4",
+        "region": "west",
+        "skill": "audit",
+        "start_min": 0,
+        "end_min": 60
+      }
+    ],
+    "routes": [
+      {
+        "id": "A1",
+        "request": "A",
+        "slot": "S1"
+      },
+      {
+        "id": "A2",
+        "request": "A",
+        "slot": "S2"
+      },
+      {
+        "id": "B1",
+        "request": "B",
+        "slot": "S1"
+      },
+      {
+        "id": "B2",
+        "request": "B",
+        "slot": "S2"
+      },
+      {
+        "id": "C3",
+        "request": "C",
+        "slot": "S3"
+      },
+      {
+        "id": "D4",
+        "request": "D",
+        "slot": "S4"
+      }
+    ]
+  }
+}

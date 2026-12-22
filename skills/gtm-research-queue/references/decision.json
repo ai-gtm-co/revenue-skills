@@ -1,0 +1,19 @@
+{
+  "skill": "gtm-research-queue",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unknown_effort",
+    "restricted",
+    "selected",
+    "points",
+    "used_min",
+    "remaining_min"
+  ],
+  "ask": "Which combination fits the research block?",
+  "verify": "Get the remaining effort estimates, confirm the point rubric and compare the displaced tasks.",
+  "protect": "Queue priority is a planning assumption and never authorizes outreach.",
+  "related": "gtm-site-resolution"
+}

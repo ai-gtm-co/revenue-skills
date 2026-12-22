@@ -1,0 +1,57 @@
+{
+  "schema": "gtm-metric-contract/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "observations": [
+        "p1",
+        "p2",
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "parameters": {
+    "material_bps": 50
+  },
+  "tables": {
+    "observations": [
+      {
+        "id": "p1",
+        "period": "prior",
+        "unit": "A1",
+        "old_in": true,
+        "old_win": true,
+        "new_in": true,
+        "new_win": true
+      },
+      {
+        "id": "p2",
+        "period": "prior",
+        "unit": "A2",
+        "old_in": true,
+        "old_win": false,
+        "new_in": false,
+        "new_win": false
+      },
+      {
+        "id": "c1",
+        "period": "current",
+        "unit": "A1",
+        "old_in": true,
+        "old_win": true,
+        "new_in": true,
+        "new_win": true
+      }
+    ]
+  }
+}

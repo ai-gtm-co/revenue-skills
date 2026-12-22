@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-lifecycle-journey",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "suppressed",
+    "ready",
+    "cooling",
+    "conflicts"
+  ],
+  "ask": "Would a later withdrawal change the next proposed step before it was due?",
+  "verify": "Recheck the original preference, goal and cross-campaign contact history at the intended review instant.",
+  "protect": "Keep transactional notices outside the optional campaign path.",
+  "related": "gtm-contact-eligibility"
+}

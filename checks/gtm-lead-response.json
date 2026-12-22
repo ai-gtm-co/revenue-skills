@@ -1,0 +1,54 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "OPEN_OVERDUE": 1
+    },
+    "metrics": {
+      "oldest_wait_minutes": 30,
+      "open_overdue": 1,
+      "replied_late": 0,
+      "unanswered": 1
+    },
+    "next": "Match the oldest overdue lead to its shift owner and verify the first human reply.",
+    "owner": "inbound operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "L1",
+        "issues": [],
+        "values": {
+          "censored": false,
+          "human_at": 640,
+          "remaining_minutes": null,
+          "staffed_minutes": 20
+        }
+      },
+      {
+        "id": "L2",
+        "issues": [
+          "OPEN_OVERDUE"
+        ],
+        "values": {
+          "censored": true,
+          "human_at": null,
+          "remaining_minutes": 0,
+          "staffed_minutes": 30
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-lead-response",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-report-reopening",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "proposed",
+    "proposed_minor",
+    "expired",
+    "small"
+  ],
+  "ask": "Does this difference warrant a closed-period review?",
+  "verify": "Confirm the frozen version and amount with the controller, then review each count change and material variance.",
+  "protect": "Flag differences for a reporting owner. Do not amend any closed report.",
+  "related": "gtm-conversion-receipts"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "gtm-recurring-bridge/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "customers": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ]
+    }
+  },
+  "parameters": {
+    "opening_date": "2026-10-31"
+  },
+  "tables": {
+    "customers": [
+      {
+        "id": "A1",
+        "opening": 10000,
+        "closing": 12000,
+        "prior_customer": true
+      },
+      {
+        "id": "A2",
+        "opening": 5000,
+        "closing": null,
+        "prior_customer": true
+      },
+      {
+        "id": "A3",
+        "opening": 0,
+        "closing": 7000,
+        "prior_customer": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "gtm-partition-health/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "cuts": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "history": [
+        "H00",
+        "H01",
+        "H02",
+        "H03",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H20",
+        "H21",
+        "H22",
+        "H23"
+      ]
+    }
+  },
+  "parameters": {
+    "min_weeks": 3,
+    "min_rows": 15,
+    "deviations": 4
+  },
+  "tables": {
+    "cuts": [
+      {
+        "id": "D2",
+        "day": "2026-11-02",
+        "expected": 100,
+        "loaded": 100,
+        "unique_valid": 100,
+        "null_keys": 0
+      },
+      {
+        "id": "D3",
+        "day": "2026-11-03",
+        "expected": 100,
+        "loaded": 75,
+        "unique_valid": 75,
+        "null_keys": 0
+      },
+      {
+        "id": "D4",
+        "day": "2026-11-04",
+        "expected": 100,
+        "loaded": 125,
+        "unique_valid": 99,
+        "null_keys": 1
+      }
+    ],
+    "history": [
+      {
+        "id": "H00",
+        "slice": "D2",
+        "day": "2026-10-05",
+        "total": 98,
+        "verified": true
+      },
+      {
+        "id": "H01",
+        "slice": "D2",
+        "day": "2026-10-12",
+        "total": 100,
+        "verified": true
+      },
+      {
+        "id": "H02",
+        "slice": "D2",
+        "day": "2026-10-19",
+        "total": 102,
+        "verified": true
+      },
+      {
+        "id": "H03",
+        "slice": "D2",
+        "day": "2026-10-26",
+        "total": 101,
+        "verified": true
+      },
+      {
+        "id": "H10",
+        "slice": "D3",
+        "day": "2026-10-06",
+        "total": 98,
+        "verified": true
+      },
+      {
+        "id": "H11",
+        "slice": "D3",
+        "day": "2026-10-13",
+        "total": 100,
+        "verified": true
+      },
+      {
+        "id": "H12",
+        "slice": "D3",
+        "day": "2026-10-20",
+        "total": 102,
+        "verified": true
+      },
+      {
+        "id": "H13",
+        "slice": "D3",
+        "day": "2026-10-27",
+        "total": 101,
+        "verified": true
+      },
+      {
+        "id": "H20",
+        "slice": "D4",
+        "day": "2026-10-07",
+        "total": 98,
+        "verified": true
+      },
+      {
+        "id": "H21",
+        "slice": "D4",
+        "day": "2026-10-14",
+        "total": 100,
+        "verified": true
+      },
+      {
+        "id": "H22",
+        "slice": "D4",
+        "day": "2026-10-21",
+        "total": 102,
+        "verified": true
+      },
+      {
+        "id": "H23",
+        "slice": "D4",
+        "day": "2026-10-28",
+        "total": 101,
+        "verified": true
+      }
+    ]
+  }
+}

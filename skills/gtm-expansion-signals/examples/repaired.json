@@ -1,0 +1,87 @@
+{
+  "schema": "gtm-expansion-signals/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "accounts": [
+        "A1",
+        "A2"
+      ],
+      "usage": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ]
+    }
+  },
+  "parameters": {
+    "min_usage_bps": 9000,
+    "window_days": 14
+  },
+  "tables": {
+    "accounts": [
+      {
+        "id": "A1",
+        "purchased": 100,
+        "incident": false
+      },
+      {
+        "id": "A2",
+        "purchased": 50,
+        "incident": false
+      }
+    ],
+    "usage": [
+      {
+        "id": "u1",
+        "account": "A1",
+        "start": "2026-11-03",
+        "end": "2026-11-16",
+        "seats": 100,
+        "active": 93,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u2",
+        "account": "A1",
+        "start": "2026-11-17",
+        "end": "2026-11-30",
+        "seats": 100,
+        "active": 98,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u3",
+        "account": "A2",
+        "start": "2026-11-03",
+        "end": "2026-11-16",
+        "seats": 50,
+        "active": 25,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u4",
+        "account": "A2",
+        "start": "2026-11-17",
+        "end": "2026-11-30",
+        "seats": 50,
+        "active": 30,
+        "method": "v1",
+        "complete": true
+      }
+    ]
+  }
+}

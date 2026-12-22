@@ -1,0 +1,113 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 3,
+    "issues": {
+      "LOOKUP_RECEIPT": 1,
+      "PREDECESSOR": 2,
+      "REVISION_DRIFT": 1
+    },
+    "metrics": {
+      "blocked": 3,
+      "credits_used": 1400,
+      "extra_credits": null,
+      "extra_min": null,
+      "minutes_used": 7,
+      "planned": 1
+    },
+    "next": "Resolve the original receipt, compare exact revisions and reserve both time and compute for downstream checks.",
+    "owner": "integration operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "B1",
+        "issues": [],
+        "values": {
+          "action": "PLANNED",
+          "blocked_by": [],
+          "order": 1,
+          "start_min": 0,
+          "target": "D3",
+          "verify_first": []
+        }
+      },
+      {
+        "id": "B2",
+        "issues": [
+          "LOOKUP_RECEIPT",
+          "REVISION_DRIFT"
+        ],
+        "values": {
+          "action": "BLOCKED",
+          "blocked_by": [],
+          "order": null,
+          "start_min": null,
+          "target": "D4",
+          "verify_first": []
+        }
+      },
+      {
+        "id": "B3",
+        "issues": [
+          "PREDECESSOR"
+        ],
+        "values": {
+          "action": "BLOCKED",
+          "blocked_by": [
+            "B2"
+          ],
+          "order": null,
+          "start_min": null,
+          "target": "bridge",
+          "verify_first": [
+            "B1",
+            "B2"
+          ]
+        }
+      },
+      {
+        "id": "B4",
+        "issues": [
+          "PREDECESSOR"
+        ],
+        "values": {
+          "action": "BLOCKED",
+          "blocked_by": [
+            "B3"
+          ],
+          "order": null,
+          "start_min": null,
+          "target": "board",
+          "verify_first": [
+            "B3",
+            "B5"
+          ]
+        }
+      },
+      {
+        "id": "B5",
+        "issues": [],
+        "values": {
+          "action": "VERIFIED",
+          "blocked_by": [],
+          "order": null,
+          "start_min": null,
+          "target": "catalog",
+          "verify_first": []
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-backfill-budget",
+    "state": "HOLD",
+    "total": 5
+  },
+  "version": "gtm.review/1"
+}

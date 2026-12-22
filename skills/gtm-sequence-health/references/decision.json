@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-sequence-health",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "people",
+    "attempts",
+    "people_above_cap"
+  ],
+  "ask": "Is the same recipient being enrolled by two separate teams?",
+  "verify": "Union the applicable campaign histories under one recipient key. Inspect the first contact that crosses the cap.",
+  "protect": "Suppressions and channel preferences remain binding even when a sequence has spare capacity.",
+  "related": "gtm-lifecycle-journey"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-reply-evidence",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "held_outcomes",
+    "reviewed_yes",
+    "silent"
+  ],
+  "ask": "Which answer can a reviewer rely on at this cut?",
+  "verify": "Reconcile the correlation key, observation time and current terms revision.",
+  "protect": "A verified outcome supplies no permission. Require a separate live review before relying on it.",
+  "related": "gtm-response-window"
+}

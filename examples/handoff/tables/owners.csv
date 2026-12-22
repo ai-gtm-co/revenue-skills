@@ -1,0 +1,5 @@
+id,area,active
+R1,East,true
+R2,West,true
+R3,South,true
+R4,North,true

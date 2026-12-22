@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-partition-health",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "gross_rows",
+    "net_rows",
+    "anomalies",
+    "duplicate_rows"
+  ],
+  "ask": "Does a balanced total hide a broken business day?",
+  "verify": "Reconcile each source partition and check the weekday history before scheduling any reload.",
+  "protect": "A historical deviation can identify an investigation but cannot justify deleting records.",
+  "related": "gtm-late-arrivals"
+}

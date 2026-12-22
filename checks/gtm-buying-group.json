@@ -1,0 +1,58 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "covered": 3,
+    "required": 4,
+    "critical": [
+      "p1",
+      "p3"
+    ],
+    "example": [
+      {
+        "role": "funding",
+        "person": "p1",
+        "evidence": "record-1"
+      },
+      {
+        "role": "operations",
+        "person": "p3",
+        "evidence": "record-3"
+      },
+      {
+        "role": "safety",
+        "person": "p2",
+        "evidence": "record-2"
+      }
+    ],
+    "obstructions": [
+      {
+        "roles": [
+          "funding",
+          "sponsor"
+        ],
+        "people": [
+          "p1"
+        ],
+        "deficit": 1
+      }
+    ],
+    "excluded": [
+      {
+        "person": "p5",
+        "role": "funding",
+        "reason": "unknown"
+      },
+      {
+        "person": "p6",
+        "role": "sponsor",
+        "reason": "revoked"
+      },
+      {
+        "person": "p7",
+        "role": "funding",
+        "reason": "expired"
+      }
+    ]
+  }
+}

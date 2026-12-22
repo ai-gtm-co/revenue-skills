@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-forecast-inclusion",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "open_lines",
+    "won",
+    "below",
+    "outside"
+  ],
+  "ask": "Which frozen lines belong to the period under this forecast policy?",
+  "verify": "Ask sales operations to confirm the effective period and the frozen stage and probability for disputed lines.",
+  "protect": "Do not update stage probabilities, opportunity dates or the forecast category.",
+  "related": "gtm-hindsight-check"
+}

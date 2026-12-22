@@ -1,0 +1,32 @@
+{
+  "review": {
+    "schema": "reopen-check/1",
+    "state": "REVIEW",
+    "reason": "REASSESS",
+    "owner": "west",
+    "restrictions": [],
+    "ignored": [],
+    "evidence": [
+      "O2",
+      "R1"
+    ],
+    "duplicates": 1,
+    "handoff": "Ask for a separate interest and permissions review."
+  },
+  "hold": {
+    "schema": "reopen-check/1",
+    "state": "HOLD",
+    "reason": "SUPPRESSED",
+    "owner": "west",
+    "restrictions": [
+      "S1"
+    ],
+    "ignored": [],
+    "evidence": [
+      "O2",
+      "S1"
+    ],
+    "duplicates": 1,
+    "handoff": "Ask the rights owner to verify current restrictions before reassessment."
+  }
+}

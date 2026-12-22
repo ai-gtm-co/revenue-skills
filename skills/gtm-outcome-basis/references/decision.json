@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-outcome-basis",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "comparable",
+    "changed",
+    "too_small",
+    "increases"
+  ],
+  "ask": "Does the customer story compare like with like?",
+  "verify": "Have the analyst verify both cohorts, units, completed tasks and the method used in each period.",
+  "protect": "The gap is a descriptive comparison. It cannot prove causality, released headcount or cash savings.",
+  "related": "gtm-reference-fit"
+}

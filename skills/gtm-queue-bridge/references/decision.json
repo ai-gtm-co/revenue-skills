@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-queue-bridge",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "breaks",
+    "withheld",
+    "comparable"
+  ],
+  "ask": "How much of the apparent change comes from the counting rule?",
+  "verify": "Check both historical counts with the metric owner and confirm which obligations the weekly display included.",
+  "protect": "Do not publish a benefit or percentage change when the basis changes or the starting count is zero.",
+  "related": "gtm-feed-closure"
+}

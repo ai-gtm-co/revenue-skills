@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-pilot-pairs",
+  "records": false,
+  "files": [
+    "pilot.json"
+  ],
+  "metrics": [
+    "eligible",
+    "pairs",
+    "unmatched",
+    "maximum_gap"
+  ],
+  "ask": "Does loosening the matching threshold buy a pair at an unacceptable cost?",
+  "verify": "Compare the hardest matched pair and the first unmatched unit on pre-intervention covariates.",
+  "protect": "Keep the match decision independent of post-assignment outcomes.",
+  "related": "gtm-incrementality"
+}

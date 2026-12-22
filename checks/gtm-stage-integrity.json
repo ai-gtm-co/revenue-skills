@@ -1,0 +1,57 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "MISSING_PROOF": 1
+    },
+    "metrics": {
+      "held_minor": 100000,
+      "open_minor": 140000,
+      "reviewable_minor": 40000
+    },
+    "next": "Ask the opportunity owner to substantiate the current stage and its next dated event.",
+    "owner": "sales operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "O1",
+        "issues": [
+          "MISSING_PROOF"
+        ],
+        "values": {
+          "age_days": 20,
+          "amount_minor": 100000,
+          "missing": [
+            "buyer"
+          ],
+          "next_step": "2026-12-02",
+          "stage": "proposal"
+        }
+      },
+      {
+        "id": "O2",
+        "issues": [],
+        "values": {
+          "age_days": 8,
+          "amount_minor": 40000,
+          "missing": [],
+          "next_step": "2026-11-30",
+          "stage": "discovery"
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-stage-integrity",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

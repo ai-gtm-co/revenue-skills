@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-localization-parity",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "matched",
+    "copies",
+    "affected_claims",
+    "withheld"
+  ],
+  "ask": "Which localized copies still carry the approved qualifiers?",
+  "verify": "Send only mismatched fields to a fluent reviewer and request a dated revision-specific readback.",
+  "protect": "Never infer translation fidelity or market permission from matching tokens.",
+  "related": "gtm-content-lineage"
+}

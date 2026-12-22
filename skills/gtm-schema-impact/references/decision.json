@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-schema-impact",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "affected_outputs",
+    "breaking_fields",
+    "removed",
+    "unit_changes"
+  ],
+  "ask": "Which consumers will misread the same integer after a unit change?",
+  "verify": "Review the source field, old units and every dependent owner before changing the contract.",
+  "protect": "A passing type check cannot detect a changed metric definition.",
+  "related": "gtm-metric-contract"
+}

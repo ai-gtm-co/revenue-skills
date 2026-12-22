@@ -1,0 +1,134 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 8,
+    "issues": {
+      "CONTROL_EXPOSED": 1,
+      "MISSING_FOLLOW_UP": 1,
+      "MIXED_GROUP": 4,
+      "OTHER_JOURNEY": 1,
+      "SPARSE_SUPPORT": 8
+    },
+    "metrics": {
+      "crossover": 1,
+      "groups": 4,
+      "incomplete": 1,
+      "independent_control": 2,
+      "independent_treatment": 1,
+      "mixed_groups": 1,
+      "overlap": 1
+    },
+    "next": "Audit the shared account links, journey source tags and end-of-window coverage in both arms.",
+    "owner": "growth measurement",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "P1",
+        "issues": [
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "treatment",
+          "component": "P1",
+          "exposed": true
+        }
+      },
+      {
+        "id": "P2",
+        "issues": [
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "treatment",
+          "component": "P1",
+          "exposed": true
+        }
+      },
+      {
+        "id": "P3",
+        "issues": [
+          "MIXED_GROUP",
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "treatment",
+          "component": "P3",
+          "exposed": true
+        }
+      },
+      {
+        "id": "P4",
+        "issues": [
+          "MIXED_GROUP",
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "treatment",
+          "component": "P3",
+          "exposed": true
+        }
+      },
+      {
+        "id": "P5",
+        "issues": [
+          "CONTROL_EXPOSED",
+          "MIXED_GROUP",
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "control",
+          "component": "P3",
+          "exposed": true
+        }
+      },
+      {
+        "id": "P6",
+        "issues": [
+          "MIXED_GROUP",
+          "OTHER_JOURNEY",
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "control",
+          "component": "P3",
+          "exposed": false
+        }
+      },
+      {
+        "id": "P7",
+        "issues": [
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "control",
+          "component": "P7",
+          "exposed": false
+        }
+      },
+      {
+        "id": "P8",
+        "issues": [
+          "MISSING_FOLLOW_UP",
+          "SPARSE_SUPPORT"
+        ],
+        "values": {
+          "assigned": "control",
+          "component": "P8",
+          "exposed": false
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-holdout-integrity",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

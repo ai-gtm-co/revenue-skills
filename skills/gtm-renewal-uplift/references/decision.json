@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-renewal-uplift",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unpriced",
+    "downside_accounts",
+    "baseline_discount_minor"
+  ],
+  "ask": "What renewal rate would cover the concession?",
+  "verify": "Review the baseline, two contemporaneous scenario rates and age of the evidence.",
+  "protect": "This sensitivity calculation cannot establish a causal effect or predict an individual renewal.",
+  "related": "gtm-retention-portfolio"
+}

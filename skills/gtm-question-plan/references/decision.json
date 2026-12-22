@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-question-plan",
+  "records": false,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "fallback",
+    "floor",
+    "guaranteed_delta"
+  ],
+  "ask": "Would a higher discovery cost erase the advantage over doing nothing?",
+  "verify": "Price the worst permitted answer, silence and the fallback. Inspect which plan changes when the first question costs more.",
+  "protect": "Keep prohibited distinctions out of the request even when they improve the modeled result.",
+  "related": "gtm-claim-review"
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "gtm-partner-credit/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "deals": [
+        "O1",
+        "O2"
+      ],
+      "registrations": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "claims": [
+        "C1",
+        "C2",
+        "C3"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "deals": [
+      {
+        "id": "O1",
+        "closed": "2026-11-22",
+        "pool": 10001
+      },
+      {
+        "id": "O2",
+        "closed": "2026-11-25",
+        "pool": 8000
+      }
+    ],
+    "registrations": [
+      {
+        "id": "R1",
+        "deal": "O1",
+        "partner": "P1",
+        "start": "2026-11-01",
+        "end": "2026-12-01",
+        "approved": true
+      },
+      {
+        "id": "R2",
+        "deal": "O1",
+        "partner": "P2",
+        "start": "2026-11-01",
+        "end": "2026-12-01",
+        "approved": true
+      },
+      {
+        "id": "R3",
+        "deal": "O2",
+        "partner": "P2",
+        "start": "2026-11-10",
+        "end": "2026-12-10",
+        "approved": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "deal": "O1",
+        "partner": "P1",
+        "share_bps": 6000
+      },
+      {
+        "id": "C2",
+        "deal": "O1",
+        "partner": "P2",
+        "share_bps": 5000
+      },
+      {
+        "id": "C3",
+        "deal": "O2",
+        "partner": "P2",
+        "share_bps": 10000
+      }
+    ]
+  }
+}

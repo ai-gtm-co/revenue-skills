@@ -1,0 +1,95 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_PRIOR_REVIEW": 1
+    },
+    "metrics": {
+      "recite": 1,
+      "reparse": 0,
+      "reusable": 3,
+      "rewrite": 1,
+      "unknown": 1
+    },
+    "next": "Confirm the current edition, authorized audience, reviewed question and exact anchor before considering reuse.",
+    "owner": "sales enablement",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "CHECK_PRIOR_REVIEW"
+        ],
+        "values": {
+          "action": "CHECK",
+          "age_days": 1,
+          "body_change": false,
+          "rule_change": true
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "action": "REUSE",
+          "age_days": 4,
+          "body_change": false,
+          "rule_change": false
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "action": "REWRITE",
+          "age_days": 1,
+          "body_change": false,
+          "rule_change": false
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "action": "REUSE",
+          "age_days": 1,
+          "body_change": false,
+          "rule_change": false
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "action": "RECITE",
+          "age_days": 10,
+          "body_change": false,
+          "rule_change": false
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "action": "REUSE",
+          "age_days": 1,
+          "body_change": false,
+          "rule_change": false
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-answer-reuse",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

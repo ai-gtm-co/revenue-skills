@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-lead-response",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "open_overdue",
+    "replied_late",
+    "oldest_wait_minutes"
+  ],
+  "ask": "Did a staffing gap or an automated acknowledgement distort response time?",
+  "verify": "Request the staffed calendar and the first qualifying human response. Trace an arrival near the shift boundary.",
+  "protect": "Distinguish still-open delays from replies that were eventually late.",
+  "related": "gtm-assignment-handoff"
+}

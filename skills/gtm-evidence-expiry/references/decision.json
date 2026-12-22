@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-evidence-expiry",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "expired_origins",
+    "disputed",
+    "short_sources"
+  ],
+  "ask": "Does a new supporting note actually supersede the disputed proof?",
+  "verify": "Confirm its original source, publication scope, observed time and exact revision before replacing the claim.",
+  "protect": "A repeated quotation cannot establish an independent second source.",
+  "related": "gtm-claim-review"
+}

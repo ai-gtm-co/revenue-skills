@@ -1,0 +1,83 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "RATE_WINDOW": 1
+    },
+    "metrics": {
+      "baseline_discount_minor": 30000,
+      "downside_accounts": 1,
+      "unpriced": 1
+    },
+    "next": "Review the baseline, two contemporaneous scenario rates and age of the evidence.",
+    "owner": "customer success finance",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "R1",
+        "issues": [],
+        "values": {
+          "a_minor": 133000,
+          "b_minor": 70000,
+          "base_minor": 80000,
+          "baseline_discount_minor": 10000,
+          "delta_a_minor": 53000,
+          "delta_b_minor": -10000,
+          "threshold_bps": 5715
+        }
+      },
+      {
+        "id": "R2",
+        "issues": [
+          "RATE_WINDOW"
+        ],
+        "values": {
+          "a_minor": null,
+          "b_minor": null,
+          "base_minor": null,
+          "baseline_discount_minor": null,
+          "threshold_bps": null
+        }
+      },
+      {
+        "id": "R3",
+        "issues": [],
+        "values": {
+          "a_minor": 98000,
+          "b_minor": 98000,
+          "base_minor": 80000,
+          "baseline_discount_minor": 10000,
+          "delta_a_minor": 18000,
+          "delta_b_minor": 18000,
+          "threshold_bps": 5715
+        }
+      },
+      {
+        "id": "R4",
+        "issues": [],
+        "values": {
+          "a_minor": 91000,
+          "b_minor": 91000,
+          "base_minor": 80000,
+          "baseline_discount_minor": 10000,
+          "delta_a_minor": 11000,
+          "delta_b_minor": 11000,
+          "threshold_bps": 5715
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-renewal-uplift",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

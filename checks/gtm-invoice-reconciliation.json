@@ -1,0 +1,56 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "EXCESS": 1,
+      "UNBILLED": 1
+    },
+    "metrics": {
+      "early_minor": 0,
+      "excess_minor": 500,
+      "gross_gap_minor": 1000,
+      "net_gap_minor": 0,
+      "unbilled_minor": 500
+    },
+    "next": "Reconcile each held schedule line against its invoice and credit references.",
+    "owner": "billing operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "S1",
+        "issues": [
+          "UNBILLED"
+        ],
+        "values": {
+          "billed_minor": 59500,
+          "expected_minor": 60000,
+          "gap_minor": 500
+        }
+      },
+      {
+        "id": "S2",
+        "issues": [
+          "EXCESS"
+        ],
+        "values": {
+          "billed_minor": 50500,
+          "expected_minor": 50000,
+          "gap_minor": -500
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-invoice-reconciliation",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

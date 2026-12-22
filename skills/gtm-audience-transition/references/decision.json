@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-audience-transition",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "drift",
+    "entries",
+    "exits",
+    "unknown"
+  ],
+  "ask": "Which destination members should have left the audience?",
+  "verify": "Rebuild the exclusions and compare each known membership against its destination record.",
+  "protect": "Audience membership cannot supply channel permission or change an experiment assignment.",
+  "related": "gtm-journey-collision"
+}

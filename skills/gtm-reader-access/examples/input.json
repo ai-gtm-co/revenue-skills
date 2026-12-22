@@ -1,0 +1,162 @@
+{
+  "schema": "gtm-reader-access/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "requests": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "grants": [
+        "gA",
+        "gB",
+        "gC",
+        "gD",
+        "gE",
+        "gF"
+      ]
+    }
+  },
+  "parameters": {
+    "minimum_days": 1
+  },
+  "tables": {
+    "requests": [
+      {
+        "id": "A",
+        "work": "W1",
+        "workspace": "ws",
+        "reader": "rA",
+        "purpose": "respond",
+        "grant": "gA"
+      },
+      {
+        "id": "B",
+        "work": "W2",
+        "workspace": "ws",
+        "reader": "rB",
+        "purpose": "respond",
+        "grant": "gB"
+      },
+      {
+        "id": "C",
+        "work": "W3",
+        "workspace": "ws",
+        "reader": "rC",
+        "purpose": "respond",
+        "grant": "gC"
+      },
+      {
+        "id": "D",
+        "work": "W4",
+        "workspace": "ws",
+        "reader": "rD",
+        "purpose": "respond",
+        "grant": "gD"
+      },
+      {
+        "id": "E",
+        "work": "W5",
+        "workspace": "ws",
+        "reader": "rE",
+        "purpose": "respond",
+        "grant": "gE"
+      },
+      {
+        "id": "F",
+        "work": "W6",
+        "workspace": "ws",
+        "reader": "rF",
+        "purpose": "respond",
+        "grant": "gF"
+      }
+    ],
+    "grants": [
+      {
+        "id": "gA",
+        "work": "W1",
+        "workspace": "ws",
+        "reader": "rA",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2027-01-01",
+        "revoked": null,
+        "active": true,
+        "verified": false
+      },
+      {
+        "id": "gB",
+        "work": "W2",
+        "workspace": "ws",
+        "reader": "rB",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2026-12-03",
+        "revoked": null,
+        "active": true,
+        "verified": true
+      },
+      {
+        "id": "gC",
+        "work": "W3",
+        "workspace": "ws",
+        "reader": "rC",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2027-01-01",
+        "revoked": null,
+        "active": true,
+        "verified": true
+      },
+      {
+        "id": "gD",
+        "work": "W4",
+        "workspace": "ws",
+        "reader": "rD",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2027-01-01",
+        "revoked": "2026-11-30",
+        "active": true,
+        "verified": true
+      },
+      {
+        "id": "gE",
+        "work": "W5",
+        "workspace": "ws",
+        "reader": "rE",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2026-12-08",
+        "revoked": null,
+        "active": true,
+        "verified": true
+      },
+      {
+        "id": "gF",
+        "work": "W6",
+        "workspace": "ws",
+        "reader": "rF",
+        "purpose": "respond",
+        "from_day": "2026-11-01",
+        "until": "2027-01-01",
+        "revoked": null,
+        "active": true,
+        "verified": true
+      }
+    ]
+  }
+}

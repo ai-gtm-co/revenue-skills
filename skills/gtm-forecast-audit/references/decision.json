@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-forecast-audit",
+  "records": false,
+  "files": [
+    "forecast.csv",
+    "cut.json"
+  ],
+  "metrics": [
+    "resolved",
+    "unresolved",
+    "win_range",
+    "brier_range"
+  ],
+  "ask": "Would the forecast still look calibrated if every unresolved deal lost?",
+  "verify": "Ask for outcome receipts at the original horizon. Compare the extreme assignments of missing labels before replacing the forecast.",
+  "protect": "Keep unresolved observations in the denominator and preserve both bounds.",
+  "related": "gtm-forecast-backtest"
+}

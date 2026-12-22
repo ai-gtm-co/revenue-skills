@@ -1,0 +1,127 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "MISSING_PREFERENCE": 1,
+      "PRIORITY_TIE": 1
+    },
+    "metrics": {
+      "capped": 1,
+      "conflicts": 1,
+      "missing": 1,
+      "proposed": 9,
+      "quiet": 2,
+      "shortlisted": 1,
+      "suppressed": 2
+    },
+    "next": "Resolve the tied steps and missing preferences at the person level before reviewing any next action.",
+    "owner": "lifecycle operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "P1",
+        "issues": [
+          "PRIORITY_TIE"
+        ],
+        "values": {
+          "excluded": {
+            "T1": "HOLD",
+            "T2": "HOLD"
+          },
+          "recent_touches": 1,
+          "selected": null
+        }
+      },
+      {
+        "id": "P2",
+        "issues": [],
+        "values": {
+          "excluded": {
+            "T3": "QUIET"
+          },
+          "recent_touches": 0,
+          "selected": null
+        }
+      },
+      {
+        "id": "P3",
+        "issues": [],
+        "values": {
+          "excluded": {
+            "T4": "SUPPRESSED"
+          },
+          "recent_touches": 0,
+          "selected": null
+        }
+      },
+      {
+        "id": "P4",
+        "issues": [],
+        "values": {
+          "excluded": {
+            "T5": "QUIET"
+          },
+          "recent_touches": 1,
+          "selected": null
+        }
+      },
+      {
+        "id": "P5",
+        "issues": [],
+        "values": {
+          "excluded": {},
+          "recent_touches": 0,
+          "selected": "T6"
+        }
+      },
+      {
+        "id": "P6",
+        "issues": [],
+        "values": {
+          "excluded": {
+            "T7": "CAPPED"
+          },
+          "recent_touches": 3,
+          "selected": null
+        }
+      },
+      {
+        "id": "P7",
+        "issues": [
+          "MISSING_PREFERENCE"
+        ],
+        "values": {
+          "excluded": {
+            "T8": "MISSING_PREFERENCE"
+          },
+          "recent_touches": 0,
+          "selected": null
+        }
+      },
+      {
+        "id": "P8",
+        "issues": [],
+        "values": {
+          "excluded": {
+            "T9": "SUPPRESSED"
+          },
+          "recent_touches": 0,
+          "selected": null
+        }
+      }
+    ],
+    "reviewable": 6,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-journey-collision",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

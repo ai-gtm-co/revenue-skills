@@ -1,0 +1,55 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "MISSING_MARGIN_APPROVAL": 1
+    },
+    "metrics": {
+      "held_net_minor": 75000,
+      "reviewable_net_minor": 18000
+    },
+    "next": "Verify the revised quote with the named approval owner and check the exception scope.",
+    "owner": "the deal desk",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Q1",
+        "issues": [
+          "MISSING_MARGIN_APPROVAL"
+        ],
+        "values": {
+          "discount_bps": 2500,
+          "exceptions": [
+            "discount",
+            "margin"
+          ],
+          "margin_bps": 3600,
+          "net_minor": 75000
+        }
+      },
+      {
+        "id": "Q2",
+        "issues": [],
+        "values": {
+          "discount_bps": 1000,
+          "exceptions": [],
+          "margin_bps": 5555,
+          "net_minor": 18000
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-deal-desk",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

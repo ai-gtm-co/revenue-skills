@@ -1,0 +1,18 @@
+{
+  "command": "python -I -B -S try_case.py --json",
+  "observed": {
+    "appearedUSD": 550000,
+    "effectCount": 0,
+    "fixed": "REVIEW",
+    "group": 47000,
+    "members": {
+      "R3": 25000,
+      "unassigned": 22000
+    },
+    "missingEUR": -7519,
+    "missingRow": "UNVERIFIED",
+    "restored": "HOLD",
+    "unit": "USD cents"
+  },
+  "sample": true
+}

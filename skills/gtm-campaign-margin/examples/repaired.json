@@ -1,0 +1,100 @@
+{
+  "schema": "gtm-campaign-margin/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "outcomes": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ]
+    }
+  },
+  "parameters": {
+    "spend_minor": 8000,
+    "max_gain_minor": 20000,
+    "max_loss_minor": 4000
+  },
+  "tables": {
+    "outcomes": [
+      {
+        "id": "P1",
+        "arm": "treatment",
+        "gross_minor": 30000,
+        "refund_minor": 2000,
+        "service_minor": 10000,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P2",
+        "arm": "treatment",
+        "gross_minor": 20000,
+        "refund_minor": 0,
+        "service_minor": 7000,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P3",
+        "arm": "treatment",
+        "gross_minor": 0,
+        "refund_minor": 0,
+        "service_minor": 0,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P4",
+        "arm": "treatment",
+        "gross_minor": 5000,
+        "refund_minor": 500,
+        "service_minor": 2500,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P5",
+        "arm": "control",
+        "gross_minor": 20000,
+        "refund_minor": 0,
+        "service_minor": 9000,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P6",
+        "arm": "control",
+        "gross_minor": 10000,
+        "refund_minor": 1000,
+        "service_minor": 4000,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P7",
+        "arm": "control",
+        "gross_minor": 0,
+        "refund_minor": 0,
+        "service_minor": 0,
+        "final_day": "2026-11-05"
+      },
+      {
+        "id": "P8",
+        "arm": "control",
+        "gross_minor": 6000,
+        "refund_minor": 0,
+        "service_minor": 1500,
+        "final_day": "2026-11-08"
+      }
+    ]
+  }
+}

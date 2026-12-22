@@ -1,0 +1,17 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "covered": 3,
+    "critical_people": 2,
+    "missing_roles": 1,
+    "required": 4,
+    "smallest_obstruction": 2
+  },
+  "mode": "synthetic",
+  "next": "Check whether the uncovered role has its own current approver and evidence.",
+  "owner": "Account planning",
+  "schema": "review-handoff/1",
+  "skill": "gtm-buying-group",
+  "state": "HOLD"
+}

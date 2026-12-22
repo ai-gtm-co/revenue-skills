@@ -1,0 +1,30 @@
+{
+  "schema": "signal-correction/1",
+  "allowed": true,
+  "as_of": "2026-11-14",
+  "renewal": "2026-11-30",
+  "threshold_bps": 2000,
+  "max_days": 14,
+  "signals": [
+    {
+      "id": "obs1",
+      "effective": "2026-11-06",
+      "known": "2026-11-07",
+      "drop_bps": 2850,
+      "replaces": null
+    },
+    {
+      "id": "fix1",
+      "effective": "2026-11-06",
+      "known": "2026-11-14",
+      "drop_bps": 750,
+      "replaces": "obs1"
+    }
+  ],
+  "coverage": {
+    "from": "2026-11-01",
+    "through": "2026-11-16",
+    "ok": true,
+    "id": "window1"
+  }
+}

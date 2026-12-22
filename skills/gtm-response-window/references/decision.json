@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-response-window",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "cliffs",
+    "expired",
+    "stale"
+  ],
+  "ask": "When does a two-minute wait erase the fallback?",
+  "verify": "Confirm the effective deadlines and end-to-end delay at the proposed start.",
+  "protect": "A calculated window is not a reservation or permission to ask.",
+  "related": "gtm-clarification-value"
+}

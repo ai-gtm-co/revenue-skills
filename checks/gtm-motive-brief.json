@@ -1,0 +1,336 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "version": "mg.projection/1",
+    "workspace": "alpine",
+    "edition": 1,
+    "case": "pump-retrofit",
+    "purpose": "joint",
+    "known": 8,
+    "effective": 6,
+    "register": {
+      "account": [
+        "pump-retrofit",
+        "for_account",
+        "mill-account"
+      ],
+      "approves-prepay": [
+        "buyer",
+        "accepts",
+        "annual-prepay"
+      ],
+      "approves-staged": [
+        "buyer",
+        "accepts",
+        "staged-invoice"
+      ],
+      "capital": [
+        "mill",
+        "constrained_by",
+        "capex-limit"
+      ],
+      "cleared": [
+        "capital-committee",
+        "accepted_proof",
+        "shutdown-test"
+      ],
+      "commissioning": [
+        "mill",
+        "cites",
+        "commissioning"
+      ],
+      "directory": [
+        "buyer",
+        "represents",
+        "mill"
+      ],
+      "dislikes-prepay": [
+        "buyer",
+        "objects_to",
+        "annual-prepay"
+      ],
+      "job": [
+        "buyer",
+        "occupies",
+        "purchasing"
+      ],
+      "location": [
+        "pump-retrofit",
+        "concerns_site",
+        "west-mill"
+      ],
+      "organization": [
+        "mill-account",
+        "identifies",
+        "mill"
+      ],
+      "rollback": [
+        "engineer",
+        "requests",
+        "backout"
+      ],
+      "split": [
+        "buyer",
+        "requests",
+        "phase-billing"
+      ]
+    },
+    "facts": [
+      {
+        "claim": "account",
+        "from": "pump-retrofit",
+        "predicate": "for_account",
+        "to": "mill-account",
+        "evidence": [
+          {
+            "source": "directory",
+            "observation": "e01",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "approves-prepay",
+        "from": "buyer",
+        "predicate": "accepts",
+        "to": "annual-prepay",
+        "evidence": [
+          {
+            "source": "revision",
+            "observation": "e18",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "approves-staged",
+        "from": "buyer",
+        "predicate": "accepts",
+        "to": "staged-invoice",
+        "evidence": [
+          {
+            "source": "purchase-order",
+            "observation": "e11",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "capital",
+        "from": "mill",
+        "predicate": "constrained_by",
+        "to": "capex-limit",
+        "evidence": [
+          {
+            "source": "committee-note",
+            "observation": "e07",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "commissioning",
+        "from": "mill",
+        "predicate": "cites",
+        "to": "commissioning",
+        "evidence": [
+          {
+            "source": "plant-check",
+            "observation": "e12",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "directory",
+        "from": "buyer",
+        "predicate": "represents",
+        "to": "mill",
+        "evidence": [
+          {
+            "source": "directory",
+            "observation": "e04",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "dislikes-prepay",
+        "from": "buyer",
+        "predicate": "objects_to",
+        "to": "annual-prepay",
+        "evidence": [
+          {
+            "source": "site-call",
+            "observation": "e09",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "job",
+        "from": "buyer",
+        "predicate": "occupies",
+        "to": "purchasing",
+        "evidence": [
+          {
+            "source": "directory",
+            "observation": "e05",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "location",
+        "from": "pump-retrofit",
+        "predicate": "concerns_site",
+        "to": "west-mill",
+        "evidence": [
+          {
+            "source": "directory",
+            "observation": "e03",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "organization",
+        "from": "mill-account",
+        "predicate": "identifies",
+        "to": "mill",
+        "evidence": [
+          {
+            "source": "directory",
+            "observation": "e02",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "rollback",
+        "from": "engineer",
+        "predicate": "requests",
+        "to": "backout",
+        "evidence": [
+          {
+            "source": "plant-check",
+            "observation": "e13",
+            "until": 90
+          }
+        ]
+      },
+      {
+        "claim": "split",
+        "from": "buyer",
+        "predicate": "requests",
+        "to": "phase-billing",
+        "evidence": [
+          {
+            "source": "purchase-order",
+            "observation": "e10",
+            "until": 90
+          },
+          {
+            "source": "site-call",
+            "observation": "e08",
+            "until": 90
+          }
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "id": "continuity",
+        "actor": "mill",
+        "perspective": "buyer",
+        "hypothesis": "interruption",
+        "question": "ask-about-window",
+        "status": "SUPPORTED",
+        "support": {
+          "holds": true,
+          "proofs": [
+            [
+              "plant-check"
+            ]
+          ],
+          "cuts": [
+            [
+              "plant-check"
+            ]
+          ],
+          "smallestCut": 1,
+          "needed": []
+        },
+        "challenge": {
+          "holds": false,
+          "proofs": [],
+          "cuts": [],
+          "smallestCut": null,
+          "needed": [
+            [
+              "cleared"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "funding",
+        "actor": "mill",
+        "perspective": "buyer",
+        "hypothesis": "cash-timing",
+        "question": "ask-about-cash",
+        "status": "CONTESTED",
+        "support": {
+          "holds": true,
+          "proofs": [
+            [
+              "committee-note",
+              "purchase-order"
+            ],
+            [
+              "committee-note",
+              "site-call"
+            ],
+            [
+              "purchase-order",
+              "site-call"
+            ]
+          ],
+          "cuts": [
+            [
+              "committee-note",
+              "purchase-order"
+            ],
+            [
+              "committee-note",
+              "site-call"
+            ],
+            [
+              "purchase-order",
+              "site-call"
+            ]
+          ],
+          "smallestCut": 2,
+          "needed": []
+        },
+        "challenge": {
+          "holds": true,
+          "proofs": [
+            [
+              "revision"
+            ]
+          ],
+          "cuts": [
+            [
+              "revision"
+            ]
+          ],
+          "smallestCut": 1,
+          "needed": []
+        }
+      }
+    ],
+    "authority": "none"
+  }
+}

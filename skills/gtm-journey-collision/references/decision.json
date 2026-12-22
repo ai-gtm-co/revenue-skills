@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-journey-collision",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "conflicts",
+    "shortlisted",
+    "quiet",
+    "capped"
+  ],
+  "ask": "Which journey should wait when two triggers fire together?",
+  "verify": "Resolve the tied steps and missing preferences at the person level before reviewing any next action.",
+  "protect": "An eligible time slot is not permission to send.",
+  "related": "gtm-contact-eligibility"
+}

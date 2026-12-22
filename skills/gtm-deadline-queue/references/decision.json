@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-deadline-queue",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "missing",
+    "selected",
+    "points",
+    "used_min"
+  ],
+  "ask": "Which reviews fit before their respective deadlines?",
+  "verify": "Confirm effort and suppression with the queue owner and compare the first displaced request before scheduling.",
+  "protect": "Treat the schedule as internal preparation only. Never contact leads or reassign owners.",
+  "related": "gtm-receipt-lag"
+}

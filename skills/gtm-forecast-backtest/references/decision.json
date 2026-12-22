@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-forecast-backtest",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "paired",
+    "mean_absolute_minor",
+    "baseline_mean_absolute_minor",
+    "coverage_bps"
+  ],
+  "ask": "Which window depends on information first recorded after the forecast was issued?",
+  "verify": "Recover the frozen feature cut and pair both methods on exactly the same eligible windows.",
+  "protect": "Preserve excluded periods in the comparison. Never fill a missing actual with zero.",
+  "related": "gtm-forecast-audit"
+}

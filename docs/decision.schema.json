@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "not": {
+      "required": [
+        "input_sha256"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "maxItems": 0
+      },
+      "facts": {
+        "maxProperties": 0
+      }
+    },
+    "required": [
+      "reason"
+    ]
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "enum": [
+          "REVIEW",
+          "HOLD"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "authority": {
+      "const": "none"
+    },
+    "checked": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "edition": {
+      "const": "0.3.0"
+    },
+    "external_actions": {
+      "const": 0
+    },
+    "facts": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "example",
+        "supplied"
+      ]
+    },
+    "next": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "const": "Data steward"
+    },
+    "reason": {
+      "pattern": "^[A-Z_]+$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "revenue-decision/1"
+    },
+    "state": {
+      "enum": [
+        "REVIEW",
+        "HOLD",
+        "UNVERIFIED",
+        "INVALID"
+      ]
+    },
+    "unchecked": {
+      "const": [
+        "Source independence",
+        "Live permission",
+        "Authority to merge an account"
+      ]
+    },
+    "workflow": {
+      "const": "revenue-skills"
+    }
+  },
+  "required": [
+    "schema",
+    "workflow",
+    "edition",
+    "mode",
+    "owner",
+    "state",
+    "authority",
+    "external_actions",
+    "checked",
+    "unchecked",
+    "facts",
+    "next"
+  ],
+  "then": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "const": [
+          "Population of accounts, owners and segments",
+          "Duplicate groups and affected rows",
+          "Exposure counted once per row"
+        ]
+      },
+      "facts": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_groups": {},
+          "currency": {},
+          "distinct_affected": {},
+          "duplicate_groups": {},
+          "exposed_minor": {},
+          "multiple_defects": {},
+          "total_issue_flags": {}
+        },
+        "required": [
+          "affected_groups",
+          "currency",
+          "distinct_affected",
+          "duplicate_groups",
+          "exposed_minor",
+          "multiple_defects",
+          "total_issue_flags"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_sha256"
+    ]
+  },
+  "title": "A revenue decision for human review",
+  "type": "object"
+}

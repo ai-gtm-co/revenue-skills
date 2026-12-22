@@ -1,0 +1,99 @@
+{
+  "schema": "gtm-report-reopening/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "reports": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 950,
+    "threshold_minor": 500,
+    "window_min": 300
+  },
+  "tables": {
+    "reports": [
+      {
+        "id": "A",
+        "source": "web",
+        "event": "eA",
+        "period": "P1",
+        "edition": "V1",
+        "freeze_min": 700,
+        "frozen_minor": 9000,
+        "original_count": 1,
+        "current_minor": 7500,
+        "current_count": 1,
+        "verified": true
+      },
+      {
+        "id": "B",
+        "source": "web",
+        "event": "eB",
+        "period": "P1",
+        "edition": "V1",
+        "freeze_min": 700,
+        "frozen_minor": 7000,
+        "original_count": 1,
+        "current_minor": 0,
+        "current_count": 0,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "source": "store",
+        "event": "eA",
+        "period": "P1",
+        "edition": "V1",
+        "freeze_min": 700,
+        "frozen_minor": 12000,
+        "original_count": 1,
+        "current_minor": 12200,
+        "current_count": 1,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "source": "web",
+        "event": "eD",
+        "period": "P1",
+        "edition": "V1",
+        "freeze_min": 700,
+        "frozen_minor": 4000,
+        "original_count": 1,
+        "current_minor": 0,
+        "current_count": 1,
+        "verified": false
+      },
+      {
+        "id": "E",
+        "source": "web",
+        "event": "eE",
+        "period": "P1",
+        "edition": "V1",
+        "freeze_min": 700,
+        "frozen_minor": 0,
+        "original_count": 0,
+        "current_minor": 1500,
+        "current_count": 1,
+        "verified": true
+      }
+    ]
+  }
+}

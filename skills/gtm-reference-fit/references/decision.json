@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-reference-fit",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "matched",
+    "unfilled",
+    "total_points",
+    "viable"
+  ],
+  "ask": "Which assignment covers the most requests with distinct advocates?",
+  "verify": "Review conflicts and fit with the account owner, then remove unavailable advocates and solve the whole batch again.",
+  "protect": "No customer introduction, invitation or booking is authorized by this ranking.",
+  "related": "gtm-advocate-load"
+}

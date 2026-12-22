@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-payment-recovery",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "lookup_minor",
+    "open_minor",
+    "disputed_minor",
+    "manual_review_minor"
+  ],
+  "ask": "Could another collection attempt double-charge the subscription?",
+  "verify": "Resolve every unknown attempt against its original key before considering the residual balance.",
+  "protect": "A dispute or hard decline is a stop even when the invoice is overdue.",
+  "related": "gtm-collections-aging"
+}

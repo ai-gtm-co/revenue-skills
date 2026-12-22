@@ -1,0 +1,73 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "DIFFERENT_PHASE": 1
+    },
+    "metrics": {
+      "blocked": 1,
+      "headroom_minor": 30000,
+      "reviewed": 3
+    },
+    "next": "Confirm the renewal phase, grant dates and minimum contribution with the deal desk.",
+    "owner": "deal desk",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "R1",
+        "issues": [
+          "DIFFERENT_PHASE"
+        ],
+        "values": {
+          "headroom_minor": null,
+          "maximum_minor": 30000,
+          "minimum_price_minor": 165000,
+          "price_minor": 180000
+        }
+      },
+      {
+        "id": "R2",
+        "issues": [],
+        "values": {
+          "headroom_minor": 10000,
+          "maximum_minor": 30000,
+          "minimum_price_minor": 165000,
+          "price_minor": 180000
+        }
+      },
+      {
+        "id": "R3",
+        "issues": [],
+        "values": {
+          "headroom_minor": 10000,
+          "maximum_minor": 30000,
+          "minimum_price_minor": 165000,
+          "price_minor": 180000
+        }
+      },
+      {
+        "id": "R4",
+        "issues": [],
+        "values": {
+          "headroom_minor": 10000,
+          "maximum_minor": 30000,
+          "minimum_price_minor": 165000,
+          "price_minor": 180000
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-concession-policy",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

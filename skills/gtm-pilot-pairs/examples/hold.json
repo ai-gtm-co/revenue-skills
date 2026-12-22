@@ -1,0 +1,35 @@
+{
+  "schema": "pair-register/1",
+  "allowed": true,
+  "frozen": true,
+  "pairs": [
+    {
+      "id": "p1",
+      "left": "E",
+      "right": "W"
+    },
+    {
+      "id": "p2",
+      "left": "Q",
+      "right": "R"
+    }
+  ],
+  "branches": [
+    {
+      "id": "E",
+      "parent": "a"
+    },
+    {
+      "id": "W",
+      "parent": "a"
+    },
+    {
+      "id": "Q",
+      "parent": "c"
+    },
+    {
+      "id": "R",
+      "parent": "d"
+    }
+  ]
+}

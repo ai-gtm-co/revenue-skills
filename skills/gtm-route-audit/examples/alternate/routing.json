@@ -1,0 +1,50 @@
+{
+  "reps": [
+    {
+      "id": "ada",
+      "regions": [
+        "north",
+        "south"
+      ],
+      "slots": 3,
+      "held": 1
+    },
+    {
+      "id": "bob",
+      "regions": [
+        "north"
+      ],
+      "slots": 1,
+      "held": 0
+    },
+    {
+      "id": "cy",
+      "regions": [
+        "west"
+      ],
+      "slots": 1,
+      "held": 1
+    }
+  ],
+  "accounts": [
+    {
+      "id": "new0",
+      "region": "north",
+      "permission": "allow",
+      "owner": null,
+      "fit": {
+        "ada": 90,
+        "bob": 89
+      }
+    },
+    {
+      "id": "new1",
+      "region": "south",
+      "permission": "allow",
+      "owner": "ada",
+      "fit": {
+        "ada": 88
+      }
+    }
+  ]
+}

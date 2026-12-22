@@ -1,0 +1,179 @@
+{
+  "version": "gtm.reopen/1",
+  "as_of": "2027-01-12",
+  "currency": "USD",
+  "capacity": 8,
+  "committed": 2,
+  "setup_budget": 6000,
+  "realization_bps": 8000,
+  "changes": [
+    {
+      "id": "night",
+      "cost": 3000,
+      "clearance": "cleared",
+      "until": "2027-03-01"
+    },
+    {
+      "id": "rig",
+      "cost": 2000,
+      "clearance": "cleared",
+      "until": "2027-03-01"
+    },
+    {
+      "id": "mobile",
+      "cost": 1000,
+      "clearance": "cleared",
+      "until": "2027-03-01"
+    },
+    {
+      "id": "uncleared",
+      "cost": 1,
+      "clearance": "unknown",
+      "until": "2027-03-01"
+    }
+  ],
+  "requests": [
+    {
+      "id": "open-a",
+      "kind": "open",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-open-a",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 4,
+          "contribution": 6000,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "open-b",
+      "kind": "open",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-open-b",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 2,
+          "contribution": 3000,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "kind": "declined",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-forge",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 3,
+          "contribution": 13500,
+          "requires": [
+            "night",
+            "rig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mill",
+      "kind": "declined",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-mill",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 3,
+          "contribution": 12500,
+          "requires": [
+            "night",
+            "rig"
+          ]
+        },
+        {
+          "id": "path-2",
+          "units": 4,
+          "contribution": 6500,
+          "requires": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "kind": "declined",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-yard",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 2,
+          "contribution": 9000,
+          "requires": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drydock",
+      "kind": "declined",
+      "permission": "permitted",
+      "until": "2027-03-01",
+      "evidence": "reason-drydock",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 1,
+          "contribution": 32000,
+          "requires": [
+            "uncleared"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "kind": "declined",
+      "permission": "suppressed",
+      "until": "2027-03-01",
+      "evidence": "reason-port",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 1,
+          "contribution": 78000,
+          "requires": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canal",
+      "kind": "declined",
+      "permission": "permitted",
+      "until": "2027-01-12",
+      "evidence": "reason-canal",
+      "paths": [
+        {
+          "id": "path-1",
+          "units": 1,
+          "contribution": 46000,
+          "requires": [
+            "mobile"
+          ]
+        }
+      ]
+    }
+  ]
+}

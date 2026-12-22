@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-motive-brief",
+  "records": false,
+  "files": [
+    "context.json",
+    "cut.json"
+  ],
+  "metrics": [
+    "effective",
+    "known",
+    "explanation_counts"
+  ],
+  "ask": "Which buyer explanation changes when late evidence is removed?",
+  "verify": "Ask for the recording time and an alternative explanation of the same observation. Preserve what was knowable before the new evidence.",
+  "protect": "Do not share the private context graph or infer motive from one event.",
+  "related": "gtm-signal-review"
+}

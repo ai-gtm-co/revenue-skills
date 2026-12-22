@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-staffing-queue",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unplaced",
+    "late",
+    "on_time",
+    "busy_min"
+  ],
+  "ask": "Which deadline fails despite apparent spare capacity?",
+  "verify": "Check the lane, net shift boundaries and uninterrupted handling time for each failed placement.",
+  "protect": "A simulated assignment cannot reserve a person or alter a queue.",
+  "related": "gtm-territory-capacity"
+}

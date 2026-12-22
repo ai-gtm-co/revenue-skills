@@ -1,0 +1,58 @@
+{
+  "schema": "gtm-renewal-calendar/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "contracts": [
+        "K1",
+        "K2"
+      ],
+      "terms": [
+        "T1",
+        "T2"
+      ]
+    }
+  },
+  "parameters": {
+    "lookahead_days": 45
+  },
+  "tables": {
+    "contracts": [
+      {
+        "id": "K1",
+        "revision": "r1",
+        "owner": "cs1",
+        "recurring": 60000
+      }
+    ],
+    "terms": [
+      {
+        "id": "T1",
+        "contract": "K1",
+        "revision": "r1",
+        "effective": "2026-01-01",
+        "term_end": "2026-12-31",
+        "notice_days": 31,
+        "convention": "calendar"
+      },
+      {
+        "id": "T2",
+        "contract": "K2",
+        "revision": "r1",
+        "effective": "2026-10-01",
+        "term_end": "2027-02-28",
+        "notice_days": 30,
+        "convention": "calendar"
+      }
+    ]
+  }
+}

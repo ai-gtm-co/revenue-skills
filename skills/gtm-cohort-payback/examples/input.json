@@ -1,0 +1,94 @@
+{
+  "schema": "gtm-cohort-payback/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "cohorts": [
+        "Nov",
+        "Oct"
+      ],
+      "months": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    }
+  },
+  "parameters": {
+    "comparison_month": 2
+  },
+  "tables": {
+    "cohorts": [
+      {
+        "id": "Oct",
+        "acquisition_minor": 10000,
+        "entrants": 10,
+        "closed_months": 3
+      },
+      {
+        "id": "Nov",
+        "acquisition_minor": 12000,
+        "entrants": 12,
+        "closed_months": 2
+      }
+    ],
+    "months": [
+      {
+        "id": "M1",
+        "cohort": "Oct",
+        "age": 1,
+        "receipts_minor": 15000,
+        "refund_minor": 1000,
+        "variable_minor": 1000,
+        "complete": true
+      },
+      {
+        "id": "M2",
+        "cohort": "Oct",
+        "age": 2,
+        "receipts_minor": 1000,
+        "refund_minor": 5500,
+        "variable_minor": 500,
+        "complete": true
+      },
+      {
+        "id": "M3",
+        "cohort": "Oct",
+        "age": 3,
+        "receipts_minor": 5000,
+        "refund_minor": 0,
+        "variable_minor": 1000,
+        "complete": true
+      },
+      {
+        "id": "M4",
+        "cohort": "Nov",
+        "age": 1,
+        "receipts_minor": 4000,
+        "refund_minor": 0,
+        "variable_minor": 1000,
+        "complete": true
+      },
+      {
+        "id": "M5",
+        "cohort": "Nov",
+        "age": 2,
+        "receipts_minor": 8000,
+        "refund_minor": 0,
+        "variable_minor": 1000,
+        "complete": false
+      }
+    ]
+  }
+}

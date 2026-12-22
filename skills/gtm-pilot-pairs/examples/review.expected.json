@@ -1,0 +1,40 @@
+{
+  "review": {
+    "schema": "pair-check/1",
+    "state": "REVIEW",
+    "reason": "DISTINCT_PARENTS",
+    "collisions": [],
+    "evidence": [
+      "p1",
+      "p2"
+    ],
+    "lift": null,
+    "handoff": "Check shared staff and territory spillovers before randomization."
+  },
+  "hold": {
+    "schema": "pair-check/1",
+    "state": "HOLD",
+    "reason": "SHARED_PARENT",
+    "collisions": [
+      {
+        "parent": "a",
+        "units": [
+          {
+            "branch": "E",
+            "pair": "p1"
+          },
+          {
+            "branch": "W",
+            "pair": "p1"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      "p1",
+      "p2"
+    ],
+    "lift": null,
+    "handoff": "Regroup shared branches by parent before assignment. Withdraw exposed contrasts."
+  }
+}

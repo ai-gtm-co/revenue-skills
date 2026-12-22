@@ -1,0 +1,62 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 3,
+    "issues": {
+      "OVERDUE": 1,
+      "PREREQUISITE": 2
+    },
+    "metrics": {
+      "blocked": 2,
+      "overdue": 1,
+      "roots": 1
+    },
+    "next": "Verify the first open dependency with its owner and rerun the downstream readiness check.",
+    "owner": "implementation operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "go",
+        "issues": [
+          "PREREQUISITE"
+        ],
+        "values": {
+          "first_open": "setup",
+          "owner": "eng"
+        }
+      },
+      {
+        "id": "setup",
+        "issues": [
+          "OVERDUE"
+        ],
+        "values": {
+          "first_open": "setup",
+          "owner": "eng"
+        }
+      },
+      {
+        "id": "train",
+        "issues": [
+          "PREREQUISITE"
+        ],
+        "values": {
+          "first_open": "setup",
+          "owner": "eng"
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-onboarding-risk",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

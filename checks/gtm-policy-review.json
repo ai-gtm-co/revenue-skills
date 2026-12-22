@@ -1,0 +1,39 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "state": "ESTIMATE",
+    "audit": {
+      "clusters": 12,
+      "missing": 0,
+      "unsupported": 0,
+      "tiny": 0,
+      "alpha": 0.05
+    },
+    "current": {
+      "arm": "old",
+      "hits": 6,
+      "ess": 6,
+      "dm": 0.5,
+      "ips": 0.6666666666666666,
+      "snips": 0.6666666666666666,
+      "dr": 0.6666666666666666
+    },
+    "next": {
+      "arm": "new",
+      "hits": 6,
+      "ess": 6,
+      "dm": 0.5999999999999999,
+      "ips": 0.6666666666666666,
+      "snips": 0.6666666666666666,
+      "dr": 0.6666666666666665
+    },
+    "effect": 0,
+    "descriptiveSE": 0.2928439443757985,
+    "radius": 0.8625103032696542,
+    "interval": [
+      -0.8625103032696542,
+      0.8625103032696542
+    ]
+  }
+}

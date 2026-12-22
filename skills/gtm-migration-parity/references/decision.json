@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-migration-parity",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "net_gap_minor",
+    "absolute_gap_minor",
+    "permission_expansions"
+  ],
+  "ask": "Would the cutover still look correct if two accounts swapped equal amounts?",
+  "verify": "Trace every changed target field and escalate broader preferences even when the amount is unchanged.",
+  "protect": "A net balance of zero is insufficient evidence of parity.",
+  "related": "gtm-identity-review"
+}

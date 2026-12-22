@@ -1,0 +1,108 @@
+{
+  "schema": "gtm-late-arrivals/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "partitions": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "events": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    }
+  },
+  "parameters": {
+    "closed_on": "2026-11-22",
+    "lookback_days": 7
+  },
+  "tables": {
+    "partitions": [
+      {
+        "id": "D2",
+        "business_day": "2026-11-02",
+        "booked_minor": 50000,
+        "reported_refunds_minor": 0,
+        "loaded_sales_minor": 50000,
+        "loaded_refunds_minor": 0
+      },
+      {
+        "id": "D3",
+        "business_day": "2026-11-03",
+        "booked_minor": 0,
+        "reported_refunds_minor": 0,
+        "loaded_sales_minor": 10000,
+        "loaded_refunds_minor": 0
+      },
+      {
+        "id": "D4",
+        "business_day": "2026-11-04",
+        "booked_minor": 0,
+        "reported_refunds_minor": 0,
+        "loaded_sales_minor": 0,
+        "loaded_refunds_minor": 10000
+      }
+    ],
+    "events": [
+      {
+        "id": "L1",
+        "producer": "shop",
+        "event_key": "e1",
+        "effective": "2026-11-02",
+        "recorded": "2026-11-03",
+        "kind": "sale",
+        "amount_minor": 50000
+      },
+      {
+        "id": "L2",
+        "producer": "shop",
+        "event_key": "e2",
+        "effective": "2026-11-03",
+        "recorded": "2026-11-28",
+        "kind": "sale",
+        "amount_minor": 10000
+      },
+      {
+        "id": "L3",
+        "producer": "shop",
+        "event_key": "e3",
+        "effective": "2026-11-04",
+        "recorded": "2026-11-29",
+        "kind": "refund",
+        "amount_minor": 10000
+      },
+      {
+        "id": "L4",
+        "producer": "shop",
+        "event_key": "e3",
+        "effective": "2026-11-04",
+        "recorded": "2026-11-30",
+        "kind": "refund",
+        "amount_minor": 10000
+      },
+      {
+        "id": "L5",
+        "producer": "shop",
+        "event_key": "e4",
+        "effective": "2026-11-04",
+        "recorded": "2026-12-01",
+        "kind": "sale",
+        "amount_minor": 7000
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "AMBIGUOUS": 1
+    },
+    "metrics": {
+      "collisions": 1,
+      "resolved": 5,
+      "unresolved": 1
+    },
+    "next": "Ask the CRM steward for the operating site and confirm the proposed account against its active branch.",
+    "owner": "CRM data stewardship",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "AMBIGUOUS"
+        ],
+        "values": {
+          "matches": 2,
+          "site": null
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "matches": 1,
+          "site": "East"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "matches": 1,
+          "site": "East"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "matches": 1,
+          "site": "East"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "matches": 1,
+          "site": "East"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "matches": 1,
+          "site": "East"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-site-resolution",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

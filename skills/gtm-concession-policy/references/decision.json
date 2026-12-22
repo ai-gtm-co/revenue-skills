@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-concession-policy",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "blocked",
+    "reviewed",
+    "headroom_minor"
+  ],
+  "ask": "Does the proposed concession satisfy every price condition at renewal?",
+  "verify": "Confirm the renewal phase, grant dates and minimum contribution with the deal desk.",
+  "protect": "A passing scenario does not grant pricing authority or amend a contract.",
+  "related": "gtm-renewal-uplift"
+}

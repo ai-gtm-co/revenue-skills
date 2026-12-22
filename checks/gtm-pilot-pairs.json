@@ -1,0 +1,36 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "pairs": [
+      {
+        "stratum": "north",
+        "left": "team-1",
+        "right": "team-2",
+        "gap": 3
+      },
+      {
+        "stratum": "north",
+        "left": "team-3",
+        "right": "team-4",
+        "gap": 3
+      },
+      {
+        "stratum": "south",
+        "left": "team-6",
+        "right": "team-7",
+        "gap": 1
+      }
+    ],
+    "eligible": 7,
+    "paired": 6,
+    "unmatched": [
+      "team-5"
+    ],
+    "excluded": [
+      "team-8"
+    ],
+    "totalGap": 7,
+    "assigned": false
+  }
+}

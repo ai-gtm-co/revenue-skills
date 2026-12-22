@@ -1,0 +1,88 @@
+{
+  "schema": "gtm-queue-bridge/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "weeks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "close_min": 900,
+    "cut_min": 960
+  },
+  "tables": {
+    "weeks": [
+      {
+        "id": "A",
+        "hub": "HubA",
+        "prior_rule": "primary",
+        "current_rule": "all",
+        "prior_primary": 1,
+        "prior_all": 2,
+        "current_primary": 1,
+        "current_all": 1,
+        "verified": true
+      },
+      {
+        "id": "B",
+        "hub": "HubB",
+        "prior_rule": "all",
+        "current_rule": "all",
+        "prior_primary": 1,
+        "prior_all": 2,
+        "current_primary": 1,
+        "current_all": 1,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "hub": "HubC",
+        "prior_rule": "all",
+        "current_rule": "all",
+        "prior_primary": 1,
+        "prior_all": 1,
+        "current_primary": 0,
+        "current_all": 0,
+        "verified": false
+      },
+      {
+        "id": "D",
+        "hub": "HubD",
+        "prior_rule": "all",
+        "current_rule": "all",
+        "prior_primary": 1,
+        "prior_all": 1,
+        "current_primary": 0,
+        "current_all": 1,
+        "verified": true
+      },
+      {
+        "id": "E",
+        "hub": "HubE",
+        "prior_rule": "all",
+        "current_rule": "all",
+        "prior_primary": 0,
+        "prior_all": 0,
+        "current_primary": 0,
+        "current_all": 0,
+        "verified": true
+      }
+    ]
+  }
+}

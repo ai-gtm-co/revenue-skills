@@ -1,0 +1,79 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "BALANCE_CHANGED": 1,
+      "UNKNOWN_ATTEMPT": 1
+    },
+    "metrics": {
+      "cash_minor": 15000,
+      "disputed_minor": 5000,
+      "lookup_minor": 16000,
+      "manual_review_minor": 0,
+      "open_minor": 56000,
+      "reconcile_minor": 35000,
+      "stopped_minor": 0,
+      "waiting_minor": 0
+    },
+    "next": "Resolve every unknown attempt against its original key before considering the residual balance.",
+    "owner": "billing operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "C1",
+        "issues": [
+          "UNKNOWN_ATTEMPT"
+        ],
+        "values": {
+          "cash_minor": 15000,
+          "disputed": false,
+          "lookup": [
+            "A2"
+          ],
+          "open_minor": 16000,
+          "overapplied_minor": 0,
+          "queue": "LOOKUP"
+        }
+      },
+      {
+        "id": "C2",
+        "issues": [
+          "BALANCE_CHANGED"
+        ],
+        "values": {
+          "cash_minor": 0,
+          "disputed": false,
+          "lookup": [],
+          "open_minor": 35000,
+          "overapplied_minor": 0,
+          "queue": "RECONCILE"
+        }
+      },
+      {
+        "id": "C3",
+        "issues": [],
+        "values": {
+          "cash_minor": 0,
+          "disputed": true,
+          "lookup": [],
+          "open_minor": 5000,
+          "overapplied_minor": 0,
+          "queue": "DISPUTED"
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-payment-recovery",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

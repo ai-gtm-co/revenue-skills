@@ -1,0 +1,435 @@
+{
+  "schema": "revenue-book/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "parameters": {
+    "min_usage_bps": 9000,
+    "window_days": 14
+  },
+  "tables": {
+    "deals": [
+      {
+        "id": "O1",
+        "account": "A1",
+        "revision": "v2",
+        "amount": 60000
+      },
+      {
+        "id": "O2",
+        "account": "A2",
+        "revision": "v1",
+        "amount": 50000
+      },
+      {
+        "id": "O3",
+        "account": "A3",
+        "revision": "v1",
+        "amount": 20000
+      },
+      {
+        "id": "O4",
+        "account": "A3",
+        "revision": "v3",
+        "amount": 10000
+      }
+    ],
+    "orders": [
+      {
+        "id": "P1",
+        "deal": "O1",
+        "account": "A1",
+        "revision": "v2",
+        "signed": "2026-10-10",
+        "start": "2026-10-15",
+        "owner": "K1"
+      },
+      {
+        "id": "P2",
+        "deal": "O2",
+        "account": "A2",
+        "revision": "v1",
+        "signed": "2026-10-10",
+        "start": "2026-10-15",
+        "owner": "K2"
+      },
+      {
+        "id": "P3",
+        "deal": "O3",
+        "account": "A3",
+        "revision": "v1",
+        "signed": "2026-10-01",
+        "start": "2026-10-03",
+        "owner": "K3"
+      },
+      {
+        "id": "P4",
+        "deal": "O4",
+        "account": "A3",
+        "revision": "v3",
+        "signed": "2026-10-01",
+        "start": "2026-10-03",
+        "owner": "K3"
+      }
+    ],
+    "lines": [
+      {
+        "id": "L1",
+        "order": "P1",
+        "amount": 50000
+      },
+      {
+        "id": "L2",
+        "order": "P1",
+        "amount": 10000
+      },
+      {
+        "id": "L3",
+        "order": "P2",
+        "amount": 50000
+      },
+      {
+        "id": "L4",
+        "order": "P3",
+        "amount": 10000
+      },
+      {
+        "id": "L5",
+        "order": "P3",
+        "amount": 10000
+      },
+      {
+        "id": "L6",
+        "order": "P4",
+        "amount": 10000
+      }
+    ],
+    "schedule": [
+      {
+        "id": "S1",
+        "account": "A1",
+        "due": "2026-11-10",
+        "amount": 60000,
+        "order": "P1"
+      },
+      {
+        "id": "S2",
+        "account": "A2",
+        "due": "2026-11-08",
+        "amount": 50000,
+        "order": "P2"
+      },
+      {
+        "id": "S31",
+        "account": "A3",
+        "due": "2026-11-01",
+        "amount": 15000,
+        "order": "P3"
+      },
+      {
+        "id": "S32",
+        "account": "A3",
+        "due": "2026-11-01",
+        "amount": 5000,
+        "order": "P3"
+      },
+      {
+        "id": "S4",
+        "account": "A3",
+        "due": "2026-11-01",
+        "amount": 10000,
+        "order": "P4"
+      }
+    ],
+    "postings": [
+      {
+        "id": "I1",
+        "schedule": "S1",
+        "account": "A1",
+        "issued": "2026-11-10",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 60000
+      },
+      {
+        "id": "I2",
+        "schedule": "S2",
+        "account": "A2",
+        "issued": "2026-11-08",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 52000
+      },
+      {
+        "id": "C2",
+        "schedule": "S2",
+        "account": "A2",
+        "issued": "2026-11-20",
+        "kind": "credit",
+        "invoice": "I2",
+        "amount": 2000
+      },
+      {
+        "id": "I31",
+        "schedule": "S31",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 15000
+      },
+      {
+        "id": "I32",
+        "schedule": "S32",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 5000
+      },
+      {
+        "id": "I4",
+        "schedule": "S4",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 10000
+      }
+    ],
+    "invoices": [
+      {
+        "id": "I1",
+        "account": "A1",
+        "issued": "2026-11-10",
+        "due": "2026-12-10",
+        "amount": 60000,
+        "disputed": false
+      },
+      {
+        "id": "I2",
+        "account": "A2",
+        "issued": "2026-11-08",
+        "due": "2026-11-20",
+        "amount": 50000,
+        "disputed": true
+      },
+      {
+        "id": "I31",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "due": "2026-12-01",
+        "amount": 15000,
+        "disputed": false
+      },
+      {
+        "id": "I32",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "due": "2026-12-01",
+        "amount": 5000,
+        "disputed": false
+      },
+      {
+        "id": "I4",
+        "account": "A3",
+        "issued": "2026-11-01",
+        "due": "2026-12-01",
+        "amount": 10000,
+        "disputed": false
+      }
+    ],
+    "receipts": [
+      {
+        "id": "R1",
+        "account": "A1",
+        "received": "2026-11-25",
+        "amount": 59500
+      },
+      {
+        "id": "R2",
+        "account": "A2",
+        "received": "2026-11-25",
+        "amount": 50000
+      },
+      {
+        "id": "R3",
+        "account": "A3",
+        "received": "2026-11-25",
+        "amount": 17000
+      },
+      {
+        "id": "R4",
+        "account": "A3",
+        "received": "2026-11-25",
+        "amount": 13000
+      }
+    ],
+    "allocations": [
+      {
+        "id": "M1",
+        "invoice": "I1",
+        "receipt": "R1",
+        "amount": 59500
+      },
+      {
+        "id": "M2",
+        "invoice": "I2",
+        "receipt": "R2",
+        "amount": 50000
+      },
+      {
+        "id": "M3",
+        "invoice": "I31",
+        "receipt": "R3",
+        "amount": 15000
+      },
+      {
+        "id": "M4",
+        "invoice": "I32",
+        "receipt": "R3",
+        "amount": 2000
+      },
+      {
+        "id": "M5",
+        "invoice": "I32",
+        "receipt": "R4",
+        "amount": 3000
+      },
+      {
+        "id": "M6",
+        "invoice": "I4",
+        "receipt": "R4",
+        "amount": 10000
+      }
+    ],
+    "milestones": [
+      {
+        "id": "setup",
+        "account": "A1",
+        "owner": "eng",
+        "due": "2026-10-20",
+        "done": "2026-10-19"
+      },
+      {
+        "id": "train",
+        "account": "A1",
+        "owner": "cs",
+        "due": "2026-12-01",
+        "done": "2026-10-28"
+      },
+      {
+        "id": "go",
+        "account": "A1",
+        "owner": "cs",
+        "due": "2026-12-10",
+        "done": "2026-11-01"
+      },
+      {
+        "id": "launch2",
+        "account": "A2",
+        "owner": "cs",
+        "due": "2026-10-31",
+        "done": "2026-10-28"
+      },
+      {
+        "id": "launch3",
+        "account": "A3",
+        "owner": "cs",
+        "due": "2026-10-31",
+        "done": "2026-10-28"
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "prior": "setup",
+        "later": "train"
+      },
+      {
+        "id": "E2",
+        "prior": "train",
+        "later": "go"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "A1",
+        "purchased": 100,
+        "incident": false
+      },
+      {
+        "id": "A2",
+        "purchased": 50,
+        "incident": false
+      },
+      {
+        "id": "A3",
+        "purchased": 20,
+        "incident": false
+      }
+    ],
+    "usage": [
+      {
+        "id": "u1",
+        "account": "A1",
+        "start": "2026-11-03",
+        "end": "2026-11-16",
+        "seats": 100,
+        "active": 93,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u2",
+        "account": "A1",
+        "start": "2026-11-17",
+        "end": "2026-11-30",
+        "seats": 100,
+        "active": 98,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u3",
+        "account": "A2",
+        "start": "2026-11-03",
+        "end": "2026-11-16",
+        "seats": 50,
+        "active": 25,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u4",
+        "account": "A2",
+        "start": "2026-11-17",
+        "end": "2026-11-30",
+        "seats": 50,
+        "active": 30,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u5",
+        "account": "A3",
+        "start": "2026-11-03",
+        "end": "2026-11-16",
+        "seats": 20,
+        "active": 18,
+        "method": "v1",
+        "complete": true
+      },
+      {
+        "id": "u6",
+        "account": "A3",
+        "start": "2026-11-17",
+        "end": "2026-11-30",
+        "seats": 20,
+        "active": 19,
+        "method": "v1",
+        "complete": true
+      }
+    ]
+  }
+}

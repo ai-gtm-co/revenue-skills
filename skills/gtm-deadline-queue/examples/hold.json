@@ -1,0 +1,78 @@
+{
+  "schema": "gtm-deadline-queue/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "jobs": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 600,
+    "budget_min": 12
+  },
+  "tables": {
+    "jobs": [
+      {
+        "id": "A",
+        "site": "SA",
+        "owner": "North",
+        "remaining_min": 15,
+        "effort_min": 12,
+        "points": 11,
+        "suppressed": false
+      },
+      {
+        "id": "B",
+        "site": "SB",
+        "owner": "North",
+        "remaining_min": 7,
+        "effort_min": 7,
+        "points": 8,
+        "suppressed": false
+      },
+      {
+        "id": "C",
+        "site": "SC",
+        "owner": "South",
+        "remaining_min": 12,
+        "effort_min": 5,
+        "points": 6,
+        "suppressed": false
+      },
+      {
+        "id": "D",
+        "site": "SD",
+        "owner": "West",
+        "remaining_min": 23,
+        "effort_min": null,
+        "points": 10,
+        "suppressed": false
+      },
+      {
+        "id": "E",
+        "site": "SE",
+        "owner": "North",
+        "remaining_min": 25,
+        "effort_min": 1,
+        "points": 100,
+        "suppressed": true
+      }
+    ]
+  }
+}

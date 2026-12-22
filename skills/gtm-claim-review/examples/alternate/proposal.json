@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-05-15",
+  "scope": {
+    "account": "mill",
+    "product": "pump",
+    "audience": "purchasing",
+    "channel": "proposal"
+  },
+  "allowed": true,
+  "copy": [
+    {
+      "scope": {
+        "account": "mill",
+        "product": "pump",
+        "audience": "purchasing",
+        "channel": "proposal"
+      },
+      "valid": "2026-01-01",
+      "until": "2026-07-01",
+      "id": "ops-v3",
+      "text": "The window is four hours.",
+      "evidence": [
+        "runbook"
+      ]
+    },
+    {
+      "scope": {
+        "account": "mill",
+        "product": "pump",
+        "audience": "purchasing",
+        "channel": "proposal"
+      },
+      "valid": "2026-01-01",
+      "until": "2026-07-01",
+      "id": "price-v1",
+      "text": "The fee is $900.",
+      "evidence": [
+        "schedule"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "scope": {
+        "account": "mill",
+        "product": "pump",
+        "audience": "purchasing",
+        "channel": "proposal"
+      },
+      "valid": "2026-01-01",
+      "until": "2026-07-01",
+      "id": "runbook",
+      "state": "withdrawn"
+    },
+    {
+      "scope": {
+        "account": "mill",
+        "product": "pump",
+        "audience": "purchasing",
+        "channel": "proposal"
+      },
+      "valid": "2026-01-01",
+      "until": "2026-07-01",
+      "id": "schedule",
+      "state": "current"
+    }
+  ],
+  "lines": [
+    {
+      "copy": "price-v1",
+      "text": "The fee is $900."
+    }
+  ]
+}

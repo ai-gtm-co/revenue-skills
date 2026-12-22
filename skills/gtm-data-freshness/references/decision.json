@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-data-freshness",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "nodes",
+    "direct_exceptions",
+    "downstream_holds"
+  ],
+  "ask": "Which complete dashboard still depends on an incomplete upstream cut?",
+  "verify": "Trace the first stale business watermark across each dependent node. Reconcile expected partitions before refreshing.",
+  "protect": "A recent job completion time cannot substitute for current source data.",
+  "related": "gtm-warehouse-grain"
+}

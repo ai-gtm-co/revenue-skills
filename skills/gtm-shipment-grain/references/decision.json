@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-shipment-grain",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "shipments",
+    "jobs",
+    "partial",
+    "remaining_units"
+  ],
+  "ask": "How many distinct promises did those shipments actually complete?",
+  "verify": "Reconcile the manifest with promised units and check the split and shared dispatch allocations at the affected hub.",
+  "protect": "Never close a job, release stock or infer settlement from a dispatch.",
+  "related": "gtm-settlement-links"
+}

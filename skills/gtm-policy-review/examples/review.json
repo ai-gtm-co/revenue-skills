@@ -1,0 +1,35 @@
+{
+  "schema": "queued-review/1",
+  "now": 14,
+  "allowed": true,
+  "scope": "district",
+  "policy": "p2",
+  "current_revision": 3,
+  "max_age": 6,
+  "queued": {
+    "scope": "district",
+    "policy": "p2",
+    "revision": 3,
+    "id": "draft7"
+  },
+  "permit": {
+    "id": "g1",
+    "scope": "district",
+    "issued": 7,
+    "until": 15,
+    "active": true,
+    "operation": "preview"
+  },
+  "evidence": [
+    {
+      "id": "a",
+      "at": 7,
+      "disposition": "supported"
+    },
+    {
+      "id": "b",
+      "at": 12,
+      "disposition": "supported"
+    }
+  ]
+}

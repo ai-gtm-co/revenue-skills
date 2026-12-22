@@ -1,0 +1,41 @@
+{
+  "schema": "site-roles/1",
+  "allowed": true,
+  "questions": true,
+  "now": 12,
+  "site": "E",
+  "parent": "P1",
+  "required": [
+    "technical",
+    "signoff"
+  ],
+  "mandates": [
+    {
+      "site": "E",
+      "parent": "P1",
+      "role": "technical",
+      "start": 0,
+      "until": 30,
+      "evidence": "check-e",
+      "verified": true
+    },
+    {
+      "site": "E",
+      "parent": "P1",
+      "role": "signoff",
+      "start": 0,
+      "until": 15,
+      "evidence": "review-e",
+      "verified": true
+    },
+    {
+      "site": "W",
+      "parent": "P1",
+      "role": "signoff",
+      "start": 0,
+      "until": 30,
+      "evidence": "review-w",
+      "verified": true
+    }
+  ]
+}

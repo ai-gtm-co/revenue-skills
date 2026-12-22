@@ -1,0 +1,17 @@
+{
+  "as_of": {
+    "current": "2026-11-13T18:00:00Z",
+    "previous": "2026-11-06T18:00:00Z"
+  },
+  "authority": "none",
+  "result": {
+    "decomposition": null,
+    "reason": "INCOMPARABLE_EXPORT_SCOPE",
+    "repair": "Re-export the previous snapshot with all stages and the same population as the current snapshot.",
+    "status": "BLOCKED"
+  },
+  "schema": "weekly-review/1",
+  "source": "weekly-definition-change-v1",
+  "synthetic": true,
+  "unit": "USD-cent"
+}

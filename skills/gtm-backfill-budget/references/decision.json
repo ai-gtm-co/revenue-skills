@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-backfill-budget",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "blocked",
+    "planned",
+    "minutes_used",
+    "credits_used"
+  ],
+  "ask": "What has to clear before the report can be rebuilt?",
+  "verify": "Resolve the original receipt, compare exact revisions and reserve both time and compute for downstream checks.",
+  "protect": "Planned predecessors must be confirmed at execution. This sequence issues no writes.",
+  "related": "gtm-schema-impact"
+}

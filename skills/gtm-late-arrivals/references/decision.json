@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-late-arrivals",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "gross_gap_minor",
+    "net_restatement_minor",
+    "backfill_days",
+    "replayed"
+  ],
+  "ask": "Can a zero net change still require a partition repair?",
+  "verify": "Inspect late sales and refunds by effective day and confirm the destination readback.",
+  "protect": "A restatement must never replace the frozen close.",
+  "related": "gtm-backfill-budget"
+}

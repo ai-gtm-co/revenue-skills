@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-pipeline-bridge",
+  "records": false,
+  "files": [
+    "before.csv",
+    "after.csv",
+    "period.json"
+  ],
+  "metrics": [
+    "unexplained_legs",
+    "currency_flows"
+  ],
+  "ask": "Which deal IDs left the view because a filter changed?",
+  "verify": "Get a full export and the filter history from the CRM owner. Trace the two USD legs before explaining growth.",
+  "protect": "Keep disappeared value separate from closed loss and do not convert currency without a declared rate.",
+  "related": "gtm-warehouse-grain"
+}

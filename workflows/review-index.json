@@ -1,0 +1,404 @@
+{
+  "edition": "0.3.0",
+  "example": [
+    "reply-desk",
+    "revenue-skills",
+    "weekly-close",
+    "deal-desk",
+    "forecast-trials"
+  ],
+  "workflows": {
+    "approval-impact": {
+      "checked": [
+        "Queue and correction linkage",
+        "Declared register completeness and dependencies",
+        "Review waves after the changed fact"
+      ],
+      "discuss": "Name the first reviewer and agree on evidence needed before the next dependency can reopen.",
+      "facts": [
+        "direct",
+        "must_wait",
+        "ready_by_wave",
+        "recheck",
+        "unchanged"
+      ],
+      "owner": "Approval register owner",
+      "recover": "Reconcile the original queue with the actual receipt. Obtain a complete register with verified prerequisites.",
+      "title": "Approval Impact",
+      "unchecked": [
+        "Unregistered business rules",
+        "Correctness of the owner assertion",
+        "Any payroll change"
+      ]
+    },
+    "assignment-review": {
+      "checked": [
+        "Review clock and deadlines",
+        "Available slots",
+        "Unstaffed exposure by currency"
+      ],
+      "discuss": "Identify the overdue cases without a reviewer. Preserve the original due time when assigning capacity.",
+      "facts": [
+        "additional_slots_to_cover_now",
+        "allocated",
+        "batches_at_current_capacity",
+        "held_minor",
+        "overdue",
+        "overdue_without_reviewer",
+        "waiting",
+        "waiting_minor"
+      ],
+      "owner": "Territory operations",
+      "recover": "Reacquire a current queue and the original due times. Confirm UTC and available reviewer slots.",
+      "title": "Assignment Review",
+      "unchecked": [
+        "CRM site proof",
+        "Reviewer identity",
+        "Actual reassignment"
+      ]
+    },
+    "claim-diff": {
+      "checked": [
+        "Input file digests",
+        "Line references and declared meanings",
+        "Review window"
+      ],
+      "discuss": "Separate new meanings from moved passages. Who owns each unresolved interpretation?",
+      "facts": [
+        "actions",
+        "claims",
+        "moved_without_wording_change",
+        "wording_changes"
+      ],
+      "owner": "Source editor",
+      "recover": "Obtain a permitted pair of exact text files and a freshly reviewed map with matching edition digests.",
+      "title": "Claim Diff",
+      "unchecked": [
+        "Accuracy of the semantic judgment",
+        "Unmapped claims",
+        "Publication authority"
+      ]
+    },
+    "crm-migration-audit": {
+      "checked": [
+        "Export page completeness",
+        "Population against the steward roster",
+        "Per-currency balance and held exposure"
+      ],
+      "discuss": "Which site should keep the opportunity? Check the steward map before agreeing a cutover.",
+      "facts": [
+        "currency_minor",
+        "issues",
+        "population_issues",
+        "raw_totals_match"
+      ],
+      "owner": "Migration steward",
+      "recover": "Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.",
+      "title": "CRM Reconcile",
+      "unchecked": [
+        "Live CRM state",
+        "Authority to move a deal"
+      ]
+    },
+    "deal-desk": {
+      "checked": [
+        "Availability at the chosen minute",
+        "Constrained and flexible contribution",
+        "Number of alternatives and minimum releases"
+      ],
+      "discuss": "Check the value of one release against the specific work it displaces. Confirm who can change terms.",
+      "facts": [
+        "alternatives",
+        "both_fixed",
+        "cost_of_commitments",
+        "flexible",
+        "minimum_releases",
+        "minutes_left",
+        "unit"
+      ],
+      "owner": "Commercial owner",
+      "recover": "Check the option IDs, exact minor units, capacity and exclusive expiry. Reissue any stale approvals.",
+      "title": "Offer Design",
+      "unchecked": [
+        "Real resource reservations",
+        "Owner consent to release work",
+        "Submit or send"
+      ]
+    },
+    "decision-lab": {
+      "checked": [
+        "Two independent calls on the same edition",
+        "Action, proof and reversal",
+        "Agreement against the adjudicated answer"
+      ],
+      "discuss": "Compare shared errors to disagreements and ask what evidence would reverse the answer.",
+      "facts": [
+        "correct_answers",
+        "decisions",
+        "matches",
+        "shared_misses",
+        "splits",
+        "total_answers"
+      ],
+      "owner": "Calibration lead",
+      "recover": "Use distinct anonymous reviewer codes and a key for this exact case edition. Recollect both calls after an edit.",
+      "title": "Decision Lab",
+      "unchecked": [
+        "Independence of the participants",
+        "Quality of the answer key",
+        "Performance on unseen cases"
+      ]
+    },
+    "delivery-recovery": {
+      "checked": [
+        "Receipt contract",
+        "Same event after loss",
+        "Simulated effect and resubmission count"
+      ],
+      "discuss": "Confirm an authoritative lookup exists before relying on recovery from a lost response.",
+      "facts": [
+        "lost_reply",
+        "original_due_preserved",
+        "readback",
+        "simulated_effects",
+        "submitted_again"
+      ],
+      "owner": "Integration owner",
+      "recover": "Reacquire the complete correction receipt for a new event. Use the full journal for linked reversals or prior state.",
+      "title": "Delivery Recovery",
+      "unchecked": [
+        "Actual provider state",
+        "Provider support for event lookup",
+        "Live delivery or restoration"
+      ]
+    },
+    "enrichment-freshness": {
+      "checked": [
+        "Source revisions and evidence expiry",
+        "Contiguous outage duration",
+        "One arrival per reference in the same window"
+      ],
+      "discuss": "Count arrivals during uncovered periods. Reconcile those arrivals with the fallback queue.",
+      "facts": [
+        "affected_arrivals",
+        "arrivals_by_state",
+        "longest_gap_ms",
+        "total_arrivals",
+        "usable_arrival_bps",
+        "usable_arrivals",
+        "usable_time_bps"
+      ],
+      "owner": "Routing operations",
+      "recover": "Check for duplicate arrival references, clock units, incomplete windows and contradictory source revisions.",
+      "title": "Enrichment Freshness",
+      "unchecked": [
+        "Completeness of arrival exports",
+        "Independence of the upstream feeds",
+        "Causal impact on conversion"
+      ]
+    },
+    "forecast-trials": {
+      "checked": [
+        "Frozen budget and weekly roster",
+        "Bounded incremental wins",
+        "Early and late cohort floors"
+      ],
+      "discuss": "Inspect the lower bound and later weeks. Record whether another period is needed before replacement.",
+      "facts": [
+        "additional_wins_range",
+        "both_windows_nonnegative",
+        "captured_baseline",
+        "captured_candidate",
+        "early_difference",
+        "late_difference",
+        "selection_changes",
+        "weekly_slots",
+        "worst_case_positive"
+      ],
+      "owner": "Forecast owner",
+      "recover": "Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.",
+      "title": "Forecast Trials",
+      "unchecked": [
+        "Future lift",
+        "Effect of taking an action",
+        "Authorization to replace a model"
+      ]
+    },
+    "quote-expiry": {
+      "checked": [
+        "Ordered line discounts",
+        "Edition and evidence binding",
+        "Remaining approval time"
+      ],
+      "discuss": "Compare eligible value to the full quote and confirm that the owner can reissue the grant.",
+      "facts": [
+        "basis",
+        "currency",
+        "deductions_minor",
+        "eligible_minor",
+        "held_minor",
+        "quoted_minor",
+        "remaining_ms"
+      ],
+      "owner": "Pricing owner",
+      "recover": "Ask pricing to supply a matching current grant and the exact approved quote bytes at the same millisecond.",
+      "title": "Quote Expiry",
+      "unchecked": [
+        "Authenticity of the owner file",
+        "Actual sale price",
+        "Submission to a billing system"
+      ]
+    },
+    "reply-desk": {
+      "checked": [
+        "Five coded CSVs at the control cut",
+        "Review population",
+        "Stop cases and distinct contacts"
+      ],
+      "discuss": "Confirm each stop with the channel owner and separate internal routing from follow-up permission.",
+      "facts": [
+        "exact_stop_contacts",
+        "held",
+        "known_stop_cases",
+        "known_stop_contacts",
+        "mixed",
+        "overdue",
+        "pending_changes",
+        "proposals",
+        "route",
+        "stop_coverage",
+        "threads",
+        "uncertain"
+      ],
+      "owner": "Revenue operations and channel owner",
+      "recover": "Check the five CSV headers, event IDs, scope, permissions and independently supplied control totals.",
+      "title": "Reply Desk",
+      "unchecked": [
+        "Message body interpretation",
+        "Whether the provider honored a stop",
+        "Authorization to contact a buyer"
+      ]
+    },
+    "revenue-skills": {
+      "checked": [
+        "Population of accounts, owners and segments",
+        "Duplicate groups and affected rows",
+        "Exposure counted once per row"
+      ],
+      "discuss": "Resolve duplicate groups against an independently prepared roster. Count exposure once per row.",
+      "facts": [
+        "affected_groups",
+        "currency",
+        "distinct_affected",
+        "duplicate_groups",
+        "exposed_minor",
+        "multiple_defects",
+        "total_issue_flags"
+      ],
+      "owner": "Data steward",
+      "recover": "Have the steward regenerate scope and membership independently. Recheck table headers, counts and cutoff.",
+      "title": "Revenue Skills",
+      "unchecked": [
+        "Source independence",
+        "Live permission",
+        "Authority to merge an account"
+      ]
+    },
+    "sales-content-review": {
+      "checked": [
+        "Source permission at review time",
+        "Local comparison edition and scope",
+        "Draft-level and claim-level actions"
+      ],
+      "discuss": "Withhold unsupported copy and identify drafts whose permission will expire before review.",
+      "facts": [
+        "actions",
+        "claim_uses",
+        "drafts",
+        "multiple_claims",
+        "next_action",
+        "ticks_until_expiry"
+      ],
+      "owner": "Sales enablement editor",
+      "recover": "Reacquire authorized source records and the matching comparison. Never extend an expiry manually.",
+      "title": "Sales Content Review",
+      "unchecked": [
+        "Unlisted drafts or claims",
+        "Legal or editorial approval",
+        "Publication"
+      ]
+    },
+    "tender-recheck": {
+      "checked": [
+        "Exact tender bytes and review grant",
+        "Revision and price cap",
+        "Required proof codes"
+      ],
+      "discuss": "Confirm the latest terms, proof documents and cap. Keep the proposal separate from any submission.",
+      "facts": [
+        "missing_proofs",
+        "price_exceeds_cap",
+        "reasons",
+        "remaining_ticks"
+      ],
+      "owner": "Tender owner",
+      "recover": "Reacquire the current terms, independent grant and proposal. Check price units and all required proof codes.",
+      "title": "Tender Recheck",
+      "unchecked": [
+        "Proof authenticity",
+        "Live changes after the snapshot",
+        "Submission authority"
+      ]
+    },
+    "wait-or-act": {
+      "checked": [
+        "Yes, no and silence outcomes",
+        "Strict expected gain and floor",
+        "Deadline and remaining delay budget"
+      ],
+      "discuss": "Confirm the fallback deadline and the cost of silence before choosing whether to wait.",
+      "facts": [
+        "ask_recommendation",
+        "floor_ok",
+        "guarantee",
+        "has_weights",
+        "last_wait_minutes",
+        "reasons",
+        "slack_minutes",
+        "strict_yes_above",
+        "unit",
+        "wait_minutes",
+        "worst_loss"
+      ],
+      "owner": "Deal owner",
+      "recover": "Recheck the option cut, remaining time, minimum result and weights. Keep missing response evidence explicit.",
+      "title": "Wait or Act",
+      "unchecked": [
+        "Accuracy of response weights",
+        "Real permissions at a future reply",
+        "Contact or acceptance"
+      ]
+    },
+    "weekly-close": {
+      "checked": [
+        "Previous and current cuts",
+        "Both opening and current definitions",
+        "Unresolved exposure by currency"
+      ],
+      "discuss": "Choose the comparison rule and follow up open movement in each currency before signing the cut.",
+      "facts": [
+        "by_currency_minor",
+        "open_items",
+        "open_minor"
+      ],
+      "owner": "Sales operations",
+      "recover": "Restore the complete roster, periods, stage definitions and evidence. Use the durable close workflow for a continuation.",
+      "title": "Weekly Close",
+      "unchecked": [
+        "Prior close history and restatements",
+        "Source authenticity",
+        "Actual financial sign-off"
+      ]
+    }
+  }
+}

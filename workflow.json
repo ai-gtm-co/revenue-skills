@@ -1,0 +1,46 @@
+{
+  "authority": "none",
+  "checks": [
+    "Population of accounts, owners and segments",
+    "Duplicate groups and affected rows",
+    "Exposure counted once per row"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../revenue-skills-input",
+    "python -I -B -S handoff.py --folder ../revenue-skills-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "members.csv": "workflows/examples/steward/members.csv",
+    "scope.json": "workflows/examples/steward/scope.json",
+    "tables/accounts.csv": "examples/handoff/tables/accounts.csv",
+    "tables/columns.json": "examples/handoff/tables/columns.json",
+    "tables/owners.csv": "examples/handoff/tables/owners.csv",
+    "tables/segments.csv": "examples/handoff/tables/segments.csv"
+  },
+  "not_checked": [
+    "Source independence",
+    "Live permission",
+    "Authority to merge an account"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Reconcile account quality with a separately prepared population and report distinct exposure.",
+  "recovery": "Have the steward regenerate scope and membership independently. Recheck table headers, counts and cutoff.",
+  "reviewer": "Data steward",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "revenue-skills"
+}

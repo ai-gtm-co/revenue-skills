@@ -1,0 +1,17 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "lost": 0,
+    "moved": 1,
+    "newly_covered": 1,
+    "no_slot": 1,
+    "withheld": 3
+  },
+  "mode": "synthetic",
+  "next": "Confirm current eligibility, owner locks and free capacity before considering a move.",
+  "owner": "Routing operations",
+  "schema": "review-handoff/1",
+  "skill": "gtm-route-audit",
+  "state": "HOLD"
+}

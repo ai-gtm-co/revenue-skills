@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-feed-closure",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "waiting",
+    "complete",
+    "disputed"
+  ],
+  "ask": "Have all required feeds covered the reporting window?",
+  "verify": "Ask the warehouse owner for dated coverage through the required boundary from every affected source.",
+  "protect": "Do not mark partitions complete, run backfills or promote an incomplete result.",
+  "related": "gtm-shipment-grain"
+}

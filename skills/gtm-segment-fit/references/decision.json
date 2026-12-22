@@ -1,0 +1,15 @@
+{
+  "skill": "gtm-segment-fit",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "certain_fits",
+    "maximum_weight"
+  ],
+  "ask": "Would a prospect still qualify if the strongest optional signal vanished?",
+  "verify": "Ask for the missing mandatory attribute and recalculate the lower and upper fit bounds.",
+  "protect": "Do not convert an unknown eligibility requirement into a positive match.",
+  "related": "gtm-signal-review"
+}

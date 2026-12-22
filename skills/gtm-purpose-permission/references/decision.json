@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-purpose-permission",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "blocked_at_use",
+    "lost_at_reply",
+    "unresolved"
+  ],
+  "ask": "Does the permission still cover this purpose when the answer arrives?",
+  "verify": "Confirm the exact subject, purpose, channel and grant evidence for both moments.",
+  "protect": "A local permission model never grants actual access, legal clearance or contact authority.",
+  "related": "gtm-reply-evidence"
+}

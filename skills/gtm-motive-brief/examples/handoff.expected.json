@@ -1,0 +1,18 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "effective": 6,
+    "explanation_counts": {
+      "CONTESTED": 1,
+      "SUPPORTED": 1
+    },
+    "known": 8
+  },
+  "mode": "synthetic",
+  "next": "Identify one authorized observation that could distinguish the conflicting explanations.",
+  "owner": "Account research",
+  "schema": "review-handoff/1",
+  "skill": "gtm-motive-brief",
+  "state": "HOLD"
+}

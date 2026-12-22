@@ -1,0 +1,64 @@
+{
+  "authority": "none",
+  "counts": {
+    "HOLD": 3,
+    "MISSING": 1,
+    "REVIEW": 1
+  },
+  "distinct": 4,
+  "expected": 5,
+  "external_actions": 0,
+  "mode": "example",
+  "repeated": 1,
+  "schema": "revenue-agenda/1",
+  "slots": 3,
+  "state": "UNVERIFIED",
+  "topics": [
+    {
+      "action": "Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.",
+      "outside_scope": "Future lift",
+      "owner": "Forecast owner",
+      "slot": 1,
+      "state": "MISSING",
+      "title": "Forecast Trials",
+      "workflow": "forecast-trials"
+    },
+    {
+      "action": "Confirm each stop with the channel owner and separate internal routing from follow-up permission.",
+      "outside_scope": "Message body interpretation",
+      "owner": "Revenue operations and channel owner",
+      "slot": 2,
+      "state": "HOLD",
+      "title": "Reply Desk",
+      "workflow": "reply-desk"
+    },
+    {
+      "action": "Resolve duplicate groups against an independently prepared roster. Count exposure once per row.",
+      "outside_scope": "Source independence",
+      "owner": "Data steward",
+      "slot": 3,
+      "state": "HOLD",
+      "title": "Revenue Skills",
+      "workflow": "revenue-skills"
+    },
+    {
+      "action": "Choose the comparison rule and follow up open movement in each currency before signing the cut.",
+      "outside_scope": "Prior close history and restatements",
+      "owner": "Sales operations",
+      "slot": null,
+      "state": "HOLD",
+      "title": "Weekly Close",
+      "workflow": "weekly-close"
+    },
+    {
+      "action": "Check the value of one release against the specific work it displaces. Confirm who can change terms.",
+      "outside_scope": "Real resource reservations",
+      "owner": "Commercial owner",
+      "slot": null,
+      "state": "REVIEW",
+      "title": "Offer Design",
+      "workflow": "deal-desk"
+    }
+  ],
+  "waiting": 2
+}

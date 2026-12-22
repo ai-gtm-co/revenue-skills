@@ -1,0 +1,110 @@
+{
+  "schema": "gtm-source-refresh/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "reads": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    }
+  },
+  "parameters": {
+    "valid_days": 10
+  },
+  "tables": {
+    "reads": [
+      {
+        "id": "A",
+        "account": "C1",
+        "source": "N1",
+        "previous_body": "V1",
+        "current_body": "V1",
+        "old_rule": "r1",
+        "rule": "r2",
+        "prior": "2026-11-12",
+        "checked": "2026-11-29",
+        "result": "unchanged",
+        "site": "East"
+      },
+      {
+        "id": "B",
+        "account": "C2",
+        "source": "N2",
+        "previous_body": "V1",
+        "current_body": "V2",
+        "old_rule": "r1",
+        "rule": "r1",
+        "prior": "2026-11-12",
+        "checked": "2026-11-29",
+        "result": "full",
+        "site": "East"
+      },
+      {
+        "id": "C",
+        "account": "C3",
+        "source": "N3",
+        "previous_body": "V1",
+        "current_body": "V1",
+        "old_rule": "r1",
+        "rule": "r1",
+        "prior": "2026-11-12",
+        "checked": "2026-11-29",
+        "result": "unchanged",
+        "site": "East"
+      },
+      {
+        "id": "D",
+        "account": "C4",
+        "source": "N4",
+        "previous_body": "V1",
+        "current_body": "V1",
+        "old_rule": "r1",
+        "rule": "r1",
+        "prior": "2026-11-12",
+        "checked": "2026-11-29",
+        "result": "unchanged",
+        "site": "East"
+      },
+      {
+        "id": "E",
+        "account": "C5",
+        "source": "N5",
+        "previous_body": "V1",
+        "current_body": "V1",
+        "old_rule": "r1",
+        "rule": "r1",
+        "prior": "2026-11-12",
+        "checked": "2026-11-25",
+        "result": "unchanged",
+        "site": "East"
+      },
+      {
+        "id": "F",
+        "account": "C6",
+        "source": "N6",
+        "previous_body": "V1",
+        "current_body": "V1",
+        "old_rule": "r1",
+        "rule": "r1",
+        "prior": "2026-11-12",
+        "checked": "2026-11-29",
+        "result": "unchanged",
+        "site": "East"
+      }
+    ]
+  }
+}

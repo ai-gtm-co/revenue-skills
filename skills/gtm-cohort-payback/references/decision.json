@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-cohort-payback",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "excluded_entrants",
+    "common_gap_minor",
+    "reversed",
+    "unrecovered"
+  ],
+  "ask": "Was crossing payback a durable result in the observed window?",
+  "verify": "Reconcile each original age, including later refunds and explicit zero periods.",
+  "protect": "An apparent crossing says nothing about unobserved future reversals.",
+  "related": "gtm-recurring-bridge"
+}

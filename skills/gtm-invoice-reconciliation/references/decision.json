@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-invoice-reconciliation",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "net_gap_minor",
+    "gross_gap_minor",
+    "early_minor"
+  ],
+  "ask": "Which invoice lines hide behind a zero net variance?",
+  "verify": "Check each posted line against its scheduled date and source reference. Review credits separately.",
+  "protect": "Never offset an overcharge on one customer against another customer's shortage.",
+  "related": "gtm-collections-aging"
+}

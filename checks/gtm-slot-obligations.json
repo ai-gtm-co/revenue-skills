@@ -1,0 +1,68 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CALENDAR_CONFLICT": 1,
+      "UNKNOWN_RECEIPT": 1
+    },
+    "metrics": {
+      "calendar_conflicts": 1,
+      "open_slots": 2,
+      "protected_slots": 2,
+      "uncertain": 1
+    },
+    "next": "Look up the original attempt and confirm its outcome against the matching revision.",
+    "owner": "scheduling lead",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "S1",
+        "issues": [],
+        "values": {
+          "request": null,
+          "state": "OPEN"
+        }
+      },
+      {
+        "id": "S2",
+        "issues": [],
+        "values": {
+          "request": null,
+          "state": "OPEN"
+        }
+      },
+      {
+        "id": "S3",
+        "issues": [
+          "CALENDAR_CONFLICT",
+          "UNKNOWN_RECEIPT"
+        ],
+        "values": {
+          "request": "C",
+          "state": "UNCERTAIN"
+        }
+      },
+      {
+        "id": "S4",
+        "issues": [],
+        "values": {
+          "request": "D",
+          "state": "CONFIRMED"
+        }
+      }
+    ],
+    "reviewable": 3,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-slot-obligations",
+    "state": "HOLD",
+    "total": 4
+  },
+  "version": "gtm.review/1"
+}

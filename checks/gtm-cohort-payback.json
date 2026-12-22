@@ -1,0 +1,59 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "PARTIAL_MONTH": 1
+    },
+    "metrics": {
+      "common_gap_minor": 2000,
+      "excluded_entrants": 12,
+      "included_entrants": 10,
+      "reversed": 1,
+      "unrecovered": 0
+    },
+    "next": "Reconcile each original age, including later refunds and explicit zero periods.",
+    "owner": "revenue finance",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Nov",
+        "issues": [
+          "PARTIAL_MONTH"
+        ],
+        "values": {
+          "balance_by_month_minor": [],
+          "common_balance_minor": null,
+          "first_crossing": null,
+          "sustained_through_cut": null
+        }
+      },
+      {
+        "id": "Oct",
+        "issues": [],
+        "values": {
+          "balance_by_month_minor": [
+            3000,
+            -2000,
+            2000
+          ],
+          "common_balance_minor": -2000,
+          "first_crossing": 1,
+          "sustained_through_cut": 3
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-cohort-payback",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

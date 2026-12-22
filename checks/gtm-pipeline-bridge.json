@@ -1,0 +1,96 @@
+{
+  "mode": "synthetic",
+  "authority": "none",
+  "result": {
+    "unit": "hundredths",
+    "period": {
+      "start": "2026-04-01",
+      "end": "2026-06-30"
+    },
+    "bridge": {
+      "EUR": {
+        "opening": 1500000,
+        "flows": {
+          "currency-in": 300000,
+          "lost": -600000,
+          "won": -900000
+        },
+        "closing": 300000,
+        "residual": 0
+      },
+      "USD": {
+        "opening": 2870050,
+        "flows": {
+          "appeared": 70000,
+          "currency-out": -300000,
+          "disappeared": -150000,
+          "pulled-in": 1710000,
+          "resized": 250000,
+          "slipped-later": -420050
+        },
+        "closing": 4030000,
+        "residual": 0
+      }
+    },
+    "records": {
+      "before": 7,
+      "after": 7
+    },
+    "changes": [
+      {
+        "id": "d5",
+        "currency": "EUR",
+        "reason": "won",
+        "change": -900000
+      },
+      {
+        "id": "d7",
+        "currency": "EUR",
+        "reason": "lost",
+        "change": -600000
+      },
+      {
+        "id": "d6",
+        "currency": "EUR",
+        "reason": "currency-in",
+        "change": 300000
+      },
+      {
+        "id": "d3",
+        "currency": "USD",
+        "reason": "pulled-in",
+        "change": 1710000
+      },
+      {
+        "id": "d2",
+        "currency": "USD",
+        "reason": "slipped-later",
+        "change": -420050
+      },
+      {
+        "id": "d6",
+        "currency": "USD",
+        "reason": "currency-out",
+        "change": -300000
+      },
+      {
+        "id": "d1",
+        "currency": "USD",
+        "reason": "resized",
+        "change": 250000
+      },
+      {
+        "id": "d4",
+        "currency": "USD",
+        "reason": "disappeared",
+        "change": -150000
+      },
+      {
+        "id": "d8",
+        "currency": "USD",
+        "reason": "appeared",
+        "change": 70000
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CLOCK_EVIDENCE": 1
+    },
+    "metrics": {
+      "cliffs": 1,
+      "expired": 1,
+      "stale": 1
+    },
+    "next": "Confirm the effective deadlines and end-to-end delay at the proposed start.",
+    "owner": "sales operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Q10",
+        "issues": [],
+        "values": {
+          "cliff": true,
+          "due_min": 12,
+          "fallback_at_reply": false,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "Q12",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 14,
+          "fallback_at_reply": false,
+          "fallback_now": false,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": false
+        }
+      },
+      {
+        "id": "Q6",
+        "issues": [
+          "CLOCK_EVIDENCE"
+        ],
+        "values": {
+          "due_min": null
+        }
+      },
+      {
+        "id": "QF",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "QN",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "QS",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "QT",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "QU",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      },
+      {
+        "id": "QX",
+        "issues": [],
+        "values": {
+          "cliff": false,
+          "due_min": 8,
+          "fallback_at_reply": true,
+          "fallback_now": true,
+          "last_premium_start": 11,
+          "last_safe_start": 9,
+          "premium_at_reply": true
+        }
+      }
+    ],
+    "reviewable": 8,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-response-window",
+    "state": "HOLD",
+    "total": 9
+  },
+  "version": "gtm.review/1"
+}

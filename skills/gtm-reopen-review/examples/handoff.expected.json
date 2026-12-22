@@ -1,0 +1,26 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "currency": "USD",
+    "displaced": 2,
+    "downside_at_zero": -14000,
+    "excluded": 3,
+    "free_units": 6,
+    "gain": {
+      "denominator": 1,
+      "numerator": 6800
+    },
+    "locked_break_even": {
+      "denominator": 13,
+      "numerator": 7
+    },
+    "unit": "whole"
+  },
+  "mode": "synthetic",
+  "next": "Confirm capacity and displacement with the owner before reconsidering a declined request.",
+  "owner": "Commercial planning",
+  "schema": "review-handoff/1",
+  "skill": "gtm-reopen-review",
+  "state": "HOLD"
+}

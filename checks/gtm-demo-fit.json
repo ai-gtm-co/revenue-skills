@@ -1,0 +1,88 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CUSTOMER_DEADLINE": 1
+    },
+    "metrics": {
+      "blocked_routes": 1,
+      "eligible_routes": 5,
+      "uncovered_requests": 1,
+      "worst_shortfall_min": 5
+    },
+    "next": "Confirm the required skill, routing region and first uninterrupted start with the rota owner.",
+    "owner": "presales operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A1",
+        "issues": [],
+        "values": {
+          "finish_min": 45,
+          "slack_min": 15,
+          "start_min": 0
+        }
+      },
+      {
+        "id": "A2",
+        "issues": [],
+        "values": {
+          "finish_min": 45,
+          "slack_min": 15,
+          "start_min": 0
+        }
+      },
+      {
+        "id": "B1",
+        "issues": [],
+        "values": {
+          "finish_min": 40,
+          "slack_min": 20,
+          "start_min": 10
+        }
+      },
+      {
+        "id": "B2",
+        "issues": [],
+        "values": {
+          "finish_min": 40,
+          "slack_min": 20,
+          "start_min": 10
+        }
+      },
+      {
+        "id": "C3",
+        "issues": [
+          "CUSTOMER_DEADLINE"
+        ],
+        "values": {
+          "finish_min": 50,
+          "slack_min": -5,
+          "start_min": 20
+        }
+      },
+      {
+        "id": "D4",
+        "issues": [],
+        "values": {
+          "finish_min": 60,
+          "slack_min": 0,
+          "start_min": 0
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-demo-fit",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

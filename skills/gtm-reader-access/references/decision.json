@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-reader-access",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "denied",
+    "allowed",
+    "revoked",
+    "short",
+    "unknown"
+  ],
+  "ask": "Does the specific reader have an active grant for this use?",
+  "verify": "Reconcile the exact reader, membership and purpose with the current grant owner before sharing anything.",
+  "protect": "A prior successful retrieval cannot substitute for a current grant.",
+  "related": "gtm-answer-reuse"
+}

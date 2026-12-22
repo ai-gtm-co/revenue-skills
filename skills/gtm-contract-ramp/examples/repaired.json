@@ -1,0 +1,88 @@
+{
+  "schema": "gtm-contract-ramp/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "subscriptions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "rates": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ]
+    }
+  },
+  "parameters": {
+    "period_start": "2026-11-01",
+    "period_end": "2026-12-01"
+  },
+  "tables": {
+    "subscriptions": [
+      {
+        "id": "C1",
+        "start": "2026-11-01",
+        "end": "2027-11-01",
+        "billed_minor": 45000
+      },
+      {
+        "id": "C2",
+        "start": "2026-11-01",
+        "end": "2027-11-01",
+        "billed_minor": 30000
+      },
+      {
+        "id": "C3",
+        "start": "2026-11-11",
+        "end": "2027-06-01",
+        "billed_minor": 5000
+      }
+    ],
+    "rates": [
+      {
+        "id": "B1",
+        "subscription": "C1",
+        "approved": true,
+        "start": "2026-11-01",
+        "end": "2026-11-16",
+        "period_minor": 30000
+      },
+      {
+        "id": "B2",
+        "subscription": "C1",
+        "approved": true,
+        "start": "2026-11-16",
+        "end": "2026-12-01",
+        "period_minor": 60000
+      },
+      {
+        "id": "B3",
+        "subscription": "C2",
+        "approved": true,
+        "start": "2026-11-01",
+        "end": "2026-12-01",
+        "period_minor": 30000
+      },
+      {
+        "id": "B4",
+        "subscription": "C3",
+        "approved": true,
+        "start": "2026-11-11",
+        "end": "2026-12-01",
+        "period_minor": 7500
+      }
+    ]
+  }
+}

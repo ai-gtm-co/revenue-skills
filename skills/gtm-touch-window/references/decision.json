@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-touch-window",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "unassigned",
+    "attributed",
+    "disputed"
+  ],
+  "ask": "Was the last qualifying touch actually available by the reporting cut?",
+  "verify": "Verify the subject crosswalk, purpose and click receipt with the measurement owner before assigning credit.",
+  "protect": "Keep restricted touches out of attribution and never use the result as contact permission.",
+  "related": "gtm-conversion-revisions"
+}

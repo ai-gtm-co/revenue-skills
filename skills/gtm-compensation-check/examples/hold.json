@@ -1,0 +1,59 @@
+{
+  "schema": "gtm-compensation-check/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "statements": [
+        "R1",
+        "R2"
+      ],
+      "credits": [
+        "C1",
+        "X1",
+        "C2"
+      ]
+    }
+  },
+  "parameters": {
+    "base_bps": 500,
+    "accelerated_bps": 1000
+  },
+  "tables": {
+    "statements": [
+      {
+        "id": "R1",
+        "quota": 100000,
+        "reported": 15000
+      }
+    ],
+    "credits": [
+      {
+        "id": "C1",
+        "payee": "R1",
+        "amount": 160000,
+        "reverses": null
+      },
+      {
+        "id": "X1",
+        "payee": "R1",
+        "amount": 10000,
+        "reverses": "C1"
+      },
+      {
+        "id": "C2",
+        "payee": "R2",
+        "amount": 40000,
+        "reverses": null
+      }
+    ]
+  }
+}

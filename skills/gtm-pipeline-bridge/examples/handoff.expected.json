@@ -1,0 +1,24 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "currency_flows": {
+      "EUR": {
+        "appeared": 0,
+        "disappeared": 0
+      },
+      "USD": {
+        "appeared": 70000,
+        "disappeared": -150000
+      }
+    },
+    "unexplained_legs": 2,
+    "unit": "hundredths"
+  },
+  "mode": "synthetic",
+  "next": "Check the missing deal IDs against the source history and the frozen filter definitions.",
+  "owner": "CRM reporting",
+  "schema": "review-handoff/1",
+  "skill": "gtm-pipeline-bridge",
+  "state": "HOLD"
+}

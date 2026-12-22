@@ -1,0 +1,187 @@
+{
+  "baseline": "old",
+  "candidate": "new",
+  "alpha": 0.05,
+  "rows": [
+    {
+      "cluster": "cluster-0",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 0
+    },
+    {
+      "cluster": "cluster-1",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-2",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-3",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 0
+    },
+    {
+      "cluster": "cluster-4",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-5",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-6",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 0
+    },
+    {
+      "cluster": "cluster-7",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-8",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-9",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 0
+    },
+    {
+      "cluster": "cluster-10",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "old",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    },
+    {
+      "cluster": "cluster-11",
+      "design": "randomized-cluster",
+      "frozen": true,
+      "arm": "new",
+      "p": {
+        "new": 0.5,
+        "old": 0.5
+      },
+      "mu": {
+        "new": 0.6,
+        "old": 0.5
+      },
+      "outcome": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-warehouse-grain",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "source_minor",
+    "unique_minor",
+    "inflation_minor",
+    "missing_minor"
+  ],
+  "ask": "Can a missing account version offset a duplicate in the same aggregate?",
+  "verify": "Inspect the half-open intervals around the first affected booking. Rebuild at the original knowledge date.",
+  "protect": "Resolve candidate ambiguity before crediting any territory.",
+  "related": "gtm-migration-parity"
+}

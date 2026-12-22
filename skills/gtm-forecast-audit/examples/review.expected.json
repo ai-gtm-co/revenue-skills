@@ -1,0 +1,30 @@
+{
+  "review": {
+    "schema": "series-audit/1",
+    "state": "REVIEW",
+    "reason": "MEASUREMENT_BREAK",
+    "evidence": [
+      "13fc6a2d305c6ff1a267db91ff5a6dfa6d7563ef39e8ef1e5777fe3fbcea98e9",
+      "e046f63d1ea94fce726d183a7320571595ec0485893d0f1fc411ee96449b9c12"
+    ],
+    "between": [
+      "2026-11-06T18:00:00Z",
+      "2026-11-13T18:00:00Z"
+    ],
+    "unit": "USD-cent",
+    "as_reported": 600000,
+    "constant_old": -200000,
+    "constant_new": 300000,
+    "direction_changes": true,
+    "forecast": null,
+    "cause": null,
+    "handoff": "Label the break between observations. Choose a fixed basis before scoring a forecast."
+  },
+  "hold": {
+    "schema": "series-audit/1",
+    "state": "HOLD",
+    "reason": "INCOMPLETE",
+    "evidence": [],
+    "handoff": "Ask analytics for the complete paired population and both source references."
+  }
+}

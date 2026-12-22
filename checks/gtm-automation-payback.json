@@ -1,0 +1,55 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "FOLLOWUP_REQUIRED": 1
+    },
+    "metrics": {
+      "downside_net_minor": null,
+      "downside_payback_months": null,
+      "monthly_net_minor": null,
+      "payback_months": null,
+      "term_net_minor": null
+    },
+    "next": "Confirm repair time on slow exceptions, the realizable capacity and the full recurring charge.",
+    "owner": "operations finance",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "exception",
+        "issues": [
+          "FOLLOWUP_REQUIRED"
+        ],
+        "values": {
+          "contribution_minor": null,
+          "downside_count": 72,
+          "monthly": 120,
+          "seconds_saved_per_entry": -40
+        }
+      },
+      {
+        "id": "standard",
+        "issues": [],
+        "values": {
+          "contribution_minor": 67600,
+          "downside_count": 360,
+          "monthly": 600,
+          "seconds_saved_per_entry": 100
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-automation-payback",
+    "state": "HOLD",
+    "total": 2
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-sync-replay",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "safe_through",
+    "duplicate_deliveries",
+    "deleted"
+  ],
+  "ask": "Which offset can be replayed without reviving a deleted record?",
+  "verify": "Verify contiguous positions, payload equality and the destination tombstone. Restart from the last complete record.",
+  "protect": "A later receipt cannot close a missing earlier offset.",
+  "related": "gtm-event-delivery"
+}

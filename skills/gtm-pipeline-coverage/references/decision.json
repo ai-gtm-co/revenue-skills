@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-pipeline-coverage",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "remaining_minor",
+    "downside_gap_minor",
+    "excluded_minor"
+  ],
+  "ask": "If the largest deal slipped one period, which team would still cover target?",
+  "verify": "Confirm in-period timing for the largest opportunity and compare remaining target with the stressed pool.",
+  "protect": "Keep already-booked revenue out of open coverage.",
+  "related": "gtm-forecast-scenarios"
+}

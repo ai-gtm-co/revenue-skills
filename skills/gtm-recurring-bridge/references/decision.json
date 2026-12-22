@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-recurring-bridge",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "grr_bps",
+    "nrr_bps",
+    "residual_minor"
+  ],
+  "ask": "Which customer changed the denominator when a subscription was rekeyed?",
+  "verify": "Trace opening recurring revenue to stable customer IDs. Separate churn, contraction, expansion and new revenue.",
+  "protect": "Keep gross retention independent from expansion and new logos.",
+  "related": "gtm-renewal-calendar"
+}

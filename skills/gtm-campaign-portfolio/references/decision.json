@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-campaign-portfolio",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "best_net_minor",
+    "spend_minor",
+    "extra_budget_minor",
+    "proposed_gap_minor"
+  ],
+  "ask": "What is the next spend ceiling that would actually improve the plan?",
+  "verify": "Confirm the package economics, common baseline and shared spend ceiling before comparing plans.",
+  "protect": "These scenarios do not estimate causal lift or authorize an ad buy.",
+  "related": "gtm-audience-pressure"
+}

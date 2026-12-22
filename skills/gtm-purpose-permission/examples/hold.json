@@ -1,0 +1,209 @@
+{
+  "schema": "gtm-purpose-permission/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "checks": [
+        "Q6",
+        "Q10",
+        "Q12",
+        "QX",
+        "QN",
+        "QU",
+        "QS",
+        "QT",
+        "QF"
+      ],
+      "grants": [
+        "Q6",
+        "Q10",
+        "Q12",
+        "QX",
+        "QN",
+        "QU",
+        "QS",
+        "QT",
+        "QF"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "checks": [
+      {
+        "id": "Q6",
+        "subject": "personQ6",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      },
+      {
+        "id": "Q10",
+        "subject": "personQ10",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 10,
+        "due_min": 12
+      },
+      {
+        "id": "Q12",
+        "subject": "personQ12",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 12,
+        "due_min": 14
+      },
+      {
+        "id": "QX",
+        "subject": "personQX",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      },
+      {
+        "id": "QN",
+        "subject": "personQN",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      },
+      {
+        "id": "QU",
+        "subject": "personQU",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      },
+      {
+        "id": "QS",
+        "subject": "personQS",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      },
+      {
+        "id": "QT",
+        "subject": "personQT",
+        "purpose": "access",
+        "channel": "internal",
+        "start_min": 6,
+        "due_min": 8
+      }
+    ],
+    "grants": [
+      {
+        "id": "Q6",
+        "subject": "personQ6",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": false
+      },
+      {
+        "id": "Q10",
+        "subject": "personQ10",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "Q12",
+        "subject": "personQ12",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "QX",
+        "subject": "personQX",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": 8,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "QN",
+        "subject": "personQN",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "deny",
+        "verified": true
+      },
+      {
+        "id": "QU",
+        "subject": "personQU",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "QS",
+        "subject": "personQS",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "QT",
+        "subject": "personQT",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      },
+      {
+        "id": "QF",
+        "subject": "personQF",
+        "purpose": "access",
+        "channel": "internal",
+        "from_min": 3,
+        "until_min": 20,
+        "withdrawn_min": null,
+        "status": "allow",
+        "verified": true
+      }
+    ]
+  }
+}

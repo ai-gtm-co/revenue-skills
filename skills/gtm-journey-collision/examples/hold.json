@@ -1,0 +1,163 @@
+{
+  "schema": "gtm-journey-collision/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "people": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "steps": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ]
+    }
+  },
+  "parameters": {
+    "start_minute": 540,
+    "end_minute": 1200,
+    "cap": 3
+  },
+  "tables": {
+    "people": [
+      {
+        "id": "P1",
+        "blocked": false,
+        "local_minute": 600,
+        "recent_touches": 1
+      },
+      {
+        "id": "P2",
+        "blocked": false,
+        "local_minute": 1260,
+        "recent_touches": 0
+      },
+      {
+        "id": "P3",
+        "blocked": true,
+        "local_minute": 620,
+        "recent_touches": 0
+      },
+      {
+        "id": "P4",
+        "blocked": false,
+        "local_minute": 360,
+        "recent_touches": 1
+      },
+      {
+        "id": "P5",
+        "blocked": false,
+        "local_minute": 640,
+        "recent_touches": 0
+      },
+      {
+        "id": "P6",
+        "blocked": false,
+        "local_minute": 540,
+        "recent_touches": 3
+      },
+      {
+        "id": "P7",
+        "blocked": false,
+        "local_minute": 720,
+        "recent_touches": 0
+      }
+    ],
+    "steps": [
+      {
+        "id": "T1",
+        "person": "P1",
+        "journey": "welcome",
+        "channel": "email",
+        "priority": 1,
+        "permission": "ok"
+      },
+      {
+        "id": "T2",
+        "person": "P1",
+        "journey": "upgrade",
+        "channel": "push",
+        "priority": 1,
+        "permission": "ok"
+      },
+      {
+        "id": "T3",
+        "person": "P2",
+        "journey": "upgrade",
+        "channel": "push",
+        "priority": 2,
+        "permission": "ok"
+      },
+      {
+        "id": "T4",
+        "person": "P3",
+        "journey": "welcome",
+        "channel": "email",
+        "priority": 1,
+        "permission": "ok"
+      },
+      {
+        "id": "T5",
+        "person": "P4",
+        "journey": "upgrade",
+        "channel": "email",
+        "priority": 2,
+        "permission": "ok"
+      },
+      {
+        "id": "T6",
+        "person": "P5",
+        "journey": "upgrade",
+        "channel": "push",
+        "priority": 2,
+        "permission": "ok"
+      },
+      {
+        "id": "T7",
+        "person": "P6",
+        "journey": "welcome",
+        "channel": "email",
+        "priority": 2,
+        "permission": "ok"
+      },
+      {
+        "id": "T8",
+        "person": "P7",
+        "journey": "upgrade",
+        "channel": "email",
+        "priority": 2,
+        "permission": "missing"
+      },
+      {
+        "id": "T9",
+        "person": "P8",
+        "journey": "welcome",
+        "channel": "email",
+        "priority": 2,
+        "permission": "off"
+      }
+    ]
+  }
+}

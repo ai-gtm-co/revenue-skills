@@ -1,0 +1,164 @@
+{
+  "schema": "gtm-conversion-receipts/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "orders": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "callbacks": [
+        "DA",
+        "DB",
+        "DC",
+        "DD",
+        "DE",
+        "DF",
+        "D2",
+        "D3"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 950
+  },
+  "tables": {
+    "orders": [
+      {
+        "id": "A",
+        "source": "web",
+        "event": "eA",
+        "order": "OA",
+        "occurred_min": 500,
+        "original_minor": 10000
+      },
+      {
+        "id": "B",
+        "source": "web",
+        "event": "eB",
+        "order": "OB",
+        "occurred_min": 510,
+        "original_minor": 7000
+      },
+      {
+        "id": "C",
+        "source": "store",
+        "event": "eA",
+        "order": "OC",
+        "occurred_min": 520,
+        "original_minor": 12000
+      },
+      {
+        "id": "D",
+        "source": "web",
+        "event": "eD",
+        "order": "OD",
+        "occurred_min": 530,
+        "original_minor": 4000
+      },
+      {
+        "id": "E",
+        "source": "web",
+        "event": "eE",
+        "order": "OE",
+        "occurred_min": 540,
+        "original_minor": 1500
+      },
+      {
+        "id": "F",
+        "source": "web",
+        "event": "eF",
+        "order": "OF",
+        "occurred_min": 550,
+        "original_minor": 4500
+      }
+    ],
+    "callbacks": [
+      {
+        "id": "DA",
+        "source": "web",
+        "event": "eA",
+        "order": "OA",
+        "occurred_min": 500,
+        "amount_minor": 10000,
+        "received_min": 510
+      },
+      {
+        "id": "DB",
+        "source": "web",
+        "event": "eB",
+        "order": "OB",
+        "occurred_min": 510,
+        "amount_minor": 7000,
+        "received_min": 530
+      },
+      {
+        "id": "DC",
+        "source": "store",
+        "event": "eA",
+        "order": "OC",
+        "occurred_min": 520,
+        "amount_minor": 12000,
+        "received_min": 540
+      },
+      {
+        "id": "DD",
+        "source": "web",
+        "event": "eD",
+        "order": "OD",
+        "occurred_min": 530,
+        "amount_minor": 4000,
+        "received_min": 600
+      },
+      {
+        "id": "DE",
+        "source": "web",
+        "event": "eE",
+        "order": "OE",
+        "occurred_min": 540,
+        "amount_minor": 1500,
+        "received_min": 800
+      },
+      {
+        "id": "DF",
+        "source": "web",
+        "event": "eF",
+        "order": "OF",
+        "occurred_min": 550,
+        "amount_minor": 4500,
+        "received_min": 560
+      },
+      {
+        "id": "D2",
+        "source": "web",
+        "event": "eA",
+        "order": "OA",
+        "occurred_min": 500,
+        "amount_minor": 10000,
+        "received_min": 560
+      },
+      {
+        "id": "D3",
+        "source": "web",
+        "event": "eB",
+        "order": "OB",
+        "occurred_min": 510,
+        "amount_minor": 7000,
+        "received_min": 975
+      }
+    ]
+  }
+}

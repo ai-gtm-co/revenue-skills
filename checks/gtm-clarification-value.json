@@ -1,0 +1,187 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "PARTIAL_WEIGHTS": 1
+    },
+    "metrics": {
+      "consider": 3,
+      "incomplete": 1,
+      "unreachable": 1,
+      "unweighted": 1
+    },
+    "next": "Check all three scenario weights or leave the complete distribution unspecified.",
+    "owner": "sales strategy",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "Q10",
+        "issues": [],
+        "values": {
+          "consider": false,
+          "due_min": 12,
+          "floor_minor": -5000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 75000,
+          "no_minor": -5000,
+          "silence_minor": -5000,
+          "threshold_d": 32,
+          "threshold_n": 23,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "Q12",
+        "issues": [],
+        "values": {
+          "consider": false,
+          "due_min": 14,
+          "floor_minor": -5000,
+          "guarantee_met": false,
+          "immediate_minor": 0,
+          "mean_minor": -5000,
+          "no_minor": -5000,
+          "silence_minor": -5000,
+          "threshold_d": null,
+          "threshold_n": null,
+          "yes_minor": -5000
+        }
+      },
+      {
+        "id": "Q6",
+        "issues": [
+          "PARTIAL_WEIGHTS"
+        ],
+        "values": {
+          "consider": false,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": null,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QF",
+        "issues": [],
+        "values": {
+          "consider": false,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 130000,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QN",
+        "issues": [],
+        "values": {
+          "consider": true,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 130000,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QS",
+        "issues": [],
+        "values": {
+          "consider": true,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 130000,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QT",
+        "issues": [],
+        "values": {
+          "consider": false,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 110000,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QU",
+        "issues": [],
+        "values": {
+          "consider": false,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": null,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      },
+      {
+        "id": "QX",
+        "issues": [],
+        "values": {
+          "consider": true,
+          "due_min": 8,
+          "floor_minor": 105000,
+          "guarantee_met": true,
+          "immediate_minor": 110000,
+          "mean_minor": 130000,
+          "no_minor": 105000,
+          "silence_minor": 105000,
+          "threshold_d": 10,
+          "threshold_n": 1,
+          "yes_minor": 155000
+        }
+      }
+    ],
+    "reviewable": 8,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-clarification-value",
+    "state": "HOLD",
+    "total": 9
+  },
+  "version": "gtm.review/1"
+}

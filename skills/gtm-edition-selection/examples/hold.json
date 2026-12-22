@@ -1,0 +1,222 @@
+{
+  "schema": "gtm-edition-selection/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "requests": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "editions": [
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "F1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "E2",
+        "F2",
+        "A3",
+        "B3"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "requests": [
+      {
+        "id": "A",
+        "work": "W1"
+      },
+      {
+        "id": "B",
+        "work": "W2"
+      },
+      {
+        "id": "C",
+        "work": "W3"
+      },
+      {
+        "id": "D",
+        "work": "W4"
+      },
+      {
+        "id": "E",
+        "work": "W5"
+      }
+    ],
+    "editions": [
+      {
+        "id": "A1",
+        "work": "W1",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "B1",
+        "work": "W2",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "C1",
+        "work": "W3",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "D1",
+        "work": "W4",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "E1",
+        "work": "W5",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "F1",
+        "work": "W6",
+        "edition": "e1",
+        "seq": 1,
+        "known": "2026-09-01",
+        "effective": "2026-09-02",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "A2",
+        "work": "W1",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "published",
+        "confirmed": false
+      },
+      {
+        "id": "B2",
+        "work": "W2",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "C2",
+        "work": "W3",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "D2",
+        "work": "W4",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "E2",
+        "work": "W5",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "F2",
+        "work": "W6",
+        "edition": "e2",
+        "seq": 2,
+        "known": "2026-11-20",
+        "effective": "2026-11-21",
+        "until": null,
+        "status": "withdrawn",
+        "confirmed": true
+      },
+      {
+        "id": "A3",
+        "work": "W1",
+        "edition": "e3",
+        "seq": 3,
+        "known": "2026-11-29",
+        "effective": "2026-12-05",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      },
+      {
+        "id": "B3",
+        "work": "W2",
+        "edition": "e3",
+        "seq": 3,
+        "known": "2026-12-02",
+        "effective": "2026-11-24",
+        "until": null,
+        "status": "published",
+        "confirmed": true
+      }
+    ]
+  }
+}

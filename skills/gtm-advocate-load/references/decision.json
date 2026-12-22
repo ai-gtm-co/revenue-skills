@@ -1,0 +1,18 @@
+{
+  "skill": "gtm-advocate-load",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "available",
+    "pending",
+    "capped",
+    "opted_out",
+    "paused"
+  ],
+  "ask": "Who has room for another request without violating the contact policy?",
+  "verify": "Reconcile the complete cross-team request register with customer success before offering a match.",
+  "protect": "Keep open invitations, opt-outs and pause dates intact in every scenario.",
+  "related": "gtm-reference-rights"
+}

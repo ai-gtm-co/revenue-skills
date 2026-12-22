@@ -1,0 +1,23 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "brier_range": [
+      0.23708333333333334,
+      0.42041666666666666
+    ],
+    "range_width": 0.33333333333333337,
+    "resolved": 4,
+    "unresolved": 2,
+    "win_range": [
+      0.16666666666666666,
+      0.5
+    ]
+  },
+  "mode": "synthetic",
+  "next": "Verify the unresolved outcomes against the frozen horizon before crediting forecast accuracy.",
+  "owner": "Forecast operations",
+  "schema": "review-handoff/1",
+  "skill": "gtm-forecast-audit",
+  "state": "HOLD"
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "gtm-schema-impact/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "fields": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "outputs": [
+        "board",
+        "bridge",
+        "channels",
+        "forecast"
+      ],
+      "dependencies": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "fields": [
+      {
+        "id": "F1",
+        "name": "deals.amount",
+        "old_type": "integer",
+        "new_type": "text",
+        "old_nullable": false,
+        "new_nullable": false,
+        "old_unit": "minor",
+        "new_unit": "minor"
+      },
+      {
+        "id": "F2",
+        "name": "deals.currency",
+        "old_type": "text",
+        "new_type": "text",
+        "old_nullable": false,
+        "new_nullable": true,
+        "old_unit": "iso",
+        "new_unit": "iso"
+      },
+      {
+        "id": "F3",
+        "name": "deals.stage",
+        "old_type": "text",
+        "new_type": "text",
+        "old_nullable": false,
+        "new_nullable": false,
+        "old_unit": "code",
+        "new_unit": "code"
+      },
+      {
+        "id": "F4",
+        "name": "events.channel",
+        "old_type": "text",
+        "new_type": "missing",
+        "old_nullable": false,
+        "new_nullable": false,
+        "old_unit": "tag",
+        "new_unit": "tag"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "bridge",
+        "owner": "finance"
+      },
+      {
+        "id": "forecast",
+        "owner": "sales"
+      },
+      {
+        "id": "channels",
+        "owner": "growth"
+      },
+      {
+        "id": "board",
+        "owner": "leadership"
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "D1",
+        "parent": "F1",
+        "child": "bridge"
+      },
+      {
+        "id": "D2",
+        "parent": "F2",
+        "child": "bridge"
+      },
+      {
+        "id": "D3",
+        "parent": "F3",
+        "child": "forecast"
+      },
+      {
+        "id": "D4",
+        "parent": "F4",
+        "child": "channels"
+      },
+      {
+        "id": "D5",
+        "parent": "F5",
+        "child": "forecast"
+      },
+      {
+        "id": "D6",
+        "parent": "bridge",
+        "child": "board"
+      },
+      {
+        "id": "D7",
+        "parent": "forecast",
+        "child": "board"
+      },
+      {
+        "id": "D8",
+        "parent": "channels",
+        "child": "board"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-assignment-handoff",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "extra_tasks",
+    "credit_changes",
+    "held_minor"
+  ],
+  "ask": "Can the covering representative service this account without receiving its quota credit?",
+  "verify": "Compare coverage dates to the open duty and reconcile every non-cancelled work item.",
+  "protect": "A temporary routing decision cannot transfer commercial ownership.",
+  "related": "gtm-compensation-check"
+}

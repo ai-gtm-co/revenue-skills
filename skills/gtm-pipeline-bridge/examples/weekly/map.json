@@ -1,0 +1,23 @@
+{
+  "schema": "pipeline-map/1",
+  "revision": "map-1",
+  "confirmed": true,
+  "columns": {
+    "id": "Id",
+    "status": "StageName",
+    "amount": "Amount",
+    "currency": "CurrencyIsoCode",
+    "close": "CloseDate"
+  },
+  "stages": {
+    "Proposal Sent": "qualified",
+    "Qualification": "qualified",
+    "Discovery": "discovery",
+    "Closed Won": "won",
+    "Closed Lost": "lost"
+  },
+  "grouping": ",",
+  "decimal": ".",
+  "aliases": {},
+  "time": "calendar-date"
+}

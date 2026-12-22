@@ -1,0 +1,84 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "NO_ESTIMATE": 1
+    },
+    "metrics": {
+      "points": null,
+      "remaining_min": null,
+      "restricted": 1,
+      "selected": null,
+      "unknown_effort": 1,
+      "used_min": null
+    },
+    "next": "Get the remaining effort estimates, confirm the point rubric and compare the displaced tasks.",
+    "owner": "sales research lead",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [
+          "NO_ESTIMATE"
+        ],
+        "values": {
+          "restricted": false,
+          "selected": null
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "restricted": false,
+          "selected": null
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "restricted": false,
+          "selected": null
+        }
+      },
+      {
+        "id": "D",
+        "issues": [],
+        "values": {
+          "restricted": true,
+          "selected": false
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "restricted": false,
+          "selected": null
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "restricted": false,
+          "selected": null
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-research-queue",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

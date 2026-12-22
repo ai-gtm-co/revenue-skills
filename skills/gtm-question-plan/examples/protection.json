@@ -1,0 +1,10 @@
+{
+  "version": "gtm.protection/1",
+  "market": "cold-chain",
+  "revision": 1,
+  "netFloor": 13500,
+  "together": [
+    ["harbor-east", "beacon-east"],
+    ["beacon-east", "cedar-east"]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-reopen-review",
+  "records": false,
+  "files": [
+    "window.json"
+  ],
+  "metrics": [
+    "gain",
+    "displaced",
+    "free_units"
+  ],
+  "ask": "What capacity would the new offer take from work already promised?",
+  "verify": "Ask scheduling for the protected commitments and rerun with one fewer free unit. Identify every displaced alternative.",
+  "protect": "Keep rational break-even values and the zero-uptake downside beside the expected gain.",
+  "related": "gtm-deal-desk"
+}

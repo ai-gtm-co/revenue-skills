@@ -1,0 +1,86 @@
+{
+  "schema": "gtm-feature-scope/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "releases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  },
+  "parameters": {
+    "ceiling_bps": 10000
+  },
+  "tables": {
+    "releases": [
+      {
+        "id": "A",
+        "revision": "r2",
+        "audience": "ProNA",
+        "plan": "Pro",
+        "market": "NA",
+        "required_plan": "Pro",
+        "required_market": "NA",
+        "start": "2026-11-01",
+        "share_bps": 2500,
+        "bucket": 2400,
+        "running": true,
+        "verified": true
+      },
+      {
+        "id": "B",
+        "revision": "r1",
+        "audience": "TeamEU",
+        "plan": "Team",
+        "market": "EU",
+        "required_plan": "Team",
+        "required_market": "EU",
+        "start": "2026-09-01",
+        "share_bps": 10000,
+        "bucket": 200,
+        "running": true,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "revision": "r3",
+        "audience": "ProAP",
+        "plan": "Pro",
+        "market": "AP",
+        "required_plan": "Pro",
+        "required_market": "EU",
+        "start": "2026-09-01",
+        "share_bps": 10000,
+        "bucket": 1100,
+        "running": true,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "revision": "r4",
+        "audience": "TeamNA",
+        "plan": "Team",
+        "market": "NA",
+        "required_plan": "Team",
+        "required_market": "NA",
+        "start": "2026-11-01",
+        "share_bps": 9000,
+        "bucket": 7600,
+        "running": true,
+        "verified": true
+      }
+    ]
+  }
+}

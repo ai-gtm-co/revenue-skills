@@ -1,0 +1,31 @@
+{
+  "schema": "assignment-cut/1",
+  "site": "E",
+  "unit": "USD-cent",
+  "amount_minor": 42750,
+  "allowed": true,
+  "now": 12,
+  "assignments": [
+    {
+      "id": "A1",
+      "site": "E",
+      "owner": "east",
+      "tick": 3
+    },
+    {
+      "id": "A2",
+      "site": "E",
+      "owner": "central",
+      "tick": 11
+    }
+  ],
+  "rights": [
+    {
+      "id": "G1",
+      "assignment": "A1",
+      "from": 5,
+      "until": 16,
+      "active": true
+    }
+  ]
+}

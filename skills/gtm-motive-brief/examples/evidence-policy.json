@@ -1,0 +1,16 @@
+{
+  "version": "mg.evidence-policy/1",
+  "case": "pump-retrofit",
+  "purpose": "joint",
+  "known": 8,
+  "effective": 6,
+  "explanations": ["funding"],
+  "losses": 1,
+  "limit": 9,
+  "prices": {
+    "site-call": 1,
+    "committee-note": 2,
+    "purchase-order": 5,
+    "revision": 1
+  }
+}

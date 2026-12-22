@@ -1,0 +1,62 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "EVENT_ORDER": 1
+    },
+    "metrics": {
+      "activated": 1,
+      "activation_bps": null,
+      "early_activations": 0,
+      "immature": 1,
+      "mature": 2
+    },
+    "next": "Verify missing setup events with the instrumentation owner before interpreting activation.",
+    "owner": "product growth analytics",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "T1",
+        "issues": [],
+        "values": {
+          "activated": true,
+          "mature": true,
+          "time_to_value": 150
+        }
+      },
+      {
+        "id": "T2",
+        "issues": [
+          "EVENT_ORDER"
+        ],
+        "values": {
+          "activated": null,
+          "mature": true,
+          "time_to_value": null
+        }
+      },
+      {
+        "id": "T3",
+        "issues": [],
+        "values": {
+          "activated": false,
+          "mature": false,
+          "time_to_value": null
+        }
+      }
+    ],
+    "reviewable": 2,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-product-activation",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,9 @@
+id,status,amount,currency,close
+d1,open,22500,USD,2026-04-15
+d2,open,4500,USD,2026-07-30
+d3,open,17100,USD,2026-06-28
+d5,won,8900,EUR,2026-04-02
+d6,open,3000,EUR,2026-06-22
+d7,lost,6000,EUR,2026-05-28
+d8,open,700,USD,2026-05-02
+d4,lost,1500,USD,2026-06-21

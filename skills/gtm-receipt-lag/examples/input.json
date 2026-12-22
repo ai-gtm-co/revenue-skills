@@ -1,0 +1,129 @@
+{
+  "schema": "gtm-receipt-lag/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "requests": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "receipts": [
+        "RA",
+        "RB",
+        "RC",
+        "RD",
+        "RE",
+        "RF",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_min": 600,
+    "max_lag_min": 15
+  },
+  "tables": {
+    "requests": [
+      {
+        "id": "A",
+        "site": "SA",
+        "submitted_min": 525,
+        "verified": false
+      },
+      {
+        "id": "B",
+        "site": "SB",
+        "submitted_min": 535,
+        "verified": true
+      },
+      {
+        "id": "C",
+        "site": "SC",
+        "submitted_min": 540,
+        "verified": true
+      },
+      {
+        "id": "D",
+        "site": "SD",
+        "submitted_min": 550,
+        "verified": true
+      },
+      {
+        "id": "E",
+        "site": "SE",
+        "submitted_min": 575,
+        "verified": true
+      },
+      {
+        "id": "F",
+        "site": "SF",
+        "submitted_min": 590,
+        "verified": true
+      }
+    ],
+    "receipts": [
+      {
+        "id": "RA",
+        "request": "A",
+        "received_min": 542,
+        "accepted": true
+      },
+      {
+        "id": "RB",
+        "request": "B",
+        "received_min": 540,
+        "accepted": true
+      },
+      {
+        "id": "RC",
+        "request": "C",
+        "received_min": 550,
+        "accepted": true
+      },
+      {
+        "id": "RD",
+        "request": "D",
+        "received_min": 560,
+        "accepted": true
+      },
+      {
+        "id": "RE",
+        "request": "E",
+        "received_min": 581,
+        "accepted": true
+      },
+      {
+        "id": "RF",
+        "request": "F",
+        "received_min": 601,
+        "accepted": true
+      },
+      {
+        "id": "R1",
+        "request": "A",
+        "received_min": 575,
+        "accepted": true
+      },
+      {
+        "id": "R2",
+        "request": "C",
+        "received_min": 543,
+        "accepted": false
+      }
+    ]
+  }
+}

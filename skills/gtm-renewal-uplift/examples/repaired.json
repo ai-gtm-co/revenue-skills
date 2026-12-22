@@ -1,0 +1,75 @@
+{
+  "schema": "gtm-renewal-uplift/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "renewals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  "parameters": {
+    "scenario_a": "expansion",
+    "scenario_b": "contraction"
+  },
+  "tables": {
+    "renewals": [
+      {
+        "id": "R1",
+        "standard_minor": 200000,
+        "service_minor": 40000,
+        "concession_minor": 20000,
+        "base_bps": 5000,
+        "a_bps": 9500,
+        "b_bps": 5000,
+        "measured_on": "2026-11-25",
+        "valid_until": "2026-12-20"
+      },
+      {
+        "id": "R2",
+        "standard_minor": 200000,
+        "service_minor": 40000,
+        "concession_minor": 20000,
+        "base_bps": 5000,
+        "a_bps": 5000,
+        "b_bps": 9500,
+        "measured_on": "2026-11-25",
+        "valid_until": "2026-12-20"
+      },
+      {
+        "id": "R3",
+        "standard_minor": 200000,
+        "service_minor": 40000,
+        "concession_minor": 20000,
+        "base_bps": 5000,
+        "a_bps": 7000,
+        "b_bps": 7000,
+        "measured_on": "2026-11-25",
+        "valid_until": "2026-12-20"
+      },
+      {
+        "id": "R4",
+        "standard_minor": 200000,
+        "service_minor": 40000,
+        "concession_minor": 20000,
+        "base_bps": 5000,
+        "a_bps": 6500,
+        "b_bps": 6500,
+        "measured_on": "2026-11-25",
+        "valid_until": "2026-12-20"
+      }
+    ]
+  }
+}

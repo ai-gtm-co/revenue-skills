@@ -1,0 +1,82 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "CHECK_PUBLICATION": 1
+    },
+    "metrics": {
+      "gross_minor": null,
+      "hindsight": 1,
+      "reproducible": 3,
+      "signed_minor": null
+    },
+    "next": "Check the exact cited version and freeze receipt against the forecast workbook before explaining any variance.",
+    "owner": "Revenue intelligence",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "A",
+        "issues": [],
+        "values": {
+          "delta_minor": 3300,
+          "status": "LATER"
+        }
+      },
+      {
+        "id": "B",
+        "issues": [],
+        "values": {
+          "delta_minor": 0,
+          "status": "EXPLAINED"
+        }
+      },
+      {
+        "id": "C",
+        "issues": [],
+        "values": {
+          "delta_minor": 20,
+          "status": "VARIANCE"
+        }
+      },
+      {
+        "id": "D",
+        "issues": [
+          "CHECK_PUBLICATION"
+        ],
+        "values": {
+          "delta_minor": null,
+          "status": "CHECK"
+        }
+      },
+      {
+        "id": "E",
+        "issues": [],
+        "values": {
+          "delta_minor": 0,
+          "status": "EXPLAINED"
+        }
+      },
+      {
+        "id": "F",
+        "issues": [],
+        "values": {
+          "delta_minor": 0,
+          "status": "EXPLAINED"
+        }
+      }
+    ],
+    "reviewable": 5,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-hindsight-check",
+    "state": "HOLD",
+    "total": 6
+  },
+  "version": "gtm.review/1"
+}

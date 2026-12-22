@@ -1,0 +1,742 @@
+{
+  "version": "mg.context/1",
+  "workspace": "alpine",
+  "edition": 1,
+  "purposes": [
+    "internal",
+    "joint"
+  ],
+  "nodes": [
+    {
+      "id": "pump-retrofit",
+      "kind": "Opportunity"
+    },
+    {
+      "id": "new-line",
+      "kind": "Opportunity"
+    },
+    {
+      "id": "mill",
+      "kind": "Organization"
+    },
+    {
+      "id": "fabricator",
+      "kind": "Organization"
+    },
+    {
+      "id": "mill-account",
+      "kind": "Account"
+    },
+    {
+      "id": "west-mill",
+      "kind": "Site"
+    },
+    {
+      "id": "buyer",
+      "kind": "Person"
+    },
+    {
+      "id": "engineer",
+      "kind": "Person"
+    },
+    {
+      "id": "capital-committee",
+      "kind": "Committee"
+    },
+    {
+      "id": "capex-limit",
+      "kind": "Constraint"
+    },
+    {
+      "id": "crew-limit",
+      "kind": "Constraint"
+    },
+    {
+      "id": "schedule-risk",
+      "kind": "Constraint"
+    },
+    {
+      "id": "prevent-failure",
+      "kind": "Goal"
+    },
+    {
+      "id": "protected-margin",
+      "kind": "Goal"
+    },
+    {
+      "id": "commissioning",
+      "kind": "Concern"
+    },
+    {
+      "id": "phase-billing",
+      "kind": "Question"
+    },
+    {
+      "id": "backout",
+      "kind": "Question"
+    },
+    {
+      "id": "ask-about-cash",
+      "kind": "Question"
+    },
+    {
+      "id": "ask-about-window",
+      "kind": "Question"
+    },
+    {
+      "id": "ask-about-crew",
+      "kind": "Question"
+    },
+    {
+      "id": "ask-about-margin",
+      "kind": "Question"
+    },
+    {
+      "id": "annual-prepay",
+      "kind": "Term"
+    },
+    {
+      "id": "staged-invoice",
+      "kind": "Term"
+    },
+    {
+      "id": "purchasing",
+      "kind": "Role"
+    },
+    {
+      "id": "plant-operations",
+      "kind": "Role"
+    },
+    {
+      "id": "crew",
+      "kind": "Resource"
+    },
+    {
+      "id": "june",
+      "kind": "Window"
+    },
+    {
+      "id": "capex",
+      "kind": "Budget"
+    },
+    {
+      "id": "finance-signoff",
+      "kind": "Approval"
+    },
+    {
+      "id": "cash-timing",
+      "kind": "Hypothesis"
+    },
+    {
+      "id": "interruption",
+      "kind": "Hypothesis"
+    },
+    {
+      "id": "insufficient-crew",
+      "kind": "Hypothesis"
+    },
+    {
+      "id": "margin-rule",
+      "kind": "Hypothesis"
+    },
+    {
+      "id": "retrofit",
+      "kind": "Offer"
+    },
+    {
+      "id": "protected-job",
+      "kind": "Commitment"
+    },
+    {
+      "id": "shutdown-test",
+      "kind": "Proof"
+    },
+    {
+      "id": "reliability",
+      "kind": "Initiative"
+    }
+  ],
+  "sources": [
+    {
+      "id": "site-call",
+      "authority": "buyer"
+    },
+    {
+      "id": "purchase-order",
+      "authority": "buyer"
+    },
+    {
+      "id": "committee-note",
+      "authority": "buyer"
+    },
+    {
+      "id": "plant-check",
+      "authority": "buyer"
+    },
+    {
+      "id": "revision",
+      "authority": "buyer"
+    },
+    {
+      "id": "directory",
+      "authority": "registry"
+    },
+    {
+      "id": "approval-log",
+      "authority": "finance"
+    },
+    {
+      "id": "crew-sheet",
+      "authority": "operations"
+    },
+    {
+      "id": "deal-desk",
+      "authority": "seller"
+    },
+    {
+      "id": "planning",
+      "authority": "seller"
+    }
+  ],
+  "claims": [
+    {
+      "id": "account",
+      "case": "pump-retrofit",
+      "subject": "pump-retrofit",
+      "predicate": "for_account",
+      "object": "mill-account",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "organization",
+      "case": "pump-retrofit",
+      "subject": "mill-account",
+      "predicate": "identifies",
+      "object": "mill",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "location",
+      "case": "pump-retrofit",
+      "subject": "pump-retrofit",
+      "predicate": "concerns_site",
+      "object": "west-mill",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "directory",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "represents",
+      "object": "mill",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "job",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "occupies",
+      "object": "purchasing",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "capital",
+      "case": "pump-retrofit",
+      "subject": "mill",
+      "predicate": "constrained_by",
+      "object": "capex-limit",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "split",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "requests",
+      "object": "phase-billing",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "dislikes-prepay",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "objects_to",
+      "object": "annual-prepay",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "approves-prepay",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "accepts",
+      "object": "annual-prepay",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "approves-staged",
+      "case": "pump-retrofit",
+      "subject": "buyer",
+      "predicate": "accepts",
+      "object": "staged-invoice",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "signoff",
+      "case": "pump-retrofit",
+      "subject": "capex",
+      "predicate": "approved_by",
+      "object": "finance-signoff",
+      "purposes": [
+        "internal"
+      ]
+    },
+    {
+      "id": "commissioning",
+      "case": "pump-retrofit",
+      "subject": "mill",
+      "predicate": "cites",
+      "object": "commissioning",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "rollback",
+      "case": "pump-retrofit",
+      "subject": "engineer",
+      "predicate": "requests",
+      "object": "backout",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "cleared",
+      "case": "pump-retrofit",
+      "subject": "capital-committee",
+      "predicate": "accepted_proof",
+      "object": "shutdown-test",
+      "purposes": [
+        "internal",
+        "joint"
+      ]
+    },
+    {
+      "id": "crew-limit",
+      "case": "pump-retrofit",
+      "subject": "fabricator",
+      "predicate": "has_limit",
+      "object": "crew-limit",
+      "purposes": [
+        "internal"
+      ]
+    },
+    {
+      "id": "crew-busy",
+      "case": "pump-retrofit",
+      "subject": "protected-job",
+      "predicate": "reserves",
+      "object": "crew",
+      "purposes": [
+        "internal"
+      ]
+    },
+    {
+      "id": "crew-free",
+      "case": "pump-retrofit",
+      "subject": "crew",
+      "predicate": "available_in",
+      "object": "june",
+      "purposes": [
+        "internal"
+      ]
+    },
+    {
+      "id": "margin",
+      "case": "pump-retrofit",
+      "subject": "fabricator",
+      "predicate": "pursuing",
+      "object": "protected-margin",
+      "purposes": [
+        "internal"
+      ]
+    },
+    {
+      "id": "job-site",
+      "case": "new-line",
+      "subject": "new-line",
+      "predicate": "concerns_site",
+      "object": "west-mill",
+      "purposes": [
+        "internal"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "e01",
+      "claim": "account",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e02",
+      "claim": "organization",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e03",
+      "claim": "location",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e04",
+      "claim": "directory",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e05",
+      "claim": "job",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e06",
+      "claim": "job-site",
+      "source": "directory",
+      "op": "assert",
+      "valid": 1,
+      "until": 90,
+      "known": 1
+    },
+    {
+      "id": "e07",
+      "claim": "capital",
+      "source": "committee-note",
+      "op": "assert",
+      "valid": 2,
+      "until": 90,
+      "known": 2
+    },
+    {
+      "id": "e08",
+      "claim": "split",
+      "source": "site-call",
+      "op": "assert",
+      "valid": 3,
+      "until": 90,
+      "known": 3
+    },
+    {
+      "id": "e09",
+      "claim": "dislikes-prepay",
+      "source": "site-call",
+      "op": "assert",
+      "valid": 3,
+      "until": 90,
+      "known": 3
+    },
+    {
+      "id": "e10",
+      "claim": "split",
+      "source": "purchase-order",
+      "op": "assert",
+      "valid": 4,
+      "until": 90,
+      "known": 4
+    },
+    {
+      "id": "e11",
+      "claim": "approves-staged",
+      "source": "purchase-order",
+      "op": "assert",
+      "valid": 4,
+      "until": 90,
+      "known": 4
+    },
+    {
+      "id": "e12",
+      "claim": "commissioning",
+      "source": "plant-check",
+      "op": "assert",
+      "valid": 3,
+      "until": 90,
+      "known": 3
+    },
+    {
+      "id": "e13",
+      "claim": "rollback",
+      "source": "plant-check",
+      "op": "assert",
+      "valid": 4,
+      "until": 90,
+      "known": 4
+    },
+    {
+      "id": "e14",
+      "claim": "crew-busy",
+      "source": "crew-sheet",
+      "op": "assert",
+      "valid": 2,
+      "until": 15,
+      "known": 2
+    },
+    {
+      "id": "e15",
+      "claim": "crew-limit",
+      "source": "planning",
+      "op": "assert",
+      "valid": 2,
+      "until": 90,
+      "known": 2
+    },
+    {
+      "id": "e16",
+      "claim": "margin",
+      "source": "deal-desk",
+      "op": "assert",
+      "valid": 4,
+      "until": 90,
+      "known": 4
+    },
+    {
+      "id": "e17",
+      "claim": "signoff",
+      "source": "approval-log",
+      "op": "assert",
+      "valid": 5,
+      "until": 90,
+      "known": 6
+    },
+    {
+      "id": "e18",
+      "claim": "approves-prepay",
+      "source": "revision",
+      "op": "assert",
+      "valid": 5,
+      "until": 90,
+      "known": 8
+    },
+    {
+      "id": "e19",
+      "claim": "capital",
+      "source": "committee-note",
+      "op": "withdraw",
+      "valid": 7,
+      "until": 90,
+      "known": 9
+    },
+    {
+      "id": "e20",
+      "claim": "split",
+      "source": "purchase-order",
+      "op": "withdraw",
+      "valid": 7,
+      "until": 90,
+      "known": 9
+    },
+    {
+      "id": "e21",
+      "claim": "split",
+      "source": "site-call",
+      "op": "withdraw",
+      "valid": 7,
+      "until": 90,
+      "known": 9
+    },
+    {
+      "id": "e22",
+      "claim": "cleared",
+      "source": "committee-note",
+      "op": "assert",
+      "valid": 10,
+      "until": 90,
+      "known": 10
+    },
+    {
+      "id": "e23",
+      "claim": "crew-free",
+      "source": "crew-sheet",
+      "op": "assert",
+      "valid": 11,
+      "until": 90,
+      "known": 12
+    },
+    {
+      "id": "e24",
+      "claim": "dislikes-prepay",
+      "source": "site-call",
+      "op": "withdraw",
+      "valid": 7,
+      "until": 90,
+      "known": 9
+    }
+  ],
+  "copies": [
+    {
+      "id": "crm",
+      "observation": "e08"
+    },
+    {
+      "id": "sequence",
+      "observation": "e08"
+    },
+    {
+      "id": "email",
+      "observation": "e08"
+    },
+    {
+      "id": "recorder",
+      "observation": "e08"
+    },
+    {
+      "id": "deck",
+      "observation": "e08"
+    }
+  ],
+  "explanations": [
+    {
+      "id": "funding",
+      "actor": "mill",
+      "case": "pump-retrofit",
+      "perspective": "buyer",
+      "hypothesis": "cash-timing",
+      "question": "ask-about-cash",
+      "purposes": [
+        "internal",
+        "joint"
+      ],
+      "for": [
+        [
+          "capital",
+          "split"
+        ],
+        [
+          "dislikes-prepay",
+          "approves-staged"
+        ]
+      ],
+      "against": [
+        [
+          "approves-prepay"
+        ]
+      ]
+    },
+    {
+      "id": "continuity",
+      "actor": "mill",
+      "case": "pump-retrofit",
+      "perspective": "buyer",
+      "hypothesis": "interruption",
+      "question": "ask-about-window",
+      "purposes": [
+        "internal",
+        "joint"
+      ],
+      "for": [
+        [
+          "commissioning",
+          "rollback"
+        ]
+      ],
+      "against": [
+        [
+          "cleared"
+        ]
+      ]
+    },
+    {
+      "id": "capacity",
+      "actor": "fabricator",
+      "case": "pump-retrofit",
+      "perspective": "seller",
+      "hypothesis": "insufficient-crew",
+      "question": "ask-about-crew",
+      "purposes": [
+        "internal"
+      ],
+      "for": [
+        [
+          "crew-limit",
+          "crew-busy"
+        ]
+      ],
+      "against": [
+        [
+          "crew-free"
+        ]
+      ]
+    },
+    {
+      "id": "economics",
+      "actor": "fabricator",
+      "case": "pump-retrofit",
+      "perspective": "seller",
+      "hypothesis": "margin-rule",
+      "question": "ask-about-margin",
+      "purposes": [
+        "internal"
+      ],
+      "for": [
+        [
+          "margin"
+        ]
+      ],
+      "against": [
+        [
+          "crew-limit",
+          "crew-busy"
+        ]
+      ]
+    }
+  ]
+}

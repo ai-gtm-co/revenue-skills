@@ -1,0 +1,30 @@
+{
+  "schema": "paired-series/1",
+  "unit": "USD-cent",
+  "complete": true,
+  "count": 2,
+  "as_of": {
+    "current": "2026-11-13T18:00:00Z",
+    "previous": "2026-11-06T18:00:00Z"
+  },
+  "basis": {
+    "new": [
+      "discovery",
+      "qualified"
+    ],
+    "old": [
+      "qualified"
+    ]
+  },
+  "evidence": [
+    "13fc6a2d305c6ff1a267db91ff5a6dfa6d7563ef39e8ef1e5777fe3fbcea98e9",
+    "e046f63d1ea94fce726d183a7320571595ec0485893d0f1fc411ee96449b9c12"
+  ],
+  "synthetic": true,
+  "values": {
+    "previous_old": 1200000,
+    "previous_new": 1500000,
+    "current_old": 1000000,
+    "current_new": 1800000
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "brief-change/1",
+  "allowed": true,
+  "case": "job",
+  "purpose": "joint",
+  "premise": "location",
+  "before": 4,
+  "known": 6,
+  "effective": 3,
+  "graph": {
+    "version": "mg.context/1",
+    "workspace": "district",
+    "edition": 1,
+    "purposes": [
+      "joint",
+      "internal"
+    ],
+    "nodes": [
+      {
+        "id": "job",
+        "kind": "Opportunity"
+      },
+      {
+        "id": "plant",
+        "kind": "Site"
+      },
+      {
+        "id": "account",
+        "kind": "Account"
+      }
+    ],
+    "sources": [
+      {
+        "id": "register",
+        "authority": "registry"
+      }
+    ],
+    "claims": [
+      {
+        "id": "location",
+        "case": "job",
+        "subject": "job",
+        "predicate": "concerns_site",
+        "object": "plant",
+        "purposes": [
+          "joint",
+          "internal"
+        ]
+      },
+      {
+        "id": "link",
+        "case": "job",
+        "subject": "job",
+        "predicate": "for_account",
+        "object": "account",
+        "purposes": [
+          "joint",
+          "internal"
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "id": "r1",
+        "claim": "link",
+        "source": "register",
+        "op": "assert",
+        "valid": 1,
+        "until": 30,
+        "known": 1
+      },
+      {
+        "id": "s1",
+        "claim": "location",
+        "source": "register",
+        "op": "assert",
+        "valid": 1,
+        "until": 30,
+        "known": 2
+      },
+      {
+        "id": "s2",
+        "claim": "location",
+        "source": "register",
+        "op": "withdraw",
+        "valid": 3,
+        "until": 30,
+        "known": 7
+      }
+    ],
+    "copies": [],
+    "explanations": []
+  }
+}

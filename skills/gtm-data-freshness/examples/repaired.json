@@ -1,0 +1,69 @@
+{
+  "schema": "gtm-data-freshness/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "nodes": [
+        "crm",
+        "billing",
+        "dashboard"
+      ],
+      "edges": [
+        "e1",
+        "e2"
+      ]
+    }
+  },
+  "parameters": {
+    "cut_minute": 1000
+  },
+  "tables": {
+    "nodes": [
+      {
+        "id": "crm",
+        "watermark": 980,
+        "loaded": 990,
+        "max_age": 60,
+        "expected": 520,
+        "actual": 520
+      },
+      {
+        "id": "billing",
+        "watermark": 970,
+        "loaded": 980,
+        "max_age": 60,
+        "expected": 62,
+        "actual": 62
+      },
+      {
+        "id": "dashboard",
+        "watermark": 970,
+        "loaded": 995,
+        "max_age": 60,
+        "expected": 20,
+        "actual": 20
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "upstream": "crm",
+        "downstream": "dashboard"
+      },
+      {
+        "id": "e2",
+        "upstream": "billing",
+        "downstream": "dashboard"
+      }
+    ]
+  }
+}

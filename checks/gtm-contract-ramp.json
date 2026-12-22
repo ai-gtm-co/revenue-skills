@@ -1,0 +1,67 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 2,
+    "issues": {
+      "OVERBILLED": 1,
+      "UNDERBILLED": 1
+    },
+    "metrics": {
+      "contracted_minor": 80000,
+      "gross_gap_minor": 10000,
+      "net_gap_minor": 0,
+      "unpriced": 0
+    },
+    "next": "Match the effective date, approved period price and service dates to the invoiced subscription.",
+    "owner": "billing operations",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "C1",
+        "issues": [
+          "UNDERBILLED"
+        ],
+        "values": {
+          "billed_minor": 40000,
+          "delta_minor": -5000,
+          "expected_minor": 45000,
+          "service_days": 30
+        }
+      },
+      {
+        "id": "C2",
+        "issues": [
+          "OVERBILLED"
+        ],
+        "values": {
+          "billed_minor": 35000,
+          "delta_minor": 5000,
+          "expected_minor": 30000,
+          "service_days": 30
+        }
+      },
+      {
+        "id": "C3",
+        "issues": [],
+        "values": {
+          "billed_minor": 5000,
+          "delta_minor": 0,
+          "expected_minor": 5000,
+          "service_days": 20
+        }
+      }
+    ],
+    "reviewable": 1,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-contract-ramp",
+    "state": "HOLD",
+    "total": 3
+  },
+  "version": "gtm.review/1"
+}

@@ -1,0 +1,65 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "DEFINITION_BREAK": 1
+    },
+    "metrics": {
+      "current_definition_bps": 5000,
+      "definition_bps": 5000,
+      "headline_bps": 5000,
+      "interaction_bps": 0,
+      "performance_bps": 0,
+      "prior_rule_bps": 0,
+      "residual_bps": 0
+    },
+    "next": "Reconcile both denominators with the reporting owner and record when each definition changed.",
+    "owner": "the metric steward",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "comparison",
+        "issues": [
+          "DEFINITION_BREAK"
+        ],
+        "values": {
+          "cells": {
+            "current_new": {
+              "eligible": 1,
+              "rate_bps": 10000,
+              "wins": 1
+            },
+            "current_old": {
+              "eligible": 2,
+              "rate_bps": 5000,
+              "wins": 1
+            },
+            "prior_new": {
+              "eligible": 1,
+              "rate_bps": 10000,
+              "wins": 1
+            },
+            "prior_old": {
+              "eligible": 2,
+              "rate_bps": 5000,
+              "wins": 1
+            }
+          }
+        }
+      }
+    ],
+    "reviewable": 0,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-metric-contract",
+    "state": "HOLD",
+    "total": 1
+  },
+  "version": "gtm.review/1"
+}

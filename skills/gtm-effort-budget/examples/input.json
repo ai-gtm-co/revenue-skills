@@ -1,0 +1,100 @@
+{
+  "schema": "gtm-effort-budget/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "jobs": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+      ]
+    }
+  },
+  "parameters": {
+    "setup_s": 360,
+    "hour_minor": 6000,
+    "budget_minor": 5000
+  },
+  "tables": {
+    "jobs": [
+      {
+        "id": "J1",
+        "arrival": "eligible",
+        "preparation_s": 50,
+        "touch_s": 80,
+        "inspection_s": 40,
+        "repair_s": 0,
+        "compute_minor": 4,
+        "status": "closed",
+        "wait_minutes": 6
+      },
+      {
+        "id": "J2",
+        "arrival": "eligible",
+        "preparation_s": 90,
+        "touch_s": 90,
+        "inspection_s": 120,
+        "repair_s": 120,
+        "compute_minor": 4,
+        "status": "pending",
+        "wait_minutes": 480
+      },
+      {
+        "id": "J3",
+        "arrival": "refused",
+        "preparation_s": 20,
+        "touch_s": 10,
+        "inspection_s": 0,
+        "repair_s": 0,
+        "compute_minor": 1,
+        "status": "closed",
+        "wait_minutes": 0
+      },
+      {
+        "id": "J4",
+        "arrival": "unserved",
+        "preparation_s": 40,
+        "touch_s": 15,
+        "inspection_s": 0,
+        "repair_s": 0,
+        "compute_minor": 1,
+        "status": "missing",
+        "wait_minutes": null
+      },
+      {
+        "id": "J5",
+        "arrival": "eligible",
+        "preparation_s": 40,
+        "touch_s": 40,
+        "inspection_s": 50,
+        "repair_s": 60,
+        "compute_minor": 4,
+        "status": "closed",
+        "wait_minutes": 20
+      },
+      {
+        "id": "J6",
+        "arrival": "incomplete",
+        "preparation_s": 50,
+        "touch_s": 60,
+        "inspection_s": 60,
+        "repair_s": 30,
+        "compute_minor": 2,
+        "status": "closed",
+        "wait_minutes": 120
+      }
+    ]
+  }
+}

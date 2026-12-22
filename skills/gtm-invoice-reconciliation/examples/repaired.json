@@ -1,0 +1,72 @@
+{
+  "schema": "gtm-invoice-reconciliation/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "valid_through": "2026-12-01",
+    "complete": true,
+    "expected_ids": {
+      "schedule": [
+        "S1",
+        "S2"
+      ],
+      "postings": [
+        "I1",
+        "I2",
+        "C2"
+      ]
+    }
+  },
+  "parameters": {},
+  "tables": {
+    "schedule": [
+      {
+        "id": "S1",
+        "account": "A1",
+        "due": "2026-11-10",
+        "amount": 60000
+      },
+      {
+        "id": "S2",
+        "account": "A2",
+        "due": "2026-11-08",
+        "amount": 50000
+      }
+    ],
+    "postings": [
+      {
+        "id": "I1",
+        "schedule": "S1",
+        "account": "A1",
+        "issued": "2026-11-10",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 60000
+      },
+      {
+        "id": "I2",
+        "schedule": "S2",
+        "account": "A2",
+        "issued": "2026-11-08",
+        "kind": "invoice",
+        "invoice": null,
+        "amount": 52000
+      },
+      {
+        "id": "C2",
+        "schedule": "S2",
+        "account": "A2",
+        "issued": "2026-11-20",
+        "kind": "credit",
+        "invoice": "I2",
+        "amount": 2000
+      }
+    ]
+  }
+}

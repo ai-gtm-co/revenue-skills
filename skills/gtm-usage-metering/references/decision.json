@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-usage-metering",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "net_gap_minor",
+    "gross_gap_minor",
+    "deduplicated"
+  ],
+  "ask": "Did a repeated event key represent a duplicate or a different producer?",
+  "verify": "Trace each logical event through the allowance and tier boundaries before examining the invoice.",
+  "protect": "Withhold disputed usage whenever the same producer key carries two payloads.",
+  "related": "gtm-invoice-reconciliation"
+}

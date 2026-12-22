@@ -1,0 +1,106 @@
+{
+  "authority": "none",
+  "mode": "synthetic",
+  "result": {
+    "as_of": "2026-11-30",
+    "authority": "none",
+    "currency": "USD",
+    "external_actions": 0,
+    "held": 1,
+    "issues": {
+      "SCREEN_CONFLICT": 1
+    },
+    "metrics": {
+      "matched": 4,
+      "total_points": 349,
+      "unfilled": 0,
+      "viable": 6
+    },
+    "next": "Review conflicts and fit with the account owner, then remove unavailable advocates and solve the whole batch again.",
+    "owner": "deal support",
+    "population": "CHECKED",
+    "records": [
+      {
+        "id": "r1",
+        "issues": [
+          "SCREEN_CONFLICT"
+        ],
+        "values": {
+          "aligned": true,
+          "chosen": false,
+          "fit": false
+        }
+      },
+      {
+        "id": "r2",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": true,
+          "fit": true
+        }
+      },
+      {
+        "id": "r3",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": true,
+          "fit": true
+        }
+      },
+      {
+        "id": "r4",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": false,
+          "fit": true
+        }
+      },
+      {
+        "id": "r5",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": true,
+          "fit": true
+        }
+      },
+      {
+        "id": "r6",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": true,
+          "fit": true
+        }
+      },
+      {
+        "id": "r7",
+        "issues": [],
+        "values": {
+          "aligned": true,
+          "chosen": false,
+          "fit": true
+        }
+      },
+      {
+        "id": "r8",
+        "issues": [],
+        "values": {
+          "aligned": false,
+          "chosen": false,
+          "fit": false
+        }
+      }
+    ],
+    "reviewable": 7,
+    "schema": "revenue-check/1",
+    "scope": "north",
+    "skill": "gtm-reference-fit",
+    "state": "HOLD",
+    "total": 8
+  },
+  "version": "gtm.review/1"
+}

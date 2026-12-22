@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-clarification-value",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "consider",
+    "unweighted",
+    "unreachable",
+    "incomplete"
+  ],
+  "ask": "Is the improvement worth losing the fallback?",
+  "verify": "Check all three scenario weights or leave the complete distribution unspecified.",
+  "protect": "A modeled draft is an internal comparison only. It cannot authorize a question, disclosure or proposal.",
+  "related": "gtm-purpose-permission"
+}

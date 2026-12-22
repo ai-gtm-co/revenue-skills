@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-feature-scope",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "limited",
+    "full",
+    "unavailable",
+    "unknown"
+  ],
+  "ask": "Who can actually use this feature at the decision date?",
+  "verify": "Ask the release owner to confirm the dated rule, rollout key and covered audience.",
+  "protect": "Keep every market and plan qualifier in downstream copy. A positive bucket result never authorizes a general launch.",
+  "related": "gtm-claim-math"
+}

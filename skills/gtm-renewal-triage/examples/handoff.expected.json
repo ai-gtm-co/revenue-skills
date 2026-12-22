@@ -1,0 +1,23 @@
+{
+  "authority": "none",
+  "external_actions": 0,
+  "metrics": {
+    "amounts": {
+      "adoption": 17500000,
+      "denominator": 5000000,
+      "routine": 6400000,
+      "service": 8000000
+    },
+    "contact_holds": 1,
+    "currency": "USD",
+    "earliest_days_left": 13,
+    "service_and_measurement": 13000000,
+    "unit": "hundredths"
+  },
+  "mode": "synthetic",
+  "next": "Reconcile service incidents and seat definitions before assigning an adoption intervention.",
+  "owner": "Customer success operations",
+  "schema": "review-handoff/1",
+  "skill": "gtm-renewal-triage",
+  "state": "HOLD"
+}

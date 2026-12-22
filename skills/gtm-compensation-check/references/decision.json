@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-compensation-check",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "modeled_minor",
+    "difference_minor",
+    "absolute_difference_minor"
+  ],
+  "ask": "Does a late reversal change the marginal accelerator tier?",
+  "verify": "Reconstruct attainment in posting order and replay the reversal under the original plan terms.",
+  "protect": "A net-zero statement can still pay two representatives incorrectly.",
+  "related": "gtm-partner-credit"
+}

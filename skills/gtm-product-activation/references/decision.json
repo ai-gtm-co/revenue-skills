@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-product-activation",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "mature",
+    "immature",
+    "activated",
+    "activation_bps"
+  ],
+  "ask": "Which apparent activations rely on out-of-order or repeated milestones?",
+  "verify": "Obtain the event chronology for a disputed trial and distinguish early activity from mature eligibility.",
+  "protect": "Do not report immature customers as failed trials.",
+  "related": "gtm-expansion-signals"
+}

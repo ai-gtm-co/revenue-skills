@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-service-credits",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "gross_credit_gap_minor",
+    "unverified",
+    "excluded_minutes",
+    "credit_minor"
+  ],
+  "ask": "Did duplicate incident reports push the account into the wrong credit tier?",
+  "verify": "Verify interval overlap, maintenance exclusions and the eligible service charge for each account.",
+  "protect": "A modeled credit does not authorize a refund or a change to an invoice.",
+  "related": "gtm-payment-recovery"
+}

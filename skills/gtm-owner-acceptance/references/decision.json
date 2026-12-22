@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-owner-acceptance",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "pending",
+    "moved",
+    "disputed"
+  ],
+  "ask": "Which owner had actually accepted responsibility at the cut?",
+  "verify": "Ask routing operations for a dated acceptance receipt and reconcile the chain from the prior owner.",
+  "protect": "Leave live ownership and pending offers untouched.",
+  "related": "gtm-deadline-queue"
+}

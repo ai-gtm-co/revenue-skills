@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-flight-window",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "shortfall_minor",
+    "blocked",
+    "available_days"
+  ],
+  "ask": "Can the channel absorb the planned spend before the flight ends?",
+  "verify": "Check the end date, remaining spend and applicable closures with the media owner.",
+  "protect": "A feasible pacing envelope authorizes no spend.",
+  "related": "gtm-creative-clearance"
+}

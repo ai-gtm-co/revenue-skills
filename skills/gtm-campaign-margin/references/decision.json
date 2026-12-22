@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-campaign-margin",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "low_minor",
+    "high_minor",
+    "missing",
+    "spend_minor"
+  ],
+  "ask": "Could an unobserved control outcome erase the apparent profit?",
+  "verify": "Check final returns, delivery costs and the missing-person bounds against the original assignments.",
+  "protect": "The range describes missing evidence. It is not a statistical confidence interval.",
+  "related": "gtm-holdout-integrity"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "gtm-buying-group",
+  "records": false,
+  "files": [
+    "committee.json"
+  ],
+  "metrics": [
+    "covered",
+    "critical_people",
+    "missing_roles"
+  ],
+  "ask": "Would the committee still cover every approval if the busiest champion left?",
+  "verify": "Ask the deal owner for an independent signer on each critical role. Recheck all roles simultaneously.",
+  "protect": "A single contact cannot fill two mutually exclusive obligations.",
+  "related": "gtm-evidence-expiry"
+}

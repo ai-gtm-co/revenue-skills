@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Motive Graph exchange market, revision 1",
+  "description": "Structural contract only. Call validate() for references, uniqueness, vector lengths, authority and capacity bounds.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,39}$",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype"
+        ]
+      }
+    },
+    "use": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000
+      },
+      "maxProperties": 10
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "allowed",
+        "use"
+      ]
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        },
+        "account": {
+          "$ref": "#/$defs/id"
+        },
+        "agent": {
+          "$ref": "#/$defs/id"
+        },
+        "group": {
+          "$ref": "#/$defs/id"
+        },
+        "requires": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "value": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "allowed",
+        "use",
+        "account",
+        "agent",
+        "group",
+        "requires",
+        "value"
+      ]
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "allowed",
+        "use",
+        "cost",
+        "answers"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "mg.exchange/1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "worlds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "mass": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mass"
+        ]
+      }
+    },
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "held": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "units",
+          "held"
+        ]
+      }
+    },
+    "proofs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/proof"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "views": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "objective": {
+          "enum": [
+            "floor",
+            "mean"
+          ]
+        },
+        "minCell": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "objective",
+        "minCell",
+        "depth"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "revision",
+    "worlds",
+    "resources",
+    "proofs",
+    "actions",
+    "views",
+    "policy"
+  ]
+}

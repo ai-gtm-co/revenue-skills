@@ -1,0 +1,17 @@
+{
+  "skill": "gtm-renewal-exposure",
+  "records": true,
+  "files": [
+    "input.json"
+  ],
+  "metrics": [
+    "gross_gap_minor",
+    "open_minor",
+    "minimum_bps",
+    "maximum_bps"
+  ],
+  "ask": "How much of the expiring base remains exposed to a decision?",
+  "verify": "Reconcile the contract date, expiring balance and terminal outcome with the forecast owner.",
+  "protect": "An open renewal provides a range and cannot be counted as a signed booking.",
+  "related": "gtm-concession-policy"
+}

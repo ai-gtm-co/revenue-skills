@@ -1,0 +1,196 @@
+{
+  "schema": "gtm-shipment-grain/1",
+  "scope": "north",
+  "as_of": "2026-11-30",
+  "currency": "USD",
+  "control": {
+    "scope": "north",
+    "as_of": "2026-11-30",
+    "currency": "USD",
+    "source": "operations",
+    "reference": "steward",
+    "complete": true,
+    "valid_through": "2026-12-01",
+    "expected_ids": {
+      "lanes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "jobs": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "D1",
+        "E1",
+        "F1"
+      ],
+      "allocations": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ]
+    }
+  },
+  "parameters": {
+    "close_min": 900,
+    "cut_min": 960,
+    "min_fill_bps": 6500
+  },
+  "tables": {
+    "lanes": [
+      {
+        "id": "A",
+        "hub": "HubA"
+      },
+      {
+        "id": "B",
+        "hub": "HubB"
+      },
+      {
+        "id": "C",
+        "hub": "HubC"
+      },
+      {
+        "id": "D",
+        "hub": "HubD"
+      },
+      {
+        "id": "E",
+        "hub": "HubE"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "A1",
+        "lane": "A",
+        "units": 2
+      },
+      {
+        "id": "A2",
+        "lane": "A",
+        "units": 1
+      },
+      {
+        "id": "B1",
+        "lane": "B",
+        "units": 1
+      },
+      {
+        "id": "B2",
+        "lane": "B",
+        "units": 1
+      },
+      {
+        "id": "B3",
+        "lane": "B",
+        "units": 2
+      },
+      {
+        "id": "C1",
+        "lane": "C",
+        "units": 2
+      },
+      {
+        "id": "D1",
+        "lane": "D",
+        "units": 4
+      },
+      {
+        "id": "E1",
+        "lane": "E",
+        "units": 2
+      },
+      {
+        "id": "F1",
+        "lane": "F",
+        "units": 1
+      }
+    ],
+    "allocations": [
+      {
+        "id": "L1",
+        "shipment": "S1",
+        "job": "A1",
+        "units": 1,
+        "dispatched_min": 610,
+        "known_min": 625,
+        "verified": true
+      },
+      {
+        "id": "L2",
+        "shipment": "S2",
+        "job": "A1",
+        "units": 1,
+        "dispatched_min": 660,
+        "known_min": 669,
+        "verified": false
+      },
+      {
+        "id": "L3",
+        "shipment": "S3",
+        "job": "B1",
+        "units": 1,
+        "dispatched_min": 680,
+        "known_min": 690,
+        "verified": true
+      },
+      {
+        "id": "L4",
+        "shipment": "S3",
+        "job": "B2",
+        "units": 1,
+        "dispatched_min": 680,
+        "known_min": 690,
+        "verified": true
+      },
+      {
+        "id": "L5",
+        "shipment": "S4",
+        "job": "C1",
+        "units": 2,
+        "dispatched_min": 890,
+        "known_min": 900,
+        "verified": true
+      },
+      {
+        "id": "L6",
+        "shipment": "S5",
+        "job": "D1",
+        "units": 3,
+        "dispatched_min": 850,
+        "known_min": 855,
+        "verified": true
+      },
+      {
+        "id": "L7",
+        "shipment": "S6",
+        "job": "E1",
+        "units": 2,
+        "dispatched_min": 720,
+        "known_min": 730,
+        "verified": true
+      },
+      {
+        "id": "L8",
+        "shipment": "S7",
+        "job": "F1",
+        "units": 1,
+        "dispatched_min": 880,
+        "known_min": 975,
+        "verified": true
+      }
+    ]
+  }
+}
