@@ -6,22 +6,11 @@
 
 The account schema carries a permission value so a steward can inspect the original preference while resolving identity. The quality check validates that field without scoring it. A denial or unknown preference still applies after a repair. Never use this result to authorize outreach.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · Five flags affect two rows. Review $470 once.
-
-The two candidates share a normalized external reference. One has more than one defect. Count exposed_minor across distinct affected rows, then take the group to a steward before merging.
-
-[Inspect the fictional decision](example-decision.json). Resolve the highest-exposure identity groups against the steward roster. Count each row once.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -50,6 +39,8 @@ The first application is CRM data quality. Use the editable column map and three
 [See the changed decision](changed-decision.json) · Expected state `UNVERIFIED`.
 
 ## What to take to the meeting
+
+**Data steward** — Read `total_issue_flags` beside `distinct_affected`. Count each affected row once in `exposed_minor`. Reconcile the roster before anyone chooses a surviving record.
 
 Resolve duplicate groups against an independently prepared roster. Count exposure once per row.
 
@@ -81,6 +72,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Have the steward regenerate scope and membership independently. Recheck table headers, counts and cutoff.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · Five flags affect two rows. Review $470 once.
+
+The two candidates share a normalized external reference. One has more than one defect. Count exposed_minor across distinct affected rows, then take the group to a steward before merging.
+
+[Inspect the fictional decision](example-decision.json). Resolve the highest-exposure identity groups against the steward roster. Count each row once.
 
 ## Local operating limits
 

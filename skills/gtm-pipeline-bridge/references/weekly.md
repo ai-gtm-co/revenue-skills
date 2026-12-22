@@ -14,8 +14,15 @@ The [previous export](../examples/weekly/exports/previous.csv) includes a stage 
 
 ## Map an unfamiliar file
 
+Choose the template from a header row before mapping stages. The current branch uses file shapes as arguments. If your command came from the 0.3.0 archive, replace its old template argument using this table. Existing map files keep their format.
+
+| Export headings | Template argument |
+| --- | --- |
+| `Id`, `StageName`, `CurrencyIsoCode`, `CloseDate` | `object-fields` |
+| `Record ID`, `Deal stage`, `Currency`, `Close date` | `record-labels` |
+
 1. Export two complete snapshots, including closed, out-of-quarter and newly created rows. Keep immutable raw copies with the steward. Provide only pseudonymous IDs and permitted columns. Map both sides to stable account-independent deal keys. A collision stops the import.
-2. Run `python -I -B -S scripts/prepare.py --template salesforce --out PRIVATE/map.json` or substitute `hubspot`. Inspect [the confirmed map](../examples/weekly/map.json). Edit each heading, raw stage label, normalized stage, grouping mark, decimal mark, stable-ID alias and time rule. Set `confirmed` to true only after checking the values. Record a new revision for each change. Save the same map for the next compatible export.
+2. Run `python -I -B -S scripts/prepare.py --template object-fields --out PRIVATE/map.json` or substitute `record-labels`. Inspect [the confirmed map](../examples/weekly/map.json). Edit each heading, raw stage label, normalized stage, grouping mark, decimal mark, stable-ID alias and time rule. Set `confirmed` to true only after checking the values. Record a new revision for each change. Save the same map for the next compatible export.
 3. Use `calendar-date` for YYYY-MM-DD close dates or `utc-date` for ISO timestamps carrying an offset. The latter takes the UTC calendar day. A timestamp near midnight can land on another day. Use a controlled upstream conversion for a local business date. Use nonnegative values up to 99,999,999.99 with at most two decimals. Keep USD, EUR, GBP and CAD in separate balances. There is no exchange-rate assumption.
 4. Put `previous.csv`, `current.csv` and `policy.json` in one input directory. Set the UTC cuts, inclusive close-date interval, source revision, edition, scope, unresolved owner and due time. Declare every mapped stage, even won and lost. Use `old` and `new` for the two inclusion rules. Mark outside cases with `synthetic` false. Use nonidentifying keys up to 80 characters, beginning with a letter or digit and continuing with letters, digits, dot, underscore or hyphen.
 5. A different steward supplies [the control](../examples/weekly/steward.json) from a separate report of the population. Match scope, edition, cut times, page counts and the complete set of keys in each cut. A steward name or matching file hash cannot authenticate the source. Preserve permitted event references and later decisions separately from the operator's stage mapping.

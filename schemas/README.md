@@ -1,5 +1,13 @@
 # Revenue book contracts
 
+**Use these contracts when a won opportunity has to reconcile to billing and cash.** Keep the CRM, contract and payment identifiers separate. Two payments can settle one invoice, and one receipt can fund multiple invoices.
+
+1. Freeze the population and reporting date with the [control file](revenue-control.schema.json).
+2. Validate the [book](revenue-book.schema.json) and check every foreign key at its stated grain.
+3. Compare the [warehouse calculations](../warehouse/README.md) with the control. Trace missing or duplicated relationships back to the owning system before sharing totals.
+
+For a flat account or opportunity export, start with [column mapping](../docs/projection.md) instead. That path has different inputs.
+
 This is a point-in-time operating review of one cohort of won customers. Use one reporting scope, UTC calendar date and currency across every table. Assign stable pseudonymous keys upstream. Amounts use integer minor units for that currency. All tables and fields are required, including explicitly nullable fields. Do not include names, contact details, free text, credentials or extra columns.
 
 | Artifact | Purpose |

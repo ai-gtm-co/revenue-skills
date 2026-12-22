@@ -7,8 +7,8 @@ import re
 from skillio import Input, day, fields, money, need, read, token, unique
 
 TEMPLATES = {
-    "salesforce": ["Id", "StageName", "Amount", "CurrencyIsoCode", "CloseDate"],
-    "hubspot": ["Record ID", "Deal stage", "Amount", "Currency", "Close date"],
+    "object-fields": ["Id", "StageName", "Amount", "CurrencyIsoCode", "CloseDate"],
+    "record-labels": ["Record ID", "Deal stage", "Amount", "Currency", "Close date"],
 }
 LABELS = "id status amount currency close"
 

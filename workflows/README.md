@@ -1,5 +1,16 @@
 # Revenue workflows
 
+**Choose the first artifact you want someone to review.** Start with a narrow reporting period and an independent source for the records you expect to see.
+
+| You already have | You need to produce | Open |
+| --- | --- | --- |
+| A wide CRM export | A field map with units, unused columns and a roster check | [CSV mapping](../docs/projection.md) · [Local operation](operate.md) |
+| Campaign, opportunity and payment records | A credit comparison that reconciles to applied cash | [Campaigns to cash](campaigns.md) |
+| A stack of results from different owners | A meeting agenda that catches duplicates and missing checks | [Review queue](../docs/agenda.md) |
+| A connector or scheduled export | A repeatable handoff with a named owner and a stop condition | [Integration patterns](patterns.md) |
+
+For a new process, record the owner, decision time, reporting scope and evidence required to release a hold. When a source changes, rerun against the original population before merging the result into the next report.
+
 [Time and reporting workflows](timing.md) · [Evidence workflows](evidence.md) · [Portfolio decisions](allocation.md) · [Review desk](reviews.md) · [CRM to forecast](operations.md) · [Integration patterns and editable team agendas](patterns.md) · [Warehouse models and queries](../warehouse/README.md)
 
 Use the [offline workbench](../docs/workbench.html) to choose a question, try a correction and inspect the inputs. Open the file locally from this checkout so the source links work. It contains only fictional examples, reads no local exports and makes no network requests. The commands below run from the repository root.

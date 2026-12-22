@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550" role="img" aria-labelledby="t d">
+<title id="t">$695 changes hands on paper.</title><desc id="d">The same $1,385 of applied cash under two campaign credit rules. Search goes from $745 to $100. Webinar rises from zero to $695. Partner falls from $150 to $100. $490 stays unattributed and email receives zero.</desc>
+<rect width="1100" height="550" fill="#ffffff"/>
+<path d="M30 2H1070" fill="none" stroke="#0e142a" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="43" fill="#163fff" font-family="Consolas,monospace" font-size="17" font-weight="510" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">CAMPAIGN CREDIT</text>
+<text x="1070" y="43" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="510" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">FICTIONAL USD</text>
+<text x="30" y="110" fill="#0e142a" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="480" text-anchor="start" letter-spacing="-1.9" style="font-variant-numeric:tabular-nums">$695 in credit moves.  Cash stays at $1,385.</text>
+<path d="M30 142H1070" fill="none" stroke="#d6dfe7" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="189" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">SOURCE</text>
+<circle cx="247" cy="183" r="6" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<text x="263" y="189" fill="#0e142a" font-family="Consolas,monospace" font-size="17" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">FIRST</text>
+<circle cx="376" cy="183" r="6" stroke="#163fff" stroke-width="2.5" fill="#163fff"/>
+<text x="392" y="189" fill="#0e142a" font-family="Consolas,monospace" font-size="17" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">LAST</text>
+<path d="M520.0 208V476" fill="none" stroke="#d6dfe7" stroke-width="1.2" stroke-opacity="0.86" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="520.0" y="189" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="480" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">$0</text>
+<path d="M699.0 208V476" fill="none" stroke="#d6dfe7" stroke-width="1.2" stroke-opacity="0.86" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="699.0" y="189" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="480" text-anchor="middle" letter-spacing="0" style="font-variant-numeric:tabular-nums">$250</text>
+<path d="M878.0 208V476" fill="none" stroke="#d6dfe7" stroke-width="1.2" stroke-opacity="0.86" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="878.0" y="189" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="480" text-anchor="middle" letter-spacing="0" style="font-variant-numeric:tabular-nums">$500</text>
+<path d="M1057.0 208V476" fill="none" stroke="#d6dfe7" stroke-width="1.2" stroke-opacity="0.86" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="1057.0" y="189" fill="#48556a" font-family="Consolas,monospace" font-size="17" font-weight="480" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$750</text>
+<path d="M520 244H1057" fill="none" stroke="#d6dfe7" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="252" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="24" font-weight="590" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Search</text>
+<text x="313" y="252" fill="#48556a" font-family="Consolas,monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$745</text>
+<text x="432" y="252" fill="#163fff" font-family="Consolas,monospace" font-size="24" font-weight="600" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$100</text>
+<path d="M1053.42 244H591.6" fill="none" stroke="#163fff" stroke-width="4.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1053.42" cy="244" r="8" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="591.6" cy="244" r="8" stroke="#163fff" stroke-width="2.5" fill="#163fff"/>
+<path d="M520 310H1057" fill="none" stroke="#d6dfe7" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="318" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="24" font-weight="590" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Webinar</text>
+<text x="313" y="318" fill="#48556a" font-family="Consolas,monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$0</text>
+<text x="432" y="318" fill="#163fff" font-family="Consolas,monospace" font-size="24" font-weight="600" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$695</text>
+<path d="M520.0 310H1017.62" fill="none" stroke="#163fff" stroke-width="4.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520.0" cy="310" r="8" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="1017.62" cy="310" r="8" stroke="#163fff" stroke-width="2.5" fill="#163fff"/>
+<path d="M520 376H1057" fill="none" stroke="#d6dfe7" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="384" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="24" font-weight="590" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Partner</text>
+<text x="313" y="384" fill="#48556a" font-family="Consolas,monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$150</text>
+<text x="432" y="384" fill="#163fff" font-family="Consolas,monospace" font-size="24" font-weight="600" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$100</text>
+<path d="M627.4 376H591.6" fill="none" stroke="#163fff" stroke-width="4.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="627.4" cy="376" r="8" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="591.6" cy="376" r="8" stroke="#163fff" stroke-width="2.5" fill="#163fff"/>
+<path d="M520 442H1057" fill="none" stroke="#d6dfe7" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="450" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="24" font-weight="590" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Unattributed</text>
+<text x="313" y="450" fill="#48556a" font-family="Consolas,monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$490</text>
+<text x="432" y="450" fill="#163fff" font-family="Consolas,monospace" font-size="24" font-weight="600" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">$490</text>
+<circle cx="870.84" cy="442" r="11" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="870.84" cy="442" r="4" stroke="#163fff" stroke-width="2.5" fill="#163fff"/>
+<path d="M30 486H1070" fill="none" stroke="#d6dfe7" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="523" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="22" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Email receives $0 under both rules. The switch changes campaign credit only.</text>
+</svg>

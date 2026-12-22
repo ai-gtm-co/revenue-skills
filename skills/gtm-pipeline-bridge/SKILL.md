@@ -11,7 +11,7 @@ Give a bridge per currency, identify the largest signed changes and name the sou
 
 ## Start with two unmodified exports
 
-For a weekly close use the [weekly intake guide](references/weekly.md). Run `python -I -B -S scripts/prepare.py --demo`. A steward must supply the expected membership and page counts for each cut. Offer an editable `salesforce` or `hubspot` map, ask the operator to verify the actual headings, stage meanings, date rule and decimal marks, then save a version for reuse. Report the owner, due time and exposure for every membership change. Preserve the normalized digest separately. Stop on a missing page or conflicting key.
+For a weekly close use the [weekly intake guide](references/weekly.md). Run `python -I -B -S scripts/prepare.py --demo`. A steward must supply the expected membership and page counts for each cut. Offer an editable `object-fields` (e.g. `Id`) or `record-labels` (e.g. `Record ID`) map, ask the operator to verify the actual headings, stage meanings, date rule and decimal marks, then save a version for reuse. Report the owner, due time and exposure for every membership change. Preserve the normalized digest separately. Stop on a missing page or conflicting key.
 
 ## Local tool
 

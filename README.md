@@ -1,15 +1,50 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Revenue Skills · Find a decision among 116 executable skills, 29 playbooks and five human procedures.">
+  <img src="docs/cover.svg" width="1200" alt="Revenue Skills · 121 GTM skills, 29 playbooks and 8 packs for revenue teams.">
 </picture></h1>
 
-[**Choose your team**](TEAMS.md) &nbsp; · &nbsp; [All 121 skills](CATALOG.md) &nbsp; · &nbsp; [Nine starters](STARTER.md) &nbsp; · &nbsp; [Your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Playbooks](workflows/README.md)
+**Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-**Two CRM rows have the same external reference. Which owner should keep the account?** Check what the records support before you merge them. The example below shows where the calculation ends and who needs to decide.
+[**Find a skill**](CATALOG.md) &nbsp; · &nbsp; [8 team packs](TEAMS.md) &nbsp; · &nbsp; [29 playbooks](workflows/README.md) &nbsp; · &nbsp; [Map a CSV](docs/projection.md) &nbsp; · &nbsp; [Warehouse SQL](warehouse/README.md)
 
-These 121 skills cover the work between a marketing signal and a reconciled close. Use one folder on its own, combine checks into a review, or take a procedure to a meeting. The tools run locally without sign-in. They can write local files. They never send messages or write back to a CRM.
+The library includes **116 executable skills and five human review procedures**. Run one locally, copy a team pack or plan a meeting from several results. No account required. The tools can write local files. They never send a message or update a CRM.
+
+| What is on your desk? | Decision to make | Start here |
+| --- | --- | --- |
+| A migration export | Which customer records need a steward before cutover? | [Data quality](skills/gtm-data-quality/SKILL.md) · [Migration](skills/gtm-crm-migration/SKILL.md) |
+| A new campaign | Does the approval cover this creative, destination and flight? | [Creative clearance](skills/gtm-creative-clearance/SKILL.md) · [Campaign attribution](skills/gtm-campaign-attribution/SKILL.md) |
+| An outbound sequence | Are the triggers independent? Are recipients getting too many touches? | [Signal lineage](skills/gtm-signal-lineage/SKILL.md) · [Sequence health](skills/gtm-sequence-health/SKILL.md) |
+| A burst of inbound leads | Who has territory, capacity and permission to take each lead? | [Route audit](skills/gtm-route-audit/SKILL.md) · [Reply review](docs/reply-guides.md) |
+| Two pipeline snapshots | What moved, what vanished and what did we know at the cutoff? | [Pipeline bridge](skills/gtm-pipeline-bridge/SKILL.md) · [Hindsight check](skills/gtm-hindsight-check/SKILL.md) |
+| A renewal book | Which notice dates are close and where is an amendment missing? | [Renewal calendar](skills/gtm-renewal-calendar/SKILL.md) · [Expansion signals](skills/gtm-expansion-signals/SKILL.md) |
+
+Already have data? [Check the column map](#start-with-a-crm-export) or [review a private folder](docs/bring-your-data.md). Exploring first? [Pick one of nine starters](STARTER.md) or [browse offline](#explore-without-a-terminal).
+
+## Which campaign earned the sale?
+
+The webinar receives **$695 more** under last touch. Search loses $645 and partner loses $50. Both reports reconcile to the same $1,385 in applied payments. This fictional example uses the same buyers and invoices throughout.
+
+<picture>
+  <source media="(max-width: 660px)" srcset="docs/campaign-credit-small.svg">
+  <img src="docs/campaign-credit.svg" width="1100" alt="Fictional campaign comparison. First to last touch shifts $695 to webinar. Search falls from $745 to $100, partner drops from $150 to $100, and $490 stays unattributed. Email has zero under either rule.">
+</picture>
+
+Reproduce the chart with [the campaign workflow](workflows/campaigns.md). The attribution model changes who receives credit. For a spend decision, check [cohort maturity](skills/gtm-spend-efficiency/SKILL.md) and compare [contribution against a holdout](skills/gtm-campaign-margin/SKILL.md).
 
 ## Start with a $470 decision
+
+Two fictional CRM rows share an external reference. Five warnings touch two records. The steward needs to review $470 once.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
+  <img src="docs/decision.svg" width="940" alt="The two possible duplicates carry $250 and $220 of exposure. Count the $470 once across defects.">
+</picture>
+
+1. **Look at A4 and A5.** `OR-104` and `or-104` collide after normalization. The two rows disagree on owner coverage and permission. One steward needs to resolve identity before a merge. The quality score does not establish permission to contact either record.
+2. **Check the population.** Dropping a row can make this warning disappear. Reconcile the roster independently, including the cutoff, then repeat the check.
+3. **Make a decision.** Treat $470 as exposure to review. Keep it out of loss and forecast totals until the steward resolves the records.
+
+[Walk through the repair](docs/operator-guide.md) · [Inspect the source rows](skills/gtm-data-quality/examples/input.json) · [Read the saved result](checks/gtm-data-quality.json)
 
 Extract the whole folder. From its root, run these commands with Python 3.12 and its standard library.
 
@@ -19,49 +54,6 @@ python -I -B -S gtm.py demo data-quality
 ```
 
 The first command reproduces a pipeline change and a separate data-quality investigation. The second prints the evidence behind the quality decision. All the examples are fictional.
-
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
-  <img src="docs/decision.svg" width="940" alt="The two possible duplicates carry $250 and $220 of exposure. Count the $470 once across defects.">
-</picture>
-
-1. **Look at A4 and A5.** `OR-104` and `or-104` collide after normalization. The two rows disagree on owner coverage and permission. One steward needs to resolve identity before a merge. The quality score does not establish permission to contact either record.
-2. **Check the population.** Dropping a row can make this warning disappear. Reconcile the roster independently, including the cutoff, then repeat the check.
-3. **Make a decision.** Treat $470 as exposure to review. It is neither the value of a lost sale nor a forecast adjustment.
-
-[Walk through the repair](docs/operator-guide.md) · [Inspect the source rows](skills/gtm-data-quality/examples/input.json) · [Read the saved result](checks/gtm-data-quality.json)
-
-## Take a team pack
-
-A migration steward needs the site crosswalk and evidence for a safe cutover. A growth lead needs campaign windows and conversion corrections. [Choose from eight packs](TEAMS.md) for the decision in front of you. Every skill belongs to one pack.
-
-~~~sh
-python -I -B -S gtm.py pack
-python -I -B -S gtm.py pack migration --to ../crm-review
-~~~
-
-The second command copies 11 skills to a new folder. Open its README for the standalone commands. The [offline library](Library.html) filters by team and shows the evidence to collect.
-
-## Start with your own question
-
-| What you need to decide | Playbook | First check |
-| --- | --- | --- |
-| Can the old CRM be switched off? | `migration` | [Tie the source to the destination](skills/gtm-crm-migration/SKILL.md) |
-| Who can take the next inbound lead? | `inbound` | [Inspect ownership and routing](skills/gtm-route-audit/SKILL.md) |
-| What changed between two pipeline calls? | `pipeline` | [Separate new deals, movement and missing rows](skills/gtm-pipeline-bridge/SKILL.md) |
-| Did we use later information in the forecast? | `vintages` | [Reconstruct the information cutoff](skills/gtm-hindsight-check/SKILL.md) |
-| What can the team promise after a correction? | Human review | [Check the plan and keep an opt-out](docs/reply-guides.md) |
-
-Use [the complete directory](CATALOG.md) for every playbook. Each executable skill belongs to one of the 29. The five reply procedures teach a reviewer how to interpret evidence. They share one case and have no automatic score.
-
-```sh
-python -I -B -S gtm.py find renewal
-python -I -B -S gtm.py play migration
-python -I -B -S gtm.py play migration --practice
-python -I -B -S gtm.py show plan-fit
-```
-
-The first migration run contains exceptions. A dependent step can wait for an earlier finding. The practice run supplies a second set of inputs. Compare `counts` and the individual steps. A successful command means the calculation completed. `HOLD` requires intervention, `WAIT` identifies a dependency and `REVIEW` hands the decision to a person.
 
 ## Start with a CRM export
 
@@ -78,7 +70,7 @@ This fictional example has eight accounts, four owners and three segments. The s
 
 ## Review a folder of CRM exports
 
-Five flags affect two rows. Review $470 once. This is the fictional input for the folder command.
+Start with the [file map](docs/bring-your-data.md#input-map) for accounts, owners, segments and an independent roster. The following command uses the bundled fictional population.
 
 ~~~sh
 python -I -B -S handoff.py --example
@@ -86,7 +78,22 @@ python -I -B -S handoff.py --example
 
 Expect `HOLD` and exit 3. Resolve the highest-exposure identity groups against the steward roster. Count each row once.
 
+Read `total_issue_flags` beside `distinct_affected`. Count each affected row once in `exposed_minor`. Reconcile the roster before anyone chooses a surviving record.
+
+For paired source and destination exports, [CRM Diff](https://github.com/samuelgtm/crm-diff) checks whether the opportunity still belongs to the correct office.
+
 [Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Take a team pack
+
+A migration steward needs the site crosswalk and evidence for a safe cutover. A growth lead needs campaign windows and conversion corrections. [Choose from eight packs](TEAMS.md) for the decision in front of you. Every skill belongs to one pack.
+
+~~~sh
+python -I -B -S gtm.py pack
+python -I -B -S gtm.py pack migration --to ../crm-review
+~~~
+
+The second command copies 11 skills to a new folder. Open its README for the standalone commands. The [offline library](Library.html) filters by team and shows the evidence to collect.
 
 ## Take one skill to work
 
@@ -104,6 +111,27 @@ The destination must be new, in an existing parent outside the checkout. The cop
 - [Review a migration with your own agenda](workflows/patterns.md). Start with `python -I -B -S workflows/play.py migration --plan` and inspect the file list.
 - [Read the warehouse dictionary](warehouse/README.md). Compare grain, keys and currencies before joining any totals. The local models use SQLite.
 - [Use the five reply procedures](docs/reply-guides.md). Assign the owner of each unresolved fact before drafting a response.
+
+## Start with your own question
+
+Each playbook groups checks for one decision. Inspect the inputs before combining results. Each executable skill belongs to one of the 29 playbooks. The five reply procedures share one case and have no automatic score.
+
+```sh
+python -I -B -S gtm.py find renewal
+python -I -B -S gtm.py play migration
+python -I -B -S gtm.py play migration --practice
+python -I -B -S gtm.py show plan-fit
+```
+
+The first migration run contains exceptions. A dependent step can wait for an earlier finding. The practice run supplies a second set of inputs. Compare `counts` and the individual steps. A successful command means the calculation completed. `HOLD` requires intervention, `WAIT` identifies a dependency and `REVIEW` hands the decision to a person.
+
+## Use a skill in an agent workflow
+
+Give the agent the [skill instructions](skills/gtm-data-quality/SKILL.md), a permitted local input folder and one decision to prepare. Keep the field mapping and review owner explicit. A useful brief for a migration review is below.
+
+> Compare the account export with the independent roster. List missing references before quoting exposure. Group possible duplicates, count each affected row once and show the owner and source behind each exception. Leave disputed records untouched. Return a private review note with the next check for the data steward.
+
+Use the [machine handoff](workflows/operate.md#machine-handoff) for supported reports. Route on the reported state even when the process exits successfully. Keep permissions to merge, enroll or message outside the reviewer’s job.
 
 ## Plan a meeting from the receipts
 
