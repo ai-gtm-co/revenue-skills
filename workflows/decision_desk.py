@@ -18,6 +18,7 @@ from workspace import load, workspace
 
 def register(commands):
     dashboard = commands.add_parser("dashboard", help="Write a private interactive revenue desk")
+    dashboard.add_argument("--run", type=local_path, help="Results folder from run-all on this workspace")
     dashboard.add_argument("--demo", action="store_true", help="Build the fictional desk without a workspace.")
     dashboard.add_argument("--prior", type=local_path, action="append", default=[],
                            help="Earlier workspace in the same scope. Repeat for a trend.")
@@ -31,6 +32,7 @@ def register(commands):
         cmd.add_argument("--out", type=local_path, required=cmd != value,
                          help="New private folder for proposals or new file for a desk or impact report.")
     for cmd in (dashboard, actions):
+        cmd.add_argument("--decisions", type=local_path, help="Decision history for this workspace")
         cmd.add_argument("--changes", type=local_path, help="Explicit CRM edits for review.")
     for cmd in (dashboard, value):
         cmd.add_argument("--assumptions", type=local_path, required=cmd == value, help="Deal scenarios CSV")
@@ -75,7 +77,7 @@ def render(payload):
 
 def run(args):
     if getattr(args, "demo", False):
-        require(not (args.folder or args.prior or args.assumptions or args.changes),
+        require(not (args.folder or args.prior or args.assumptions or args.changes or args.run or args.decisions),
                 "Run the demo without external inputs.")
         fixtures = ROOT / "examples/desk"
         with TemporaryDirectory(dir=private(args.out).parent) as tmp:
@@ -113,6 +115,11 @@ def review(args):
                 link["source_sha256"] = report["files"][link["source"]["file"]]["sha256"]
     work = proposals.agenda(graph, args.owner)
     drafts = proposals.propose(graph, work, args.owner, args.changes)
+    import decisions
+    if args.command == "decisions":
+        return decisions.save(args, graph, drafts)
+    if args.decisions:
+        decisions.attach(args.decisions, args.folder, args.owner, drafts)
     if args.command == "proposals":
         return proposals.export(graph, drafts, args)
     cuts = history(graph, args)
@@ -122,6 +129,18 @@ def review(args):
     scenarios = impact.evaluate(graph, args.assumptions, args.owner, args.slots) if args.assumptions else None
     state = "HOLD" if (any(c["issues"] for c in cuts) or any(p["status"] == "HOLD" for p in drafts)
                        or scenarios and scenarios["state"] == "HOLD") else "REVIEW"
+    if args.run:
+        from suite import read_run
+        execution = read_run(args.run, args.folder)
+        if execution["state"] in ("INVALID", "UNVERIFIED") or state == "REVIEW":
+            state = execution["state"]
+        for name, check in execution["checks"].items():
+            # Include the action and owner. Detailed receipts stay in the private run folder.
+            if name == "renewal":
+                tools[name] = dict(found=int(bool(graph["records"]["accounts"])), missing=[] if graph["records"]["accounts"]
+                                   else ["accounts"], ambiguous=[])
+            tools[name]["finding"] = {k: check.get(k) for k in ("owner", "state", "reason", "next", "metrics")}
+        tools = {k: tools[k] for k in execution["checks"]}
     payload = dict(state=state, demo=args.demo, owner=args.owner, work=work, drafts=drafts, cuts=cuts, tools=tools,
                    scales={k: impact.scale(k) for k in currencies}, impact=scenarios)
     write(args.out, render(payload))

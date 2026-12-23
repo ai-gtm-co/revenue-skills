@@ -1,5 +1,7 @@
 # Safe use of Revenue Skills
 
+Keep [team reviews](docs/team.md), decision books, reviewer IDs, scopes and evidence references outside Git. Use trusted tools and verify pinned files before execution. Fingerprints detect accidental changes. They do not authenticate a reviewer. The dashboard includes workspace details. Share only a separately generated role report after inspecting its contents and recipient. Use external access controls and a retention policy for every copy.
+
 Skills run locally on approved exports and fictional examples. The separate `ops.py source` command can read an approved network source only with `--live`. It never sends messages or writes back. Setup can download public tools. Commands that prepare files, copy skills or save evidence can write locally.
 
 ## Source access

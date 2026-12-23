@@ -87,6 +87,9 @@ def propose(graph, work, owner, changes):
         for row in rows.values():
             if row.get("finished") or owner and row.get("owner") != owner:
                 continue
+            if row.get("approval_review"):
+                add("approval", table, row, "policy_review", "", row["approval_policy"]["revision"],
+                    row["approval_review"], evidence=row["approval_policy"])
             for link in row.get("workflow_links", []):
                 if link["tool"] in ("deal-desk", "approval-graph"):
                     add("approval", table, row, "review_request", "", link["reference"],
@@ -115,6 +118,8 @@ def propose(graph, work, owner, changes):
                 block = "The expected field value no longer matches the export."
             elif deal["finished"]:
                 block = "The opportunity is already closed."
+            elif deal.get("approval_review"):
+                block = deal["approval_review"]
             elif deal.get("contact_restriction") == "true":
                 block = "Review the contact restriction before changing this record."
             elif field != "owner" and proposed < graph["at"][:10]:

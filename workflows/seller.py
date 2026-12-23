@@ -48,6 +48,8 @@ def build(tables, issues, at):
             if not ref or counts[ref] != 1:
                 reject("DUPLICATE_ID" if ref else "MISSING_ID", primary)
                 continue
+            if row.get("policy_excluded"):
+                continue
             if row.get("invalid"):
                 reject("CHECK_FORMAT", row["invalid"])
                 continue

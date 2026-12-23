@@ -1,0 +1,14 @@
+{
+  "schema": "operating-policy/1",
+  "revision": "central-2026-12",
+  "territories": {"north": ["S1"], "south": ["S2"]},
+  "calendar": {
+    "weekdays": [1, 2, 3, 4, 5],
+    "opens": "09:00",
+    "closes": "17:00",
+    "holidays": ["2026-12-25"]
+  },
+  "sla_minutes": 30,
+  "stage_aliases": {"10": "discovery", "20": "proposal", "90": "won", "99": "lost", "qualified": "qualified", "proposal": "proposal", "discovery": "discovery"},
+  "approval_major": {"USD": "20000.00", "EUR": "18000.00"}
+}

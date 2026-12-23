@@ -150,8 +150,8 @@ const price=(c,n)=>{
 };
 const fmt=(c,s)=>s==null?"—":price(c,BigInt(s.replace(".","")));
 const dates=model.cuts.map(c=>dated(c.at));
-const tabs=["Worklist","Pipeline","Proposals","Impact","Inputs"];
-let tab=0,focus=0,page=0,groups=[],visible=[],activeRows=[];
+const tabs=["Worklist","Pipeline","Proposals","Impact","Reviews"];
+let tab=(!model.work.length&&Object.values(model.tools).some(t=>t.finding))?4:0,focus=0,page=0,groups=[],visible=[],activeRows=[];
 const rowFor=(obj,title,subtitle,right,tag,shade="")=>({obj,title,subtitle,right,tag,shade});
 const inScope=x=>!$("owner").value||x.owner===$("owner").value;
 $("cut").textContent=dated(latest.at)+", "+latest.at.slice(0,4)+" · "+latest.at.slice(11,16)+" "+latest.at.slice(19);
@@ -204,7 +204,31 @@ function plot(totals,c){
  const axis=node("div",null,"axis");host.append(axis);
  for(let i=0;i<dates.length;i++)if(dates.length<=4||i===0||i===dates.length-1)axis.append(node("span",dates[i]));
 }
+function reviewSummary(checks){
+ const counts={HOLD:0,REVIEW:0,UNVERIFIED:0,INVALID:0,NOT_APPLICABLE:0};
+ for(const check of checks)counts[check.state]++;
+ const n=checks.length-counts.NOT_APPLICABLE,missing=counts.UNVERIFIED+counts.INVALID;
+ document.querySelector(".summary").setAttribute("aria-label","Review outcomes");
+ document.querySelector(".summary h3").textContent="Reviews completed";
+ $("currency").hidden=true;
+ $("amount").textContent=(n-missing)+" of "+n;
+ $("delta").textContent=counts.HOLD+" on hold · "+missing+" incomplete";
+ $("population").textContent=counts.NOT_APPLICABLE+" outside this review";
+ $("plot").replaceChildren(node("h3","Review outcomes"));
+ for(const [name,value] of [["Held",counts.HOLD],["Ready for review",counts.REVIEW],["Incomplete",missing]]){
+  const label=node("div",null,"label"),track=node("div",null,"track"),bar=node("b");
+  label.append(node("span",name),node("span",String(value),"num"));
+  bar.style.width=(n?100*value/n:0)+"%";track.append(bar);
+  $("plot").append(label,track);
+ }
+ $("stages").replaceChildren(node("h3","Where to start"),
+  node("p",missing?"Check missing inputs and tool versions before using these results.":
+   counts.HOLD?"Open a held review to see the evidence and the owner responsible for resolving it.":
+   n?"Review the evidence with the owner before acting.":"Add an input packet to start a review.","small"));
+}
 function summary(){
+ const checks=Object.values(model.tools).map(x=>x.finding).filter(Boolean);
+ if(checks.length&&!model.cuts.some(cut=>cut.deals.length))return reviewSummary(checks);
  const c=$("currency").value,stage=new Map();
  let included=0,other=0,unpriced=0;
  const totals=model.cuts.map(cut=>cut.deals.filter(inScope).reduce((sum,d)=>{
@@ -267,14 +291,18 @@ function regroup(){
    when(x.due)||"Unscheduled",x.contact_restriction==="true"?"Restricted":x.priority===0?"Calendar":x.priority===1?"Overdue":"Review",
    x.priority===1||x.contact_restriction==="true"?"warning":x.priority===0?"blue":"")),
   pipeline(),
-  model.drafts.filter(inScope).map(x=>rowFor(x,verbs[x.kind]+" · "+x.record,x.reason,x.owner||"Unassigned",
+  model.drafts.filter(inScope).map(x=>rowFor(x,verbs[x.kind]+" · "+x.record,(x.decision?readable(x.decision)+" · ":"")+x.reason,x.owner||"Unassigned",
    x.status==="HOLD"?"Held":picked.has(x.proposal_id)?"Selected":"Draft",x.status==="HOLD"?"warning":"blue")),
   (model.impact?.deals||[]).filter(inScope).sort((a,b)=>String(a.currency).localeCompare(String(b.currency))||
     (a.rank??1e6)-(b.rank??1e6)).map(x=>rowFor(x,x.deal+" · "+readable(x.stage),
    [x.owner,x.confidence?readable(x.confidence)+" confidence":"No scenario",x.wait_days?x.wait_days+" days":""].filter(Boolean).join(" · "),
    fmt(x.currency,x.advantage),readable(x.decision),x.decision==="HOLD"?"warning":x.decision==="PRIORITIZE"?"positive":"")),
-  Object.entries(model.tools).map(([k,x])=>rowFor(x,k,[...x.missing,...x.ambiguous].join(", ")||"Check with the receiving tool",
-   x.found+" / "+(x.found+x.missing.length+x.ambiguous.length),x.ambiguous.length?"Ambiguous":x.missing.length?"Incomplete":"Located"))
+  Object.entries(model.tools).sort(([,a],[,b])=>{
+   const order=["INVALID","UNVERIFIED","HOLD","REVIEW","NOT_APPLICABLE"];
+   return order.indexOf(a.finding?.state)-order.indexOf(b.finding?.state);
+  }).map(([k,x])=>rowFor(x,k,x.finding?.next||[...x.missing,...x.ambiguous].join(", ")||"Check with the receiving tool",
+   x.found+" / "+(x.found+x.missing.length+x.ambiguous.length),x.finding?readable(x.finding.state):(x.ambiguous.length?"Ambiguous":x.missing.length?"Incomplete":"Located"),
+   ["HOLD","INVALID","UNVERIFIED"].includes(x.finding?.state)?"warning":""))
  ];
  groups.forEach((g,i)=>{
   const el=$("tabs").children[i];el.setAttribute("aria-pressed",i===tab);
@@ -299,7 +327,7 @@ function render(keep=false){
  if(!keep)focus=0;
  focus=Math.min(focus,Math.max(0,visible.length-1));page=Math.floor(focus/pageSize);
  const start=page*pageSize,end=Math.min(start+pageSize,visible.length);
- $("count").textContent=(visible.length>pageSize?(start+1)+"–"+end+" · ":"")+visible.length+" of "+groups[tab].length+" "+(tab===4?"tools":"records");
+ $("count").textContent=(visible.length>pageSize?(start+1)+"–"+end+" · ":"")+visible.length+" of "+groups[tab].length+" "+(tab===4?"tool":"record")+(groups[tab].length===1?"":"s");
  $("list").replaceChildren();$("pager").replaceChildren();activeRows=[];
  if(!visible.length){
   const msg=tab===3&&!model.impact?"Supply a scenario file with --assumptions to compare acting now and waiting.":"No matching records in this view.";
@@ -356,7 +384,7 @@ function choose(index,open){
   }
   field("Previous",origin(then?.source));field("Current",origin(now?.source));
  }else if(tab===2){
-  choice=item;explain(item.reason);
+  choice=item;explain(item.reason);field("Decision",readable(item.decision));
   field("Account",item.account);field("Field",readable(item.field));
   if(item.kind==="change"){
    field("Current",item.before||"Blank");
@@ -383,7 +411,11 @@ function choose(index,open){
   }
   field("Source",origin(item.source));
  }else{
-  explain("File availability for the entire workspace. The receiving tool still needs to validate these records.");
+  explain(item.finding?.next||"File availability for the entire workspace. Run the receiving tool to validate these records.");
+  if(item.finding){field("Reviewer",item.finding.owner);field("Reason",readable(item.finding.reason));field("Scope","Whole workspace");
+   for(const [label,value] of Object.entries(item.finding.metrics||{}))field(label,value);
+  }
+  else field("Execution","No result attached");
   field("Located",item.found);field("Missing",item.missing.join(", ")||"None");field("Ambiguous",item.ambiguous.join(", ")||"None");
  }
  panel.append(table);

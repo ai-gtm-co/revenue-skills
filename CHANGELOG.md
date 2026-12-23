@@ -2,6 +2,9 @@
 
 ## Main since 0.3.0
 
+- [Run connected reviews](docs/team.md) against a frozen workspace, load local findings into the desk and track decisions across cuts.
+- Apply territory, calendar, stage and approval policies. Export role-specific reports, reconcile pipeline by currency and review contract notice dates.
+
 - [Revenue desk](docs/desk.md) compares pipeline snapshots and decision scenarios, prepares draft actions and checks saved selections against a fresh workspace.
 
 - [Prepare a seller day](docs/workspace.md) from one export folder. Match the ten tools’ input files, reuse a reviewed map, trace account relationships and rank follow-ups around today’s meetings.

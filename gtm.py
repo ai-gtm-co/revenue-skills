@@ -343,8 +343,14 @@ def main():
     workspace.register(commands)
     import decision_desk
     decision_desk.register(commands)
+    import suite
+    suite.register(commands)
+    import decisions
+    decisions.register(commands)
+    import audience
+    audience.register(commands)
     args = cli.parse_args()
-    if args.command in ("workspace", "morning", "context", "impact", "dashboard", "proposals"):
+    if args.command in ("workspace", "morning", "context", "impact", "dashboard", "proposals", "run-all", "decisions", "report"):
         return workspace.dispatch(args)
     if args.command == "agent":
         return agent(select(args.id), args.arguments)

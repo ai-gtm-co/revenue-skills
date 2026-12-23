@@ -5,7 +5,7 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-[**Try Revenue desk**](docs/desk.md) · [Check an export](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
+[**Run a team review**](docs/team.md) · [Try Revenue desk](docs/desk.md) · [Check an export](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
@@ -21,6 +21,19 @@
 | A burst of inbound leads | Who has territory, capacity and permission to take each lead? | [Route audit](skills/gtm-route-audit/SKILL.md) · [Reply review](docs/reply-guides.md) |
 | Two pipeline snapshots | What moved, what vanished and what did we know at the cutoff? | [Pipeline bridge](skills/gtm-pipeline-bridge/SKILL.md) · [Hindsight check](skills/gtm-hindsight-check/SKILL.md) |
 | A renewal book | Which notice dates are close and where is an amendment missing? | [Renewal calendar](skills/gtm-renewal-calendar/SKILL.md) · [Expansion signals](skills/gtm-expansion-signals/SKILL.md) |
+
+## Which renewal needs a decision first?
+
+A February renewal can require action before a January renewal. The notice period changes the order. Try four accounts in a private folder outside Git with Python 3.12.
+
+~~~sh
+python -I -B -S gtm.py workspace examples/renewal --at 2026-12-01T08:00:00-06:00 --out ../contracts
+python -I -B -S gtm.py run-all ../contracts --recipe renewal --out ../notices
+~~~
+
+Open `../notices/renewals.csv`. One notice date has passed, another falls within 30 days and a third account needs the signed terms. The last case keeps the review `UNVERIFIED` (exit 4).
+
+[Use your own exports](docs/team.md) · [Inbound](docs/team.md#inbound) · [Outbound](docs/team.md#outbound) · [Forecast](docs/team.md#forecast) · [Migration](docs/team.md#migration) · [Renewal](docs/team.md#renewal)
 
 ## Which deal gets the next review slot?
 

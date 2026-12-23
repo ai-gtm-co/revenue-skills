@@ -1,6 +1,6 @@
 # Revenue desk
 
-[Workspace guide](workspace.md) · [Example records](../examples/workspace) · [Proposed edits](../examples/desk/edits.csv) · [Commercial assumptions](../examples/desk/assumptions.csv) · [Safe storage](../SECURITY.md)
+[Team reviews and policies](team.md) · [Workspace guide](workspace.md) · [Example records](../examples/workspace) · [Proposed edits](../examples/desk/edits.csv) · [Commercial assumptions](../examples/desk/assumptions.csv) · [Safe storage](../SECURITY.md)
 
 Use the desk to prepare a forecast call, review a proposed CRM change and decide which opportunity gets the next available slot. It works from approved exports. Open the generated HTML in a browser. The page needs no server, installation or network connection.
 
@@ -18,7 +18,7 @@ The fictional example deliberately returns `HOLD` and exits 3. The HTML is ready
 2. Open **Pipeline** and select D11. Its stage, amount and close date changed. A deal that left the view needs reconciliation before you count it as lost.
 3. Click **Review 2 held proposals**. One contact is restricted. Another opportunity's close date differs from the edit's expected value. Neither can be selected.
 4. Open **Impact** and compare D11 with D13. The first slot is worth an estimated **$366 more** on D11 under the supplied assumptions. Click a row to inspect the margin, probability estimates, costs and alternative.
-5. Open **Inputs** to see which files each of the ten tools still needs.
+5. Open **Reviews** to see which files each of the ten tools still needs.
 
 On a phone, select a row to open its detail and use **Back to list** to return. On a keyboard, press Escape from the detail panel. A selection persists across filters for this session. Reloading the page clears it.
 
@@ -34,6 +34,17 @@ python -I -B -S gtm.py dashboard ../today --prior ../last-week --assumptions ../
 Use the same ID namespace, population, currency definitions and business scope across cuts. Compare the cutoff dates. An owner transfer, partial export or redefined stage can move the visible total. The chart sums priced open deals per currency. Unpriced rows are counted separately. [Weekly Close](https://github.com/ai-gtm-co/weekly-close) handles the controlled movement reconciliation.
 
 Specify `--owner R17` at generation time to limit the review to that owner. Filter controls in a team HTML file only change the view. The file contains the records needed for every filter, including sensitive values and source references. File availability remains workspace-wide. Access controls and distribution belong to the operator.
+
+## Run the connected tools
+
+Prepare the mapped inputs with [a reviewed workspace plan](workspace.md#review-a-mapping-and-prepare-the-next-cut). Install the [pinned tools](routes.md) in sibling folders. The checks run locally. Missing files and unverified tools remain visible.
+
+~~~sh
+python -I -B -S gtm.py run-all ../today --out ../checks
+python -I -B -S gtm.py dashboard ../today --run ../checks --out ../reviewed.html
+~~~
+
+The Reviews tab shows each result, reviewer and next action. The private `run.json` retains the full native receipts. Pass `--exports ../exports` to reuse unchanged native inputs from the original folder. Generated tables still need `--prepare`. The quote clock requires `--deal-at` and the permission clock requires `--claim-at`. Use the actual values at your cut. To require specific reviews, repeat `--only TOOL`. Tools without any matching inputs are otherwise marked `NOT_APPLICABLE`. An empty run cannot pass. An unverified run exits 4. A digest binds each run to one workspace. It cannot authenticate an operator.
 
 ## From a decision to a draft
 

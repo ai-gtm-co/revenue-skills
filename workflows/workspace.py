@@ -15,13 +15,16 @@ from seller import LINKS, build, brief, context, instant
 INPUTS = decode(read(ROOT / "workflows/workspace_inputs.json"))
 SUFFIXES = {".csv", ".tsv", ".psv", ".xlsx", ".json", ".jsonl", ".ndjson"}
 FIELDS = {
-    "accounts": "account_id owner renewal_date risk expansion",
+    "accounts": "account_id owner renewal_date risk expansion notice_days",
     "contacts": "contact_id account_id do_not_contact",
     "deals": "deal_id account_id contact_id owner stage is_closed amount_minor currency close_date next_step_date last_activity",
     "activities": "activity_id account_id contact_id deal_id owner kind due_at status",
-    "leads": "lead_ref account_id contact_id owner due_at status received_ms do_not_contact",
+    "leads": "lead_ref account_id contact_id owner due_at status received_ms do_not_contact territory arrived_at",
 }
 EXTRA = {
+    "notice_days": "noticeperioddays renewalnoticedays cancellationnoticedays",
+    "territory": "territoryid territoryname salesregion",
+    "arrived_at": "receivedat createdat createddate createdtime datecreated",
     "activity_id": "taskid eventid engagementid meetingid",
     "kind": "activitytype tasktype eventtype type",
     "due_at": "due duedate duedatetime starttime startsat meetingstart activitydate activitydatetime scheduledat followupdue",
@@ -128,7 +131,7 @@ def draft(headers, role):
             spec["format"] = "iso-date"
         if name in ("risk", "expansion", "do_not_contact", "is_closed"):
             spec["format"] = "yes-no"
-        if name == "received_ms":
+        if name in ("received_ms", "notice_days"):
             spec["format"] = "integer"
     return fields, uncertain
 
@@ -209,9 +212,11 @@ def inputs(folder):
     return {p.relative_to(folder).as_posix(): p for p in sorted(paths)}
 
 
-def scan(args, paths):
+def scan(args, paths, rules=None):
+    rules = rules or {}
     prior = decode(read(args.plan)) if args.plan else None
     if prior is not None:
+        require(prior.get("policy") == rules.get("identity"), "Policy changed. Inspect a fresh workspace first.")
         require(prior["schema"] == "workspace-map/1" and prior["files"].keys() == paths.keys(),
                 "The file set changed. Inspect a new workspace before reusing the plan.")
     tables = {role: [] for role in FIELDS}
@@ -286,7 +291,13 @@ def scan(args, paths):
             if not plan["fields"].get(PRIMARY[role], {}).get("from"):
                 issues.append(dict(file=name, issue="MAP_PRIMARY_ID"))
                 continue
-            for n, record in project(headers, rows, layout, plan):
+            mapping = plan
+            if role == "deals" and "stage_aliases" in rules and "stage" in plan["fields"]:
+                stage = plan["fields"]["stage"]
+                require("lookup" not in stage, "Choose a single source of stage definitions.")
+                fields = dict(plan["fields"], stage=dict(stage, lookup=rules["stage_aliases"]))
+                mapping = dict(plan, fields=fields)
+            for n, record in project(headers, rows, layout, mapping):
                 tables[role].append(dict(record, source=dict(file=name, row=n)))
         elif not native and name != "links.csv":
             issues.append(dict(file=name, issue="UNASSIGNED_TABLE"))
@@ -297,7 +308,7 @@ def projection(tool, tables):
     role, target = {"weekly-close": ("deals", "weekly-close"), "lead-routing": ("leads", "lead-routing")}[tool]
     fields = NATIVE[target].split()
     rows = tables[role]
-    if not rows or any(not all(row.get(k) for k in fields) or row.get("invalid") for row in rows):
+    if not rows or any(not all(row.get(k) for k in fields) or row.get("invalid") or row.get("policy_excluded") for row in rows):
         return None
     if len({r[fields[0]] for r in rows}) != len(rows):
         return None
@@ -338,6 +349,7 @@ def packets(args, folder, sources, available, inventory, tables):
                 target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
                 write(target, data)
                 result["prepared"].append(dest)
+                result.setdefault("prepared_sha256", {})[dest] = digest(data)
     return report
 
 
@@ -348,8 +360,15 @@ def workspace(args):
     require(not args.prepare or args.plan, "Inspect first. Provide a reviewed --plan before preparing tool inputs.")
     at = instant(args.at) if args.at else datetime.now().astimezone().replace(microsecond=0)
     paths = inputs(args.folder)
-    tables, available, plan, inventory, issues, bridges = scan(args, paths)
+    import operating
+    rules = operating.policy(getattr(args, "policy", None))
+    tables, available, plan, inventory, issues, bridges = scan(args, paths, rules)
+    if rules:
+        plan["policy"] = rules["identity"]
+        operating.apply(tables, issues, at, rules)
     graph = build(tables, issues, at)
+    if rules:
+        operating.approvals(graph, rules)
     with TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp) / "workspace"
         folder.mkdir(mode=0o700)
@@ -383,6 +402,7 @@ def register(commands):
     make.add_argument("folder", type=local_path)
     make.add_argument("--out", type=local_path, help="New private folder. Defaults to a sibling ending in -workspace.")
     make.add_argument("--at", help="Cutoff instant with offset, default now in local time.")
+    make.add_argument("--policy", type=local_path, help="Reviewed operating-policy/1 file.")
     make.add_argument("--plan", type=local_path, help="Reviewed plan from a previous cut.")
     make.add_argument("--prepare", choices=[*INPUTS, "all"], help="Stage available inputs after reviewing the plan.")
     morning = commands.add_parser("morning", help="Rank one seller's work at the workspace cutoff")
@@ -400,7 +420,13 @@ def register(commands):
 
 def dispatch(args):
     try:
-        if args.command in ("dashboard", "proposals", "impact"):
+        if args.command == "report":
+            from audience import report
+            result = report(args)
+        elif args.command == "run-all":
+            from suite import run
+            result = run(args)
+        elif args.command in ("dashboard", "proposals", "impact", "decisions"):
             from decision_desk import run
             result = run(args)
         elif args.command == "workspace":
@@ -416,7 +442,9 @@ def dispatch(args):
                 print("Saved a private review. No external action taken.")
                 return 3 if graph["issues"] else 0
         print(result if isinstance(result, str) else json.dumps(result, indent=2, allow_nan=False))
-        return 3 if (result.get("state") == "HOLD" if isinstance(result, dict) else graph["issues"]) else 0
+        if isinstance(result, dict):
+            return {"REVIEW": 0, "INVALID": 2, "HOLD": 3, "UNVERIFIED": 4}.get(result.get("state"), 2)
+        return 3 if graph["issues"] else 0
     except FileExistsError:
         print(json.dumps(dict(state="INVALID", next="The destination exists. Choose a new private output path.")))
     except Stop as exc:

@@ -2,6 +2,10 @@
 
 > Reconcile account quality with a separately prepared population and report distinct exposure.
 
+## Operate a review
+
+[Team guide](docs/team.md) covers workspace policies, run-all, decisions and role reports. Require a recipe or explicit tools when coverage matters. Keep review clocks explicit. Inspect every hold and missing input. Read the receipt before suggesting a next step. No command in the team guide grants authority to contact a buyer or change a record.
+
 ## Review a decision
 
 [Revenue desk](docs/desk.md) is a local interactive report. Run python -I -B -S gtm.py dashboard --demo --out ../desk.html for a fictional review. Use impact with explicit commercial assumptions and proposals with an approved workspace. Treat proposed changes, internal tasks, suppression checks and approval requests as drafts. Report holds, currency, capacity and assumptions. Revalidate any saved selection before considering it. Never infer consent or authority from the output.
