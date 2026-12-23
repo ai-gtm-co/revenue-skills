@@ -3,29 +3,22 @@
     "files": 43,
     "node": false,
     "repository": "MotiveGraph/approval-graph",
-    "revision": "6e5407b9f2e12b770d794eb393a126897dce7f0a",
-    "sha256": "211003685820db8d67ff294cea816f819a7479a03f1afac67fb530398b3482bd"
+    "revision": "47c65fe13f149834786b6cd75f5ba0fd753a0633",
+    "sha256": "9fdcbdb8b071bb75029a3ae0dd6c6fb9f631815b93b49a9935bc677d0c7a03fb"
   },
   "crm-diff": {
     "files": 122,
     "node": false,
     "repository": "samuelgtm/crm-diff",
-    "revision": "9b8b5cfe2ad7d323b25039718f1462da7d88b8e1",
-    "sha256": "9393d8fc14369208f735d17bca2f8e802d1bccb74311842eb02e6b9542852101"
+    "revision": "4f360f23404c66e41c9b52257b405b8ce045a43a",
+    "sha256": "f9f0665b99e1407e486918be9e208058aa5e14ef71ea56ef916a73f175bffbf9"
   },
   "deal-desk": {
-    "files": 42,
+    "files": 76,
     "node": true,
     "repository": "MotiveGraph/deal-desk",
-    "revision": "004d743fde8eb483b8d68053a141ef3ac4f5e94d",
-    "sha256": "279bd870c6c5de0515fdb9d473e0f15b3c697b53b6028d34a08535cff78a990e"
-  },
-  "deal-triage": {
-    "files": 39,
-    "node": false,
-    "repository": "samuelgtm/deal-triage",
-    "revision": "d2f915b21ef9dd4488a1b2497b840deae33cacd9",
-    "sha256": "79cf3ba519b496dcfa70a7b78d54f24073c4e07a7128b27a76e402da1c898e78"
+    "revision": "0e94eb33902d2dfc5650d60d49dfd957de7bc899",
+    "sha256": "bc4c09b04cbec041c1c15807cfbc9bb6120b92c01d0655631851acebcadf881f"
   },
   "delivery-recovery": {
     "files": 41,
@@ -42,11 +35,11 @@
     "sha256": "8c7a3cb1187f0faf88161cbb4b26bf4d69e5c59aee723a9d271127f41261644f"
   },
   "lead-routing": {
-    "files": 42,
+    "files": 69,
     "node": false,
     "repository": "samuelgtm/lead-routing",
-    "revision": "e4418974b7868ca5f7cd1960fb81c4591825ed04",
-    "sha256": "809448fcacb076fd50e07b783f060ba32006337a637877536bd3d4d2f51944d6"
+    "revision": "3344626329efc432cc98b0acaee1f4a493d2d742",
+    "sha256": "d83b117695f09be7d51619f202a0391e3cf9c9331b6be4933c7d1ada86a47d03"
   },
   "reply-desk": {
     "files": 79,
@@ -61,13 +54,6 @@
     "repository": "samuelgtm/sales-claim-checker",
     "revision": "1b3edaed4472a37c0e5e4f2cc2fc09a4d52ca9a8",
     "sha256": "9a5dfcb9965a455964ccb34f11c8ab0287ac4d70718f9a5045e5e766486d23ae"
-  },
-  "wait-or-act": {
-    "files": 48,
-    "node": true,
-    "repository": "MotiveGraph/wait-or-act",
-    "revision": "79c0827867cb2496be31b1f56f3b999e9a04ef8e",
-    "sha256": "cecdf2ca2a2f78c4bf8b070be2bf9714503636a82f29e70ac71a448cfeb1a1f4"
   },
   "weekly-close": {
     "files": 90,

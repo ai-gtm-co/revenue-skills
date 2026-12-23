@@ -8,18 +8,18 @@ Use the CSV links to save blank UTF-8 headers. Each field guide gives the expect
 
 [Field guide](https://github.com/samuelgtm/crm-diff/blob/main/docs/export-fields.md) · [Required controls](https://github.com/samuelgtm/crm-diff/blob/main/docs/bring-your-data.md)
 
-- [exports/source/accounts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/source/accounts.csv)
-- [exports/source/contacts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/source/contacts.csv)
-- [exports/source/deals.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/source/deals.csv)
-- [exports/staged/accounts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/staged/accounts.csv)
-- [exports/staged/contacts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/staged/contacts.csv)
-- [exports/staged/deals.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/9b8b5cfe2ad7d323b25039718f1462da7d88b8e1/templates/exports/staged/deals.csv)
+- [exports/source/accounts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/source/accounts.csv)
+- [exports/source/contacts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/source/contacts.csv)
+- [exports/source/deals.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/source/deals.csv)
+- [exports/staged/accounts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/staged/accounts.csv)
+- [exports/staged/contacts.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/staged/contacts.csv)
+- [exports/staged/deals.csv](https://raw.githubusercontent.com/samuelgtm/crm-diff/4f360f23404c66e41c9b52257b405b8ce045a43a/templates/exports/staged/deals.csv)
 
 ## Deal Desk
 
 [Field guide](https://github.com/MotiveGraph/deal-desk/blob/main/docs/export-fields.md) · [Required controls](https://github.com/MotiveGraph/deal-desk/blob/main/docs/bring-your-data.md)
 
-- [approvals.csv](https://raw.githubusercontent.com/MotiveGraph/deal-desk/004d743fde8eb483b8d68053a141ef3ac4f5e94d/templates/approvals.csv)
+- [approvals.csv](https://raw.githubusercontent.com/MotiveGraph/deal-desk/0e94eb33902d2dfc5650d60d49dfd957de7bc899/templates/approvals.csv)
 
 ## Forecast Backtest
 
@@ -31,7 +31,8 @@ Use the CSV links to save blank UTF-8 headers. Each field guide gives the expect
 
 [Field guide](https://github.com/samuelgtm/lead-routing/blob/main/docs/export-fields.md) · [Required controls](https://github.com/samuelgtm/lead-routing/blob/main/docs/bring-your-data.md)
 
-- [arrivals.csv](https://raw.githubusercontent.com/samuelgtm/lead-routing/e4418974b7868ca5f7cd1960fb81c4591825ed04/templates/arrivals.csv)
+- [arrivals.csv](https://raw.githubusercontent.com/samuelgtm/lead-routing/3344626329efc432cc98b0acaee1f4a493d2d742/templates/arrivals.csv)
+- [review-links.csv](https://raw.githubusercontent.com/samuelgtm/lead-routing/3344626329efc432cc98b0acaee1f4a493d2d742/templates/review-links.csv) for the combined review · [Matching rules](https://github.com/samuelgtm/lead-routing/blob/main/docs/combined.md)
 
 ## Reply Desk
 
@@ -61,10 +62,10 @@ Use the CSV links to save blank UTF-8 headers. Each field guide gives the expect
 
 ## Structured inputs
 
-These five tools need linked records or a policy. Run `python -I -B -S agent.py init ../sample` inside the selected tool to create a fictional starter folder. Replace the entire example before using private evidence.
+These five review steps need linked records or a policy. Run `python -I -B -S agent.py init ../sample` inside the selected tool or module to create a fictional starter folder. Replace the entire example before using private evidence.
 
 - [Approval Graph](https://github.com/MotiveGraph/approval-graph/blob/main/docs/bring-your-data.md) — `queue.json`, `readback.json`, `register.json`
-- [Deal Triage](https://github.com/samuelgtm/deal-triage/blob/main/docs/bring-your-data.md) — `branch-queue.json`
+- [Deal Triage](https://github.com/samuelgtm/lead-routing/blob/main/deal-triage/docs/bring-your-data.md) — `branch-queue.json`
 - [Delivery Recovery](https://github.com/MotiveGraph/delivery-recovery/blob/main/docs/bring-your-data.md) — `correction.json`
 - [Sales Claim Checker](https://github.com/samuelgtm/sales-claim-checker/blob/main/docs/bring-your-data.md) — `delta.json`, `source.json`
-- [Wait or Act](https://github.com/MotiveGraph/wait-or-act/blob/main/docs/bring-your-data.md) — `policy.json`
+- [Wait or Act](https://github.com/MotiveGraph/deal-desk/blob/main/wait-or-act/docs/bring-your-data.md) — `policy.json`

@@ -114,7 +114,7 @@ For a single decision, the skills in this checkout work on their own. For cross-
 python -I -B -S setup_routes.py all
 ```
 
-Setup checks Python and Node.js and downloads 11 pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
+Setup checks Python and Node.js and downloads nine pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. [Upgrade an existing installation](docs/upgrade.md) without replacing your files. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
 
 ## Take a team pack
 

@@ -33,3 +33,5 @@ Run python -I -B -S handoff.py --example from the complete repository root. The 
 - [Task prompts and decision boundaries](docs/starter.md)
 - [Export templates and field meanings](docs/export-fields.md)
 - [Setup and route maps](docs/routes.md) with local dependency checks. [Export headers](docs/templates.md) and [offline scenarios](Explorer.html).
+
+- [Version and input changes](docs/upgrade.md). Discover route-specific controls with `python -I -B -S connect.py describe`. Check `legacy_independent` before reporting paired evidence.

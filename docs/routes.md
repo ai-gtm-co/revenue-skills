@@ -6,7 +6,7 @@ From a complete Revenue Skills checkout in a writable parent folder, run one com
 python -I -B -S setup_routes.py all
 ```
 
-Use Python 3.12 or newer. The full set also needs Node.js 22.18 or newer. Setup checks the runtimes, downloads only missing public sources from GitHub and verifies their contents against [pinned revisions](../tools/routes.lock.json). It creates 11 sibling source folders. It never installs system packages or replaces an existing checkout. A mismatch means you should keep your existing work and use a clean parent folder. Each project retains its own terms.
+Use Python 3.12 or newer. The full set also needs Node.js 22.18 or newer. Setup checks the runtimes, downloads only missing public sources from GitHub and verifies their contents against [pinned revisions](../tools/routes.lock.json). It creates nine sibling source folders. It never installs system packages or replaces an existing checkout. A mismatch means you should keep your existing work and [install into a new folder](upgrade.md). Each project retains its own terms.
 
 For one route use `python -I -B -S setup_routes.py correction`. Append `--check` for a local check with no downloads. To update a manually maintained checkout, review the selected revision yourself. The runner executes local code in the sibling folders you trust.
 
@@ -14,7 +14,9 @@ For one route use `python -I -B -S setup_routes.py correction`. Append `--check`
 
 ## Choose the decision
 
-The diagrams show the review order. Only the correction route shares source files automatically. The other five bring independent findings together in one report. An arrow never grants approval.
+Read each diagram as a series of checks. Inbound and terms run two checks inside one tool, followed by Approval Graph. Correction shares a queue and a readback. Outbound, pipeline and quality each collect separate findings. No result authorizes a write.
+
+[Moving from an earlier installation](upgrade.md) · [Agent commands](agent-run.md)
 
 ### Correction
 
@@ -31,26 +33,23 @@ flowchart TD
 
 Territory operations checks who can review the case. The approval owner traces the correction before the integration owner tests recovery. The queue and readback are shared.
 
-[Deal Triage](https://github.com/samuelgtm/deal-triage/blob/main/docs/starter.md) · [Approval Graph](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md) · [Delivery Recovery](https://github.com/MotiveGraph/delivery-recovery/blob/main/docs/starter.md)
+[Deal Triage](https://github.com/samuelgtm/lead-routing/blob/main/deal-triage/docs/starter.md) · [Approval Graph](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md) · [Delivery Recovery](https://github.com/MotiveGraph/delivery-recovery/blob/main/docs/starter.md)
 
 `python -I -B -S connect.py example correction`
 
 ### Inbound
 
-**Which inbound leads need an owner?**
+**Which fallback arrivals have a staffed case?**
 
 ```mermaid
 flowchart TD
-    A["Lead Routing<br/>Find fallback arrivals"]
-    B["Deal Triage<br/>Allocate reviewers"]
-    C["Approval Graph<br/>Check approvals"]
-    A -.-> B
-    B -.-> C
+    subgraph LR1["Lead Routing"]
+        A["Replay territory coverage"] -->|Confirmed lead and case links| B["Deal Triage"]
+    end
+    B -->|Same queue export| C["Approval Graph"]
 ```
 
-Reconcile lead references against a separately approved queue. A routing gap alone cannot establish ownership or justify an approval.
-
-[Lead Routing](https://github.com/samuelgtm/lead-routing/blob/main/docs/starter.md) · [Deal Triage](https://github.com/samuelgtm/deal-triage/blob/main/docs/starter.md) · [Approval Graph](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md)
+[Lead Routing and Deal Triage](https://github.com/samuelgtm/lead-routing/blob/main/docs/combined.md) share one packet in `lead-routing/`. Supply the identical queue export as `lead-routing/branch-queue.json` and `approval-graph/queue.json`. The latter also needs an independently prepared [readback and register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/bring-your-data.md). The route stops if the queue files differ. A staffed case remains on hold until the required evidence is reviewed.
 
 `python -I -B -S connect.py example inbound`
 
@@ -113,20 +112,17 @@ Compare the independent account register and migration roster before drawing a c
 
 ### Terms
 
-**Can a quote wait for a decision?**
+**Can the seller wait for a reply without losing the fallback?**
 
 ```mermaid
 flowchart TD
-    A["Deal Desk<br/>Price commitments"]
-    B["Wait or Act<br/>Check the deadline"]
-    C["Approval Graph<br/>Trace dependencies"]
-    A -.-> B
-    B -.-> C
+    subgraph DD["Deal Desk"]
+        A["Price commitments"] -->|Current quote and clock| B["Wait or Act"]
+    end
+    B -.-> C["Approval Graph"]
 ```
 
-Align the quote clock and response policy. Ask the approver to verify that the register covers those terms before relying on a review wave.
-
-[Deal Desk](https://github.com/MotiveGraph/deal-desk/blob/main/docs/starter.md) · [Wait or Act](https://github.com/MotiveGraph/wait-or-act/blob/main/docs/starter.md) · [Approval Graph](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md)
+[Deal Desk](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md) reads `deal-desk/approvals.csv` and `deal-desk/policy.json`. The clock, contribution values and expiry must agree. The [approval register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md) is separate evidence. The owner must establish whether it covers the offer.
 
 `python -I -B -S connect.py example terms`
 
@@ -151,6 +147,6 @@ python -I -B -S connect.py run pipeline ../week --save ../week-review.json
 
 Replace every starter file before using supplied evidence. Each tool has its own folder and independent controls. For a saved column mapping, place `weekly-close.columns.json` or the corresponding tool name in the packet root next to `controls.json`. Match populations and dates before interpreting results together.
 
-The other routes organize independent reviews into one ordered work list. They do not infer identity, generate missing approvals or convert one tool’s result into another tool’s evidence. For example, a forecast comparison needs history beyond a pair of snapshots.
+Outbound, pipeline and quality organize independent reviews into one ordered work list. They do not infer identity, generate missing approvals or convert one tool’s result into another tool’s evidence. For example, a forecast comparison needs history beyond a pair of snapshots.
 
 Read `actions` for owner assignments, `steps` for full results and `pending` for skipped reviews. A hold persists across subsequent checks. Invalid or unverified input stops the route. Exit codes follow [the agent interface](agent-run.md). Every path ends in review. No messages, reservations or CRM writes occur.

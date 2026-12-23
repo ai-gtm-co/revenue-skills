@@ -15,7 +15,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from connect import ROUTES
+from connect import ROUTES, MODULES
 
 LIMIT = 32 * 1024 * 1024
 
@@ -91,14 +91,19 @@ def setup():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("route", choices=["all", *ROUTES])
     parser.add_argument("--check", action="store_true", help="Check local files and runtimes without downloads")
+    parser.add_argument("--tools-dir", help="Install into a separate, trusted folder")
     args = parser.parse_args()
+    base = Path(os.path.abspath(args.tools_dir)) if args.tools_dir else ROOT.parent
+    require(base.resolve() == base and not base.is_relative_to(ROOT), "Choose a folder outside Revenue Skills.")
     lock = json.loads((ROOT / "tools/routes.lock.json").read_bytes())
-    tools = sorted({s for key, names in ROUTES.items() if args.route in ("all", key)
+    tools = sorted({MODULES.get(s, s) for key, names in ROUTES.items() if args.route in ("all", key)
                     for s in names if s != "revenue-skills"})
     runtime(tools, lock)
+    if not args.check and not base.exists():
+        base.mkdir()
     missing = []
     for tool in tools:
-        folder = ROOT.parent / tool
+        folder = base / tool
         require(not folder.is_symlink(), "Linked destination for " + tool)
         if folder.exists():
             try:
@@ -111,10 +116,11 @@ def setup():
         raise ValueError("Missing checkouts. " + ", ".join(missing))
     for tool in missing:
         print("Preparing", tool, file=sys.stderr)
-        fetch(ROOT.parent / tool, lock[tool])
+        fetch(base / tool, lock[tool])
     return dict(state="READY", route=args.route, tools=tools, downloaded=missing,
                 example="python -I -B -S connect.py example " +
-                        ("correction" if args.route == "all" else args.route))
+                        ("correction" if args.route == "all" else args.route) +
+                        (" --tools-dir " + json.dumps(args.tools_dir.replace(chr(92), "/")) if args.tools_dir else ""))
 
 
 if __name__ == "__main__":
