@@ -5,7 +5,7 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-[**Check an export**](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
+[**Try Revenue desk**](docs/desk.md) · [Check an export](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
@@ -21,6 +21,25 @@
 | A burst of inbound leads | Who has territory, capacity and permission to take each lead? | [Route audit](skills/gtm-route-audit/SKILL.md) · [Reply review](docs/reply-guides.md) |
 | Two pipeline snapshots | What moved, what vanished and what did we know at the cutoff? | [Pipeline bridge](skills/gtm-pipeline-bridge/SKILL.md) · [Hindsight check](skills/gtm-hindsight-check/SKILL.md) |
 | A renewal book | Which notice dates are close and where is an amendment missing? | [Renewal calendar](skills/gtm-renewal-calendar/SKILL.md) · [Expansion signals](skills/gtm-expansion-signals/SKILL.md) |
+
+## Which deal gets the next review slot?
+
+One seller has time to advance one of two opportunities. The larger deal has more at stake, but the answer also depends on the margin, the cost of acting and how quickly the buyer's odds change. Try the [interactive revenue desk](docs/desk.md) with Python 3.12 or newer.
+
+~~~sh
+python -I -B -S gtm.py dashboard --demo --out ../desk.html
+~~~
+
+Open the HTML locally. The fictional desk shows three pipeline snapshots, a seller worklist and thirteen proposals. Two edits are held, so the command exits 3 and saves the review. Select **Impact** to compare the two USD opportunities.
+
+| Deal | Act now | Wait seven days | Modeled advantage |
+| --- | ---: | ---: | ---: |
+| D11 · Proposal | $9,930 | $8,112 | $1,818 |
+| D13 · Discovery | $4,296 | $2,844 | $1,452 |
+
+D11 leads by **$366 in expected contribution** under the [example assumptions](examples/desk/assumptions.csv). The desk keeps other currencies separate. Review the source evidence, inspect held changes and save a selection for a fresh check. Everything stays local.
+
+[Build a desk from your exports](docs/desk.md#build-a-desk-for-your-team) · [Prepare draft actions](docs/desk.md#from-a-decision-to-a-draft) · [Check the calculation](docs/desk.md#compare-the-cost-of-waiting)
 
 ## What needs my attention this morning?
 

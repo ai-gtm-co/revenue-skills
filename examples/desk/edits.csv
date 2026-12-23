@@ -1,0 +1,4 @@
+deal_id,field,expected,proposed,reason
+D11,next_step_date,2026-12-01,2026-12-03,Move the follow-up to the confirmed review date
+D12,close_date,2026-11-28,2026-12-15,Review the amended renewal window
+D13,close_date,2026-12-10,2026-12-22,Recheck the buyer timeline

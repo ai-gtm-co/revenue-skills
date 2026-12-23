@@ -1,0 +1,5 @@
+deal_id,owner,account_id,stage,amount_minor,currency,close_date
+D11,S1,A11,discovery,1760000,USD,2026-12-11
+D12,S1,A12,qualified,760000,EUR,2026-11-28
+D14,S2,A14,discovery,690000,EUR,2026-12-01
+D15,S1,A11,qualified,400000,USD,2026-11-25

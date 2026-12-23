@@ -341,8 +341,10 @@ def main():
     sys.path.insert(0, str(ROOT / "workflows"))
     import workspace
     workspace.register(commands)
+    import decision_desk
+    decision_desk.register(commands)
     args = cli.parse_args()
-    if args.command in ("workspace", "morning", "context"):
+    if args.command in ("workspace", "morning", "context", "impact", "dashboard", "proposals"):
         return workspace.dispatch(args)
     if args.command == "agent":
         return agent(select(args.id), args.arguments)

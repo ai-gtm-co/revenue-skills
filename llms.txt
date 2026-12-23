@@ -2,6 +2,10 @@
 
 > Reconcile account quality with a separately prepared population and report distinct exposure.
 
+## Review a decision
+
+[Revenue desk](docs/desk.md) is a local interactive report. Run python -I -B -S gtm.py dashboard --demo --out ../desk.html for a fictional review. Use impact with explicit commercial assumptions and proposals with an approved workspace. Treat proposed changes, internal tasks, suppression checks and approval requests as drafts. Report holds, currency, capacity and assumptions. Revalidate any saved selection before considering it. Never infer consent or authority from the output.
+
 ## Prepare a seller day
 
 Use [the workspace guide](docs/workspace.md) in a full checkout. Run python -I -B -S gtm.py workspace FOLDER --out NEW_FOLDER. Read issues.json before relying on the context. For a permitted seller, run python -I -B -S gtm.py morning NEW_FOLDER --owner OWNER --json. The context command returns whole-account evidence across owners. Require a reviewed mapping and permission for the receiving tool before preparing any inputs. Restrict access to all outputs. No workflow authorizes contact or an external change.

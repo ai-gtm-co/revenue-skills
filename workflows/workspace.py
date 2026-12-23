@@ -400,7 +400,10 @@ def register(commands):
 
 def dispatch(args):
     try:
-        if args.command == "workspace":
+        if args.command in ("dashboard", "proposals", "impact"):
+            from decision_desk import run
+            result = run(args)
+        elif args.command == "workspace":
             result = workspace(args)
         else:
             graph = load(args.folder)
@@ -414,6 +417,8 @@ def dispatch(args):
                 return 3 if graph["issues"] else 0
         print(result if isinstance(result, str) else json.dumps(result, indent=2, allow_nan=False))
         return 3 if (result.get("state") == "HOLD" if isinstance(result, dict) else graph["issues"]) else 0
+    except FileExistsError:
+        print(json.dumps(dict(state="INVALID", next="The destination exists. Choose a new private output path.")))
     except Stop as exc:
         print(json.dumps(dict(state="INVALID", next=str(exc))))
     except (TypeError, KeyError, ValueError, OSError, IndexError, ArithmeticError, RecursionError, AttributeError):

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-__SCRIPT_HASH__'">
+<title>Revenue desk · ai-gtm.co</title>
+<style>
+__FONTS__
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#0e142a);font:15px/1.45 Text,system-ui,sans-serif;--blue:var(--chart-1,#163fff);--quiet:var(--muted-foreground,#526075);--line:var(--border,#d3dae1);--wash:var(--secondary,#f1f4f8);--tint:color-mix(in srgb,var(--blue) 8%,transparent);--red:color-mix(in srgb,var(--destructive,#a43632) 68%,currentColor);--ok:var(--success,#086352)}
+body.local{background:#fff;--blue:#163fff}
+main{max-width:1260px;margin:auto;min-width:0}
+.local main{width:94%;padding:16px 0 24px}
+button,select,input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:8px 12px;max-width:100%}
+button,select{cursor:pointer}button{font-weight:550}button:hover:not(:disabled){background:var(--tint);border-color:var(--blue)}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.primary{background:var(--blue);color:var(--background,white);border-color:transparent}
+button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--blue),black 15%)}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,.amount{font-family:Display,Georgia,serif;letter-spacing:-.035em;font-weight:480}
+h1{font-size:clamp(28px,3.2vw,42px);line-height:1.15}h2{font-size:clamp(27px,2.4vw,36px);line-height:1.09;overflow-wrap:anywhere}
+h3{font-size:15px;font-weight:620}
+header,.flex,.bar,nav,footer,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer,.label{justify-content:space-between}
+header{padding:10px 0 16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:680;letter-spacing:-.045em;color:var(--blue);font-size:20px;padding-right:18px;border-right:1px solid var(--line)}
+.small,small,dt,footer{color:var(--quiet);font-size:13px}.mono,time,.num{font-family:Mono,monospace;font-size:13px;font-variant-numeric:tabular-nums}
+#flags:not(:empty){padding:7px 0;border-bottom:1px solid var(--line);color:var(--quiet);font-size:14px}
+#flags button{padding:2px 0;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--red)}
+#stages h3{grid-column:1/-1}select option{color:CanvasText;background:Canvas}
+.summary{display:grid;grid-template-columns:.94fr 1.35fr 1fr;gap:4%;align-items:center;padding:26px 0 30px}
+.amount{font-size:clamp(38px,4.3vw,60px);line-height:1.12;margin:12px 0 0;overflow-wrap:anywhere}
+#currency{padding:3px 6px;font-size:13px}
+#delta{font-size:14px;margin:4px 0}
+#plot{min-width:0}#plot svg{display:block;width:100%;height:108px;overflow:visible}
+.axis{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--quiet)}
+#stages{display:grid;gap:9px;min-width:0}
+.track{height:7px;background:var(--line);overflow:hidden;border-radius:1px;margin-top:5px}.track b{display:block;height:100%;background:var(--blue)}
+#stages .label{font-size:14px;gap:6px;overflow-wrap:anywhere}.positive{color:var(--ok)}.warning{color:var(--red)}.blue{color:var(--blue)}
+nav{border-bottom:1px solid var(--line);gap:6px 22px}
+nav button{padding:10px 0 12px;border:0;border-radius:0;color:var(--quiet);border-bottom:3px solid transparent;display:flex;align-items:baseline;gap:6px}
+nav button[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}
+nav button .num{font-size:12px;font-weight:400}
+.bar{padding:17px 0 15px}.bar .flex{flex:1;gap:8px}.bar input{flex:1;min-width:0;max-width:310px;width:140px}
+.bar button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:26px;align-items:start}
+#list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,auto);width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;text-align:left;align-items:center;padding:12px 13px;gap:11px;line-height:1.36;overflow-wrap:anywhere}
+.row:hover:not(:disabled){border-bottom-color:var(--line)}.row[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 var(--blue)}
+.row span,.row small{display:block}.row small{font-weight:420;margin-top:4px}.row .edge{text-align:right;max-width:190px}
+.row strong{font-size:15px;font-weight:610}.edge .num{font-size:12px}.edge small{font-size:12px}
+#detail{background:var(--wash);padding:24px;position:sticky;top:16px;min-width:0;border-radius:var(--radius,7px);overflow-wrap:anywhere}
+#detail .label{margin-bottom:14px;gap:6px}#detail h2{margin-bottom:12px}#detail p{margin:10px 0}
+dl{margin:16px 0 10px}dl div{display:grid;grid-template-columns:minmax(94px,35%) 1fr;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+dd{font-size:14px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}dt{font-size:13px}
+#detail button{width:100%;margin-top:12px}#detail .sub{display:block;margin-top:12px;font-size:13px}
+#pager{margin:14px 0;justify-content:center}
+#modelNote:not(:empty){margin:12px 0 0;padding:10px 12px;background:var(--wash);font-size:14px;overflow-wrap:anywhere}
+#message{min-height:20px;font-size:13px;color:var(--quiet);margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;gap:6px}
+.empty{padding:28px 8px;color:var(--quiet)}
+#back{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:970px){
+ .workspace{grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:14px}
+ .summary{grid-template-columns:1fr 1.3fr;gap:16px 5%;padding:19px 0 16px}
+ #stages{grid-column:1/-1;grid-template-columns:repeat(var(--buckets,2),minmax(0,1fr));gap:15px}
+ #detail{padding:17px}nav{gap:5px 17px}.row{padding:12px 10px;gap:7px}.bar{font-size:14px}.flex{gap:8px}
+}
+@media(max-width:670px){
+ .local main{width:92%;padding-top:8px}header{gap:8px;padding-bottom:10px}header .flex:last-child{width:100%;justify-content:space-between}
+ .brand{font-size:17px;padding-right:10px}h1{font-size:29px}time{font-size:12px}
+ .summary{grid-template-columns:minmax(0,1fr);gap:13px}.amount{font-size:43px}
+ #plot svg{height:72px}#stages{gap:8px 14px}
+ nav{gap:0 14px;font-size:14px}nav button{padding:10px 1px 7px}
+ .bar{gap:8px;padding:12px 0}.bar .flex{flex-basis:100%}.bar input{max-width:none}
+ .workspace{display:block}#detail{position:static;margin-bottom:12px}
+ #detail:not(.shown){display:none}#back{display:block}#detail #back{margin:0 0 16px;width:auto;font-size:13px}
+ .row strong{font-size:14px}.row .edge{max-width:126px}
+ #detail.shown + div{display:none}
+}
+@media(max-width:540px){
+ nav{justify-content:space-between;gap:2px}nav button{font-size:13px;padding-inline:0}nav button .num{display:none}
+ .bar input,.bar select{font-size:14px}
+ #stages{gap:8px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stages .label{font-size:13px}
+ header .flex:last-child{gap:5px}#save{font-size:13px;padding:8px}
+}
+@media(max-width:350px){nav button{font-size:12px}time{font-size:11px}}
+@media(min-width:671px){#detail{grid-column:2;grid-row:1}.results{grid-column:1;grid-row:1}}
+@media print{header button,select,.bar,nav,#pager,#detail button{display:none}#detail{position:static}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="flex"><span class="brand">ai-gtm.co</span><h1>Revenue desk</h1></div>
+ <div class="flex"><time id="cut"></time><button type="button" id="save" class="primary" disabled>Save selection (0)</button></div>
+</header>
+<div id="flags"></div>
+<section class="summary" aria-label="Open pipeline">
+ <div><div class="flex"><h3>Open pipeline</h3><select id="currency" aria-label="Pipeline currency"></select></div>
+ <div id="amount" class="amount"></div><p id="delta"></p><p class="small" id="population"></p></div>
+ <div id="plot"></div><div id="stages"></div>
+</section>
+<nav aria-label="Review" id="tabs"></nav>
+<div id="modelNote"></div>
+<div class="bar"><div class="flex">
+ <input type="search" id="search" aria-label="Find a record" placeholder="Find a record">
+ <select id="owner" aria-label="Owner"></select>
+ <select id="show" aria-label="Draft status" hidden><option value="">All drafts</option><option>Selected</option><option>Held</option></select>
+</div><span class="small" id="count" aria-live="polite"></span></div>
+<div class="workspace">
+ <aside id="detail" tabindex="-1" aria-label="Selected record"></aside>
+ <div class="results"><div id="list"></div><div class="flex" id="pager"></div></div>
+</div>
+<div id="message" role="status"></div>
+<footer><span>Local review only. No messages, approvals or CRM writes.</span><span id="scope"></span></footer>
+</main>
+<template id="font-terms">__FONT_TERMS__</template>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+"use strict";
+const model=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+if(location.protocol==="file:") document.body.classList.add("local");
+function node(tag,txt,cls){
+ const el=document.createElement(tag);
+ if(txt!==undefined && txt!==null)el.textContent=String(txt);
+ if(cls)el.className=cls;
+ return el;
+}
+function button(txt,fn,cls){
+ const el=node("button",txt,cls);el.type="button";el.addEventListener("click",fn);return el;
+}
+const latest=model.cuts.at(-1),previous=model.cuts.at(-2),mobile=matchMedia("(max-width:670px)");
+const owners=new Set(),picked=new Map(),pageSize=10;
+const amountFmt=new Intl.NumberFormat("en-US");
+const readable=s=>String(s||"").replaceAll("_"," ").toLowerCase().replace(/^./,c=>c.toUpperCase());
+const dated=s=>s?new Date(s.slice(0,10)+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
+const when=s=>s?dated(s)+(s.includes("T")?" · "+s.slice(11,16):""):"";
+const origin=s=>s?s.file+" · "+(s.row?"row "+s.row:s.field):"";
+const currencySymbols={USD:"$",EUR:"€",GBP:"£"};
+const price=(c,n)=>{
+ if(n==null)return "Unpriced";
+ const k=model.scales[c]??2,neg=n<0n;
+ let digits=(neg?-n:n).toString().padStart(k+1,"0");
+ const rest=k?digits.slice(-k):"",whole=k?digits.slice(0,-k):digits;
+ return (neg?"−":"")+(currencySymbols[c]||c+" ")+amountFmt.format(BigInt(whole))+(Number(rest)?"."+rest:"");
+};
+const fmt=(c,s)=>s==null?"—":price(c,BigInt(s.replace(".","")));
+const dates=model.cuts.map(c=>dated(c.at));
+const tabs=["Worklist","Pipeline","Proposals","Impact","Inputs"];
+let tab=0,focus=0,page=0,groups=[],visible=[],activeRows=[];
+const rowFor=(obj,title,subtitle,right,tag,shade="")=>({obj,title,subtitle,right,tag,shade});
+const inScope=x=>!$("owner").value||x.owner===$("owner").value;
+$("cut").textContent=dated(latest.at)+", "+latest.at.slice(0,4)+" · "+latest.at.slice(11,16)+" "+latest.at.slice(19);
+$("scope").textContent=(model.owner?"Seller "+model.owner:"Team workspace")+" · "+model.cuts.length+" snapshot"+(model.cuts.length===1?"":"s");
+for(const x of [...model.work,...model.drafts,...model.cuts.flatMap(c=>c.deals)])if(x.owner)owners.add(x.owner);
+if(!model.owner)$("owner").append(new Option("All owners",""));
+for(const o of [...owners].sort())$("owner").append(new Option(o,o));
+if(model.owner){$("owner").replaceChildren(new Option(model.owner,model.owner));$("owner").disabled=true}
+for(const c of Object.keys(model.scales).sort((a,b)=>a==="USD"?-1:b==="USD"?1:a.localeCompare(b)))$("currency").append(new Option(c,c));
+if(!$("currency").options.length)$("currency").hidden=true;
+const held=model.drafts.filter(d=>d.status==="HOLD").length;
+const warning=[];
+if(model.demo)warning.push("Fictional review.");
+if(latest.issues)warning.push(latest.issues+" workspace issues. Resolve coverage before using these records.");
+if(model.cuts.slice(0,-1).some(x=>x.issues))warning.push("Earlier coverage is incomplete.");
+$("flags").textContent=warning.join(" ");
+if(held){
+ const btn=button("Review "+held+" held proposal"+(held===1?"":"s"),()=>{
+  if(!model.owner)$("owner").value="";
+  $("tabs").children[2].click();$("show").value="Held";render();
+  activeRows[0]?.focus();
+ });
+ $("flags").append(" ",btn);
+}
+function plot(totals,c){
+ const host=$("plot");host.replaceChildren();
+ if(!c){host.append(node("p","Add valued deals with currency codes to compare snapshots.","small"));return}
+ if(totals.length<2){
+  host.append(node("h3","One snapshot"),node("p","Add an earlier workspace with --prior to compare open pipeline.","small"));return;
+ }
+ const ns="http://www.w3.org/2000/svg";
+ function add(parent,tag,values){
+  const e=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(values))e.setAttribute(k,v);
+  parent.append(e);return e;
+ }
+ const svg=add(host,"svg",{viewBox:"0 0 400 108",preserveAspectRatio:"none",role:"img",
+  "aria-label":totals.map((t,i)=>dates[i]+" "+price(c,t)).join(", ")});
+ const def=add(svg,"defs",{}),fade=add(def,"linearGradient",{id:"fill",x1:0,y1:0,x2:0,y2:1});
+ for(const [offset,opacity] of [[0,.22],[1,.015]])add(fade,"stop",{offset,"stop-color":"var(--blue)","stop-opacity":opacity});
+ const max=Math.max(...totals.map(Number),1);
+ const pts=totals.map((v,i)=>[5+390*i/(totals.length-1),100-89*Number(v)/max]);
+ for(const y of [11,55,100])add(svg,"line",{x1:5,y1:y,x2:395,y2:y,stroke:"var(--line)","stroke-dasharray":y===100?"none":"3 4"});
+ add(svg,"polygon",{points:"5,100 "+pts.join(" ")+" 395,100",fill:"url(#fill)"});
+ add(svg,"polyline",{points:pts.join(" "),fill:"none",stroke:"var(--blue)","stroke-width":2.6,"vector-effect":"non-scaling-stroke"});
+ pts.forEach(([cx,cy],i)=>{
+  const dot=add(svg,"circle",{cx,cy,r:4,fill:"var(--blue)",stroke:"white","stroke-width":1.5});
+  add(dot,"title",{}).textContent=dates[i]+" · "+price(c,totals[i]);
+ });
+ const axis=node("div",null,"axis");host.append(axis);
+ for(let i=0;i<dates.length;i++)if(dates.length<=4||i===0||i===dates.length-1)axis.append(node("span",dates[i]));
+}
+function summary(){
+ const c=$("currency").value,stage=new Map();
+ let included=0,other=0,unpriced=0;
+ const totals=model.cuts.map(cut=>cut.deals.filter(inScope).reduce((sum,d)=>{
+  if(d.closed)return sum;
+  if(!d.amount){if(cut===latest)unpriced++;return sum}
+  if(d.currency!==c){if(cut===latest)other++;return sum}
+  const n=BigInt(d.amount);
+  if(cut===latest){included++;const key=d.stage||"No stage";stage.set(key,(stage.get(key)||0n)+n)}
+  return sum+n;
+ },0n));
+ const total=totals.at(-1),diff=total-(totals.at(-2)??total);
+ $("amount").textContent=c?price(c,total):"—";
+ $("delta").textContent=previous&&c?(diff>0n?"+":"")+price(c,diff)+" since "+dates.at(-2):"Current snapshot";
+ $("delta").className=diff>0n?"positive":diff<0n?"warning":"small";
+ $("population").textContent=included+" open · "+other+" in other currencies · "+unpriced+" unpriced";
+ plot(totals,c);
+ $("stages").replaceChildren(node("h3","Open by stage"+(c?" · "+c:"")));
+ const buckets=[...stage].sort((a,b)=>a[1]===b[1]?0:a[1]>b[1]?-1:1);
+ if(buckets.length>3)buckets.push(["Other stages",buckets.splice(2).reduce((s,e)=>s+e[1],0n)]);
+ $("stages").style.setProperty("--buckets",String(Math.max(1,buckets.length)));
+ for(const [s,v] of buckets){
+  const item=node("div"),label=node("div",null,"label"),track=node("div",null,"track"),bar=node("b");
+  label.append(node("span",readable(s)),node("span",price(c,v),"num"));
+  bar.style.width=(total?Number(10000n*v/total)/100:0)+"%";track.append(bar);
+  item.append(label,track);$("stages").append(item);
+ }
+ if(!stage.size)$("stages").append(node("p","No priced deals in this currency.","small"));
+}
+function pipeline(){
+ const old=new Map((previous?.deals||[]).filter(inScope).map(d=>[d.id,d]));
+ const pairs=[];
+ for(const now of latest.deals.filter(inScope)){
+  const then=old.get(now.id);old.delete(now.id);
+  const changes=[];
+  if(!previous)changes.push("Current");
+  else if(!then)changes.push("Entered view");
+  else{
+   if(then.closed!==now.closed)changes.push(now.closed?"Closed":"Reopened");
+   if(then.stage!==now.stage)changes.push("Stage");
+   if(then.currency!==now.currency)changes.push("Currency");
+   else if(then.amount!==now.amount)changes.push("Value");
+   if(then.close!==now.close)changes.push("Close date");
+   if(then.owner!==now.owner)changes.push("Owner");
+   if(!changes.length)changes.push("Unchanged");
+  }
+  pairs.push({now,then,changes});
+ }
+ for(const then of old.values())pairs.push({then,changes:["Left view"]});
+ return pairs.map(obj=>{
+  const d=obj.now||obj.then;
+  return rowFor(obj,d.id+" · "+readable(d.stage),[d.account,d.owner].filter(Boolean).join(" · "),
+   d.value||"Unpriced",obj.changes.join(", "),obj.now?"":"warning");
+ });
+}
+const verbs={task:"Review task",suppress:"Suppression check",change:"CRM edit",approval:"Approval request"};
+function regroup(){
+ summary();
+ groups=[
+  model.work.filter(inScope).map(x=>rowFor(x,readable(x.type)+" · "+x.record,[x.account,x.owner,x.reason].filter(Boolean).join(" · "),
+   when(x.due)||"Unscheduled",x.contact_restriction==="true"?"Restricted":x.priority===0?"Calendar":x.priority===1?"Overdue":"Review",
+   x.priority===1||x.contact_restriction==="true"?"warning":x.priority===0?"blue":"")),
+  pipeline(),
+  model.drafts.filter(inScope).map(x=>rowFor(x,verbs[x.kind]+" · "+x.record,x.reason,x.owner||"Unassigned",
+   x.status==="HOLD"?"Held":picked.has(x.proposal_id)?"Selected":"Draft",x.status==="HOLD"?"warning":"blue")),
+  (model.impact?.deals||[]).filter(inScope).sort((a,b)=>String(a.currency).localeCompare(String(b.currency))||
+    (a.rank??1e6)-(b.rank??1e6)).map(x=>rowFor(x,x.deal+" · "+readable(x.stage),
+   [x.owner,x.confidence?readable(x.confidence)+" confidence":"No scenario",x.wait_days?x.wait_days+" days":""].filter(Boolean).join(" · "),
+   fmt(x.currency,x.advantage),readable(x.decision),x.decision==="HOLD"?"warning":x.decision==="PRIORITIZE"?"positive":"")),
+  Object.entries(model.tools).map(([k,x])=>rowFor(x,k,[...x.missing,...x.ambiguous].join(", ")||"Check with the receiving tool",
+   x.found+" / "+(x.found+x.missing.length+x.ambiguous.length),x.ambiguous.length?"Ambiguous":x.missing.length?"Incomplete":"Located"))
+ ];
+ groups.forEach((g,i)=>{
+  const el=$("tabs").children[i];el.setAttribute("aria-pressed",i===tab);
+  el.replaceChildren(document.createTextNode(tabs[i]),node("span",g.length,"num"));
+ });
+ $("save").disabled=!picked.size;$("save").textContent="Save selection ("+picked.size+")";
+}
+function render(keep=false){
+ regroup();
+ $("show").hidden=tab!==2;
+ const note=$("modelNote");note.replaceChildren();
+ if(tab===3&&model.impact){
+  const text=model.impact.allocation.map(p=>p.currency+" "+fmt(p.currency,p.advantage)+" · "+p.used+" of "+p.capacity+" slots"+(p.cutoff_tie?" · tie held":"")).join("   /   ");
+  note.textContent=text?"Modeled advantage across the original allocation · "+text:"No eligible positive-advantage deals in this scope.";
+ }
+ if(tab===2)note.textContent="Select drafts across filters. The saved file contains references for rechecking. It grants no authority.";
+ const term=$("search").value.trim().toLowerCase();
+ visible=groups[tab].filter(r=>{
+  if(tab===2&&$("show").value&&$("show").value!==r.tag)return false;
+  return [r.title,r.subtitle,r.right,r.tag,r.obj.deal,r.obj.account,r.obj.record,r.obj.field].join(" ").toLowerCase().includes(term);
+ });
+ if(!keep)focus=0;
+ focus=Math.min(focus,Math.max(0,visible.length-1));page=Math.floor(focus/pageSize);
+ const start=page*pageSize,end=Math.min(start+pageSize,visible.length);
+ $("count").textContent=(visible.length>pageSize?(start+1)+"–"+end+" · ":"")+visible.length+" of "+groups[tab].length+" "+(tab===4?"tools":"records");
+ $("list").replaceChildren();$("pager").replaceChildren();activeRows=[];
+ if(!visible.length){
+  const msg=tab===3&&!model.impact?"Supply a scenario file with --assumptions to compare acting now and waiting.":"No matching records in this view.";
+  $("list").append(node("p",msg,"empty"));$("detail").replaceChildren();$("detail").classList.remove("shown");
+  $("detail").hidden=true;return;
+ }
+ $("detail").hidden=false;
+ visible.slice(start,end).forEach((r,j)=>{
+  const idx=start+j;
+  const btn=button("",()=>choose(idx,true),"row"),a=node("span"),b=node("span",null,"edge");
+  a.append(node("strong",r.title),node("small",r.subtitle));
+  b.append(node("span",r.right,"num"),node("small",r.tag,r.shade));
+  btn.append(a,b);btn.setAttribute("aria-controls","detail");$("list").append(btn);activeRows.push(btn);
+ });
+ if(visible.length>pageSize){
+  for(const [label,shift] of [["Previous",-1],["Next",1]]){
+   const btn=button(label,()=>{focus=(page+shift)*pageSize;render(true);activeRows[0]?.focus()});
+   btn.disabled=shift<0?page===0:end===visible.length;$("pager").append(btn);
+  }
+ }
+ choose(focus,false);
+}
+function back(){
+ $("detail").classList.remove("shown");activeRows[focus%pageSize]?.focus();
+}
+function choose(index,open){
+ focus=index;
+ activeRows.forEach((el,n)=>el.setAttribute("aria-pressed",n===index%pageSize));
+ const r=visible[index],item=r.obj,panel=$("detail");panel.replaceChildren();
+ const ret=button("Back to list",back);ret.id="back";panel.append(ret);
+ const head=node("div",null,"label");
+ head.append(node("span",r.tag,"small "+r.shade),node("span",r.right,"num"));
+ panel.append(head,node("h2",r.title));
+ const table=node("dl");
+ function field(label,value){
+  if(value==null||value==="")return;
+  const pair=node("div");pair.append(node("dt",label),node("dd",value));table.append(pair);
+ }
+ const explain=(s,cls)=>panel.append(node("p",s,cls));
+ let choice;
+ if(tab===0){
+  explain(item.action);
+  field("Reason",item.reason);field("Owner",item.owner);field("Account",item.account);
+  field("Deal",item.deal);for(const [i,note] of item.context.entries())field(i?"Linked review":"Context",note.replace(/(\d{4})-(\d\d)-(\d\d)/g,"$1‑$2‑$3"));field("Source",origin(item.source));
+  field("Deal source",origin(item.deal_source));
+  choice=model.drafts.find(d=>d.kind==="task"&&d.record===item.record&&d.table===item.table&&d.after===item.action);
+ }else if(tab===1){
+  const {now,then}=item;
+  const label=(!now?"Absent from the latest view. Verify transfers and source coverage before treating this as a loss.":
+   !then&&previous?"First seen in this view. Check ownership and coverage before claiming new pipeline.":"Compare the original deal rows before changing the forecast.");
+  explain(label);
+  for(const [name,key] of [["Account","account"],["Owner","owner"],["Stage","stage"],["Value","value"],["Close","close"]]){
+   const a=then?.[key],b=now?.[key];field(name,then&&a!==b?(a||"—")+" → "+(b||"—"):b||a);
+  }
+  field("Previous",origin(then?.source));field("Current",origin(now?.source));
+ }else if(tab===2){
+  choice=item;explain(item.reason);
+  field("Account",item.account);field("Field",readable(item.field));
+  if(item.kind==="change"){
+   field("Current",item.before||"Blank");
+   if(item.expected!==item.before)field("Expected",item.expected||"Blank");
+  }
+  field("Proposed",item.after);field("Due",when(item.due));field("Source",item.evidence);
+  field("Revision",item.revision.slice(0,12));
+ }else if(tab===3){
+  explain(item.reason);
+  const cash=x=>fmt(item.currency,x);
+  field("Deal value",item.value);field("Currency",item.currency);field("Confidence",item.confidence);
+  if(item.inputs){
+   const d=item.inputs;
+   field("Gross margin",d.margin_pct+"%");field("Win chance",d.win_now_pct+"% now · "+d.win_later_pct+"% later");
+   field("Action costs",d.cost_now+" now · "+d.cost_later+" later");
+   field("Act now",cash(item.now));field("Wait "+item.wait_days+" days",cash(item.later));
+   field("Advantage now",cash(item.advantage));field("Break-even lift",item.break_even_pp==null?"No margin":item.break_even_pp+" pp");
+   field("Evidence",item.basis);field("Review slots",model.impact.slots_per_currency+" per currency");
+   field("Scope rank",item.rank);
+   if(item.alternative){
+    field("Alternative",item.alternative);
+    field("Difference",cash(item.swap_gap));
+   }
+  }
+  field("Source",origin(item.source));
+ }else{
+  explain("File availability for the entire workspace. The receiving tool still needs to validate these records.");
+  field("Located",item.found);field("Missing",item.missing.join(", ")||"None");field("Ambiguous",item.ambiguous.join(", ")||"None");
+ }
+ panel.append(table);
+ if(tab===3)panel.append(node("small","Modeled contribution after costs. Confidence is supplied by the reviewer. Filters preserve the original allocation.","sub"));
+ if(choice?.status==="HOLD")panel.append(node("strong",choice.blocked_by,"warning"));
+ if(choice?.status==="DRAFT"){
+  const id=choice.proposal_id,isPicked=picked.has(id);
+  const btn=button(isPicked?"Remove from selection":tab===0?"Select internal task":"Select draft",()=>{
+   if(isPicked)picked.delete(id);else picked.set(id,choice.revision);
+   $("message").textContent=(isPicked?"Removed ":"Selected ")+choice.record+". Nothing has been sent.";
+   const filtered=tab===2&&$("show").value==="Selected";
+   render(true);
+   if(filtered&&mobile.matches)back();
+   else ($("choose")||activeRows[focus%pageSize]||$("show")).focus({preventScroll:true});
+  },"primary");
+  btn.id="choose";panel.append(btn,node("small","Save a selection to recheck it against a fresh workspace.","sub"));
+ }
+ if(open){
+  if(mobile.matches)panel.classList.add("shown");
+  panel.focus({preventScroll:!mobile.matches});
+  if(mobile.matches)panel.scrollIntoView({block:"start"});
+ }
+}
+tabs.forEach((name,i)=>$("tabs").append(button(name,()=>{
+ tab=i;$("show").value="";$("search").value="";$("detail").classList.remove("shown");render();
+})));
+$("owner").onchange=()=>{$("detail").classList.remove("shown");render()};
+$("search").oninput=()=>{$("detail").classList.remove("shown");render()};
+$("show").onchange=()=>{$("detail").classList.remove("shown");render()};
+$("currency").onchange=summary;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("detail").contains(document.activeElement))back()});
+$("save").onclick=()=>{
+ if(!picked.size)return;
+ const items=Array.from(picked,([proposal_id,revision])=>({proposal_id,revision}));
+ const json=JSON.stringify({schema:"desk-selection/1",cut:latest.at,items},null,2);
+ const a=node("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download="desk-selection.json";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $("message").textContent="Selection prepared for local recheck. No external action taken.";
+};
+render();
+</script>
+</body>
+</html>

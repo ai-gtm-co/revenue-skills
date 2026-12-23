@@ -25,6 +25,10 @@ The standalone CSV runner reads the whole selected file locally. `--headers` pri
 
 The workspace command scans supported files under the selected folder. Supply only approved exports. A prepared tool folder can contain complete original input files. The account context can include other owners, workflow references, source paths and contact restrictions. A morning brief filtered by owner is a convenience. It cannot enforce access control. Keep the full workspace private, verify the audience and review any excerpt before sharing it. Local digests detect changes only relative to a trusted manifest.
 
+## Revenue desk and draft actions
+
+The generated HTML contains local scripts, review data and any prior cuts included at generation. Open only files generated from a trusted checkout. A filter changes the view and leaves the underlying data embedded. Keep HTML, downloaded selections and draft CSVs in private storage. A saved selection carries proposal identifiers and revisions. It cannot authorize an action or identify a reviewer. Recheck the latest records, contact restrictions and permissions independently before acting. The full review packet can contain expected and proposed values, internal tasks and workflow links.
+
 ## What the output can reveal
 
 | Output | Treat as sensitive because |

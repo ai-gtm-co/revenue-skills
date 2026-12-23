@@ -1,0 +1,5 @@
+deal_id,currency,margin_pct,win_now_pct,win_later_pct,cost_now,cost_later,wait_days,confidence,basis
+D11,USD,70,60,48,360,120,7,medium,cohort-11
+D12,EUR,65,55,40,210,95,7,low,renewal-review
+D13,USD,75,48,32,240,180,7,high,proposal-review
+D14,EUR,60,34,33,160,40,7,medium,segment-04

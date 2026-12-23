@@ -156,7 +156,7 @@ def money(deal):
     return None
 
 
-def brief(graph, owner, limit, machine):
+def brief(graph, owner, limit, machine, *, full=False):
     require(1 <= limit <= 100 and owner.strip() == owner and owner, "Choose a seller ID and a limit from 1 to 100.")
     at = instant(graph["at"])
     today = at.date()
@@ -264,6 +264,8 @@ def brief(graph, owner, limit, machine):
 
     calendar.sort(key=lambda r: (r["due"], r["record"]))
     tasks.sort(key=lambda r: (r["priority"], r["due"] or "9999", r["table"], r["record"]))
+    if full:
+        limit = len(tasks)
     result = dict(state="HOLD" if graph["issues"] else "REVIEW", at=graph["at"], owner=owner,
                   meetings=calendar, priorities=tasks[:limit], remaining=max(0, len(tasks) - limit),
                   issues=graph["issues"], authority="none", population="UNVERIFIED")
