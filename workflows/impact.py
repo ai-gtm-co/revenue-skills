@@ -83,6 +83,8 @@ def evaluate(graph, path, owner, slots):
                 item["reason"] = "Reconcile coverage and ownership before allocating a slot."
             elif deal.get("contact_restriction") == "true":
                 item["reason"] = "Review the contact restriction internally."
+            elif deal.get("approval_review"):
+                item["reason"] = deal["approval_review"]
             elif max(Decimal(item["now"]), Decimal(item["later"])) <= 0:
                 item["reason"] = "Neither alternative has positive expected contribution."
             elif Decimal(item["advantage"]) <= 0:

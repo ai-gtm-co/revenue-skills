@@ -51,22 +51,31 @@ def save(args, graph, proposals):
             (not args.previous or not dest.is_relative_to(args.previous)), "Use a book ID and a new sibling folder.")
     items, events, parent = {}, [], None
     cut = graph["at"]
+    require(not args.updates or args.previous, "Use --previous with the book that supplied the updates.")
     if args.previous:
         prior, parent = book(args.previous)
         require(prior["scope"] == args.scope and prior["owner"] == args.owner and instant(prior["at"]) <= instant(cut),
                 "Keep the same book and seller and use a current cut.")
         items, events = prior["items"], prior["events"]
+        if binding(args.folder) != prior["workspace"]:
+            require(instant(prior["at"]) < instant(cut) and
+                    all(not v.get("updated") or instant(v["updated"]) <= instant(cut) for v in items.values()),
+                    "Use the original workspace or a later cut that includes the latest review time.")
     seen = set()
     for proposal in proposals:
         key = proposal["proposal_id"]
         seen.add(key)
         old = items.get(key)
-        changed = old and (old["revision"] != proposal["revision"] or not old["present"])
+        # Older books carry only a strict revision. Preserve them on an exact match.
+        same = old and (old["revision"] == proposal["revision"] or
+                        old.get("substance") and old["substance"] == proposal.get("substance"))
+        changed = old and (not same or not old["present"])
         status = "REOPENED" if changed else old["status"] if old else "PROPOSED"
         if not old or changed:
             events.append(dict(proposal_id=key, revision=proposal["revision"], status=status, at=cut,
                                cause="new" if not old else "returned" if not old["present"] else "revised"))
-        items[key] = dict(revision=proposal["revision"], kind=proposal["kind"], record=proposal["record"],
+        items[key] = dict(revision=proposal["revision"], substance=proposal.get("substance"),
+                          kind=proposal["kind"], record=proposal["record"],
                           owner=proposal["owner"], due=proposal["due"], status=status, present=True,
                           held=proposal["status"] == "HOLD", first_seen=old["first_seen"] if old else cut,
                           last_seen=cut, updated=old.get("updated") if old else None)

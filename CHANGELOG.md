@@ -2,6 +2,9 @@
 
 ## Main since 0.3.0
 
+- Reconcile contact restrictions across linked records, prioritize contract notice dates and preserve decision history after CSV sorting.
+- Detect incomplete export pages and separate approval evidence from recovery inputs. Flag comparison gaps and surface held reviews directly in the desk.
+
 - [Run connected reviews](docs/team.md) against a frozen workspace, load local findings into the desk and track decisions across cuts.
 - Apply territory, calendar, stage and approval policies. Export role-specific reports, reconcile pipeline by currency and review contract notice dates.
 

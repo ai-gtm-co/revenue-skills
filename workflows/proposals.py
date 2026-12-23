@@ -20,6 +20,15 @@ def fingerprint(value):
     return digest(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
 
 
+def substance(value):
+    """Ignore row positions in the decision book. Selection revisions stay byte-sensitive."""
+    if isinstance(value, dict):
+        return {k: substance(v) for k, v in value.items() if k not in ("row", "link_row")}
+    if isinstance(value, list):
+        return [substance(v) for v in value]
+    return value
+
+
 def agenda(graph, owner):
     """Rank one owner's visible records at a time. Keep every row for the review packet."""
     grouped = defaultdict(lambda: {table: {} for table in IDS})
@@ -50,13 +59,17 @@ def propose(graph, work, owner, changes):
         if not assigned:
             block = block or "Assign a responsible reviewer."
         src = record["source"]
+        if kind == "suppress" and record.get("restriction_sources"):
+            src = record["restriction_sources"][0]["source"]
         item = dict(proposal_id=key, status="HOLD" if block else "DRAFT", kind=kind, owner=assigned,
                     table=table, record=ref, field=field, before=before, after=after, due=due or "",
                     reason=why, evidence=f"{src['file']} · row {src['row']}", authority="none", blocked_by=block,
                     account=record.get("account_id"), deal=record.get("deal_id"),
                     expected=evidence["expected"] if kind == "change" else "")
         dependencies = [records[k].get(record.get(IDS[k])) for k in ("deals", "accounts", "contacts")]
+        meaning = fingerprint(substance([dict(item, evidence=src["file"]), record, dependencies, evidence]))
         item["revision"] = fingerprint([item, record, dependencies, evidence])
+        item["substance"] = meaning
         drafts.append(item)
 
     for item in work:
@@ -73,11 +86,12 @@ def propose(graph, work, owner, changes):
                 assigned[row["contact_id"]].add(row["owner"])
             if owner and row.get("owner") != owner:
                 continue
-            if table == "leads" and row.get("do_not_contact") == "true":
+            if row.get("do_not_contact") == "true" and not row.get("contact_id"):
                 add("suppress", table, row, "outbound_eligibility", "restricted", "suppress",
-                    "Verify this lead is absent from active outbound audiences.")
+                    "Verify this record is absent from active outbound audiences.")
     for key, row in records["contacts"].items():
-        if row.get("do_not_contact") != "true" or owner and owner not in assigned[key]:
+        if (row.get("do_not_contact") != "true" and row.get("contact_restriction") != "true"
+                or owner and owner not in assigned[key]):
             continue
         reviewer = owner or (next(iter(assigned[key])) if len(assigned[key]) == 1 else "permissions desk")
         add("suppress", "contacts", row, "outbound_eligibility", "restricted", "suppress",
@@ -129,11 +143,13 @@ def propose(graph, work, owner, changes):
     return drafts
 
 
-def selected(rows, path, cut):
+def selected(rows, path, cut, *, owner=None, scope=None):
     if not path:
         return rows
     doc = decode(read(path))
     require(doc["schema"] == "desk-selection/1" and doc["items"], "Choose a nonempty desk selection.")
+    require("owner" not in doc or doc["owner"] == owner, "Use the same seller scope as the selection.")
+    require(not doc.get("book") or doc["book"] == scope, "Recheck this selection with its decision book.")
     require(instant(doc["cut"]) <= instant(cut), "Recheck the selection against a current or later workspace.")
     ids = {p["proposal_id"]: p["revision"] for p in doc["items"]}
     require(len(ids) == len(doc["items"]), "Duplicate proposal IDs.")
@@ -148,7 +164,7 @@ def export(graph, rows, args):
     dest = private(args.out)
     require(dest.parent.is_dir() and not dest.exists() and not dest.is_relative_to(args.folder),
             "Choose a new private folder outside the input workspace.")
-    rows = selected(rows, args.selection, graph["at"])
+    rows = selected(rows, args.selection, graph["at"], owner=args.owner, scope=getattr(args, "book_scope", None))
     batches = {path: [] for path in [*OUTPUTS.values(), "holds.csv"]}
     for item in rows:
         filename = "holds.csv" if item["status"] == "HOLD" else OUTPUTS[item["kind"]]

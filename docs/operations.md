@@ -4,6 +4,8 @@
 
 Use a full checkout and Python 3.12 or newer. Run these commands from the repository root. The examples are fictional. Use a private, unsynced parent folder outside all repositories for your own files. Choose new names for outputs. Any command that returns `HOLD` exits with code 3, even when the output file was saved correctly.
 
+A JSON export with another page or a total that disagrees with the record array needs reconciliation. Combine all pages for the same query and cutoff, then verify the count against the source. The reader stops on broken CSV quoting. Correct the export before retrying.
+
 ## One file, one decision
 
 **Which open deals need attention before the forecast call?** Export the open pipeline at one cutoff, one row per opportunity. Include the stable ID, owner, stage, amount, currency and close date. Omit notes and buyer details.
@@ -67,6 +69,7 @@ Use a constant only for a documented invariant such as a single-currency report.
 | `text`, `integer`, `yes-no` | Preserve identifiers, read nonnegative whole units or normalize explicit boolean values. |
 | `major-2`, `major-2-grouped`, `major-2-comma` | Convert `1320.45`, `1,320.45` or `1.320,45` respectively to exact two-decimal storage units. No rounding or exchange conversion. |
 | `major-0`, `major-3` | Explicit zero or three decimal places. Separate currency scales before converting. Confirm the downstream policy supports the scale. |
+| `iso-calendar` | Accept a date or a timestamp such as `2026-12-31T23:00:00-06:00`. Keep the date as supplied. Normalize time zones before mapping if the reporting calendar differs. |
 | `iso-date`, `mdy`, `dmy`, `dmy-dot` | Use `2026-12-31`, `12/31/2026`, `31/12/2026` or `31.12.2026`. |
 | `sheet-date`, `iso-day-of-timestamp` | Convert a whole worksheet serial using the workbook epoch, or keep the calendar day as written in an ISO timestamp. Convert time zones upstream if necessary. |
 

@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from impact import scale
+from seller import notice_date
 from ops_io import csv_bytes, write
 
 RECIPES = {
@@ -53,12 +54,7 @@ def renewals(graph):
     accounts = graph["records"]["accounts"]
     for key, row in accounts.items():
         renewal, days = row.get("renewal_date"), row.get("notice_days")
-        cutoff = None
-        if renewal and days is not None:
-            try:
-                cutoff = date.fromisoformat(renewal) - timedelta(days=int(days))
-            except (OverflowError, ValueError):
-                pass
+        cutoff = notice_date(row)
         issues = []
         if not row.get("owner"):
             issues.append("missing_owner")

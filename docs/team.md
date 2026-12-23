@@ -107,7 +107,7 @@ python -I -B -S gtm.py workspace ../exports --at 2026-12-01T08:00:00-06:00 --pol
 - `stage_aliases` maps every exact source value to a stage. Use `won` or `lost` for terminal codes. Review unknown codes and conflicting close flags in `issues.json`.
 - `territories` maps each territory to eligible owner IDs. Unknown territories and ineligible assignments stay out of seller queues.
 - `arrived_at` requires an offset. The response clock runs during one daily interval on ISO weekdays, excluding listed holidays. The earlier of the supplied and calculated deadlines wins. The cutoff offset stays fixed. Reconcile daylight-saving transitions separately.
-- `approval_major` holds proposed CRM edits at or above each currency limit, and when pricing or the currency limit is missing. The desk drafts an approval request. A local decision never grants approval.
+- `approval_major` holds proposed CRM edits at or above each currency limit, and when pricing or the currency limit is missing. The desk drafts an approval request and holds the affected deal out of ranked action slots. A local decision never grants approval.
 - A saved plan pins the policy bytes. After changing a policy, inspect a fresh cut. These rules govern the workspace. Specialist packets retain their own source controls.
 
 ## Carry decisions into the next review
@@ -120,7 +120,9 @@ python -I -B -S gtm.py dashboard ../today --decisions ../book2 --out ../team.htm
 
 Copy `../book/updates.csv` to `../reviewed.csv`. Keep the supplied IDs and revisions. Complete only reviewed rows with a status, reviewer ID, offset timestamp and short evidence reference. Preserve `register.csv` and `history.json`. Use later timestamps for later transitions. Repeat the same `--changes` file and owner filter on matching commands if used.
 
-A proposal can be `ACCEPTED` or `REJECTED`. Record `COMPLETED` only after verifying the outcome separately. A closed decision can be `REOPENED`. On the next cut, use the same scope and `--previous ../book2`. A changed or returning proposal reopens. Missing items remain visible in history. Held proposals cannot advance to acceptance. Keep the original book for audit.
+A proposal can be `ACCEPTED` or `REJECTED`. Record `COMPLETED` only after verifying the outcome separately. A closed decision can be `REOPENED`. On the next cut, use the same scope and `--previous ../book2`. A changed or returning proposal reopens. Sorting the source CSV alone preserves a recorded decision. The exact evidence location still matters for saved selections. Recreate a selection after reordering rows. Use the same seller and decision book scope when exporting it.
+
+Supply `--previous` when recording updates. Keep the same workspace for a second review of the same cut, or build a later cut at or after the last decision time. Older books use exact revisions until their first matching review after the upgrade. Missing items remain visible in history. Held proposals cannot advance to acceptance. Keep the original book for audit.
 
 ## Send each reviewer the right detail
 
@@ -133,4 +135,4 @@ python -I -B -S gtm.py report ../today --role cro --prior ../earlier --out ../ou
 python -I -B -S gtm.py report ../today --role finance --prior ../earlier --out ../bridge.json
 ~~~
 
-The seller receives assigned work. Operations sees coverage and decision counts. Add `--run` from the same workspace for specialist findings. The CRO sees aggregate pipeline by currency, including past-due and upcoming close dates. Finance can reconcile opening value through additions, price changes, closures, missing records, reopenings and currency changes. A disappearance is never booked as a win. Use `.html` or `.json` for any role. Check the recipient manually. These files provide no access control.
+The seller receives assigned work. Seller dashboards exclude team tool results. Use `--run` on the team dashboard without `--owner`. The Reviews tab shows all findings for the run even while browsing a single owner in the team view. Operations sees coverage and decision counts. Add `--run` from the same workspace for specialist findings. The CRO sees aggregate pipeline by currency, including past-due and upcoming close dates. Finance can reconcile opening value through additions, price changes, closures, missing records, reopenings and currency changes. A disappearance is never booked as a win. Changed policy revisions, an empty comparison cut or missing open deals make the movement unverified, including a missing deal valued at zero. Use `.html` or `.json` for any role. Check the recipient manually. These files provide no access control.

@@ -49,7 +49,7 @@ def snapshot(graph, owner):
                          currency=deal.get("currency"), amount=deal.get("amount_minor") if price else None,
                          value=price, stage=deal.get("stage"), close=deal.get("close_date"),
                          source=deal["source"], closed=deal["finished"]))
-    return dict(at=graph["at"], issues=graph["issues"], deals=rows)
+    return dict(at=graph["at"], issues=graph["issues"], policy=graph.get("policy"), deals=rows)
 
 
 def history(graph, args):
@@ -118,8 +118,10 @@ def review(args):
     import decisions
     if args.command == "decisions":
         return decisions.save(args, graph, drafts)
+    args.book_scope = None
     if args.decisions:
-        decisions.attach(args.decisions, args.folder, args.owner, drafts)
+        history_book = decisions.attach(args.decisions, args.folder, args.owner, drafts)
+        args.book_scope = history_book["scope"]
     if args.command == "proposals":
         return proposals.export(graph, drafts, args)
     cuts = history(graph, args)
@@ -129,7 +131,10 @@ def review(args):
     scenarios = impact.evaluate(graph, args.assumptions, args.owner, args.slots) if args.assumptions else None
     state = "HOLD" if (any(c["issues"] for c in cuts) or any(p["status"] == "HOLD" for p in drafts)
                        or scenarios and scenarios["state"] == "HOLD") else "REVIEW"
+    if any(c["policy"] != cuts[-1]["policy"] for c in cuts[:-1]):
+        state = "UNVERIFIED"
     if args.run:
+        require(args.owner is None, "Specialist results cover the team. Omit --run for one seller.")
         from suite import read_run
         execution = read_run(args.run, args.folder)
         if execution["state"] in ("INVALID", "UNVERIFIED") or state == "REVIEW":
@@ -141,7 +146,10 @@ def review(args):
                                    else ["accounts"], ambiguous=[])
             tools[name]["finding"] = {k: check.get(k) for k in ("owner", "state", "reason", "next", "metrics")}
         tools = {k: tools[k] for k in execution["checks"]}
-    payload = dict(state=state, demo=args.demo, owner=args.owner, work=work, drafts=drafts, cuts=cuts, tools=tools,
+    if args.owner is not None:
+        tools = {}
+    payload = dict(state=state, demo=args.demo, owner=args.owner, book=args.book_scope,
+                   work=work, drafts=drafts, cuts=cuts, tools=tools,
                    scales={k: impact.scale(k) for k in currencies}, impact=scenarios)
     write(args.out, render(payload))
     return dict(state=state, authority="none", open_items=len(work), proposals=len(drafts),

@@ -179,7 +179,37 @@ def workbook(data, sheet, start):
                                                 "header_row": start, "epoch": epoch})
 
 
+def complete_page(obj, count):
+    """Reject common partial-page indicators before flattening a record collection."""
+    message = "Complete pagination and reconcile the record count before converting the export."
+    extra = obj.get("additional_data") or {}
+    require(isinstance(extra, dict), message)
+    for group in (obj, obj.get("paging"), obj.get("pagination"), obj.get("info"), obj.get("meta"),
+                  extra.get("pagination")):
+        if not group:
+            continue
+        require(isinstance(group, dict), message)
+        require(not any(group.get(k) for k in ("@odata.nextLink", "nextRecordsUrl", "next", "nextLink",
+                                                "nextPageToken", "next_page_token", "next_cursor", "nextCursor")),
+                message)
+        for key in ("hasMore", "has_more", "more_records", "more_items_in_collection"):
+            require(str(group.get(key, False)).casefold() in ("false", "0", "none"), message)
+        if "done" in group:
+            require(str(group["done"]).casefold() in ("true", "1"), message)
+        for key in ("totalSize", "total_count", "totalCount", "@odata.count", "total"):
+            if group.get(key) is not None:
+                value = str(group[key])
+                require(value.isascii() and value.isdigit() and int(value) == count, message)
+
+
 def parse(data, *, header_row=1, sheet=1, encoding="auto", delimiter="auto"):
+    try:
+        return parse_table(data, header_row=header_row, sheet=sheet, encoding=encoding, delimiter=delimiter)
+    except csv.Error:
+        raise Stop("Check CSV quoting, delimiter and field length. No partial rows were accepted.") from None
+
+
+def parse_table(data, *, header_row, sheet, encoding, delimiter):
     require(header_row >= 1 and sheet >= 1, "Sheet and header row numbers start at one.")
     if data.startswith(b"PK\x03\x04"):
         return workbook(data, sheet, header_row)
@@ -198,11 +228,7 @@ def parse(data, *, header_row=1, sheet=1, encoding="auto", delimiter="auto"):
                       if isinstance(obj.get(k), list)]
             require(len(arrays) <= 1, "Select one record array.")
             if arrays:
-                require(not any(obj.get(k) for k in ("@odata.nextLink", "nextRecordsUrl"))
-                        and not (obj.get("paging") or {}).get("next")
-                        and not (obj.get("info") or {}).get("more_records")
-                        and not ((obj.get("additional_data") or {}).get("pagination") or {}).get("more_items_in_collection")
-                        and obj.get("done") is not False, "Complete pagination before converting the export.")
+                complete_page(obj, len(arrays[0]))
             obj = arrays[0] if arrays else [obj]
         return (*records(obj), {"format": "json"})
     lines = body.splitlines(keepends=True)

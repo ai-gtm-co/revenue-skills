@@ -45,6 +45,8 @@ def freeze(args, tool, info, files, dest):
     hashes = {}
     for name in INPUTS[tool]:
         source = info["sources"].get(name)
+        if source and name in ("correction.json", "readback.json"):
+            require(Path(source).name == name, "Rebuild the workspace with separate review and recovery packets.")
         if name in info["prepared"]:
             path = args.folder / "inputs" / tool / name
             expected = info.get("prepared_sha256", {}).get(name)

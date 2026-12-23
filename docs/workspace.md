@@ -42,11 +42,17 @@ Start with whichever tables you have. The reader recognizes common report labels
 
 | File | Identifiers and relationships | Fields that affect the brief |
 | --- | --- | --- |
-| `accounts.csv` | `account_id` | `owner`, `renewal_date`, `risk`, `expansion` |
+| `accounts.csv` | `account_id` | `owner`, `renewal_date`, `notice_days`, `risk`, `expansion` |
 | `contacts.csv` | `contact_id`, `account_id` | `do_not_contact` |
-| `deals.csv` | `deal_id`, `account_id`, `contact_id` | `owner`, `stage`, `is_closed`, `amount_minor`, `currency`, `close_date`, `next_step_date`, `last_activity` |
-| `activities.csv` | `activity_id`, linked `deal_id`, `contact_id` or `account_id` | `owner`, `kind`, `status`, `due_at` |
-| `leads.csv` | `lead_ref`, `account_id`, `contact_id` | `owner`, `status`, `due_at`, `do_not_contact`, optional `received_ms` for routing |
+| `deals.csv` | `deal_id`, `account_id`, `contact_id` | `owner`, `stage`, `is_closed`, `amount_minor`, `currency`, `close_date`, `next_step_date`, `last_activity`, `do_not_contact` |
+| `activities.csv` | `activity_id`, linked `deal_id`, `contact_id` or `account_id` | `owner`, `kind`, `status`, `due_at`, `do_not_contact` |
+| `leads.csv` | `lead_ref`, `account_id`, `contact_id` | `owner`, `status`, `due_at`, `do_not_contact`, `territory`, `arrived_at`, optional `received_ms` for routing |
+
+**How restrictions travel.** A positive flag on a linked lead, contact, activity or deal takes precedence across that exact contact ID. The suppression review points to the positive source row. An activity on a restricted deal stays internal. Other people at the same account keep their own preferences. A missing restriction is never permission to contact someone.
+
+**Which date to work from.** Supply `notice_days` in calendar days. The seller queue uses the same notice deadline as the [renewal review](team.md#renewal). Run the full review to identify missing terms. Use `arrived_at` with an explicit offset for response clocks. `received_ms` belongs to the routing replay.
+
+After upgrading, inspect a new plan to pick up newly supported columns. Previously saved plans retain their reviewed mappings.
 
 Use one row per primary ID. Use ISO dates for calendar fields. A timestamp needs a UTC offset. A date-only task is due at the end of that local day. Use explicit times for meetings. Boolean fields accept yes/no, true/false or 1/0. Deal values accept integer minor units or a reviewed major-unit mapping. The brief formats each deal in its own currency.
 
@@ -81,7 +87,7 @@ Reuse the reviewed plan with the same file names and header sets. A changed colu
 python -I -B -S gtm.py workspace ../exports --plan ../reviewed-plan.json --prepare weekly-close --out ../next-cut
 ~~~
 
-`--prepare` accepts a repository name or `all`. It writes available files under `inputs/<tool>/` in the new workspace. Exact native files are copied in full. Put them at their canonical paths, such as `weekly-close/previous.csv`, when file names overlap. Native inputs stay separate from seller tables. An approved projection can build the current Weekly Close snapshot or Lead Routing arrivals from mapped fields. Row completeness and IDs matter. Preserve the routing clock's original millisecond scale.
+`--prepare` accepts a repository name or `all`. It writes available files under `inputs/<tool>/` in the new workspace. Exact native files are copied in full. Keep CRM migration tables under `exports/source/` and `exports/staged/`. A malformed file at an expected path must be corrected before that input can run. Keep `approval-graph/readback.json` separate from `delivery-recovery/correction.json`. Use the [correction route](routes.md#trace-a-correction) to deliberately share one verified event. Put them at their canonical paths, such as `weekly-close/previous.csv`, when file names overlap. Native inputs stay separate from seller tables. An approved projection can build the current Weekly Close snapshot or Lead Routing arrivals from mapped fields. Row completeness and IDs matter. Preserve the routing clock's original millisecond scale.
 
 Check `report.json` before running [the receiving tool](routes.md). A complete file set means the expected inputs were found. Each tool still verifies business rules, permissions, scope and evidence. Missing rosters, approval decisions, historical snapshots and territory policies are never generated. Use [the single-file inspector](operations.md) for more mapping options.
 

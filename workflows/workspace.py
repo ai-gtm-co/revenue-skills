@@ -13,12 +13,13 @@ from ops_map import GROUPS, NATIVE, contracts, key, suggest, transform, units
 from seller import LINKS, build, brief, context, instant
 
 INPUTS = decode(read(ROOT / "workflows/workspace_inputs.json"))
+PACKET_PATHS = {tool + "/" + dest: (tool, dest) for tool, fields in INPUTS.items() for dest in fields}
 SUFFIXES = {".csv", ".tsv", ".psv", ".xlsx", ".json", ".jsonl", ".ndjson"}
 FIELDS = {
     "accounts": "account_id owner renewal_date risk expansion notice_days",
     "contacts": "contact_id account_id do_not_contact",
-    "deals": "deal_id account_id contact_id owner stage is_closed amount_minor currency close_date next_step_date last_activity",
-    "activities": "activity_id account_id contact_id deal_id owner kind due_at status",
+    "deals": "deal_id account_id contact_id owner stage is_closed amount_minor currency close_date next_step_date last_activity do_not_contact",
+    "activities": "activity_id account_id contact_id deal_id owner kind due_at status do_not_contact",
     "leads": "lead_ref account_id contact_id owner due_at status received_ms do_not_contact territory arrived_at",
 }
 EXTRA = {
@@ -128,7 +129,7 @@ def draft(headers, role):
             uncertain[name] = hits
         spec["from"] = hits[0] if len(hits) == 1 else None
         if name in ("renewal_date", "next_step_date", "last_activity"):
-            spec["format"] = "iso-date"
+            spec["format"] = "iso-calendar"
         if name in ("risk", "expansion", "do_not_contact", "is_closed"):
             spec["format"] = "yes-no"
         if name in ("received_ms", "notice_days"):
@@ -177,8 +178,21 @@ def skill_matches(headers, definitions):
 
 def packet_matches(name, headers, obj):
     """Match original files without renaming a source cut into a staged cut."""
+    parts = Path(name).parts
     for tool, inputs in INPUTS.items():
+        if len(parts) > 1 and parts[0] in INPUTS and parts[0] != tool:
+            continue
         for dest, expected in inputs.items():
+            if name in PACKET_PATHS and PACKET_PATHS[name] != (tool, dest):
+                continue
+            # A readback is intentionally shared only by the explicit correction route.
+            if dest in ("readback.json", "correction.json") and parts[-1] != dest:
+                continue
+            if tool == "crm-diff":
+                if dest == "map.json" and (not isinstance(obj, dict) or not {"source", "staged"} <= obj.keys()):
+                    continue
+                if dest.startswith(("exports/source/", "exports/staged/")) and parts[-2:] != Path(dest).parts[-2:]:
+                    continue
             if dest.endswith(".json"):
                 if not isinstance(obj, dict):
                     continue
@@ -253,6 +267,11 @@ def scan(args, paths, rules=None):
                 plans[name] = dict(options={}, layout=None, headers=[], role=None, fields={})
                 continue
             native = list(packet_matches(name, headers, obj))
+        if name in PACKET_PATHS and PACKET_PATHS[name] not in native:
+            issues.append(dict(file=name, issue="PACKET_MISMATCH"))
+            plans[name] = dict(options=options, layout=layout, headers=headers, role=None, fields={})
+            file["role"] = None
+            continue
         if name == "links.csv":
             require(headers == ["tool", "reference", "entity", "id"], "Use links.csv columns tool,reference,entity,id.")
             bridges = rows
@@ -322,6 +341,10 @@ def packets(args, folder, sources, available, inventory, tables):
         for dest in contract:
             choices = available.get((tool, dest), [])
             exact = [n for n in choices if n == tool + "/" + dest]
+            if tool + "/" + dest in sources and not exact:
+                # Never repair a malformed or ignored named file with an unrelated export.
+                missing.append(dest)
+                continue
             choices = exact or choices
             if len(choices) > 1:
                 ambiguous.append(dest)

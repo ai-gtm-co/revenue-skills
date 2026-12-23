@@ -117,7 +117,7 @@ def suggest(headers, target, fields):
         elif f.lower() in ("currency", "currencyisocode"):
             fmt = "currency"
         elif f in ("close_date", "CreatedDate") or f in ("close", "opened", "updated") and source and key(source) != key(f):
-            fmt = "iso-date"
+            fmt = "iso-calendar"
         mapping[f] = {"from": source, "format": fmt}
     return mapping, missing, ambiguous
 
@@ -230,7 +230,10 @@ def transform(cell, spec, layout):
     if fmt == "iso-day-of-timestamp":
         require("T" in s, "Expected an ISO timestamp.")
         return datetime.fromisoformat(s).date().isoformat()
-    if fmt == "iso-date":
+    if fmt in ("iso-date", "iso-calendar"):
+        if fmt == "iso-calendar" and re.fullmatch(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,6})?)?(?:Z|[+-]\d\d:\d\d)?", s):
+            # A date field uses the calendar date as exported. Never shift it to the host timezone.
+            return datetime.fromisoformat(s).date().isoformat()
         require(re.fullmatch(r"\d{4}-\d\d-\d\d", s), "Check date order.")
         return date.fromisoformat(s).isoformat()
     if fmt in ("mdy", "dmy", "dmy-dot"):

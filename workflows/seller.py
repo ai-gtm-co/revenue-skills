@@ -127,6 +127,25 @@ def build(tables, issues, at):
             if table != "contacts" and not row.get("owner") and not row.get("finished"):
                 reject("UNASSIGNED", "owner")
             records[table][ref] = row
+    # A positive restriction wins across exact contact links. Never use a shared
+    # account, address or display name to infer that two people are identical.
+    restricted = defaultdict(list)
+    for table, rows in records.items():
+        for ref, row in rows.items():
+            if row.get("contact_id") and row.get("do_not_contact") == "true":
+                restricted[row["contact_id"]].append(dict(table=table, record=ref, source=row["source"]))
+    for key, sources in restricted.items():
+        contact = records["contacts"].get(key)
+        if contact and contact.get("do_not_contact") != "true":
+            contact["restriction_sources"] = sorted(sources, key=lambda x: (x["table"], x["record"]))
+    for table in records.values():
+        for row in table.values():
+            if row.get("contact_id") in restricted:
+                row["contact_restriction"] = "true"
+    for row in records["activities"].values():
+        deal = records["deals"].get(row.get("deal_id"), {})
+        if deal.get("contact_restriction") == "true":
+            row["contact_restriction"] = "true"
     return dict(schema="revenue-context/1", at=at.isoformat(), records=records, accounts=groups,
                 issues=len(issues), authority="none", population="UNVERIFIED")
 
@@ -156,6 +175,16 @@ def money(deal):
             value = Decimal(amount).scaleb(-scale)
             return f"{currency} {value:,.{scale}f}"
     return None
+
+
+def notice_date(row):
+    """Subtract contractual calendar days. Absent terms never imply same-day notice."""
+    if not row.get("renewal_date") or row.get("notice_days") is None:
+        return None
+    try:
+        return date.fromisoformat(row["renewal_date"]) - timedelta(days=int(row["notice_days"]))
+    except (OverflowError, ValueError):
+        return None
 
 
 def brief(graph, owner, limit, machine, *, full=False):
@@ -254,8 +283,14 @@ def brief(graph, owner, limit, machine, *, full=False):
         if row.get("owner") != owner:
             continue
         renewal = row.get("renewal_date")
-        if row.get("risk") == "true":
-            add("accounts", row, 2, "risk", renewal, "Risk flag in the account export",
+        notice = notice_date(row)
+        if notice and notice <= today + timedelta(days=30):
+            add("accounts", row, 1 if notice < today else 2, "renewal", notice.isoformat(),
+                ("Notice date passed" if notice < today else "Notice due within 30 days") +
+                (" · account at risk" if row.get("risk") == "true" else ""),
+                "Verify the signed terms, amendments and notice history with the renewal owner.")
+        elif row.get("risk") == "true":
+            add("accounts", row, 2, "risk", notice.isoformat() if notice else renewal, "Risk flag in the account export",
                 "Check the risk evidence and name a recovery owner.")
         elif renewal and date.fromisoformat(renewal) <= today + timedelta(days=30):
             add("accounts", row, 3, "renewal", renewal, "Renewal due within 30 days or past due",

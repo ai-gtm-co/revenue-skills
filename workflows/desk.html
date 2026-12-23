@@ -167,7 +167,17 @@ const warning=[];
 if(model.demo)warning.push("Fictional review.");
 if(latest.issues)warning.push(latest.issues+" workspace issues. Resolve coverage before using these records.");
 if(model.cuts.slice(0,-1).some(x=>x.issues))warning.push("Earlier coverage is incomplete.");
+if(model.cuts.some(c=>c.policy?.sha256!==latest.policy?.sha256))
+ warning.push("Operating rules changed. Check which pipeline movements reflect a policy change.");
+const outcomes=Object.values(model.tools).map(x=>x.finding).filter(Boolean);
+const blockers=outcomes.filter(x=>["HOLD","INVALID","UNVERIFIED"].includes(x.state)).length;
 $("flags").textContent=warning.join(" ");
+if(blockers){
+ const link=button(blockers+" specialist review"+(blockers===1?" needs":"s need")+" attention",()=>{
+  $("tabs").children[4].click();activeRows[0]?.focus();
+ });
+ $("flags").append(" ",link);
+}
 if(held){
  const btn=button("Review "+held+" held proposal"+(held===1?"":"s"),()=>{
   if(!model.owner)$("owner").value="";
@@ -318,11 +328,13 @@ function render(keep=false){
   const text=model.impact.allocation.map(p=>p.currency+" "+fmt(p.currency,p.advantage)+" · "+p.used+" of "+p.capacity+" slots"+(p.cutoff_tie?" · tie held":"")).join("   /   ");
   note.textContent=text?"Modeled advantage across the original allocation · "+text:"No eligible positive-advantage deals in this scope.";
  }
+ if(tab===4&&outcomes.length)note.textContent="These results cover the entire workspace. Owner filters apply to individual records only.";
  if(tab===2)note.textContent="Select drafts across filters. The saved file contains references for rechecking. It grants no authority.";
  const term=$("search").value.trim().toLowerCase();
  visible=groups[tab].filter(r=>{
   if(tab===2&&$("show").value&&$("show").value!==r.tag)return false;
-  return [r.title,r.subtitle,r.right,r.tag,r.obj.deal,r.obj.account,r.obj.record,r.obj.field].join(" ").toLowerCase().includes(term);
+  return [r.title,r.subtitle,r.right,r.tag,r.obj.deal,r.obj.account,r.obj.record,r.obj.field,r.obj.finding?.owner,
+   ...Object.entries(r.obj.finding?.metrics||{}).flat()].join(" ").toLowerCase().includes(term);
  });
  if(!keep)focus=0;
  focus=Math.min(focus,Math.max(0,visible.length-1));page=Math.floor(focus/pageSize);
@@ -330,7 +342,7 @@ function render(keep=false){
  $("count").textContent=(visible.length>pageSize?(start+1)+"–"+end+" · ":"")+visible.length+" of "+groups[tab].length+" "+(tab===4?"tool":"record")+(groups[tab].length===1?"":"s");
  $("list").replaceChildren();$("pager").replaceChildren();activeRows=[];
  if(!visible.length){
-  const msg=tab===3&&!model.impact?"Supply a scenario file with --assumptions to compare acting now and waiting.":"No matching records in this view.";
+  const msg=tab===4&&model.owner?"Open a team desk to see workspace-wide results.":tab===3&&!model.impact?"Supply a scenario file with --assumptions to compare acting now and waiting.":"No matching records in this view.";
   $("list").append(node("p",msg,"empty"));$("detail").replaceChildren();$("detail").classList.remove("shown");
   $("detail").hidden=true;return;
  }
@@ -450,7 +462,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("detail").contain
 $("save").onclick=()=>{
  if(!picked.size)return;
  const items=Array.from(picked,([proposal_id,revision])=>({proposal_id,revision}));
- const json=JSON.stringify({schema:"desk-selection/1",cut:latest.at,items},null,2);
+ const json=JSON.stringify({schema:"desk-selection/1",cut:latest.at,owner:model.owner,book:model.book,items},null,2);
  const a=node("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download="desk-selection.json";
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  $("message").textContent="Selection prepared for local recheck. No external action taken.";

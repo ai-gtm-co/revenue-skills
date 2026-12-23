@@ -122,10 +122,19 @@ def report(args):
         deals = graph["records"]["deals"]
         before = prior["records"]["deals"] if prior else {}
         amounts = bridge(before, deals)
+        if prior and (not before or not deals):
+            notes.append("One cut has no deal records. Verify its population before interpreting movement.")
+            state = "UNVERIFIED"
+        if prior and prior.get("policy") != graph.get("policy"):
+            notes.append("The operating policy changed. Separate definition changes from commercial movement.")
+            state = "UNVERIFIED"
         unseen = sum(not d["finished"] and not priced(d) for d in deals.values())
         prior_unseen = sum(not d["finished"] and not priced(d) for d in before.values())
         notes.append(f"Unpriced open records excluded from totals · {unseen} current, {prior_unseen} earlier.")
-        if unseen or prior_unseen or any(v["absent"] for v in amounts.values()):
+        absent = sum(not row["finished"] and key not in deals for key, row in before.items())
+        if absent:
+            notes.append(f"Previously open deals absent from the new export · {absent}. Verify them at source.")
+        if unseen or prior_unseen or absent:
             state = "UNVERIFIED"
         if not amounts:
             notes.append("No priced open deals in the supplied cuts.")
