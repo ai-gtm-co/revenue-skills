@@ -308,6 +308,33 @@ def summarize(data, mode, counts, limit, offset, include_all):
     return out
 
 
+def brief(report):
+    """Display monetary and rate metrics in business units without exposing record IDs."""
+    if report.get("state") not in CODES:
+        return json.dumps(report, indent=2)
+    lines = [report["state"] + "  " + report.get("owner", engine.OWNER)]
+    if report.get("mode") == "synthetic":
+        lines.append("Fictional example")
+    if report.get("population") == "CHECKED":
+        lines.append(f'{report["checked"]:,} checked, {report["held"]:,} held for review as of {report["as_of"]}.')
+        for name, value in report["metrics"].items():
+            if isinstance(value, (dict, list)):
+                continue
+            label = name.replace("_", " ").capitalize()
+            shown = "unavailable" if value is None else str(value)
+            if name.endswith("_minor") and type(value) is int:
+                label = label[:-6]
+                shown = report["currency"] + " " + ("-" if value < 0 else "") + f"{abs(value)//100:,}.{abs(value)%100:02d}"
+            elif name.endswith("_bps") and type(value) is int:
+                label = label[:-4]
+                shown = f"{value/100:,.2f}%"
+            lines.append(label + "  " + shown)
+    if report.get("issues"):
+        lines.append("Checks  " + ", ".join(str(k).replace("_", " ").lower() for k in report["issues"]))
+    lines.append(report.get("next", "Check the input mapping and rerun without --brief for the full diagnostic."))
+    return "\n".join(lines)
+
+
 def main():
     cli = Parser(description=__doc__, allow_abbrev=False)
     group = cli.add_mutually_exclusive_group()
@@ -325,6 +352,7 @@ def main():
     detail.add_argument("--exceptions", type=int, metavar="N", help="Private flagged IDs and findings, 1 to 100")
     detail.add_argument("--records", type=int, metavar="N", help="Private findings including clear rows, 1 to 100")
     cli.add_argument("--offset", type=int, default=0, help="Skip this many selected findings")
+    cli.add_argument("--brief", action="store_true", help="Print an aggregate operator summary")
     args = cli.parse_args()
     limit = args.exceptions if args.records is None else args.records
     require(all(v != "" for v in (args.csv, args.register, args.input, args.roster))
@@ -363,5 +391,5 @@ if __name__ == "__main__":
         report = dict(state="INVALID", error={"code": "CHECK_INPUT_CONTRACT"})
     if "state" in report:
         report.update(schema="agent-review/1", skill=CARD["skill"], authority="none", external_actions=0)
-    print(json.dumps(report, ensure_ascii=True, allow_nan=False, indent=2))
+    print(brief(report) if "--brief" in sys.argv[1:] else json.dumps(report, ensure_ascii=True, allow_nan=False, indent=2))
     sys.exit(CODES[report["state"]] if "state" in report else 0)

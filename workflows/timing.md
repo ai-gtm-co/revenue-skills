@@ -57,7 +57,7 @@ Hold the meeting at 600 and inspect receipts through 900. Apply the business tim
 
 Apply an archived conversion ratio in reporting minor units per local minor unit. A rate exactly as old as its lifetime has expired. Round once to the reporting unit at translation and again at weighting. Compare the gross line before deciding whether to include it. C and D differ by +20 and −20 cents. The net gap cancels, the gross discrepancy remains 40. At 20 cents tolerance C can return to open pipeline. D stays below the confidence floor.
 
-B and F contribute 6,125 and 5,063 USD cents of reproducible weighted open pipeline. Keep E’s 1,650 cents of wins separate. The linked amounts describe the supported subset only. Recheck citations, absent rates and excluded lines before using a total.
+B contributes $61.25 and F adds $50.63 to weighted open pipeline. Show the $16.50 already won on E separately. The linked amounts describe the supported subset only. Recheck citations, absent rates and excluded lines before using a total.
 
 ```sh
 python -I -B -S workflows/desk.py vintages --demo --corrected --trace A

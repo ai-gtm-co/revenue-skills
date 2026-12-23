@@ -2,7 +2,7 @@
 
 [Original](../examples/input.json) · [Input schema](input.schema.json) · [Revised](../examples/repaired.json)
 
-Each route connects one request to one slot. Supply each pair once, including alternatives. A specialist’s slots may touch but cannot overlap. Use exact skill and region identifiers. Time is in minutes from one common origin, up to one week. The service interval includes its start and excludes its end. A finish exactly at the earlier deadline fits. Negative slack is the shortage in minutes.
+Each route connects one request to one slot. Supply each pair once, including alternatives. A specialist’s slots may touch but cannot overlap. Use exact skill and region identifiers. Time is in minutes from one common origin, up to one week. The service interval includes its start and excludes its end. A finish exactly at the earlier deadline fits. A negative result shows how many extra minutes the meeting would need.
 
 A route-free request or a repeated pair makes the route population unverifiable. This step checks one route at a time. Two eligible routes may still compete for one window.
 

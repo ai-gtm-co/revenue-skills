@@ -13,7 +13,7 @@ Supply an as-of tick, one immutable assignment per change tick, integer USD cent
 
 ## Independent check
 
-At 12 the newest owner is central, while east is the last eligible assignment. Hold all 42,750 cents against A2. At 16 even the earlier permission is expired.
+At 12 the newest owner is central, while east is the last eligible assignment. Keep the $427.50 quote on hold for A2. At 16 even the earlier permission is expired.
 
 Compare the [hold input](../examples/hold.json) and [expected results](../examples/review.expected.json) with the `result` object. A malformed contract stops with exit 2.
 

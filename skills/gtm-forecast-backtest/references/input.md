@@ -12,7 +12,7 @@ Use opaque, stable, case-sensitive row IDs. Supply an independent list of expect
 
 ## Reading the example
 
-Only F1 and F2 are usable. F3 used a feature recorded a day after issuance and F4 had no available actual. On the usable pair model MAE is 6,000 against a 10,000 baseline. The corrected example represents separately recovered contemporaneous evidence.
+Only F1 and F2 are usable. F3 used a feature recorded a day after issuance and F4 had no available actual. On the usable pair the average absolute forecast error is $60, compared with $100 for the baseline. The corrected example represents separately recovered contemporaneous evidence.
 
 ## Map a private export
 

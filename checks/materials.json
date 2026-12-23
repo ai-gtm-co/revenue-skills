@@ -2,7 +2,7 @@
   "common": {
     "catalog.json": "88c7b0051625ace5249da2dc00bdd1e023b085d3488e888f79ffc2d798e59a00",
     "skills.json": "6035c135ba994b271ff62d29809db377631e634fa0b9fcab3a8e8a693ef09dc2",
-    "tools/agent_csv.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+    "tools/agent_csv.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
     "tools/agent_files.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
     "tools/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f"
   },
@@ -22,7 +22,7 @@
         "skills/gtm-advocate-load/references/decision.json": "14ab65b6d90c5ed50096735742adebad67f9348db6d567ebbc1d83ac639a5540",
         "skills/gtm-advocate-load/references/input.md": "b9b84a6b8bb9922126822848702ae63b991577740a398cad98ba564255e66354",
         "skills/gtm-advocate-load/references/input.schema.json": "862fa2b933a899df088e061d0d1a482e3600a177ef59625fa8cff41a4c49f7e8",
-        "skills/gtm-advocate-load/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-advocate-load/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-advocate-load/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-advocate-load/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-advocate-load/scripts/run.py": "47144098316203574118d199a890a9d563def695450a4d8dbf6b530b037c7059"
@@ -42,7 +42,7 @@
         "skills/gtm-answer-reuse/references/decision.json": "7a7a0954fbbc2bf6e71be6ae623e39b2d5bff0d0a99d61ea9667bc9ee140913d",
         "skills/gtm-answer-reuse/references/input.md": "81035a209de55c5bf430b5124fc5a139c79d46a23ddcac6721087f90db3ab715",
         "skills/gtm-answer-reuse/references/input.schema.json": "483f1cbd6ae9486f7cca52305de80c2128e31e1d47e724eb9f0e1c959eb95d30",
-        "skills/gtm-answer-reuse/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-answer-reuse/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-answer-reuse/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-answer-reuse/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-answer-reuse/scripts/run.py": "0cd6e0b441b30b4256210e8eddea77a456748e911b6f28fad83084cad43dfa53"
@@ -62,7 +62,7 @@
         "skills/gtm-assignment-handoff/references/decision.json": "83f49e586c728b74d545cc190f4928df928964780063eed9843cbc938919ed96",
         "skills/gtm-assignment-handoff/references/input.md": "8707825d6ce10f1a9467e3043cae04ba38b34f07145c3b6fdb8b8f4fce2f9b8c",
         "skills/gtm-assignment-handoff/references/input.schema.json": "ad9afd300c2287bfa086340bc3ce1adeb7033222595fee58b4036b3f089ce213",
-        "skills/gtm-assignment-handoff/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-assignment-handoff/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-assignment-handoff/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-assignment-handoff/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-assignment-handoff/scripts/run.py": "4438f5b9cdcbdd3bf33ca9d606477b2a65d137a434a6d5bbaecd323b0d24f899"
@@ -82,7 +82,7 @@
         "skills/gtm-audience-pressure/references/decision.json": "cd15b6e1eacce486bccc2ff561629308ccbc3c0ffc729782dd7e6a7dd6102f68",
         "skills/gtm-audience-pressure/references/input.md": "96173b8b4903f859f8c2e6b68db43c18bf6d53047fb9fdc5bfbd71f3b6ff2043",
         "skills/gtm-audience-pressure/references/input.schema.json": "e8fa8c1f962985c914b445e682ddd34225689f894f916ed791732737ad7c5572",
-        "skills/gtm-audience-pressure/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-audience-pressure/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-audience-pressure/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-audience-pressure/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-audience-pressure/scripts/run.py": "97ea53989db9918332c3e687d6d3f8708e59ec3600feea1bca22bf41349b2192"
@@ -102,7 +102,7 @@
         "skills/gtm-audience-transition/references/decision.json": "9f0fbbea8963c8d7f742b2e02be66d299b9a4f2a2db688f7ba6f2b42dfa28c3d",
         "skills/gtm-audience-transition/references/input.md": "b386cbde401e8e8fa66cfab5fd1e854f81f2ce7327d425388e4e52125ee20095",
         "skills/gtm-audience-transition/references/input.schema.json": "1e2eb6e6f58afbc1ec285b21d7a08b4105c62cf280679ba138b3dc453e553330",
-        "skills/gtm-audience-transition/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-audience-transition/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-audience-transition/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-audience-transition/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-audience-transition/scripts/run.py": "2dc45d48e09fe34ab59de6cad0150017d0dd7908d7de4836d01f08df03d373b9"
@@ -122,7 +122,7 @@
         "skills/gtm-automation-payback/references/decision.json": "0ebb245cfb94417dfe05b30b8a891cdb8245ecebae0002c3ccf692c89610d38f",
         "skills/gtm-automation-payback/references/input.md": "8560ffff164f660819d94ba6dc6853edb9c62f8044379b89d950a607841a2600",
         "skills/gtm-automation-payback/references/input.schema.json": "76c7aa6438b95ed8bde50e2d1ce0f1cb555ad0bbdaa4fb52e99b0d3dbc609e03",
-        "skills/gtm-automation-payback/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-automation-payback/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-automation-payback/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-automation-payback/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-automation-payback/scripts/run.py": "5c5a8cc0d8e7f76186c261746d3145afe145543c7f888915bdadcf71fd3bc654"
@@ -142,7 +142,7 @@
         "skills/gtm-backfill-budget/references/decision.json": "350af1c905b979c04e12389923be09b6e5ee0f141f51573e4f0633ec1086af0c",
         "skills/gtm-backfill-budget/references/input.md": "0763b918858a0f6081673b531b6223317e5cadc56755d13505877a20d8cc5f22",
         "skills/gtm-backfill-budget/references/input.schema.json": "839521e2553eca83e50443063459de0c48282d7903543a4b315438744288fe38",
-        "skills/gtm-backfill-budget/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-backfill-budget/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-backfill-budget/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-backfill-budget/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-backfill-budget/scripts/run.py": "3fea672dd18bfe2769840d5a55b56daa7550c13c56548fc7786f5216efee25d8"
@@ -162,7 +162,7 @@
         "skills/gtm-booking-handoff/references/decision.json": "f9ce862f6925aab868502b0f28385e57ad71ef0ecfc07eb7518d62ac20752660",
         "skills/gtm-booking-handoff/references/input.md": "946221452d02bfbcd82315d0a5e7601aaafbbcace76ef4e99d7449ef44efab3b",
         "skills/gtm-booking-handoff/references/input.schema.json": "5d219d9570ca8e44dda61c4ae4227907cb32325ad868b7426ae84c51bc038be5",
-        "skills/gtm-booking-handoff/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-booking-handoff/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-booking-handoff/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-booking-handoff/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-booking-handoff/scripts/run.py": "720404970620f8674ac57f6bfdb38807d472062898b556608089e325f139faf7"
@@ -182,7 +182,7 @@
         "skills/gtm-business-clock/references/decision.json": "4b80741f54a8686588e39bb7fad1180bdc73448be9de15e310f850caf919e196",
         "skills/gtm-business-clock/references/input.md": "698e5619c3e28629199bb270135b531d8ae0241dd98caa0f27895f2cff169cf8",
         "skills/gtm-business-clock/references/input.schema.json": "c15b00b029dc427ffb059da7735ff46e6957d86892e502494e04a6a0c5d90ce9",
-        "skills/gtm-business-clock/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-business-clock/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-business-clock/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-business-clock/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-business-clock/scripts/run.py": "eaf11f42cb93edf040f04a8f11f6fac91316bc24a23a1e37b2432ee656cc7a9f"
@@ -221,14 +221,18 @@
       "files": {
         "checks/gtm-campaign-attribution.json": "c33ebd19b7645321829be42287e85f9bdda1aa99bf9726d582c8cb7cb07cab0b",
         "skills/gtm-campaign-attribution/LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
-        "skills/gtm-campaign-attribution/SKILL.md": "f33dc6fd6c8681c3b586359a9577dfa9464261415c86edb796f12d778954277a",
+        "skills/gtm-campaign-attribution/SKILL.md": "66b011e0b220987c8fee4ec11bd2de3127d079025f08b1616b5359be7dab16ed",
+        "skills/gtm-campaign-attribution/examples/applied.csv": "2deeea75d9236966096ed5193a5f79e25d643be1f71a96273579b237f0fddd02",
+        "skills/gtm-campaign-attribution/examples/history.csv": "a4e96f89e3e0033275291da972a30469867bfac64aa575db35233a66e94eeb73",
         "skills/gtm-campaign-attribution/examples/hold.json": "9729974c9385cf21c287877db19308b1fe4ab89fbd6ce65862f837fe3eb5ddaa",
         "skills/gtm-campaign-attribution/examples/input.json": "f6faa7ccb5e12d2e14349508d3ac2e877c0e08aa64970d8bc00d67b36ffd5633",
         "skills/gtm-campaign-attribution/examples/repaired.json": "322d936eb288a027858c555a01ed0978255f6f5a780aec198111b0e65910adcb",
+        "skills/gtm-campaign-attribution/references/attribution.md": "1d3b07fc667a55e79ac6962e2be6cb594e7ed2b58e69310b0662bd11844ef55f",
         "skills/gtm-campaign-attribution/references/decision.json": "c375e5f7c0b616fa0447a4c9e88737234e20c30473be07d4e877942e088e69e8",
-        "skills/gtm-campaign-attribution/references/input.md": "104a83ee4ddba09e8b1d6ecb76e8788fdafd1d4bbdea70660257f13824eea020",
+        "skills/gtm-campaign-attribution/references/input.md": "a990207ab9c78636df85feef07a37fb05209d18350c6dd5df40e9d2b2337a092",
         "skills/gtm-campaign-attribution/references/input.schema.json": "4de0b6e051e4f0c2d50e67a61bc4829bfe8c921b0d81ded46645b6402546962a",
-        "skills/gtm-campaign-attribution/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-campaign-attribution/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
+        "skills/gtm-campaign-attribution/scripts/attribution.py": "5a0c0848e87c2fa02a7c2392774cf0773cbe236c0855b828d4206fde8ed65621",
         "skills/gtm-campaign-attribution/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-campaign-attribution/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-campaign-attribution/scripts/run.py": "5ead35db2fb06b7aa5568a82978b92e92ced64335edac7ba93b9f5aca5ffeeeb"
@@ -258,7 +262,7 @@
         "skills/gtm-campaign-margin/references/decision.json": "1683fd49afc141d74f6aef205fc4b58d39fdf55113e80eecf315069a5f7b275c",
         "skills/gtm-campaign-margin/references/input.md": "b4c0257d704b5db422ff2a5a0dd7128c5d7318c62d305d04699905b4305905fa",
         "skills/gtm-campaign-margin/references/input.schema.json": "ac697c9e157e36f8ef802855f7ae4a33da16d458a97a04fb42e12b3d5bfec493",
-        "skills/gtm-campaign-margin/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-campaign-margin/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-campaign-margin/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-campaign-margin/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-campaign-margin/scripts/run.py": "2ef9888284307210677a51ebefc15f1f6ac7cf15ecbaf2c4d7f8c88fb8a33d77"
@@ -278,7 +282,7 @@
         "skills/gtm-campaign-portfolio/references/decision.json": "e5a3704b877a0b5915c9313ae0a78a1335fa4fad08b63abd3990ee77fb3fe6a0",
         "skills/gtm-campaign-portfolio/references/input.md": "53656572dbb6568f6ad78ddb00cec71748fab62bf309a478bceb77f40f26ed84",
         "skills/gtm-campaign-portfolio/references/input.schema.json": "04d64fab9ba64790e014c1735eaa5011404c62c165891e6303f374fd6c35a1e8",
-        "skills/gtm-campaign-portfolio/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-campaign-portfolio/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-campaign-portfolio/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-campaign-portfolio/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-campaign-portfolio/scripts/run.py": "3deb26e67f811eec96f9a171f916e005eb52e4141ac99708c38cb9e07c54899f"
@@ -296,9 +300,9 @@
         "skills/gtm-claim-math/examples/input.json": "d08e6ad5f96d4cfc6bd163ec05aaff63e6b98c4e25bde31e70933080bc05c70d",
         "skills/gtm-claim-math/examples/repaired.json": "9a5aafa466664e78f048dcc83f2ab0ccf1659f89a873c3451561f501aad41767",
         "skills/gtm-claim-math/references/decision.json": "b4bc964b21e1d92f652a93364c7bbb8573422cd60d4f684206c80b02b50d3bb3",
-        "skills/gtm-claim-math/references/input.md": "eb6e19b550a9d328f9d1870300ea374563313f7bbdfbc445829fa264525dcf58",
+        "skills/gtm-claim-math/references/input.md": "9065eb05ad3019d92709603e69110d34e824e35d9e86de5c11b8e677bf9b563a",
         "skills/gtm-claim-math/references/input.schema.json": "7d0b431c7d36370a3b4d8ff7fec8f0a869315b1f200ae160b1fafe2a25c03152",
-        "skills/gtm-claim-math/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-claim-math/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-claim-math/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-claim-math/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-claim-math/scripts/run.py": "ce3535c5022ca829d31c654309b5f8761b1c0ea303516a1648b669d023a3c6ce"
@@ -344,7 +348,7 @@
         "skills/gtm-clarification-value/references/decision.json": "13ac9d549b3eea7c87f1104e15a0d524a5d2965850c6db12db5ea3789893142f",
         "skills/gtm-clarification-value/references/input.md": "ed5bc4e1d812a27fd37b2e2468fe96555a3ba5c6232b064eab96707fe39e738f",
         "skills/gtm-clarification-value/references/input.schema.json": "dcc97a35a2b0f1ed8dd35e0cd77592a0b34032a79a53c79cae19cf83965d75cc",
-        "skills/gtm-clarification-value/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-clarification-value/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-clarification-value/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-clarification-value/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-clarification-value/scripts/run.py": "65b4239d553d3861463d44abdf49c1bcdd65aea57c3b43fc268060be93ec69a6"
@@ -364,7 +368,7 @@
         "skills/gtm-cohort-payback/references/decision.json": "c1a293cbd83b92431f3c989906527058fa0221ea4fb20080a344370169e7a817",
         "skills/gtm-cohort-payback/references/input.md": "da82c434122b78cfcfe71559e70c7c555246c346eb7898959b45d5dfd6cf33cc",
         "skills/gtm-cohort-payback/references/input.schema.json": "2107acf9ade96b1bc49fe8434805c417d19225e8644682a2eb0715a4ba220bc1",
-        "skills/gtm-cohort-payback/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-cohort-payback/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-cohort-payback/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-cohort-payback/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-cohort-payback/scripts/run.py": "03c53efbf574989eb2390f5cd6f7868f08cf3e1aee559dab9b869992d0d43e65"
@@ -382,9 +386,9 @@
         "skills/gtm-collections-aging/examples/input.json": "6c7339c5a0da10791e368ed5c70103f384caa263c7474a782af4a708a7ab0c56",
         "skills/gtm-collections-aging/examples/repaired.json": "a54f16f555e4e6acd78dce7d484dc338c0c2d99b22e745d4261347befe40a64d",
         "skills/gtm-collections-aging/references/decision.json": "b981aa5d5be7674e9105f4e2c55ff0c2e8dd12dc0d85a59fa04286bd48ac85c4",
-        "skills/gtm-collections-aging/references/input.md": "4855abd56f58bef8e82cf52b8eda0195e02914ba4c3e629ed18333e334b7471b",
+        "skills/gtm-collections-aging/references/input.md": "b275223bf7fb03239ec1ef1d2282f5471c354f6c0fdf8aa48923f67775e431a8",
         "skills/gtm-collections-aging/references/input.schema.json": "6fea5517c19b207b4bacd015d839edc04b588e1a3b95ba72a9388a3bbb9cee95",
-        "skills/gtm-collections-aging/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-collections-aging/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-collections-aging/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-collections-aging/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-collections-aging/scripts/run.py": "e13a674d72c1b091dd2fecd62b5936a3847538667f48ac70e5f1b49286aed904"
@@ -402,9 +406,9 @@
         "skills/gtm-compensation-check/examples/input.json": "4c2316c8e1b005f6090e5f974a9cf678d452055141fc888842930d905995a5ba",
         "skills/gtm-compensation-check/examples/repaired.json": "aef60d621f9bae2aea92eb9ffb52e0d5c95f34ca40f3202873c6601ff98a1238",
         "skills/gtm-compensation-check/references/decision.json": "3ca6bca8d1c37d26a1e7a7020b113dd0f8e4eca998b1cb2eb56feeaf74d10039",
-        "skills/gtm-compensation-check/references/input.md": "5e794205d8a656869d30cf42b62b2e1be2866e9ca0fb0170c4e03f8f492d2832",
+        "skills/gtm-compensation-check/references/input.md": "97fb72012354edd05f4e3f9aa0be4e677d210c0a3097eefc5a44af76f6cb401a",
         "skills/gtm-compensation-check/references/input.schema.json": "5233a366d23950e85a877f4ab26436bc057cd8d86a46d5bad775cf2a79ec7fbd",
-        "skills/gtm-compensation-check/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-compensation-check/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-compensation-check/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-compensation-check/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-compensation-check/scripts/run.py": "d4dbfcb1dbb00319b0c64f731324b73255c1212789f67ae8f377c12d2326ad11"
@@ -424,7 +428,7 @@
         "skills/gtm-concession-policy/references/decision.json": "90467bd7a645418e69b72b621c6d36e43ebd548ea6d451e8d4d4d30acc17a934",
         "skills/gtm-concession-policy/references/input.md": "9dc7ffdcaaabd5ce6d9a8ed5fc4e1984225b0aa3c7b9d37edacfd2827e1d3774",
         "skills/gtm-concession-policy/references/input.schema.json": "e8f635329c51165caf0d4d36862852706b0202b71ee104e59c5dc8107592bc03",
-        "skills/gtm-concession-policy/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-concession-policy/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-concession-policy/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-concession-policy/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-concession-policy/scripts/run.py": "d58eb1910efbb5b2beff4acf1198a14332e126506c75ad898df357556751c57f"
@@ -444,7 +448,7 @@
         "skills/gtm-contact-eligibility/references/decision.json": "c512656745c48a13c4e76e023c17a32d318bf966d1a460431aa51b9fc623e67e",
         "skills/gtm-contact-eligibility/references/input.md": "554bb64bf32426697fb564cd19e8eb2e256fbcbf2cd6dbce532f7f2632cbc5d7",
         "skills/gtm-contact-eligibility/references/input.schema.json": "4b2190d7c4dac073643eb8db43ce61bf9b273d64b7f8d68a4b3b659124c50e66",
-        "skills/gtm-contact-eligibility/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-contact-eligibility/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-contact-eligibility/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-contact-eligibility/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-contact-eligibility/scripts/run.py": "a877fb108dbee29b2e9d506784d5119d6a02ff4ffb94f6f2cee6af33e82271b5"
@@ -464,7 +468,7 @@
         "skills/gtm-content-lineage/references/decision.json": "a982302e05fbc916760f5660dc021c049a29f5becfccaece84482db7dfa81731",
         "skills/gtm-content-lineage/references/input.md": "422d738a3df592ccb45467a74899a13aec9601e33ba2ac87d4c7ea435f4be38e",
         "skills/gtm-content-lineage/references/input.schema.json": "05b0f27c936c9a2843207fe5c964fcf8080f848ba9776f6bdbc91e37cc68bba8",
-        "skills/gtm-content-lineage/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-content-lineage/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-content-lineage/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-content-lineage/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-content-lineage/scripts/run.py": "6fc6ad1c03a8360d82354df70db4bec4041160b96bdee16a66c5b8bf5d36556b"
@@ -484,7 +488,7 @@
         "skills/gtm-contract-ramp/references/decision.json": "90275836c20759a056b48a9aebd8588141be90f295e1171f646db863518b43b6",
         "skills/gtm-contract-ramp/references/input.md": "e64825a27685864de6a3ba4eb7e52cb99d240d510a7070b04a53344ca2e8b83b",
         "skills/gtm-contract-ramp/references/input.schema.json": "f4aaed3705c41d5d2d0969a8c1f1dd5441d7c9500dac210257a80420c8c89b79",
-        "skills/gtm-contract-ramp/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-contract-ramp/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-contract-ramp/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-contract-ramp/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-contract-ramp/scripts/run.py": "597451d82611e675f07dc4019ccfa3158651fec21ff5763ff2aac129b0b6e8d6"
@@ -504,7 +508,7 @@
         "skills/gtm-conversion-receipts/references/decision.json": "3cd1d891dc5d2a6735f5e9ed464774f5c366617003418361348fd0b426281857",
         "skills/gtm-conversion-receipts/references/input.md": "b49a4372be8e7e505d122d09399012fe70439bd3282a3e503596c1d17a998a44",
         "skills/gtm-conversion-receipts/references/input.schema.json": "cd239e3f3061e33638fa207aee057c8b3da64bf849cb3b869a25c503e0c1251a",
-        "skills/gtm-conversion-receipts/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-conversion-receipts/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-conversion-receipts/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-conversion-receipts/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-conversion-receipts/scripts/run.py": "ad09a50bd769b0e39fb44a5f1eae68ab98495be08230460214f8ed9c4c2f773e"
@@ -522,9 +526,9 @@
         "skills/gtm-conversion-revisions/examples/input.json": "fdd23a5f6b52ad048d2131e3d31e1d5199f00e477b3b211c1dc3c8e0f7aa336b",
         "skills/gtm-conversion-revisions/examples/repaired.json": "70f8042e4ae6ed2d83923aa7690e231df8e24613177bf6da5d094df48e8c8bab",
         "skills/gtm-conversion-revisions/references/decision.json": "51cbb5d82ed0edc51dac3c4990ac1c4c2f71044ac72e18e876c00c023d7794e6",
-        "skills/gtm-conversion-revisions/references/input.md": "ad7cef07ba527acd9b760372d2534f9acc3926e094a8c1e4e9cae13a902c8eb8",
+        "skills/gtm-conversion-revisions/references/input.md": "ca1d97e3435623a42962f2d254c31d794f975d16e8ceb1d0defd15dadf6a2d10",
         "skills/gtm-conversion-revisions/references/input.schema.json": "b0649e14ab380992cc3b72b4b268ed004daeda50613ddafc6405ac3e3ec2c62c",
-        "skills/gtm-conversion-revisions/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-conversion-revisions/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-conversion-revisions/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-conversion-revisions/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-conversion-revisions/scripts/run.py": "e1a0fc3d68239d68f4805975676fe1f62ad3143e40895f206d8a9d9c7422a89f"
@@ -544,7 +548,7 @@
         "skills/gtm-creative-clearance/references/decision.json": "ae0ab39e759c5777e681002fa41de6f0ccb1358f704e472386f147725b430875",
         "skills/gtm-creative-clearance/references/input.md": "c9ec51be044e09226c5f91a3d178c4b9eaa4539fbfb9d7ebbae2a42e9b5747e3",
         "skills/gtm-creative-clearance/references/input.schema.json": "93eba8dc7fa4717a643e4c7de29a5d6993d8c0e90744ff48eee31208e58795d6",
-        "skills/gtm-creative-clearance/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-creative-clearance/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-creative-clearance/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-creative-clearance/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-creative-clearance/scripts/run.py": "35997dd3d7178e5c84bdb1a7bb7dc5a8ea4add919588053933e2170990675b01"
@@ -562,9 +566,9 @@
         "skills/gtm-crm-migration/examples/input.json": "c65cea9cdd66b74c2ab7bb2dc2300b591aecfefee4028c9c647056bd70fd03f8",
         "skills/gtm-crm-migration/examples/repaired.json": "e37c966bcd5184f897abd8656e8262ca2c9e48691facd752adf5cc0372af8f02",
         "skills/gtm-crm-migration/references/decision.json": "6dd7e9778ff2f5de2f334f9dd4a296ebf9d2c2f659ac57a273845f5cae7b1919",
-        "skills/gtm-crm-migration/references/input.md": "58ad0c4da2286419e7ae453d664d9610ec639dd4979aefd244be0bcbb36c0795",
+        "skills/gtm-crm-migration/references/input.md": "35affe60581f3ba32f1442d739fe213125c6ed66d220cc473be8c3f3d64ddccb",
         "skills/gtm-crm-migration/references/input.schema.json": "6986d2a86f35ec9ab967aa766a6c834b0c3dd0f2ed10645cbe7db12e52251e04",
-        "skills/gtm-crm-migration/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-crm-migration/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-crm-migration/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-crm-migration/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-crm-migration/scripts/run.py": "684f2fa4cef0344f317c0ea7c5c83b5e3a61dac3b93d9ce0fdc7a4bacfdc32d0"
@@ -584,7 +588,7 @@
         "skills/gtm-crm-vintage/references/decision.json": "d1716099c8c78994b34285ead33ae3b79289c8b57daf9d2ead59b5ce014c5c5b",
         "skills/gtm-crm-vintage/references/input.md": "b95b4f5e8fa8477dd0e510a13131edc23b2697c2bff48b6d22c2354d50c401f9",
         "skills/gtm-crm-vintage/references/input.schema.json": "1c45990370ff7e1ebce6104f41eeb52ac9e5af3927bd8d7ec9ed0304ef50b05b",
-        "skills/gtm-crm-vintage/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-crm-vintage/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-crm-vintage/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-crm-vintage/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-crm-vintage/scripts/run.py": "897b71ede37f4664401fba033f33e6717ccb78be0a29e4326b15926029f94a9a"
@@ -604,7 +608,7 @@
         "skills/gtm-data-freshness/references/decision.json": "3f6365a04863d2a98df6cbc0518e806f41d917bc954ee87161d4caca72839a6c",
         "skills/gtm-data-freshness/references/input.md": "2f74d515f3d66a1c26369972934f0a74d26fdae6140fcef1451c40e541a23876",
         "skills/gtm-data-freshness/references/input.schema.json": "5d93f58758391869c2d32ef6de3acb73d6e362db61331b90965c199d78a6709c",
-        "skills/gtm-data-freshness/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-data-freshness/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-data-freshness/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-data-freshness/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-data-freshness/scripts/run.py": "4f180a24c702e8c4f95b144cc58f1ccf1fec55a61842c9d6587505826d157e67"
@@ -622,9 +626,9 @@
         "skills/gtm-data-quality/examples/input.json": "9900a9bd7c6f8d8fcd2cde8582a4f395ecc738a4d19f929a04f46b3ace9213b2",
         "skills/gtm-data-quality/examples/repaired.json": "136c253f578401ace5b930288e4420bedd764f860a88665d48800dfb4559dd17",
         "skills/gtm-data-quality/references/decision.json": "63a41b118335e1737b3c493e1a843b2f44d3d7d2b268934c72176c2734fcea10",
-        "skills/gtm-data-quality/references/input.md": "52dc5e55acdd5c4c017005cc3012da14d2868d28145d514765869dbd70345c2a",
+        "skills/gtm-data-quality/references/input.md": "32e8516d27f7715c89b7a585eaf52872a213944030fc0fed502ebf325edef556",
         "skills/gtm-data-quality/references/input.schema.json": "1da2d982cd344297dcfbfa9bef9077efb72dd11404b0eb7b6574b62bf2ab40fe",
-        "skills/gtm-data-quality/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-data-quality/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-data-quality/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-data-quality/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-data-quality/scripts/run.py": "62d70d6e53d13ea29634ddf9243b1cf71216523e2c4820e1d4233da7e9c518df"
@@ -644,7 +648,7 @@
         "skills/gtm-deadline-queue/references/decision.json": "f96f23cd26a08b6589caee75ac6e06d66525150656621e9f73c9cb5927c0f3fe",
         "skills/gtm-deadline-queue/references/input.md": "c33ebe8a93eeaa50269e5415f3dfa56a2360b4ad11713b239333ca6f24e48842",
         "skills/gtm-deadline-queue/references/input.schema.json": "fdc023484239efb33c54d9156876ed9a1f5c3ec3a1f5020f70a99aada74d398e",
-        "skills/gtm-deadline-queue/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-deadline-queue/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-deadline-queue/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-deadline-queue/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-deadline-queue/scripts/run.py": "cfafb68accc7930a5e716cce568375ef8dd9ac8672ebf7ad0b3bad961090acf0"
@@ -664,7 +668,7 @@
         "skills/gtm-deal-desk/references/decision.json": "f23bd6f8b1bedf48ec79f827cd13518447253cf84b150f18ab42f89499a7faed",
         "skills/gtm-deal-desk/references/input.md": "996911385c1269a5f59bcf4c46deaaaadbd85f85243b9a2accfd258787b7f10b",
         "skills/gtm-deal-desk/references/input.schema.json": "a1ff83df54bf56eb202e98746202a7269db2c4bf2e44786be856f4643891c41b",
-        "skills/gtm-deal-desk/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-deal-desk/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-deal-desk/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-deal-desk/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-deal-desk/scripts/run.py": "3ed7a697afc57d056fb460448f2f3f6b8752fea058c72e753159b20f63c4e403"
@@ -684,7 +688,7 @@
         "skills/gtm-deal-momentum/references/decision.json": "c2949a0f1ed692f15b2b4ab0534ba92f766ff79e834331a18aa0407adad2d1fd",
         "skills/gtm-deal-momentum/references/input.md": "62cbe3971b3cc3e47ae187c8677eb117da15a37f1b156e081f2e76d1c456b5f4",
         "skills/gtm-deal-momentum/references/input.schema.json": "1e803e4916a7b8eec2ea10f0356386bc64c7167e8b36984d43434c362222cb59",
-        "skills/gtm-deal-momentum/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-deal-momentum/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-deal-momentum/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-deal-momentum/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-deal-momentum/scripts/run.py": "4ebf3f6329aafb6e1027bf064466893f5c9ed295943c608859bb9bbee805063a"
@@ -712,9 +716,9 @@
         "skills/gtm-demo-fit/examples/input.json": "4aa6598da0f9dc2c109b99ea816b65597f0cbb09020ba1dbe33558fcf7c57ab5",
         "skills/gtm-demo-fit/examples/repaired.json": "4fcea0ae6971158e9ed3f674dcccfb3529d936c3edd7c9c26c74c23648dc04b3",
         "skills/gtm-demo-fit/references/decision.json": "5ccda9f0c60dea060f44a474fe63a2a3a96e634cfc09bf0e0a3685ff43362504",
-        "skills/gtm-demo-fit/references/input.md": "df39e4046cf4a2646b999cd0da5faed4b185c5a07bf002e604409a84400aeb64",
+        "skills/gtm-demo-fit/references/input.md": "c37fe1f0ebfd917457c37351866a259e3bece9916f6b8d488ce27c42d6c40bc6",
         "skills/gtm-demo-fit/references/input.schema.json": "9b2715d6e8fcda760e714ace3a72e4d73a1816dcfe6b6652e1b08e4695bba0c7",
-        "skills/gtm-demo-fit/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-demo-fit/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-demo-fit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-demo-fit/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-demo-fit/scripts/run.py": "085d97d1a0fe12beccce810bc2fa50d38d9f1784deb30e7e55041ca7326e63b6"
@@ -734,7 +738,7 @@
         "skills/gtm-demo-margin/references/decision.json": "b4361e41f48efed300d19a3b5557143b2db9dc2814c40db73e044d44e1b9f1bd",
         "skills/gtm-demo-margin/references/input.md": "686ce1e10a953152f18838f25fb273f8db0ca1f8a05d0314ae269d348c52a18b",
         "skills/gtm-demo-margin/references/input.schema.json": "c6c230d6ef913f2e82af570b41fb83592a5e53d385548e63675a1359842caa17",
-        "skills/gtm-demo-margin/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-demo-margin/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-demo-margin/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-demo-margin/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-demo-margin/scripts/run.py": "e5c000bd78aee4767b03799b8ada4746e46d4ed88215e9cfd835d891f50ddce7"
@@ -754,7 +758,7 @@
         "skills/gtm-edition-selection/references/decision.json": "5e61839058dc48aa93815d892488018387f47f9501248e25bbc7ef200136a8d7",
         "skills/gtm-edition-selection/references/input.md": "d2978b25727e14d5fa9a2a1dbfc7e7f580eef31d969b6158643ec852f2aba56b",
         "skills/gtm-edition-selection/references/input.schema.json": "c4bc3562011f57c8bfb0d28af928dc23d00a4ffcb54e4a28b55613c0e4a95976",
-        "skills/gtm-edition-selection/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-edition-selection/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-edition-selection/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-edition-selection/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-edition-selection/scripts/run.py": "03b3f53699644f007a02a99e34b8d0000bc208c35bc5c122c0dabb6cce319e22"
@@ -774,7 +778,7 @@
         "skills/gtm-effort-budget/references/decision.json": "de01758a62674049107ab16bb9b5ca6c9a99816b12f872d60041825074009a56",
         "skills/gtm-effort-budget/references/input.md": "015897c4d034815183b3ba3560870c2350fc39061a2f3fb8e12fb7c23454e810",
         "skills/gtm-effort-budget/references/input.schema.json": "c08bd1cc71d7113e5572a98ec763017f850ce5054cc03adef0c5a2c8ac5e864d",
-        "skills/gtm-effort-budget/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-effort-budget/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-effort-budget/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-effort-budget/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-effort-budget/scripts/run.py": "2a04aae7612c0ba15291c30b298718e651117423dbce2c525891362ece235e66"
@@ -794,7 +798,7 @@
         "skills/gtm-enrichment-plan/references/decision.json": "f7c7e0c4daebe0bf402cd29ff2956047782f6e5954f52999bbcbd9d7785146bb",
         "skills/gtm-enrichment-plan/references/input.md": "511081f37816a7fe35409d93f845054c71cbb0d5e97920fd64a2d735aefa4314",
         "skills/gtm-enrichment-plan/references/input.schema.json": "f24a665d690f240c6e159515aeb812125d2e65f7327f2fe3b3b96211e2f119a6",
-        "skills/gtm-enrichment-plan/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-enrichment-plan/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-enrichment-plan/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-enrichment-plan/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-enrichment-plan/scripts/run.py": "dc0ef386e392801cadbd6db12e363e628f1ca0b64755eab611d001be1c9f1469"
@@ -814,7 +818,7 @@
         "skills/gtm-event-delivery/references/decision.json": "27459aee4a2e227a1559684942094d7bf20c2ab0e2be6afbe564d77e082052e3",
         "skills/gtm-event-delivery/references/input.md": "0c01104f61edc29a9dce915f990973a5eaa316c684cd2a54c95ab0244f4e3e22",
         "skills/gtm-event-delivery/references/input.schema.json": "a96d48ca4ce39b7219c52ddd56bef85ee658fccebc3ff02d5d3c4d046300a2b3",
-        "skills/gtm-event-delivery/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-event-delivery/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-event-delivery/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-event-delivery/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-event-delivery/scripts/run.py": "db55815b26955562e1aad505d12dd9ffa611853b3eb8de9fe5dbd48679ee8aff"
@@ -834,7 +838,7 @@
         "skills/gtm-evidence-expiry/references/decision.json": "d8a44643bcebc1bf344654c2c047ef95e8fd942e57a795c8ed2cf65512b1bcd5",
         "skills/gtm-evidence-expiry/references/input.md": "0dd6b44e56dae526abae599b3a8cb32296dd44e901e9e2ceaf31ccfc21dd1f36",
         "skills/gtm-evidence-expiry/references/input.schema.json": "25e88a30f4e8803df9582a192a9cc892f95000f8bf7fe37c37c0f5cf0a84d3f1",
-        "skills/gtm-evidence-expiry/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-evidence-expiry/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-evidence-expiry/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-evidence-expiry/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-evidence-expiry/scripts/run.py": "209315ef1bb107802ecf6a39b2cd493bc26a48e3eab14517805c5fcec4cb6939"
@@ -854,7 +858,7 @@
         "skills/gtm-expansion-signals/references/decision.json": "ad6ed708322d3d252b1b86bb46ddaabb5cc8b4004239a0b5e82a855b1e432643",
         "skills/gtm-expansion-signals/references/input.md": "3209a7d143251c6d456e7fb73c469328af13295ced47b8e8e9e4ce20bff18099",
         "skills/gtm-expansion-signals/references/input.schema.json": "ed3ba48be8f004cbcf969f4d645611560ca879bb692e7ae18a6a11ab120353cf",
-        "skills/gtm-expansion-signals/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-expansion-signals/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-expansion-signals/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-expansion-signals/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-expansion-signals/scripts/run.py": "294b1252f5202c236d9d2285f686d7cf189973aed094c3769a7ae70ae2c4bd7b"
@@ -874,7 +878,7 @@
         "skills/gtm-feature-scope/references/decision.json": "6cb732413931d2741f75fdd1a5da0624b212bdc12c2a5f714635cf259513f48f",
         "skills/gtm-feature-scope/references/input.md": "8215b48009f4ffc99494fa5430d16e4acccd44633ad774640bae6362506feb56",
         "skills/gtm-feature-scope/references/input.schema.json": "ed9155e7965540a83a41b3103f74ea7f29150f02d2a4a908dcfe3fd176cc5274",
-        "skills/gtm-feature-scope/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-feature-scope/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-feature-scope/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-feature-scope/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-feature-scope/scripts/run.py": "e7ad486875aefbf97d1afcaef4510175d5a04153eb856d4bcbc46e87512ad113"
@@ -894,7 +898,7 @@
         "skills/gtm-feed-closure/references/decision.json": "cbdf67956c40453519fb0448c30f7fde674381c3106b06ede089949e7d389608",
         "skills/gtm-feed-closure/references/input.md": "dd5ae732c7c5e0fea921150f8a2ec63009e69d0d31dff486d541a8951612bc86",
         "skills/gtm-feed-closure/references/input.schema.json": "b89a544d0055e70696c2c736ccb816632750bfe9f1bec22ee1d08a1cc83016ac",
-        "skills/gtm-feed-closure/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-feed-closure/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-feed-closure/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-feed-closure/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-feed-closure/scripts/run.py": "ac06685a4874feafe2a581b92e724ac95334554fa1036875b9849d7ed25aba68"
@@ -914,7 +918,7 @@
         "skills/gtm-flight-window/references/decision.json": "c8f382d95321634c0f2100c91c68c7e547f5e55ff9663f67b25882e9b3fa5d46",
         "skills/gtm-flight-window/references/input.md": "070f70c593270ffd3b4504756c87109048d15c80725dea43d5a5859f7d592591",
         "skills/gtm-flight-window/references/input.schema.json": "c16cf0f1271e2d57b6cece8722cf58690d5608a9bfde380ea6eae98727c6bf98",
-        "skills/gtm-flight-window/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-flight-window/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-flight-window/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-flight-window/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-flight-window/scripts/run.py": "619ecbe083867c02f3b5afd38b58c4dc065495c8abaa50fb3cca4023dbea94ca"
@@ -938,7 +942,7 @@
         "skills/gtm-forecast-audit/examples/review.json": "a7dda0f643bbda6eb2a4e97a56e0f306f7aec8a351a8738ddc8d9af45f14e3b1",
         "skills/gtm-forecast-audit/references/decision.json": "add3b9d3458a1b1ce2ab86a4a2d1350ae3019b6a70f45a8a554c9708edcebec2",
         "skills/gtm-forecast-audit/references/input.md": "be10187e35f6d8208a256d5368138d562a4a498b217593c01c6c75928565cdb8",
-        "skills/gtm-forecast-audit/references/review.md": "38ec2ebb67434bb610ce9bf0e9be197a954920c2a22f04639c4b4eae3745866d",
+        "skills/gtm-forecast-audit/references/review.md": "0036457bb6dada30f28674c14f3f69b6924b64a77e92c74fcdacfff997bdf830",
         "skills/gtm-forecast-audit/scripts/agent.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
         "skills/gtm-forecast-audit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-forecast-audit/scripts/handoff.py": "fae012e2660d237028516d7a2b0ea2bd139860f2b98ce0a5b60fd974fc8b20a1",
@@ -960,9 +964,9 @@
         "skills/gtm-forecast-backtest/examples/input.json": "7c6dd6139338be8292dc41ec067d38e7c35f33138a37bd3f08dca85ddd0253bb",
         "skills/gtm-forecast-backtest/examples/repaired.json": "4b4488cf7daf8cb3d04af83d3af4a5da4a68333dd34ca9fc6be02794ed1d6a6c",
         "skills/gtm-forecast-backtest/references/decision.json": "e47e929995cf9dc0fdfc561a2ff45cf13f3a341cc409a5faaf45cfa222a690aa",
-        "skills/gtm-forecast-backtest/references/input.md": "feca73c5b1dc85d7925e73146a123bdfb3b50cdad7402d7d85956dbf3028d7da",
+        "skills/gtm-forecast-backtest/references/input.md": "5a9413979a4f9c5ad4535f3e629801b0e972cbf7e091a4d72bef9a0a9469661c",
         "skills/gtm-forecast-backtest/references/input.schema.json": "ac4532477b5007817e64dc0b8b1e63f456ece5b8409a173e817fa7a80d347011",
-        "skills/gtm-forecast-backtest/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-forecast-backtest/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-forecast-backtest/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-forecast-backtest/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-forecast-backtest/scripts/run.py": "683c6f6343a8748ef428be5bef0d375e56e6d7f07281196ddc8d0293d56fafcc"
@@ -982,7 +986,7 @@
         "skills/gtm-forecast-inclusion/references/decision.json": "6b2dfb67bd27b40e2881c5487f9d1a81c166fcf6b8b4c52701cda99734843cfb",
         "skills/gtm-forecast-inclusion/references/input.md": "133a6656d3fac7c751c8363ed63d3a91d11c48721aa4ea913cfa75ca4b7a242d",
         "skills/gtm-forecast-inclusion/references/input.schema.json": "c86d7af29e09d686c1a98daeeec36694f6c6795b88ff051121ba12ae28112574",
-        "skills/gtm-forecast-inclusion/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-forecast-inclusion/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-forecast-inclusion/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-forecast-inclusion/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-forecast-inclusion/scripts/run.py": "8debf13dafcf2e2e382c10b78674d59a77ae315e21a0cb262bac7d54279aca63"
@@ -1002,7 +1006,7 @@
         "skills/gtm-forecast-scenarios/references/decision.json": "52e02ae375eaafe230c8d2227ef08be6b8e7a9d9b230752ab7e3aa028c1a1fd0",
         "skills/gtm-forecast-scenarios/references/input.md": "7f8d5fc742969c1c9941c3adce3b55448b946cdd4b2ebab82b5b2557bde226dd",
         "skills/gtm-forecast-scenarios/references/input.schema.json": "32470d90ecf39c21c0a59760d38a0dca35a3676c05424064e3b09ac91c84ebd0",
-        "skills/gtm-forecast-scenarios/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-forecast-scenarios/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-forecast-scenarios/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-forecast-scenarios/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-forecast-scenarios/scripts/run.py": "2f1ae406f7dbb6476298bf3eddf75f7820d8e95519438daaad1a685db255f552"
@@ -1022,7 +1026,7 @@
         "skills/gtm-funnel-cohorts/references/decision.json": "7628b8d7fc13f0691ecd4d65d5c2716ed817c9db424ac5276ccd38dc27a41c1b",
         "skills/gtm-funnel-cohorts/references/input.md": "21997bc5b01472fa4dc1a005ffc4dea7a404c987198be094fd8ee2cf1ca869e8",
         "skills/gtm-funnel-cohorts/references/input.schema.json": "c384d9c883ca058a4b1fffe6428ee894e12f127cf330604daa7acfd3d66695e9",
-        "skills/gtm-funnel-cohorts/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-funnel-cohorts/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-funnel-cohorts/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-funnel-cohorts/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-funnel-cohorts/scripts/run.py": "8c0b88f3ba835878f2821510977bed73034f30adf8aced9fdbfeb50bda9cf2ef"
@@ -1042,7 +1046,7 @@
         "skills/gtm-hindsight-check/references/decision.json": "a7785645473d92de70a028a01648d71b5069438449e0d2b036001e2bf75d8014",
         "skills/gtm-hindsight-check/references/input.md": "647e7153c68cbc91dac1531a37a59724373c8130c61aadeb305f58fd135cd7ce",
         "skills/gtm-hindsight-check/references/input.schema.json": "79281312eca03bf474e15b63b41f7fb3c25f2719d5d131faefef19c90eefa275",
-        "skills/gtm-hindsight-check/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-hindsight-check/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-hindsight-check/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-hindsight-check/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-hindsight-check/scripts/run.py": "8abae056fd2a9423025ed82403fe5d8743a45d7d837912cd39ad1056b9c036e4"
@@ -1062,7 +1066,7 @@
         "skills/gtm-holdout-integrity/references/decision.json": "21ba347db9e21ad064b02862abf932762bc9af134b4aa2ed22d7f36ac5b4daf4",
         "skills/gtm-holdout-integrity/references/input.md": "c2c41ec1dcac83535309003b43527864990448c315495dbd9a4f0028cf107f27",
         "skills/gtm-holdout-integrity/references/input.schema.json": "5f221b77b6c7f4070b27fc487db72bda5e39d4e47c92e3d6cd0e097ef66eed80",
-        "skills/gtm-holdout-integrity/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-holdout-integrity/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-holdout-integrity/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-holdout-integrity/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-holdout-integrity/scripts/run.py": "daeef9ab96734c11953db2973a7afae968b7a436652ff0640d82d89387be5f8c"
@@ -1082,7 +1086,7 @@
         "skills/gtm-identity-review/references/decision.json": "eb1e47ab57c9a5d8b5b2bc0e0e9d64ab78b2ef241a6c697a80601a997b641e11",
         "skills/gtm-identity-review/references/input.md": "eac42d8cbe9e8785a472e2a9f6c389d6b5f509af249d6dfc879ea7db82762110",
         "skills/gtm-identity-review/references/input.schema.json": "424030a166c18a9da24cdd22374569c29029152a982d3a8419d02b2e8dfb84b7",
-        "skills/gtm-identity-review/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-identity-review/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-identity-review/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-identity-review/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-identity-review/scripts/run.py": "74cd300cbeeaa103832112df9ed7b3d3c9e62ccbdd7389aff33b3bf2026ade21"
@@ -1102,7 +1106,7 @@
         "skills/gtm-incrementality/references/decision.json": "ad3b7e1b4ed3c246f5c8ae231b4812e90db4fb984f7530a9b76151ced047d8d3",
         "skills/gtm-incrementality/references/input.md": "8df6d2c63f345753ad2fa8a1c7a94d76458976fc3bf3cfa3dcf807a48ed291cf",
         "skills/gtm-incrementality/references/input.schema.json": "f1a4fcdf40672a7a3b7955e2540ced48b64376d0fa587e5ac3d384f26bccbc6e",
-        "skills/gtm-incrementality/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-incrementality/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-incrementality/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-incrementality/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-incrementality/scripts/run.py": "74dc5ce1cbc28cbc05a24528d696ed36e2b548d4afeecec716df3da28ffcbf6b"
@@ -1120,9 +1124,9 @@
         "skills/gtm-invoice-reconciliation/examples/input.json": "1125666cfad147138f63a73a4707832bad41228ac124542971224e25278fddcb",
         "skills/gtm-invoice-reconciliation/examples/repaired.json": "f7540b96034faa27ee71ce7ba0be4e20927e55182b63f7c04b71e44879ea1dfe",
         "skills/gtm-invoice-reconciliation/references/decision.json": "3e1d781cc93d03d812f40b93296eb5cf93280ce0f984d66b8e9e3feb6318067e",
-        "skills/gtm-invoice-reconciliation/references/input.md": "2969e21e474d17eeeb221e0f8148d5ab357ef9b65fb060db34cf7a430834a2cf",
+        "skills/gtm-invoice-reconciliation/references/input.md": "70fcf05f132639e0c03970c41431c2421622b3264156b23b4b90fef042735fc8",
         "skills/gtm-invoice-reconciliation/references/input.schema.json": "776bbf98aa3a1471f81de36a5d5ec4ca03d6ea8d1c0c147a903bca03c148c66d",
-        "skills/gtm-invoice-reconciliation/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-invoice-reconciliation/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-invoice-reconciliation/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-invoice-reconciliation/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-invoice-reconciliation/scripts/run.py": "d85d37a350414c6dd755c242c8761767cbb8343aa1448db5483a9459eeefc5ba"
@@ -1142,7 +1146,7 @@
         "skills/gtm-journey-collision/references/decision.json": "f24dca29c97c034d5549db55cdb96e7523eae0a0c9f5800333d46ceea136d0dd",
         "skills/gtm-journey-collision/references/input.md": "d25db2943d2585d17c7424c1fb0fc4f2f3049c87c76e768f5251fe6efe91bab4",
         "skills/gtm-journey-collision/references/input.schema.json": "f42b9a6239c4fbdef5d2c8bcf81a07962ad74f4ea340fbd8ac093f938be93db6",
-        "skills/gtm-journey-collision/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-journey-collision/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-journey-collision/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-journey-collision/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-journey-collision/scripts/run.py": "42b997b1ea7638663f705b9e065e254ba6e0dceb24e7b50571f31c92dc9b75eb"
@@ -1162,7 +1166,7 @@
         "skills/gtm-late-arrivals/references/decision.json": "5e91691e2f8a0a72af443ca5a1db953209ddde121c5ffb683c147068ebda4284",
         "skills/gtm-late-arrivals/references/input.md": "d5360c682bdbf44ca8baaf7d90431127c7c9a1e8d0dc845ae196200b90fa4e89",
         "skills/gtm-late-arrivals/references/input.schema.json": "3d46793162e9b38c812abe2e9d22737594c11328df755a7610ab5dd72fc2efe2",
-        "skills/gtm-late-arrivals/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-late-arrivals/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-late-arrivals/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-late-arrivals/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-late-arrivals/scripts/run.py": "04007601d73402790c6dceebc77d9f3a40dd05cf2b7b3bf3f3b3281718b3a453"
@@ -1182,7 +1186,7 @@
         "skills/gtm-lead-response/references/decision.json": "eef370c0e5dae9f4d45c7b4df5e5a090e7a9501b88d3504fb2bba698b002a79f",
         "skills/gtm-lead-response/references/input.md": "bf20fb043ac62cec84e47423aafff5409d94851ad48b1f69dfb6522e02d020c4",
         "skills/gtm-lead-response/references/input.schema.json": "8cdd1eb6eccddacd931adf104d3e27aa6ad245a3ad14c9ba3cc4dd57293dfd9a",
-        "skills/gtm-lead-response/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-lead-response/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-lead-response/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-lead-response/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-lead-response/scripts/run.py": "5d6d05b000a53fcc6024c685bf936e61a2a6da558beed16dff3e8d42140a9c2a"
@@ -1202,7 +1206,7 @@
         "skills/gtm-lifecycle-journey/references/decision.json": "28df6a55c310b8d8ca4f3c721a2128344590d5ba0b86d6d6a85571ad17f655a4",
         "skills/gtm-lifecycle-journey/references/input.md": "3e1a02548c80bed9d1f95d7073499928f0d7cc3a4c870166abb748ae8071f645",
         "skills/gtm-lifecycle-journey/references/input.schema.json": "59b8c74dde234a4c37145d7c30266dd9d0f66f30f3a497a4d1f57b802805c5d0",
-        "skills/gtm-lifecycle-journey/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-lifecycle-journey/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-lifecycle-journey/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-lifecycle-journey/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-lifecycle-journey/scripts/run.py": "f49b05f8f1ba609335414263a88d3d296251c9f6e607e9d0e8fe14e9b09429a0"
@@ -1222,7 +1226,7 @@
         "skills/gtm-localization-parity/references/decision.json": "89893b28cb36449dcccba6b89e93b300efc661443ecd0d4076949cae814d0009",
         "skills/gtm-localization-parity/references/input.md": "a02769a8634dd101725b18645846573e02a35f30b660d12c3bd73a2912de205f",
         "skills/gtm-localization-parity/references/input.schema.json": "ab0da8fdd30c9ac15608221b987acfbab6f6819f4e84fc0a3331ca682d6d3886",
-        "skills/gtm-localization-parity/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-localization-parity/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-localization-parity/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-localization-parity/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-localization-parity/scripts/run.py": "f63b4e808385614547c9602180bd8f98231aadd5489ddb487985d6ca4b2c4ea4"
@@ -1242,7 +1246,7 @@
         "skills/gtm-metric-contract/references/decision.json": "937538dea0ceb94702f4a2ad0278570e60215d6c33c5beb0d1a06671f95bc9fc",
         "skills/gtm-metric-contract/references/input.md": "05974968fe619fbdfca7babbed35e2afa0113e817273a2bbe844e83edf1d84ca",
         "skills/gtm-metric-contract/references/input.schema.json": "8a669dc80085e73cc4aa2aff1bcf96dd04573c9fcd32ed0f242aaa88d303e766",
-        "skills/gtm-metric-contract/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-metric-contract/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-metric-contract/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-metric-contract/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-metric-contract/scripts/run.py": "fb544c8bec650e994531562cdd12cdf5da396b8e94d8480a5562521b77bd4ede"
@@ -1260,9 +1264,9 @@
         "skills/gtm-migration-parity/examples/input.json": "6425414aa2c4f5511b8e6d7981371b01f6476c83225a0e62d6baf883df888dbc",
         "skills/gtm-migration-parity/examples/repaired.json": "7c3b0e1e3374e581332ed6735599be11a613c831eca771a9bc3867d772d89035",
         "skills/gtm-migration-parity/references/decision.json": "aa74d3b333b0ed939b751c9fada687edf7e166bcaa62550cffd8adf58e8c60f5",
-        "skills/gtm-migration-parity/references/input.md": "6ac1d4e3e0122761f28c00a9716751562d3987596daf5f197dfb83c733e0fd86",
+        "skills/gtm-migration-parity/references/input.md": "d78f3f1b51136172a6252af95eb52acecd1739a938567559d6e8f9c88fa02c15",
         "skills/gtm-migration-parity/references/input.schema.json": "46fbd81f8ea815a0a3431cb84f7a51e175348cf945be35966b20c9ce7fa09e15",
-        "skills/gtm-migration-parity/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-migration-parity/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-migration-parity/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-migration-parity/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-migration-parity/scripts/run.py": "43900eda120911965a1e52fd71d656453e314d145b0f968e1dd81cc006c02d9f"
@@ -1318,7 +1322,7 @@
         "skills/gtm-onboarding-risk/references/decision.json": "69c20190b42e6060ab1e4c06c53f3ad41573c6a505e332fee94965b5dd64b401",
         "skills/gtm-onboarding-risk/references/input.md": "eccb9602f6baff384c17056a13a6827efc8824ccf5eca4abffa612893411b159",
         "skills/gtm-onboarding-risk/references/input.schema.json": "1bce81a7128053238f2e1321435f648321f92b4a4bf8a444031150d54198d18a",
-        "skills/gtm-onboarding-risk/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-onboarding-risk/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-onboarding-risk/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-onboarding-risk/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-onboarding-risk/scripts/run.py": "4f8477344a9901cc7963f48a2cd88b65dd7169be6c7214bc6dc2aedeaccc031c"
@@ -1338,7 +1342,7 @@
         "skills/gtm-outcome-basis/references/decision.json": "2a6bd9e0ccc8546001461c3acd6f4ac4f07119da0880b8ea2df66722a87c0ba5",
         "skills/gtm-outcome-basis/references/input.md": "ae2ac86bbc239c307e3704c18f204fd1d2064c466f5f5f48eba334b77efdbf41",
         "skills/gtm-outcome-basis/references/input.schema.json": "ebf7a8437dbac7c42b06c9c97ff98f72144a71fb5fb1a9d5d1fa56bbaff3331e",
-        "skills/gtm-outcome-basis/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-outcome-basis/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-outcome-basis/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-outcome-basis/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-outcome-basis/scripts/run.py": "4fe447ac56f719d2fd265294abfb26b8acab4235ce6882f5dea65659b41d1815"
@@ -1358,7 +1362,7 @@
         "skills/gtm-owner-acceptance/references/decision.json": "d7fa643c032f42611771f10c44a1dadf088da6077e4b73db5dfa95c10d7a79d3",
         "skills/gtm-owner-acceptance/references/input.md": "7914143466e97c34c9e4eb1b967e0858ec5aa715f4a90a2026031c697eaf2b35",
         "skills/gtm-owner-acceptance/references/input.schema.json": "f0fe76361a01c9ed816a04bef237e6f9a6f35fb39039e78f28325e6aa2495a5c",
-        "skills/gtm-owner-acceptance/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-owner-acceptance/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-owner-acceptance/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-owner-acceptance/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-owner-acceptance/scripts/run.py": "2dab592237103878a8429fe781ffbc5bd9f375f85ea2320ff4cbc187efbb2745"
@@ -1378,7 +1382,7 @@
         "skills/gtm-partition-health/references/decision.json": "5d74e1d30ea2622714b55c607c78310a1e13809dcc564b3f52c3dd57e869ea42",
         "skills/gtm-partition-health/references/input.md": "8f7012dd34405d861b7cae8e8f53799e84c861f48ae625c2a11ad408122cfafe",
         "skills/gtm-partition-health/references/input.schema.json": "09e1ec9dc36e1a4e20715b1ca918604d1f1b078ce05000325f77c0715f8c516e",
-        "skills/gtm-partition-health/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-partition-health/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-partition-health/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-partition-health/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-partition-health/scripts/run.py": "2da6a75acbe095bbfcfeeb62afac7d3b4675d181bd316388590ca0fe457981ac"
@@ -1396,9 +1400,9 @@
         "skills/gtm-partner-credit/examples/input.json": "31313ece9ab60a9896dec60f3863afc7e05acbf2231e0226ef73d5ee5185b275",
         "skills/gtm-partner-credit/examples/repaired.json": "eb69534ac4b97fbd45a4560116b92fa532dde23c8335b410985a151395a969ba",
         "skills/gtm-partner-credit/references/decision.json": "8bd9054c56d03210caa1465a0d80dabb463d0a8d9269815c12976031f530bd57",
-        "skills/gtm-partner-credit/references/input.md": "e982f1670fe07c4760456e23e239f6564e8d50f66d2bc582b16bd730013e7bf4",
+        "skills/gtm-partner-credit/references/input.md": "958fb7f42d5b6f85edd4a2e7bcd8eac4f517717e1cc5a5c2dfbe57568f0fd7df",
         "skills/gtm-partner-credit/references/input.schema.json": "f8c51842de49e804d78c26bb773b51d03e1297679d5de5ead86901b3c3f888be",
-        "skills/gtm-partner-credit/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-partner-credit/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-partner-credit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-partner-credit/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-partner-credit/scripts/run.py": "5379603085b2160de67ba0b4edec77b479dc703080ebf217861bf7d8119e91fe"
@@ -1418,7 +1422,7 @@
         "skills/gtm-payment-recovery/references/decision.json": "79288c79987aa9ad52602dd67ebad2fea01b87107b21036734f421fd9b81df2f",
         "skills/gtm-payment-recovery/references/input.md": "7aec1127272b2b63a3c540ac07bf142546f91fe79982d99510f6cfc6b673b5bf",
         "skills/gtm-payment-recovery/references/input.schema.json": "1915e59f95956c81bdbc0d501bc529f911dfa11adb2349d6dbff07d8aa457b6d",
-        "skills/gtm-payment-recovery/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-payment-recovery/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-payment-recovery/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-payment-recovery/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-payment-recovery/scripts/run.py": "807bb89447b070aa5b5cb9bbdffe35225b370faf10a5dbb3b45c5d0ab4e7396d"
@@ -1476,7 +1480,7 @@
         "skills/gtm-pipeline-bridge/examples/weekly/steward.json": "0f37ebb13f25c8671d594b3db05a10547556e2f1fec57b11d448b852ec704cc5",
         "skills/gtm-pipeline-bridge/references/decision.json": "14458d9c943ff130dccde1e92336b438e24e7eb5963766c7e9ce1d4f7e77b854",
         "skills/gtm-pipeline-bridge/references/input.md": "41a82d84bb5bb6d09a66323157c04ad356b059a5e1a24490ab10953d47492479",
-        "skills/gtm-pipeline-bridge/references/review.md": "c881134c743f0541ec81901f953d4ab86e33fb89c4da9bc4e299b97ecede5c80",
+        "skills/gtm-pipeline-bridge/references/review.md": "a5defc3cca4fc0f40f5c9f39e7283ae13ce298419c5dee16088c859e519c68d9",
         "skills/gtm-pipeline-bridge/references/weekly.md": "23c5c3fe75a384a7e741f7d1985d7b9bfaabc5e7213e020dc8f043c1a3197e50",
         "skills/gtm-pipeline-bridge/scripts/agent.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
         "skills/gtm-pipeline-bridge/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
@@ -1503,7 +1507,7 @@
         "skills/gtm-pipeline-coverage/references/decision.json": "56c23303be2732a0dcd538a3ffaed5aa9bfafcd7236e8b166118a5b2eb0e7cbe",
         "skills/gtm-pipeline-coverage/references/input.md": "9b341a97d4b0644d15046ad3196166b720e3a6713bc40ffed1cae91cc4aac8e2",
         "skills/gtm-pipeline-coverage/references/input.schema.json": "3fb82102b4678aee75198ede5b6ecfe9977438946b878cda363a699ea359f031",
-        "skills/gtm-pipeline-coverage/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-pipeline-coverage/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-pipeline-coverage/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-pipeline-coverage/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-pipeline-coverage/scripts/run.py": "cd6876895bd199b3eb3083a69a82113a0a14fe94de1148641c490a01503c8846"
@@ -1560,7 +1564,7 @@
         "skills/gtm-product-activation/references/decision.json": "1d0e82272f566b340cf6ce3b92dbd68922392a651d892b4d19aeb8477ed404fc",
         "skills/gtm-product-activation/references/input.md": "e60b5e34eb9e6621473f2d77aa7d3e681d14cb6f70848cab0d4b16f6500ea6c3",
         "skills/gtm-product-activation/references/input.schema.json": "0409af04b83bc980239f45e5ecc3e2f34ebb7f7e362f3ee012faa8385547a4eb",
-        "skills/gtm-product-activation/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-product-activation/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-product-activation/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-product-activation/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-product-activation/scripts/run.py": "bfe8bf9dbd38645f8d2e324798c6e4ed3853cb9bd8d52db2042982f6e22354bb"
@@ -1580,7 +1584,7 @@
         "skills/gtm-purpose-permission/references/decision.json": "9ebf89d5040d6ebbc89742898988a863c73b2d637d244a0a417b0682d9038b3f",
         "skills/gtm-purpose-permission/references/input.md": "03ce7bbe07d3865237d22630f69acb96226eae93a123850d29673982887c3fee",
         "skills/gtm-purpose-permission/references/input.schema.json": "76a296b07873b47c2dea008799ff01543c370fa1aa21882e761507f724de7198",
-        "skills/gtm-purpose-permission/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-purpose-permission/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-purpose-permission/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-purpose-permission/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-purpose-permission/scripts/run.py": "b45fd8006b14844d9b39f7c36073d7f2072499f209e8164ec61826bfd969f601"
@@ -1606,7 +1610,7 @@
         "skills/gtm-question-plan/references/decision.json": "3125e8beb86e1712cfdd65369e07617cc4673fc76739ecca8da69c2e29fdb11c",
         "skills/gtm-question-plan/references/input.md": "18c5108aee840a5cc031172998c7f5ba5f8a22c6bd6b6c0c7bb1e7bc1d6cad44",
         "skills/gtm-question-plan/references/market.schema.json": "caa74768b149946a9f5cdf2c2e887981bb5f12a34cc6b236bc56f7b80ce2958b",
-        "skills/gtm-question-plan/references/review.md": "5219c16bf2d263ba14f9cb5760cd24d6e93059b7b97b0283120ea6e28c942053",
+        "skills/gtm-question-plan/references/review.md": "3ef08ee84d9640e55041552374b8eabb5282bb2e09c2780145ac9608e95dc7cc",
         "skills/gtm-question-plan/scripts/agent.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
         "skills/gtm-question-plan/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-question-plan/scripts/disclosure.mjs": "2112b1a0e9d9294be3033771a26a28ea316dc5510142ac0e2c38ecd54805b5ac",
@@ -1645,7 +1649,7 @@
         "skills/gtm-queue-bridge/references/decision.json": "cdb61d5ffe35771bd13d153c232eeb8ac2ab4c2309722125274a7d28ee268819",
         "skills/gtm-queue-bridge/references/input.md": "9b86ec3fe6cd6a7026befc746b136bb7b8fd366f7d0b2ceb27651cc9efd255eb",
         "skills/gtm-queue-bridge/references/input.schema.json": "0151a66f2e4b5b613d32e8667a8047e49f4c3fe02cd0f3a7ae4a3c7d3985e46b",
-        "skills/gtm-queue-bridge/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-queue-bridge/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-queue-bridge/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-queue-bridge/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-queue-bridge/scripts/run.py": "a2efb28ac8bece39dfeeab442f18fe60bb667a131af1d04e7df7c028a8ecb9fd"
@@ -1665,7 +1669,7 @@
         "skills/gtm-quote-anchor/references/decision.json": "63e0b66a123f50a5157007d534e9b986a26e2bc6d4b10784a72dc07e71ccfe7e",
         "skills/gtm-quote-anchor/references/input.md": "7bfafd00f7055ddea63f5099174a4fe49bf1002a59d86af92db0b6b8b6dcd89a",
         "skills/gtm-quote-anchor/references/input.schema.json": "f37c83eb5aef7354338f798e72db901bab015048186a8abd4ab083da03d18296",
-        "skills/gtm-quote-anchor/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-quote-anchor/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-quote-anchor/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-quote-anchor/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-quote-anchor/scripts/run.py": "824938e75b2d64f709e165f82339ca1702fd71d6142e53a5faeee1fe34e0135d"
@@ -1685,7 +1689,7 @@
         "skills/gtm-rate-vintage/references/decision.json": "f3da5d7e24bf1012bbdf3195477ac0b21828c873c4cad3c69941e416d3829aa1",
         "skills/gtm-rate-vintage/references/input.md": "1561e731f809367c36c002f9a58cd28b03ddc6510cdb8886d9761e93affb4f76",
         "skills/gtm-rate-vintage/references/input.schema.json": "4a4706ff6d55de67083e063f15d1bc9db3a99ba6f0287c2f7be810a2dab91db9",
-        "skills/gtm-rate-vintage/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-rate-vintage/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-rate-vintage/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-rate-vintage/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-rate-vintage/scripts/run.py": "adb8afc53eccbbdec5f006332ab98a492585cd462c42d7a099475c9438514852"
@@ -1705,7 +1709,7 @@
         "skills/gtm-reader-access/references/decision.json": "cdd63554596d3958f7e4d6b790e4c17cc2b3877b9e29b44ac2826801a136cfcc",
         "skills/gtm-reader-access/references/input.md": "36be65184d6acb23a14ef7c3c0630f17b5f0176af7f7a6aee3b29188ab058fa2",
         "skills/gtm-reader-access/references/input.schema.json": "a048c745b9757436e086e41681f764bae53edcaf4bd69dc0763f41d09042daf9",
-        "skills/gtm-reader-access/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-reader-access/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-reader-access/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-reader-access/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-reader-access/scripts/run.py": "de3acd3c871ff97c8d6e95e81cc0cb2cf9c8f05decf96e3ab1843f9fc74b989b"
@@ -1725,7 +1729,7 @@
         "skills/gtm-receipt-lag/references/decision.json": "9ed2c26b66802d2ee026247cef9af63eda5180ae8bf3ff73aa7069fbd150ebdd",
         "skills/gtm-receipt-lag/references/input.md": "e75092313e4ccecc447c3ab5ab96bb065e87d402c5bccde63ed94f51497222d2",
         "skills/gtm-receipt-lag/references/input.schema.json": "1979177d4a0bd84ae7b3d1cc3057b473099a1aff7cf1e5a635787b0a44254052",
-        "skills/gtm-receipt-lag/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-receipt-lag/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-receipt-lag/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-receipt-lag/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-receipt-lag/scripts/run.py": "c22002900240ce6338d6602f3b5cefc2e74daa679241b05e7ad3dcef693d1f48"
@@ -1745,7 +1749,7 @@
         "skills/gtm-recurring-bridge/references/decision.json": "6972bd77e323a15fe8a871d3f578a48bc27c981cd5f70c86c94bcc9fbf23e385",
         "skills/gtm-recurring-bridge/references/input.md": "9c827d4199f478d30caa1df763ea29b5c51158146f6b7a06eac379a72172a17f",
         "skills/gtm-recurring-bridge/references/input.schema.json": "75dcd9b1cd6239c5cd4d0d0e6bdf0cb0b08296c191818d29bf9e10f37b830cff",
-        "skills/gtm-recurring-bridge/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-recurring-bridge/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-recurring-bridge/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-recurring-bridge/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-recurring-bridge/scripts/run.py": "1a6282ca87f87cf8c79b1f5bf565391540263e0f3a78a8d3bc2bdef8f23b9666"
@@ -1765,7 +1769,7 @@
         "skills/gtm-reference-fit/references/decision.json": "6ee72203a191fb3d3313d255666811a6014fbacbac530caff5f5fee60d307ad4",
         "skills/gtm-reference-fit/references/input.md": "4307851163610d604cf77c68d439f2cea432878284ebbb1dff14c1fab9e4531c",
         "skills/gtm-reference-fit/references/input.schema.json": "d3d90cb6ce275040161dc5d529de209c9faa069f74d98b8ea15678603e161fdf",
-        "skills/gtm-reference-fit/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-reference-fit/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-reference-fit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-reference-fit/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-reference-fit/scripts/run.py": "92c24c5e3f3145b0009a53be7177be669ac293da39c4fcfc87deef5c689cccb2"
@@ -1785,7 +1789,7 @@
         "skills/gtm-reference-rights/references/decision.json": "5376125bb10a0185574f447031874379f46b5d2c0b0fde4a8633f5f93891e7ce",
         "skills/gtm-reference-rights/references/input.md": "d3ae9b2b5b1556f11f913b35ca005087b25464a29308510d79350d7d8f9d845c",
         "skills/gtm-reference-rights/references/input.schema.json": "fa265d0aa659b88afc329d9b1387f0f47b4df0f1f1e4a6e5289e668d12162ede",
-        "skills/gtm-reference-rights/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-reference-rights/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-reference-rights/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-reference-rights/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-reference-rights/scripts/run.py": "f9cd47cbcc83ffbb37aa94308783a0b0300dff6e21a17b7c30bd51df88d693cc"
@@ -1805,7 +1809,7 @@
         "skills/gtm-renewal-calendar/references/decision.json": "8ebe8d088db17ea026bbf4672d450f73f9fb0924b5daefd466ed6dc9dcbf1adc",
         "skills/gtm-renewal-calendar/references/input.md": "eeefc51114bfe1efbb127f974bd5998bbcf307b1207a45bd9a9585a624595dc3",
         "skills/gtm-renewal-calendar/references/input.schema.json": "9437e0d414a0c2ff75c50ecb82b3a5bb264fd347c3e9a1ac28447d38154669da",
-        "skills/gtm-renewal-calendar/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-renewal-calendar/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-renewal-calendar/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-renewal-calendar/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-renewal-calendar/scripts/run.py": "e70eda6ed9d2847fd748269fe34ae9d914ab7d81bc4ffda6a010040b3e77c4e7"
@@ -1825,7 +1829,7 @@
         "skills/gtm-renewal-exposure/references/decision.json": "be591ea00090d0c5e93c4d0a90f0c2cad08adb17f6024c782fb5d142af0ba398",
         "skills/gtm-renewal-exposure/references/input.md": "3e6ff8601e5001165ffab285a25b7b49392970c0aa20680d21a71a4cdd96e8b6",
         "skills/gtm-renewal-exposure/references/input.schema.json": "32ec72f3fe96fd272289c4117093bae7e0b1832e4bd0e92f3b4c876f3379715b",
-        "skills/gtm-renewal-exposure/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-renewal-exposure/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-renewal-exposure/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-renewal-exposure/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-renewal-exposure/scripts/run.py": "1a32bb2554f372e5137361f7a6d3f111e7e84006282cc6885959c505d8cb9172"
@@ -1873,7 +1877,7 @@
         "skills/gtm-renewal-uplift/references/decision.json": "087576da697f12d7522a6dd64b199282b7409ca4cc12e0d6efda86ee21ccd45c",
         "skills/gtm-renewal-uplift/references/input.md": "f6ebd10120860e7f2fa3a75ee8a9c9374d514e5ead43e0d11b3c85eb7e42dca3",
         "skills/gtm-renewal-uplift/references/input.schema.json": "6ceb4b7be99490a5cfa05cde976691e4ca7b8ad279537d95570078fb18a5bef9",
-        "skills/gtm-renewal-uplift/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-renewal-uplift/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-renewal-uplift/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-renewal-uplift/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-renewal-uplift/scripts/run.py": "f891e104643d814d895a5588e51c7cb207052cf71b7488503ff48fc364d9eb8a"
@@ -1919,7 +1923,7 @@
         "skills/gtm-reply-evidence/references/decision.json": "d1a1059fe1a8712dca28caad103d38916a0543711b75720dadcd431e05c2a5ca",
         "skills/gtm-reply-evidence/references/input.md": "a9b2893d1face072ef58d359c74a5ec87943bea17b85533264ff1d92e3ecbeb4",
         "skills/gtm-reply-evidence/references/input.schema.json": "915c2a4584ae417a28f8b7260728534f66ab99e9d99f7a230fbdbcecbf02eae0",
-        "skills/gtm-reply-evidence/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-reply-evidence/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-reply-evidence/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-reply-evidence/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-reply-evidence/scripts/run.py": "e506c1a93b55bc1c1bc86c659448f9a0a0996e9b36d65959f58f86c385941b9c"
@@ -1947,9 +1951,9 @@
         "skills/gtm-report-reopening/examples/input.json": "f035e4dbd97a9e87327387d540d675f56a26b6de72842b6c351437b5950dc25b",
         "skills/gtm-report-reopening/examples/repaired.json": "217d7579f64a64a8969d7f1cd4532b2b367dca9884c4384b93921d2923f80a49",
         "skills/gtm-report-reopening/references/decision.json": "e84d9c76e3eb505da2b71dd2470adbacf344b273d242069d8aab3b1a2a71c329",
-        "skills/gtm-report-reopening/references/input.md": "8b4d7807bb983e65db2cc390837e5d7ccc6795b85e8026f4d1d3e30ccf1f4ff6",
+        "skills/gtm-report-reopening/references/input.md": "8c6d3f1b6dd169597ee614d3d6374582f4a1530ac123258b0e48a62b4f56268a",
         "skills/gtm-report-reopening/references/input.schema.json": "a4b7b9ddd70b72e1a820f340d26c83b1b273a55f28a8f9d9f0eaf102ed5a14d0",
-        "skills/gtm-report-reopening/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-report-reopening/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-report-reopening/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-report-reopening/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-report-reopening/scripts/run.py": "f90b884f06e1c7507dacf862da1200c355e3ec3c2879ae5a5216abc007446b3e"
@@ -1969,7 +1973,7 @@
         "skills/gtm-research-queue/references/decision.json": "f2b2d838e3c8e972fbc4a3f2713aef2ea23a5d1799310aa243b1766c842aeaee",
         "skills/gtm-research-queue/references/input.md": "5724b3adf9c691bc3be2646b98c8ce51e06179ded40d618e1db34560f782b6a7",
         "skills/gtm-research-queue/references/input.schema.json": "9565d10ce973115214283f0b12f63765d843db696a2624acb0c79bae430f3e4e",
-        "skills/gtm-research-queue/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-research-queue/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-research-queue/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-research-queue/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-research-queue/scripts/run.py": "fe3a2019942f8890c89c672df22b62ce7294050a5f316ae9557875e78364f628"
@@ -1989,7 +1993,7 @@
         "skills/gtm-response-window/references/decision.json": "0e72be6bc860f542970e62e43cdb90a705b78998b88a83066b71febe980cbe2c",
         "skills/gtm-response-window/references/input.md": "13ddbd0d51cf0f44d639ed2b5edd72829ac2290edc6c22c36a3ad85796ea930a",
         "skills/gtm-response-window/references/input.schema.json": "240bb748b0444112de272a420c75ad8161d950878521aaac897f222afa9a0a51",
-        "skills/gtm-response-window/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-response-window/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-response-window/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-response-window/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-response-window/scripts/run.py": "31471ab2b5a1879f00fe2f20f6828ed6ad3260ff54c3a290bc5ab49f1041fed3"
@@ -2009,7 +2013,7 @@
         "skills/gtm-retention-portfolio/references/decision.json": "7554d431f74ecfd8ad4af0357c24c9a34cc589fda597311962ee3dd05ab4d7d3",
         "skills/gtm-retention-portfolio/references/input.md": "ac5cebfb132a23715cf2ffe7000a7fe32dac6526b787ff5afccddbe101ec70cc",
         "skills/gtm-retention-portfolio/references/input.schema.json": "c65f3711db84ee2caa4bf353f0badd7477f80e98da9228f62409da8c75bc6df0",
-        "skills/gtm-retention-portfolio/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-retention-portfolio/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-retention-portfolio/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-retention-portfolio/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-retention-portfolio/scripts/run.py": "e981cb645c69ab4fad257d79ca7cba5e33da0d93464e939871a6aef569263516"
@@ -2039,7 +2043,7 @@
         "skills/gtm-rework-drivers/references/decision.json": "26de87896f73ea0d11045ad7f42af8bfd17cbf0c738d7db5144bb95aa6713fa1",
         "skills/gtm-rework-drivers/references/input.md": "ef3d19858ec52ef4de3d3f0bb46efb07b8d3a2b3b5d27361b7670f93c88f630e",
         "skills/gtm-rework-drivers/references/input.schema.json": "0d0dec23b81b35f45c36fbaeb339a91d11cfb0c029014a779da0e251f1aee9b7",
-        "skills/gtm-rework-drivers/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-rework-drivers/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-rework-drivers/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-rework-drivers/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-rework-drivers/scripts/run.py": "14a80db9401f9ededbe6eaa6c0d420bec5275e35055576934ede3156f3b36c82"
@@ -2061,7 +2065,7 @@
         "skills/gtm-route-audit/examples/routing.json": "bbd82cf03017f48151ce1403ee4cf73e04f7e95be85c4097e2d3835168dce664",
         "skills/gtm-route-audit/references/decision.json": "b000711bc8ee26ccbc64b6861e2e5445ac26d67888fc4e383a825f16eeb64847",
         "skills/gtm-route-audit/references/input.md": "0d9e9e9131ceae3e7e7a673ba7c7a87b0a8fc6aa49bdc821f12b452d2f800343",
-        "skills/gtm-route-audit/references/review.md": "2c3f61a9fc0ff55becbee2a631c87e2e71ce8fb70718ae018b5312e5035e1694",
+        "skills/gtm-route-audit/references/review.md": "ecc3782fb0ca8232d91c511a29de6f8672dd68ccee62f5b429a788560b30300e",
         "skills/gtm-route-audit/scripts/agent.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
         "skills/gtm-route-audit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-route-audit/scripts/handoff.py": "2dbfc7f8402202dd5ceb2e9161e453fc1d80cfaa2e30a890c24532ed44ef04c9",
@@ -2085,7 +2089,7 @@
         "skills/gtm-routing-simulation/references/decision.json": "6a960e9cedba4db660da6c54f7a5449bbf8e1ea3ff5490b88b52d2c6769c7052",
         "skills/gtm-routing-simulation/references/input.md": "df901e5d6ec4257812c6f893c6f4c9a44e4d3293bb694496d32c86d0d32f16ff",
         "skills/gtm-routing-simulation/references/input.schema.json": "72e40ed138adc6423ef405cba8d5a82770867f90bf66e55e640ab4accc8fcfd6",
-        "skills/gtm-routing-simulation/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-routing-simulation/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-routing-simulation/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-routing-simulation/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-routing-simulation/scripts/run.py": "4f693496692970841e98844ec5454f7a5041f9d9998e0424c0a97eebdfbf177c"
@@ -2105,7 +2109,7 @@
         "skills/gtm-schema-impact/references/decision.json": "b48cdb4acd2f714ea5c05bafbddb0015ed8dcbf5b5dc5abbd37411cb193d5ec0",
         "skills/gtm-schema-impact/references/input.md": "61479a27d484af57d6d858130abd8d28992d8757eca192f34f32c94249aae727",
         "skills/gtm-schema-impact/references/input.schema.json": "1c4ed89903d469df659aa46002eeac68cd22c7f5056d8c1947642ce298a28b01",
-        "skills/gtm-schema-impact/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-schema-impact/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-schema-impact/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-schema-impact/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-schema-impact/scripts/run.py": "188a62778348efc8f4eade96b695fb95aa7a3e30ef5de2936b7a06df4b104702"
@@ -2125,7 +2129,7 @@
         "skills/gtm-segment-fit/references/decision.json": "8d66d217e8cca27fa6f893b6f4f9fec234cb1adbac6deb98213ce31797a148e6",
         "skills/gtm-segment-fit/references/input.md": "acfdc6a8c2bf50158880cd7e4f60b5d6e7c03491eb70c37656ef0ca43f351ed2",
         "skills/gtm-segment-fit/references/input.schema.json": "c27a706cc9152e888a90b6072b43da9772d2bb00072890a0b270a9a46676814e",
-        "skills/gtm-segment-fit/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-segment-fit/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-segment-fit/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-segment-fit/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-segment-fit/scripts/run.py": "1feea260c8bd4d73f9bfbb8ed813d8d251da662b1bb34efb6037e2bfa5c760ae"
@@ -2145,7 +2149,7 @@
         "skills/gtm-sequence-health/references/decision.json": "baf80149a36c0cb6d1172c44c19ffb56c932eb52cb6b1c6add117baf2c9f6985",
         "skills/gtm-sequence-health/references/input.md": "0116f2d899ac6f6bcc7ba4d79f38b657e7f96f445f250a7f985486d88437c11b",
         "skills/gtm-sequence-health/references/input.schema.json": "867355ac76aa169eae8007f598133a83740757ed1ed9c86e26fe3944ef497cf8",
-        "skills/gtm-sequence-health/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-sequence-health/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-sequence-health/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-sequence-health/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-sequence-health/scripts/run.py": "9d0e435af799b3c9490ceda04eee9a467e548eb49f763239fb0643ebc46d6fb9"
@@ -2165,7 +2169,7 @@
         "skills/gtm-service-credits/references/decision.json": "3fb239073fa01f3f759984d2fd65f28908111a9c62c5c51b18fa3c619e9e3373",
         "skills/gtm-service-credits/references/input.md": "3104dbb8b6a27ec90622b4c8dbb9789de7dcd17d0a63885d7214ddabc6034714",
         "skills/gtm-service-credits/references/input.schema.json": "9d6494f4271945c2dc3a8bf5ebc66aa7d7441982084fd0dab9d3a65d3a4513d1",
-        "skills/gtm-service-credits/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-service-credits/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-service-credits/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-service-credits/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-service-credits/scripts/run.py": "ca2f4bba97002ad2fd172d3963311231ccf0d1ccfa693e3d7cc34b81bb310f44"
@@ -2183,9 +2187,9 @@
         "skills/gtm-settlement-links/examples/input.json": "c940c962261b4866172fa5836e761cc9e587467b8c25409abd9312a19d307718",
         "skills/gtm-settlement-links/examples/repaired.json": "f10e8c3202f27ad8606bca6b9bdc046f463c95e69f0f386455936d93029ba694",
         "skills/gtm-settlement-links/references/decision.json": "c0b4f4485205f308dfcce538b2fda3c24716ca9a4548281582add269335838e5",
-        "skills/gtm-settlement-links/references/input.md": "503b690109af46fdcfcb43b51eb01f72c47b84bf5b16f5b202c6f7d29cb18c73",
+        "skills/gtm-settlement-links/references/input.md": "de52f8efba5b7e5eb595a44a19e0f8b5152202092e32d33c641a0a1f69f9943b",
         "skills/gtm-settlement-links/references/input.schema.json": "1a6bdc7a99ac692b0a9e7d0f2d991c6fa363719d31c4787af633cab82ac8bbda",
-        "skills/gtm-settlement-links/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-settlement-links/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-settlement-links/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-settlement-links/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-settlement-links/scripts/run.py": "107b538bcc1d08ac58a3cb4e4bd2c0b6739820195a9d9efc81fd8dafa33f54b6"
@@ -2205,7 +2209,7 @@
         "skills/gtm-shipment-grain/references/decision.json": "6db97ab382f8e9cc2116179f55b686a3c3c941e3b840b0d30fb05f8a0c04d404",
         "skills/gtm-shipment-grain/references/input.md": "5024262bd2ba1003aff1cc08425ee7d5d042d330044f2028b3d1dc7a5d211882",
         "skills/gtm-shipment-grain/references/input.schema.json": "2fa596c070b3dd640124aed7a9bf536da4ed260ee223efe39e9519f80c128087",
-        "skills/gtm-shipment-grain/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-shipment-grain/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-shipment-grain/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-shipment-grain/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-shipment-grain/scripts/run.py": "7ba0f58aba3835be31ce0278c9149711846cdca8df57d434b46cab3aa7c356a6"
@@ -2225,7 +2229,7 @@
         "skills/gtm-signal-lineage/references/decision.json": "4fb9e85e86c72f6ce4d46fc8bdcf4cb50c1d7230f91fe78bf85997eb37cc50d2",
         "skills/gtm-signal-lineage/references/input.md": "350b493491ba04b88b6f5ebea5042065bbae23b544d31e1697da19bbb8a00dbd",
         "skills/gtm-signal-lineage/references/input.schema.json": "2b71e95baf65c750ab553edc97bb81ec522b4cb9c2c4079419746a934bde5179",
-        "skills/gtm-signal-lineage/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-signal-lineage/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-signal-lineage/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-signal-lineage/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-signal-lineage/scripts/run.py": "6832c16d616a663fad8ae179854a93710a31ebfbeef2dba916a0583da492c24a"
@@ -2245,7 +2249,7 @@
         "skills/gtm-signal-review/references/decision.json": "3a3298be5850709acb7a895519775d6099f0c67f967cc013f6d89538e2879e05",
         "skills/gtm-signal-review/references/input.md": "d5323e26665ee28e81eb5fde596a3041b4bdc0f6b0aa6a8615909856f01267b5",
         "skills/gtm-signal-review/references/input.schema.json": "0e9a9200e918a14f321cdab9c978d00ab65f106d0d1f71630b069f71dd5cfd11",
-        "skills/gtm-signal-review/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-signal-review/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-signal-review/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-signal-review/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-signal-review/scripts/run.py": "812bc3b62b90e3a6fa8e4da3d0ab2b3d57d2877c90d44df8b77cd56572890b70"
@@ -2265,7 +2269,7 @@
         "skills/gtm-site-resolution/references/decision.json": "9d3df0c7b52b8d08d706bcb704c670b82338bb6cdb2cdd68a7cfc263d36c96a4",
         "skills/gtm-site-resolution/references/input.md": "4e67851bcaefa9183325b3e6ca1f182a27bf2ce114e642581b84d30a84d31df1",
         "skills/gtm-site-resolution/references/input.schema.json": "e28f4a61a95c8ce71e19ad1bbc5d83fe9278a4e1e5797c93199ad82f7cad5cf7",
-        "skills/gtm-site-resolution/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-site-resolution/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-site-resolution/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-site-resolution/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-site-resolution/scripts/run.py": "99e52989a8b880ac55870153a7224701cc51556d008e78c98e53261e9f198d1d"
@@ -2285,7 +2289,7 @@
         "skills/gtm-slot-obligations/references/decision.json": "56a5354589d2f28addaf97db59a85eeedf1ea891fbd4c3407a7661d649931663",
         "skills/gtm-slot-obligations/references/input.md": "a6f333d07c3549783d99bc0965946c46ca2c247048ca9ff7d9206c591d6da4ea",
         "skills/gtm-slot-obligations/references/input.schema.json": "61220f65e88d57c86852639cdacbeb913537e7d726314f8e5e868b4a3714ace6",
-        "skills/gtm-slot-obligations/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-slot-obligations/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-slot-obligations/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-slot-obligations/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-slot-obligations/scripts/run.py": "d8c1fa482e16af8c71af12c6774730497b9eaa7b7b93d4469430e8208b553307"
@@ -2305,7 +2309,7 @@
         "skills/gtm-source-refresh/references/decision.json": "141544079ba12ec757b4346577e362c431e39bfeed35b48ffc79e9726479e048",
         "skills/gtm-source-refresh/references/input.md": "d375946768151ab8c3311a5e14559e0a5bbcb8b5e3b3c2394c5ac62c693af984",
         "skills/gtm-source-refresh/references/input.schema.json": "2d09ef7de8bc4c1c5321ca1e7df3b4ffb429536355ded90c4b758c4a96f2ccdd",
-        "skills/gtm-source-refresh/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-source-refresh/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-source-refresh/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-source-refresh/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-source-refresh/scripts/run.py": "adb5d7e0a3a50659bc8c8d0af7d287eac511960482b84bfe26779ed0133b3c35"
@@ -2325,7 +2329,7 @@
         "skills/gtm-specialist-matching/references/decision.json": "4109819a3239d79a1f90df5a76a5a8864c8824b038002b341da76018fbb42363",
         "skills/gtm-specialist-matching/references/input.md": "81c6709a3413f275942d713b029b432acfb5e46d71e3018bfc4e69c13e9c0020",
         "skills/gtm-specialist-matching/references/input.schema.json": "26c1bf675c178f84616ded085ae2d3173d299b8c1d22c695fdf6c2ffd7c76074",
-        "skills/gtm-specialist-matching/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-specialist-matching/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-specialist-matching/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-specialist-matching/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-specialist-matching/scripts/run.py": "1269fe35efef5066b3bc0e6caa46449475ad464d23a4d8aef51cec2c129cd217"
@@ -2343,9 +2347,9 @@
         "skills/gtm-spend-efficiency/examples/input.json": "4d72bf18385236ef4b9df58359db466fd614ae85a83f77f48a122909d65fe92f",
         "skills/gtm-spend-efficiency/examples/repaired.json": "bedc03f4156a42d9c2a51e04cc17d502849f4fdb1bf7c133995babf92dbf9061",
         "skills/gtm-spend-efficiency/references/decision.json": "f3a33cdb420d6b544d7c5427916df19050f690ee1ffbcadef6b79cf278c10d50",
-        "skills/gtm-spend-efficiency/references/input.md": "0d96bed2ae91285ff1ecab40ff2237bfa2f2607300f3bd80682cb79583b34a2a",
+        "skills/gtm-spend-efficiency/references/input.md": "8e18e96c04481c0646abef773f3027befb332de5805e44973789dce7a943d1b2",
         "skills/gtm-spend-efficiency/references/input.schema.json": "ac226f57e0af6829f1d07d320a51a121245fa1e90afcd27a41eb40d9149858af",
-        "skills/gtm-spend-efficiency/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-spend-efficiency/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-spend-efficiency/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-spend-efficiency/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-spend-efficiency/scripts/run.py": "433a33f12d342c5aaf2649ff9d71fe60113f06393f4fcaab34dfcb9a2cfbc53c"
@@ -2365,7 +2369,7 @@
         "skills/gtm-staffing-queue/references/decision.json": "50bcbbec145a3c6f9310a3b537cfdb7cd16615bb44244b400df2b0bf908ba478",
         "skills/gtm-staffing-queue/references/input.md": "fdb0189cc0193626e967019b19c770e712883ed1de8474279cf241a30d0d5f6b",
         "skills/gtm-staffing-queue/references/input.schema.json": "5a0333ab022c043a0c3f47da89c14028888942a16c5170ef2d598c58f6d61ee9",
-        "skills/gtm-staffing-queue/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-staffing-queue/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-staffing-queue/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-staffing-queue/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-staffing-queue/scripts/run.py": "bc82dcb33aeb3638193d3156e039db50f0a2158438c0442b1ad162fdee761a93"
@@ -2385,7 +2389,7 @@
         "skills/gtm-stage-integrity/references/decision.json": "cc0d997d4d050dc45a8c38e33603c31c41ac804e6363ebfb0fc252009950865d",
         "skills/gtm-stage-integrity/references/input.md": "f157f28b4b513988e36b592a408bc02d47efb9d2e31827dfaee3c0aea97360a2",
         "skills/gtm-stage-integrity/references/input.schema.json": "ca187be9bf8a8a33293694dcb07488c2c81d9adccd56f1290911bd7ad99f5c5c",
-        "skills/gtm-stage-integrity/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-stage-integrity/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-stage-integrity/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-stage-integrity/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-stage-integrity/scripts/run.py": "09cef9c661e6128835177cb4c089f0b331e66dff68992a6b5bfa2747fb9b528d"
@@ -2405,7 +2409,7 @@
         "skills/gtm-sync-replay/references/decision.json": "6b29dd0e578250e3d67359983069ca0f79d734c9cbb3c20eddbc500ae6035a7e",
         "skills/gtm-sync-replay/references/input.md": "5c0a1512f8c26ada74d310b5f20ea57cf139f3d08b49f921c87fcc7e9277989d",
         "skills/gtm-sync-replay/references/input.schema.json": "771f66b44c0994305ebfc23a4196e6b51f4a6ba95078b215d3ace16700f3385a",
-        "skills/gtm-sync-replay/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-sync-replay/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-sync-replay/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-sync-replay/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-sync-replay/scripts/run.py": "5787934f790d55c5043cb8369cbedeca5af4fd4f552f05cd472d5d205265b173"
@@ -2425,7 +2429,7 @@
         "skills/gtm-territory-capacity/references/decision.json": "c859e3b2e416d7d7765fcb26b717bcee0c3079c6b0cb30e45ee4f71548fca824",
         "skills/gtm-territory-capacity/references/input.md": "2246d315980f915ed8c07d1e64f80ab0a5cf8a3b5050a152c0ee0acd2684b747",
         "skills/gtm-territory-capacity/references/input.schema.json": "403ca4f4293cc6ca31de990b0c5c3c75762e0aaf3d7024874f3e4d0febd2a790",
-        "skills/gtm-territory-capacity/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-territory-capacity/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-territory-capacity/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-territory-capacity/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-territory-capacity/scripts/run.py": "c14900d426276e44f808fb2038321e67db6c7370062723b4bc2d746145606e50"
@@ -2445,7 +2449,7 @@
         "skills/gtm-touch-window/references/decision.json": "6a74c2ce7860a8171cae5b253fa552533dbed12363cc687389edbdfa1acc128b",
         "skills/gtm-touch-window/references/input.md": "e5cfadcbfd640b3eed7156a547d6d5036c51ee5487e3848f133630ff9501573d",
         "skills/gtm-touch-window/references/input.schema.json": "bd8b2b61fbc2c8625569a12d3e58ef9d63fd0681be23c18c72c7102014344fd5",
-        "skills/gtm-touch-window/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-touch-window/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-touch-window/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-touch-window/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-touch-window/scripts/run.py": "773d03e215cba7596f9b55c137e809a73825b59e9e2986fb5832c323107e1146"
@@ -2465,7 +2469,7 @@
         "skills/gtm-usage-metering/references/decision.json": "9c2cf445d1dda2c0282a1cda0ba14cf042606d0d76d6cad022803e1298fd87df",
         "skills/gtm-usage-metering/references/input.md": "3976e70e9fbbd3eb468a702454a7beaa34297bcfc5d3fb3e6ab95b90e3372562",
         "skills/gtm-usage-metering/references/input.schema.json": "103ae280fbd947a0c241629ca44717d4e59609db98031a280077295b13a616ab",
-        "skills/gtm-usage-metering/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-usage-metering/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-usage-metering/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-usage-metering/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-usage-metering/scripts/run.py": "9de4ef98afc382187e9f6a467de106031572c127a6fee644c6cefaeaf13bfe80"
@@ -2483,9 +2487,9 @@
         "skills/gtm-warehouse-grain/examples/input.json": "433bc6769026a5c2cab505b6b66fa2d6716901bcada98bb62d497d29fac95476",
         "skills/gtm-warehouse-grain/examples/repaired.json": "f976f8ff6517646f1d7c35c254269eedd52927e68689a4b8ed9f3a964f06a9a9",
         "skills/gtm-warehouse-grain/references/decision.json": "ac9b4a74fa5f609512ba7fa58da2060e5134c1ba40af0c26992a4161f1e501df",
-        "skills/gtm-warehouse-grain/references/input.md": "dbf4259dd3b5ecbdda317c1f746c526283717444b1bda0dba389801718e823e7",
+        "skills/gtm-warehouse-grain/references/input.md": "bae6f79ed4f4a04bcc3ffbd1f252c6a97ee25eb3c7b9fc70adc79fa9359cfaf6",
         "skills/gtm-warehouse-grain/references/input.schema.json": "398184c679a4bfa2b4733d86b84414ea5ae410f0c6842b2f3fa2247e8f3c6155",
-        "skills/gtm-warehouse-grain/scripts/agent.py": "8f62a2def5dd1feddbf0a4abb5a8d41e7c2656f193d492cac85d0c17f298948e",
+        "skills/gtm-warehouse-grain/scripts/agent.py": "0715ed4b0461f7bca23d728b8c78e5569b25ba96b33aa317baa50be8d47748de",
         "skills/gtm-warehouse-grain/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
         "skills/gtm-warehouse-grain/scripts/revenue_runtime.py": "00f2316aa156b55d816156d50713046143f00ed89a3e95ab2679bcc00b04728f",
         "skills/gtm-warehouse-grain/scripts/run.py": "a9162b2f5474bf25efb310906bcff15d056c78d68ad91e31f2ab103940d49022"

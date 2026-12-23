@@ -11,7 +11,7 @@
 
 The reference implementation uses local SQLite. For a warehouse port, freeze one cut first. Compare row counts, distinct keys and amounts by currency at every join before scheduling refreshes.
 
-For [time and reporting workflows](../workflows/timing.md), use [review queries](timing-review.sql) to inspect deadline slack, signed corrections, forecast exclusions and balances by currency. Use [planning queries](timing-planning.sql) to compare one changed policy at a time. `native_balance` retains its own currency and can contain an unavailable amount. A missing amount must never be converted to zero.
+For [time and reporting workflows](../workflows/timing.md), use [review queries](timing-review.sql) to inspect time left before deadlines, signed corrections, forecast exclusions and balances by currency. Use [planning queries](timing-planning.sql) to compare one changed policy at a time. `native_balance` retains its own currency and can contain an unavailable amount. A missing amount must never be converted to zero.
 
 For the four [evidence workflows](../workflows/evidence.md), run [review queries](evidence-review.sql) against the review database or [planning queries](evidence-planning.sql) against its separate scenario database. Compare restrictions, assignments and policy changes without storing note or quotation text.
 

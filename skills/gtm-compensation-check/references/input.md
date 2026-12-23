@@ -13,7 +13,7 @@ Use one statement per payee. Each reversal points to a credit for that same paye
 
 ## Challenge the result
 
-R1 has 150,000 units of net credit after a reversal. The first 100,000 pays at 5% and the remaining 50,000 at 10%. Paying the accelerated rate on the full amount overstates the statement by 5,000.
+After the reversal, the seller has $1,500 in credit. Pay 5% on the first $1,000 and 10% on the remaining $500. The commission is $100. Applying the top rate to the entire sale would overpay the seller by $50.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

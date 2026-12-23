@@ -12,7 +12,7 @@ Use opaque, stable, case-sensitive row IDs. Supply an independent list of expect
 
 ## Reading the example
 
-A4 lacks an owner, is stale and shares a key with A5. Both members require review. Their combined exposure is 47,000 minor units, even though several rules fired. The corrected pair carries separate steward-approved keys and a fresh owner assignment.
+A4 lacks an owner, is stale and shares a key with A5. Both members require review. Their combined exposure is $470, even though several rules fired. The corrected pair carries separate steward-approved keys and a fresh owner assignment.
 
 ## Map a private export
 

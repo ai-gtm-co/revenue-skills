@@ -13,7 +13,7 @@ A cohort has one row per channel and start date. Wins use unique account IDs and
 
 ## Challenge the result
 
-The October cohort has one customer for 20,000 units. November spend remains immature. The corrected export uses the documented earlier start and the same 30-day follow-up for both cohorts.
+The October cohort has one customer at a cost of $200. November spend remains immature. The corrected export uses the documented earlier start and the same 30-day follow-up for both cohorts.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

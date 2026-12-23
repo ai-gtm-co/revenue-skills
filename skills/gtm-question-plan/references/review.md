@@ -13,7 +13,7 @@ Supply the current host window, integer USD cents, positive reply weights includ
 
 ## Independent check
 
-At minute 6 the four-minute question loses the original standby option. Its weighted mean is 47,000 cents. Extending first gives 74,000. The 60,000-cent guaranteed standby stays the floor choice. Turn off disclosure to withhold the table.
+At minute six, waiting four minutes for an answer costs the team its original fallback. Asking now is worth $470 on average. Extending the deadline first raises that to $740. Choose the $600 standby if the team needs a guaranteed floor.
 
 Compare the [hold input](../examples/hold.json) and [expected results](../examples/review.expected.json) with the `result` object. A malformed contract stops with exit 2.
 

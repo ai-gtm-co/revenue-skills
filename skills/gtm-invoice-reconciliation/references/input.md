@@ -11,7 +11,7 @@ Use positive posting amounts with a separate invoice or credit type. Future sche
 
 ## Challenge the result
 
-S1 is underbilled by 500 units and S2 is overbilled by 500. The net gap is zero, but 1,000 units need review. The repaired invoice and credit match their respective schedules.
+One invoice is $5 short and another is $5 too high. The total still balances. Review both invoices and reconcile each adjustment to its schedule.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

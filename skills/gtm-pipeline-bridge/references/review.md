@@ -13,7 +13,7 @@ Read one `weekly-review/1` receipt. It contains dated UTC cuts, USD cents, compl
 
 ## Independent check
 
-Independently add −200,000 and 800,000, then 300,000 and 300,000. Both equal 600,000 cents. Never add the interaction again. Change one traced cent and the check fails. A filtered receipt has no decomposition.
+The opening rule shows a $2,000 decline and an $8,000 rule change. The alternative shows a $3,000 increase and a $3,000 rule change. Both explain the $6,000 headline. Adding the interaction again would overstate it. A one-cent discrepancy fails the check.
 
 Compare the [hold input](../examples/hold.json) and [expected results](../examples/review.expected.json) with the `result` object. A malformed contract stops with exit 2.
 

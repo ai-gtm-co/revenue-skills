@@ -10,6 +10,12 @@ python -I -B -S workflows/campaign_cash.py --demo --deal O2
 python -I -B -S workflows/campaign_cash.py --demo --deal O2 --basis restated
 ```
 
+## Compare the budget story in one command
+
+Run `python -I -B -S workflows/campaign_cash.py --demo --brief`. Customers paid **$1,385** against invoices. Switching from first to last touch moves **$695** to webinar. The remaining **$490** needs a timing check. Add `--basis restated` to see which late evidence explains it. The account hold still needs a finance review.
+
+For a private book, add `--brief` to the four-file command below. Use `--aggregate` with it to leave out campaign IDs. A hold exits 3. Missing coverage exits 4. For a smaller export of opportunities and campaign touches, start with the [standalone attribution skill](../skills/gtm-campaign-attribution/references/attribution.md).
+
 ## Investigate a $500 change
 
 O2 opened on September 27. A partner touch happened on September 20 but arrived in the reporting system on October 2. Search was ineligible. A webinar happened after opening. Compare the two reports without changing the win, invoice or payment.

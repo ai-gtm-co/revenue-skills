@@ -13,7 +13,7 @@ Supply the `series` object from a verified definition review or construct the sa
 
 ## Independent check
 
-On the same two deals, old-basis change is −200,000 cents and new-basis change is +300,000. Set `complete` to false to suppress both. No exact rollout instant, forecast or business cause is inferred.
+The same two deals show a $2,000 decline under the old rule and a $3,000 increase under the new one. Reconcile both dates under the same rule before reporting growth. Set `complete` to false to withhold both comparisons.
 
 Compare the [hold input](../examples/hold.json) and [expected results](../examples/review.expected.json) with the `result` object. A malformed contract stops with exit 2.
 

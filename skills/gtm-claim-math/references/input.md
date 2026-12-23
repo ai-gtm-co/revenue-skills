@@ -8,7 +8,7 @@ The floor applies separately to each population. A reviewer supplies comparable 
 
 ## Worked example
 
-A moves from 20/100 to 25/100. That is 500 hundredths of a percentage point, or a relative rise of 2500 hundredths of a percent. The first draft combines 500 with the relative label. D meets the arithmetic rule with a smaller base.
+A moves from 20/100 to 25/100. That is 500 hundredths of a percentage point, or a relative rise of 25%. The first draft combines 500 with the relative label. D meets the arithmetic rule with a smaller base.
 
 ## Coverage
 

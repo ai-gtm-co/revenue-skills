@@ -12,7 +12,7 @@ Use opaque, stable, case-sensitive row IDs. Supply an independent list of expect
 
 ## Reading the example
 
-A1 changes from 55,000 to 60,000. C8 keeps its denial although A8 says allow. A4 and A5 share one external key after case folding. The link to C6 expects revision 5 but the export shows 6. The correction fixes the owner, external identity and stale link while retaining the restriction.
+A1 rises from $550 to $600. C8 keeps its denial although A8 says allow. A4 and A5 share one external key after case folding. The link to C6 expects revision 5 but the export shows 6. The correction fixes the owner, external identity and stale link while retaining the restriction.
 
 ## Map a private export
 

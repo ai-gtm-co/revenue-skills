@@ -105,6 +105,27 @@ def save(path, output):
         stream.write(json.dumps(output, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
+def brief(output):
+    """Give the operator an aggregate decision. Keep saved receipts machine readable."""
+    def money(value, currency):
+        if value is None:
+            return "unavailable"
+        sign = "-" if value < 0 else ""
+        symbol = {"USD": "$", "EUR": "EUR ", "GBP": "GBP ", "CAD": "CAD "}.get(currency, currency + " ")
+        return sign + symbol + f"{abs(value)//100:,}.{abs(value)%100:02d}"
+
+    title = output["state"] + "  " + output["owner"]
+    if output["mode"] == "example":
+        title += "  /  Fictional example"
+    lines = [title]
+    f = output.get("facts")
+    if f and output["state"] in ("REVIEW", "HOLD"):
+        lines.append(f"Records to review  {f['distinct_affected']:,}. Affected groups  {f['affected_groups']:,}.")
+        lines.append(f"Review {money(f['exposed_minor'], f['currency'])} once across {f['total_issue_flags']:,} flags.")
+    lines.append(output["next"])
+    return "\n".join(lines)
+
+
 def main():
     manifest = json.loads((ROOT / "workflow.json").read_bytes())
     cli = ArgumentParser(description=__doc__, allow_abbrev=False)
@@ -116,6 +137,7 @@ def main():
     cli.add_argument("--save", type=Path, help="Also save the decision to a new private .json file outside the project")
     for word in DEFAULTS:
         cli.add_argument("--" + word, help=manifest["parameters"][word])
+    cli.add_argument("--brief", action="store_true", help="Print a readable decision and keep --save as JSON")
     options = cli.parse_args()
     params = {name: getattr(options, name) for name in DEFAULTS}
     if not options.folder and any(v is not None for v in params.values()):
@@ -163,7 +185,7 @@ def main():
         except (OSError, ValueError, RuntimeError):
             print("No usable receipt saved. Choose a new private .json file outside the project.", file=sys.stderr)
             return 2
-    print(json.dumps(output, indent=2, sort_keys=True, allow_nan=False))
+    print(brief(output) if options.brief else json.dumps(output, indent=2, sort_keys=True, allow_nan=False))
     return CODES[output["state"]]
 
 

@@ -13,7 +13,7 @@ Eligible touches are on the same account and in the inclusive interval ending on
 
 ## Challenge the result
 
-Three touches on O1 represent two campaigns. Its 10,001 units split 5,001 and 5,000. The only A2 touch occurs after creation. Moving it into the verified window makes all 14,001 units attributable.
+Three touches on O1 represent two campaigns. The $100.01 opportunity splits into $50.01 and $50. The only A2 touch came after the deal opened, leaving $40 unattributed. In the second example an eligible earlier touch brings the attributed total to $140.01.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

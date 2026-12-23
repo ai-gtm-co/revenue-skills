@@ -12,7 +12,7 @@ Use opaque, stable, case-sensitive row IDs. Supply an independent list of expect
 
 ## Reading the example
 
-C1 is short 10,000 minor units and C2 is over by the same amount. Net drift is zero, gross drift is 20,000. C8 has a more permissive value than the plan. Restoring all three after-images removes the exceptions.
+C1 is $100 short and C2 is $100 over. The total hides $200 in discrepancies. C8 has broader permission than the approved plan. Restore all three expected values and compare again.
 
 ## Map a private export
 

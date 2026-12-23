@@ -12,7 +12,7 @@ Each selected deal contains a partner-credit pool in minor units. Exactly one ap
 
 ## Challenge the result
 
-O1 has two valid registrations but claims sum to 110%. Its full 10,001 units stay unallocated. Correcting the second share to 40% produces 6,001 and 4,000 units. O2 is unaffected.
+O1 has two valid registrations but claims sum to 110%. Keep the full $100.01 on hold. Once the second share is corrected to 40%, the partners receive $60.01 and $40. O2 is unaffected.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

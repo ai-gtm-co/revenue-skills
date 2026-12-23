@@ -6,7 +6,7 @@ Minutes are UTC offsets from midnight six dates before as_of. Close the operatin
 
 ## Worked example
 
-A has 120,000 USD cents received and 10,000 reversed. B has 47,000 EUR cents received and 7,000 reversed. The two net amounts are 110,000 USD cents and 40,000 EUR cents. They stay separate throughout.
+A received $1,200 and reversed $100, leaving $1,100. B received €470 and reversed €70, leaving €400. Reconcile each currency separately.
 
 ## Coverage
 

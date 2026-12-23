@@ -6,7 +6,7 @@ Use integer UTC minutes in the seven days ending on as_of. Minute zero is midnig
 
 ## Worked example
 
-A changes by −1,500 after its first replacement. C changes by +200 and stays below a 500-unit threshold. E adds a conversion after close. Neither small changes nor expired changes can silently disappear.
+A falls by another $15. C rises by $2, below the $5 review threshold. E adds a conversion after close. Preserve all three revisions even when only one needs immediate review.
 
 ## Coverage
 

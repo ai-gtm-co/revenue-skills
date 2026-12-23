@@ -6,7 +6,7 @@ Use integer UTC minutes in the seven days ending on as_of. Minute zero is midnig
 
 ## Worked example
 
-A moves from 10,000 to 9,000 before close, then to 7,500 after close. The correction is −1,500 minor units. B is retracted. D is restated to zero and still counts as one conversion.
+Before close, A changes from $100 to $90. The final value of $75 requires a further $15 reduction. Retract B. Count D once at $0.
 
 ## Coverage
 

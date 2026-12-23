@@ -12,7 +12,7 @@ Use opaque, stable, case-sensitive row IDs. Supply an independent list of expect
 
 ## Reading the example
 
-On November 8 two versions match O1. On November 12 no version covers O2. The naive join inflates the total by only 10,000, hiding 60,000 duplicated and 50,000 omitted. Making the first interval end on the 8th and the West interval start on the 12th restores all four bookings.
+On November 8 two versions match O1. On November 12 no version covers O2. The naive join inflates the total by $100, hiding $600 counted twice and $500 omitted. Making the first interval end on the 8th and the West interval start on the 12th restores all four bookings.
 
 ## Map a private export
 

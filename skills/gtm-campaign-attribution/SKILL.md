@@ -11,6 +11,12 @@ Do the reported campaign credits add back to opportunity value?
 
 Choose the opportunity creation date as the anchor. Deduplicate campaign membership before allocating. Identify unmatched pipeline separately. Keep influence, source and experimental lift distinct.
 
+## When someone asks whether to move budget
+
+Use [the model comparison](references/attribution.md) with the operator’s files. From this folder, run `python -I -B -S scripts/attribution.py --csv PRIVATE/projection.json --register PRIVATE/scope.json --roster PRIVATE/roster.csv`. Add `--history PRIVATE/history.csv` for late evidence. For applied payments, request finance’s per-deal file and independent total. Without them, label the result opportunity value.
+
+Give the operator the amount that moved between campaigns, how much remains unattributed and which evidence to inspect. Express money in familiar currency units. Reserve `--private --json` for an authorized analyst who needs deal-level allocations. If many deals share a touch, check opportunity links before claiming any source was responsible for a sale.
+
 ## Return the decision
 
 Report allocated and unattributed amounts, plus the residual. Show one affected opportunity to the reviewer. Explain the weighting convention and how repeated touches are treated. Do not infer causation.

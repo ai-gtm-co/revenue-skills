@@ -24,6 +24,8 @@
 
 Already have data? [Check the column map](#start-with-a-crm-export) or [review a private folder](docs/bring-your-data.md). Exploring first? [Pick one of nine starters](STARTER.md) or [browse offline](#explore-without-a-terminal).
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Which campaign earned the sale?
 
 The webinar receives **$695 more** under last touch. Search loses $645 and partner loses $50. Both reports reconcile to the same $1,385 in applied payments. This fictional example uses the same buyers and invoices throughout.
@@ -33,7 +35,7 @@ The webinar receives **$695 more** under last touch. Search loses $645 and partn
   <img src="docs/campaign-credit.svg" width="1100" alt="Fictional campaign comparison. First to last touch shifts $695 to webinar. Search falls from $745 to $100, partner drops from $150 to $100, and $490 stays unattributed. Email has zero under either rule.">
 </picture>
 
-Reproduce the chart with [the campaign workflow](workflows/campaigns.md). The attribution model changes who receives credit. For a spend decision, check [cohort maturity](skills/gtm-spend-efficiency/SKILL.md) and compare [contribution against a holdout](skills/gtm-campaign-margin/SKILL.md).
+Run `python -I -B -S workflows/campaign_cash.py --demo --brief` to see all three models in dollars. [Compare your own campaign exports](skills/gtm-campaign-attribution/references/attribution.md) or [reconcile payments to invoices](workflows/campaigns.md). For a spend decision, check [cohort maturity](skills/gtm-spend-efficiency/SKILL.md) and compare [contribution against a holdout](skills/gtm-campaign-margin/SKILL.md).
 
 ## Start with a $470 decision
 

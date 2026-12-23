@@ -12,7 +12,7 @@ Use posted, collectible invoice amounts net of documented credits and cash recei
 
 ## Challenge the result
 
-A partial receipt leaves 1,000 units unallocated and 1,000 disputed on the same account. The corrected allocation clears both. The older, undisputed invoice remains in the 31–60 day bucket.
+A partial receipt leaves $10 unallocated and $10 disputed on the same account. The corrected allocation clears both. The older, undisputed invoice remains in the 31–60 day bucket.
 
 Run [the repaired export](../examples/repaired.json) through the same script. Then try [a row omitted from the export](../examples/hold.json). The last run must withhold every record and all metrics. Use a steward-supplied ID list for each table. A list copied from the questioned export can miss the same omission. Distinct source labels and counts cannot prove independence.
 

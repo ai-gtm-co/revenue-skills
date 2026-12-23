@@ -182,7 +182,7 @@ def calculate(ledger, control, marketing, register, basis):
 
 
 def review(ledger, control, marketing, register, *, basis="captured", model="equal",
-           aggregate=False, deal=None):
+           aggregate=False, deal=None, compare=False):
     if model not in MODELS or basis not in CLOCKS or (aggregate and deal is not None):
         raise ValueError("Selection")
     rt.validate(marketing, PATHS)
@@ -202,6 +202,9 @@ def review(ledger, control, marketing, register, *, basis="captured", model="equ
                   as_of=ledger["as_of"], currency=ledger["currency"], lookback_days=register["lookback_days"],
                   totals=totals, unattributed=missing, first_to_last_shift=moves,
                   touch_deal_pairs=decisions, equal_credit_at_cut="MATCH")
+    if compare and not aggregate:
+        output["comparison"] = {k: [models[m][k]["applied_minor"] for m in MODELS] for k in sorted(catalog)}
+        return output
     if aggregate:
         return output
     if deal is not None:
@@ -228,6 +231,31 @@ def demo(repairs=()):
              ("control.json", "campaigns.json", "register.json")))
 
 
+def brief(report):
+    """Present payment credit without requiring operators to decode storage units."""
+    if report["population"] != "CHECKED":
+        return "UNVERIFIED  " + report["next"]
+    def price(value):
+        sign = "-" if value < 0 else ""
+        prefix = "$" if report["currency"] == "USD" else report["currency"] + " "
+        whole, cents = divmod(abs(value), 100)
+        return sign + prefix + f"{whole:,}" + (f".{cents:02}" if cents else "")
+    total = price(report["totals"]["applied_minor"])
+    shifted = price(report["first_to_last_shift"]["applied_minor"])
+    missing = price(report["unattributed"]["applied_minor"])
+    lines = [report["state"] + "  " + report["as_of"] + "  " + report["basis"],
+             f"Customers paid {total} against invoices. Changing the attribution rule moves {shifted} between campaigns.",
+             f"{missing} has no eligible campaign under this evidence cutoff."]
+    if "comparison" in report:
+        lines.append("Campaign                 First       Equal        Last      Change")
+        for campaign, values in report["comparison"].items():
+            lines.append(f"{campaign:<18}" + "".join(f"{price(v):>12}" for v in [*values, values[-1]-values[0]]))
+    if "ACCOUNT_REVIEW" in report["issues"]:
+        lines.append("A payment or account still needs reconciliation. Keep the finance hold open.")
+    lines.append("Review late touches and compare incremental margin before changing spend.")
+    return "\n".join(lines)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     src = cli.add_mutually_exclusive_group(required=True)
@@ -242,7 +270,10 @@ def main():
     view = cli.add_mutually_exclusive_group()
     view.add_argument("--deal", help="Show the touch decisions and payment path for one win")
     view.add_argument("--aggregate", action="store_true", help="Suppress all campaign, account and deal identifiers")
+    cli.add_argument("--brief", action="store_true", help="Compare credited payments in business units")
     opt = cli.parse_args()
+    if opt.brief and (opt.deal or opt.model != "equal"):
+        cli.error("Use --brief by itself to compare all three models.")
     extra = (opt.control, opt.campaigns, opt.register)
     if (opt.demo and any(extra)) or (opt.book and (not all(extra) or opt.simulate)):
         cli.error("Choose the demo or supply a book, control, campaigns and register together")
@@ -255,10 +286,13 @@ def main():
                 return read_export(path, schema) if path.is_dir() else rt.load(plain(path))
             args = (source(opt.book, book.BOOK), rt.load(plain(opt.control)),
                     source(opt.campaigns, PATHS), rt.load(plain(opt.register)))
-        output = review(*args, basis=opt.basis, model=opt.model, aggregate=opt.aggregate, deal=opt.deal)
+        output = review(*args, basis=opt.basis, model=opt.model, aggregate=opt.aggregate, deal=opt.deal, compare=opt.brief)
         output["mode"] = "synthetic" if opt.demo else "local"
         if opt.simulate:
             output["simulated"] = sorted(opt.simulate)
+        if opt.brief:
+            print(("Fictional example\n" if opt.demo else "") + brief(output))
+            raise SystemExit(4 if output["population"] != "CHECKED" else 3 if output["state"] == "HOLD" else 0)
         print(json.dumps(output, indent=2, sort_keys=True, allow_nan=False))
     except (csv.Error, KeyError, OSError, ValueError, RecursionError, OverflowError, TypeError, sqlite3.Error):
         cli.error("Check the four sources, their contracts and the requested deal")
