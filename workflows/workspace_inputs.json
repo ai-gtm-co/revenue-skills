@@ -1,0 +1,252 @@
+{
+  "approval-graph": {
+    "queue.json": {
+      "schema": "branch-queue/1"
+    },
+    "readback.json": {
+      "schema": "decision-readback/1"
+    },
+    "register.json": {
+      "schema": "approval-register/1"
+    }
+  },
+  "crm-diff": {
+    "exports/crosswalk.json": {
+      "schema": "branch-map/1"
+    },
+    "exports/registry.json": {
+      "schema": "site-register/1"
+    },
+    "exports/source/accounts.csv": [
+      "Record ID",
+      "Parent Company ID",
+      "Company name",
+      "Company domain name",
+      "Company owner ID",
+      "Postal code"
+    ],
+    "exports/source/contacts.csv": [
+      "Record ID",
+      "Associated Company IDs"
+    ],
+    "exports/source/deals.csv": [
+      "Record ID",
+      "Associated Company IDs",
+      "Associated Contact IDs",
+      "Amount",
+      "Currency",
+      "Deal stage",
+      "Create date"
+    ],
+    "exports/source/manifest.json": {
+      "schema": "snapshot/1"
+    },
+    "exports/staged/accounts.csv": [
+      "Id",
+      "ParentId",
+      "Name",
+      "Website",
+      "OwnerId",
+      "BillingPostalCode"
+    ],
+    "exports/staged/contacts.csv": [
+      "Id",
+      "AccountId"
+    ],
+    "exports/staged/deals.csv": [
+      "Id",
+      "AccountId",
+      "PrimaryContactId",
+      "Amount",
+      "CurrencyIsoCode",
+      "StageName",
+      "CreatedDate"
+    ],
+    "exports/staged/manifest.json": {
+      "schema": "snapshot/1"
+    },
+    "map.json": {
+      "schema": "export-map/1"
+    },
+    "steward/roster.json": {
+      "schema": "export-roster/1"
+    }
+  },
+  "deal-desk": {
+    "approvals.csv": [
+      "id",
+      "job",
+      "pool",
+      "minor",
+      "capacity",
+      "eligible",
+      "prior",
+      "locked",
+      "terms",
+      "duty",
+      "issuer",
+      "until"
+    ]
+  },
+  "delivery-recovery": {
+    "correction.json": {
+      "schema": "decision-readback/1"
+    }
+  },
+  "forecast-backtest": {
+    "design.json": {
+      "schema": "capacity-design/1"
+    },
+    "history.csv": [
+      "cut",
+      "deal",
+      "segment",
+      "latest_input",
+      "scored_at",
+      "baseline",
+      "candidate",
+      "deadline",
+      "outcome",
+      "recorded",
+      "tie_order"
+    ]
+  },
+  "lead-routing": {
+    "arrivals.csv": [
+      "lead_ref",
+      "received_ms"
+    ],
+    "territory.json": {
+      "schema": "enrichment-window/1"
+    }
+  },
+  "reply-desk": {
+    "cases.csv": [
+      "case_id",
+      "account",
+      "contact",
+      "thread",
+      "deal",
+      "origin",
+      "owner",
+      "due_at",
+      "association",
+      "block",
+      "seats",
+      "seats_rev",
+      "sso",
+      "sso_rev",
+      "current_plan",
+      "cohort"
+    ],
+    "control.csv": [
+      "workspace",
+      "reader",
+      "first_cut",
+      "as_of",
+      "case_count",
+      "event_count",
+      "plan_count",
+      "currency"
+    ],
+    "events.csv": [
+      "event_id",
+      "case_id",
+      "account",
+      "contact",
+      "thread",
+      "source",
+      "edition",
+      "occurred_at",
+      "received_at",
+      "field",
+      "value",
+      "replaces",
+      "base_rev"
+    ],
+    "plans.csv": [
+      "plan",
+      "seat_limit",
+      "sso",
+      "monthly_minor"
+    ],
+    "register.csv": [
+      "event_id",
+      "case_id",
+      "source",
+      "edition",
+      "reader",
+      "purpose",
+      "access",
+      "expires_at",
+      "author"
+    ]
+  },
+  "revenue-skills": {
+    "members.csv": [
+      "table",
+      "id"
+    ],
+    "scope.json": [
+      "as_of",
+      "complete",
+      "currency",
+      "reference",
+      "scope",
+      "source",
+      "valid_through"
+    ],
+    "tables/accounts.csv": [
+      "id",
+      "external",
+      "area",
+      "owner",
+      "segment",
+      "updated",
+      "permission",
+      "amount_minor"
+    ],
+    "tables/columns.json": {
+      "schema": "gtm-data-quality/1"
+    },
+    "tables/owners.csv": [
+      "id",
+      "area",
+      "active"
+    ],
+    "tables/segments.csv": [
+      "id",
+      "enabled"
+    ]
+  },
+  "sales-claim-checker": {
+    "delta.json": {
+      "schema": "claim-delta/1"
+    },
+    "source.json": {
+      "schema": "permitted-source/1"
+    }
+  },
+  "weekly-close": {
+    "control.json": {
+      "schema": "close-control/1"
+    },
+    "current.csv": [
+      "deal_id",
+      "stage",
+      "amount_minor",
+      "currency",
+      "close_date"
+    ],
+    "policy.json": {
+      "schema": "weekly-cut/2"
+    },
+    "previous.csv": [
+      "deal_id",
+      "stage",
+      "amount_minor",
+      "currency",
+      "close_date"
+    ]
+  }
+}

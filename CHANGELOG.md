@@ -2,6 +2,8 @@
 
 ## Main since 0.3.0
 
+- [Prepare a seller day](docs/workspace.md) from one export folder. Match the ten tools’ input files, reuse a reviewed map, trace account relationships and rank follow-ups around today’s meetings.
+
 - [Inspect CRM exports](docs/operations.md) and save reusable mappings for delimited files, spreadsheets and JSON. Triage an open pipeline, keep a dated worklist, replay shared evidence and compare ranked decisions with observed outcomes. Read-only network adapters require explicit opt-in.
 
 - Install one or several independently named skill folders, a team or the whole library. Preview the selection and preserve changed copies.

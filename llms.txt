@@ -2,6 +2,10 @@
 
 > Reconcile account quality with a separately prepared population and report distinct exposure.
 
+## Prepare a seller day
+
+Use [the workspace guide](docs/workspace.md) in a full checkout. Run python -I -B -S gtm.py workspace FOLDER --out NEW_FOLDER. Read issues.json before relying on the context. For a permitted seller, run python -I -B -S gtm.py morning NEW_FOLDER --owner OWNER --json. The context command returns whole-account evidence across owners. Require a reviewed mapping and permission for the receiving tool before preparing any inputs. Restrict access to all outputs. No workflow authorizes contact or an external change.
+
 ## Start with an export
 
 [Operator commands](docs/operations.md) accept local CSV, spreadsheet and JSON exports in the full checkout. Start with python -I -B -S ops.py inspect FILE. Run triage only on an open pipeline with an explicit cutoff. Request a human mapping review before conversion. Keep headers, IDs, maps and books private. Do not invoke network sources or ask for access tokens. Any absent evidence, hold or unverified population needs a human decision. Results have no authority to act.

@@ -21,6 +21,10 @@ The standalone CSV runner reads the whole selected file locally. `--headers` pri
 3. Obtain a separate roster and cutoff from the steward. Keep currency and unit assumptions with the result. In the data-quality check, the permission field preserves the source preference for review. The score does not measure contact permission. A clean record never authorizes outreach.
 4. Use a restricted temporary directory. Folder reviews may create short-lived local copies. After an interrupted run, inspect the working directory and temporary storage under your organization's retention policy. Treat spreadsheets as data, including cells that look like formulas.
 
+## Workspace access
+
+The workspace command scans supported files under the selected folder. Supply only approved exports. A prepared tool folder can contain complete original input files. The account context can include other owners, workflow references, source paths and contact restrictions. A morning brief filtered by owner is a convenience. It cannot enforce access control. Keep the full workspace private, verify the audience and review any excerpt before sharing it. Local digests detect changes only relative to a trusted manifest.
+
 ## What the output can reveal
 
 | Output | Treat as sensitive because |

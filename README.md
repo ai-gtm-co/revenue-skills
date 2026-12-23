@@ -22,6 +22,20 @@
 | Two pipeline snapshots | What moved, what vanished and what did we know at the cutoff? | [Pipeline bridge](skills/gtm-pipeline-bridge/SKILL.md) · [Hindsight check](skills/gtm-hindsight-check/SKILL.md) |
 | A renewal book | Which notice dates are close and where is an amendment missing? | [Renewal calendar](skills/gtm-renewal-calendar/SKILL.md) · [Expansion signals](skills/gtm-expansion-signals/SKILL.md) |
 
+## What needs my attention this morning?
+
+A meeting starts at **09:30**. The seller has a **USD 24,500 proposal** on the table. Which terms are still under review, what follow-up is late and which lead needs a response? Try [one connected seller day](docs/workspace.md) with the [fictional exports](examples/workspace) and Python 3.12 or newer.
+
+~~~sh
+python -I -B -S gtm.py workspace examples/workspace --at 2026-12-01T08:00:00-06:00 --out ../day
+python -I -B -S gtm.py morning ../day --owner S1 --limit 3
+python -I -B -S gtm.py context ../day --deal D11
+~~~
+
+The brief keeps meetings on the calendar and ranks the remaining work. Open the account context to trace the meeting back to the contact, opportunity and Deal Desk option. A second seller sees a different agenda.
+
+[Bring a folder of exports](docs/workspace.md#bring-your-exports) · [Reuse a mapping across ten tools](docs/workspace.md#review-a-mapping-and-prepare-the-next-cut) · [Trace a record](docs/workspace.md#trace-one-record-across-tools)
+
 ## Start with one open pipeline export
 
 A forecast call starts in ten minutes. Which opportunities need an owner, a new close date or a check for duplicate rows? Try the [five-row example](examples/ops/open-deals.csv) using Python 3.12 or newer.

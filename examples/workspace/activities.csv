@@ -1,0 +1,5 @@
+Activity ID,Deal ID,Contact ID,OwnerId,Activity Type,Due at,Status
+T11,D11,C11,,meeting,2026-12-01T15:30:00Z,scheduled
+T12,D12,C12,S1,follow-up,2026-12-01T17:00:00Z,open
+T13,D13,C13,S1,call,2026-11-14T18:00:00Z,completed
+T14,D14,C14,S2,meeting,2026-12-01T14:30:00Z,confirmed

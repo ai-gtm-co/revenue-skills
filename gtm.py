@@ -338,7 +338,12 @@ def main():
     add.add_argument("--to", type=Path, required=True, help="Local skills directory outside the repository")
     add.add_argument("--zip", action="store_true", help="Create one portable ZIP per selected skill")
     add.add_argument("--dry-run", action="store_true", help="Check the selection and conflicts without writing")
+    sys.path.insert(0, str(ROOT / "workflows"))
+    import workspace
+    workspace.register(commands)
     args = cli.parse_args()
+    if args.command in ("workspace", "morning", "context"):
+        return workspace.dispatch(args)
     if args.command == "agent":
         return agent(select(args.id), args.arguments)
     if args.command == "install":
