@@ -11,12 +11,13 @@
       "OPEN_OVERDUE": 1
     },
     "metrics": {
+      "due_now": 0,
       "oldest_wait_minutes": 30,
       "open_overdue": 1,
       "replied_late": 0,
       "unanswered": 1
     },
-    "next": "Match the oldest overdue lead to its shift owner and verify the first human reply.",
+    "next": "Check unanswered leads first with the current shift owner. Verify delayed human replies separately.",
     "owner": "inbound operations",
     "population": "CHECKED",
     "records": [
@@ -25,8 +26,13 @@
         "issues": [],
         "values": {
           "censored": false,
+          "due_at": 640,
           "human_at": 640,
+          "human_event": "R2",
+          "minutes_late": 0,
+          "queue": "east",
           "remaining_minutes": null,
+          "shift_at_cut": "S2",
           "staffed_minutes": 20
         }
       },
@@ -37,8 +43,14 @@
         ],
         "values": {
           "censored": true,
+          "due_at": 660,
           "human_at": null,
+          "human_event": null,
+          "minutes_late": 10,
+          "queue": "east",
+          "rank": 1,
           "remaining_minutes": 0,
+          "shift_at_cut": "S2",
           "staffed_minutes": 30
         }
       }

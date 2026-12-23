@@ -6,6 +6,10 @@ Request only approved columns before exporting. The mapper reads a complete loca
 
 [Choose a skill](../CATALOG.md) · [Run a check](../workflows/operate.md) · [Use the CRM example](bring-your-data.md) · [Review the mapper](../workflows/intake.py)
 
+## Working from a copied skill
+
+Use the [standalone CSV commands](agents.md#use-an-export) for a blank template, original filenames and field diagnostics without the library. The projection format is the same. The full library procedure below can also produce a normalized folder for further analysis.
+
 ## Start with a working example
 
 Run from the library root in a private location with Python 3.12. Each destination must be new.

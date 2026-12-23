@@ -6,6 +6,7 @@
   ],
   "metrics": [
     "open_overdue",
+    "due_now",
     "replied_late",
     "oldest_wait_minutes"
   ],

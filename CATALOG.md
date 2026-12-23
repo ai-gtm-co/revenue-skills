@@ -1,6 +1,6 @@
 # 121 revenue skills
 
-[Search offline](Library.html) · [Quickstart](README.md) · [Nine starters](STARTER.md) · [116 input guides](docs/materials.md) · [Five reply procedures](docs/reply-guides.md)
+[Use with an agent](docs/agents.md) · [Search offline](Library.html) · [Quickstart](README.md) · [Nine starters](STARTER.md) · [116 input guides](docs/materials.md) · [Five reply procedures](docs/reply-guides.md)
 
 Start with a decision. The first 29 playbooks each combine three to five different executable skills. The five procedures at the end need a human reader.
 

@@ -1,12 +1,14 @@
 """Find a revenue review, try a case, or copy one complete skill into a new folder."""
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import zipfile
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -57,7 +59,8 @@ def unit(row):
         if hashlib.sha256(b.replace(b"\r\n", b"\n")).hexdigest() != wanted:
             raise ValueError("The local copy differs from the selected edition. Use a fresh reviewed copy.")
         result[path] = b
-    if not {"LICENSE", "SKILL.md"}.issubset(result):
+    required = {"LICENSE", "SKILL.md", "references/brief.md" if row["engine"] == "manual" else "scripts/agent.py"}
+    if not required.issubset(result):
         raise ValueError("Incomplete unit.")
     return result
 
@@ -66,6 +69,7 @@ def show(row):
     print(row["id"][4:].ljust(28), row["type"].ljust(10), row["title"])
     print("  " + row["summary"])
     print("  " + row["path"])
+    print("  " + row["prompt"])
 
 
 def export(row, dst):
@@ -185,7 +189,7 @@ def pack(team, to):
                                    "expected": check if argv else None})
     details += ["## Using this pack", "",
                 "Python examples use Python 3.12. JavaScript examples use Node.js 22.18. No packages are required. "
-                "The cross-skill playbook runner and the full export tools stay in the original library. "
+                "Each typed skill includes a CSV reader. Cross-skill playbooks stay in the full library. "
                 "Follow each guide's standalone instructions when working from a copied folder.", "",
                 "Keep private inputs and outputs outside this pack. Never act on a demonstration result.", "",
                 "[Terms](LICENSE) · [Safe use](SECURITY.md) · [File inventory](pack.json)"]
@@ -207,6 +211,105 @@ def pack(team, to):
     print("Pack complete. Start with README.md in the new folder.")
 
 
+def agent(row, args):
+    """Run a verified local entry point or display a human procedure."""
+    unit(row)
+    if row["engine"] == "manual":
+        if args:
+            raise ValueError("This is a human procedure. Use the skill name alone.")
+        print(get(row["path"]).decode("utf8"))
+        print(get("skills/" + row["id"] + "/references/brief.md").decode("utf8"))
+        return 0
+    entry = ROOT / "skills" / row["id"] / "scripts/agent.py"
+    # The parent working directory defines the caller's relative input paths.
+    return subprocess.call([sys.executable, "-I", "-B", "-S", entry, *args],
+                           stdin=subprocess.DEVNULL, timeout=100)
+
+
+def bundle_bytes(name, files):
+    """Include only the verified folder. Never walk a directory of the operator's files."""
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        for rel, blob in sorted(files.items()):
+            member = zipfile.ZipInfo(name + "/" + rel)
+            member.create_system = 3
+            member.external_attr = 0o100644 << 16
+            archive.writestr(member, blob, compress_type=zipfile.ZIP_DEFLATED)
+    return data.getvalue()
+
+
+def matching_folder(path, files):
+    if not path.is_dir():
+        return False
+    found = set()
+    for entry in path.rglob("*"):
+        if entry.is_symlink() or entry.resolve() != entry:
+            return False
+        if entry.is_file():
+            rel = entry.relative_to(path).as_posix()
+            if rel not in files or entry.stat().st_size != len(files[rel]) or entry.read_bytes() != files[rel]:
+                return False
+            found.add(rel)
+    return found == files.keys()
+
+
+def install(args):
+    """Install complete, correctly named skills in an explicit destination without replacement."""
+    if args.all:
+        rows = catalog()
+    elif args.team:
+        rows = tracks()[args.team]["skills"]
+    else:
+        rows = [select(name) for name in args.names]
+    if not rows or len({r["id"] for r in rows}) != len(rows):
+        raise ValueError("Choose one or more distinct skills, --team or --all.")
+    dest = Path(os.path.abspath(args.to))
+    if (str(args.to).startswith(("//", chr(92) * 2)) or args.to.resolve() != dest or dest.resolve() != dest
+            or dest.is_relative_to(ROOT) or not dest.parent.is_dir() or dest.is_symlink()
+            or (dest.exists() and not dest.is_dir())):
+        raise ValueError("Choose a private skills folder outside the library with an existing parent.")
+    ready, unchanged = {}, []
+    # Inspect the complete selection before creating the first directory.
+    for row in rows:
+        name = row["id"]
+        files = unit(row)
+        item = name + ".zip" if args.zip else name
+        path = dest / item
+        if path.is_symlink() or path.resolve() != path:
+            raise ValueError("Choose a local destination without links.")
+        content = bundle_bytes(name, files) if args.zip else files
+        if path.exists():
+            matches = (path.is_file() and path.stat().st_size == len(content) and path.read_bytes() == content
+                       if args.zip else matching_folder(path, files))
+            if not matches:
+                raise ValueError("Existing " + item + " differs. Keep that copy and choose a fresh destination.")
+            unchanged.append(item)
+        else:
+            ready[item] = content
+    if not args.dry_run:
+        if not dest.exists():
+            dest.mkdir(mode=0o700)
+        for name, files in ready.items():
+            path = dest / name
+            if path.resolve() != path:
+                raise ValueError("Unexpected output path.")
+            if args.zip:
+                with path.open("xb") as handle:
+                    handle.write(files)
+                continue
+            path.mkdir(mode=0o700)
+            # Discovery happens on SKILL.md. Write it after all its supporting material.
+            for rel in sorted(files, key=lambda r: (r == "SKILL.md", r)):
+                out = path / rel
+                if out.resolve() != out or not out.is_relative_to(path):
+                    raise ValueError("Unexpected output path.")
+                out.parent.mkdir(parents=True, exist_ok=True)
+                with out.open("xb") as handle:
+                    handle.write(files[rel])
+    print(json.dumps({"would_install" if args.dry_run else "installed": list(ready),
+                      "unchanged": unchanged, "external_actions": 0}, indent=2))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -224,7 +327,25 @@ def main():
     packs = commands.add_parser("pack", help="List, preview or copy the standalone skills for one team")
     packs.add_argument("team", nargs="?")
     packs.add_argument("--to", type=Path, help="New private folder outside the library")
+    run = commands.add_parser("agent", help="Return an operator brief or a human review procedure")
+    run.add_argument("id")
+    run.add_argument("arguments", nargs=argparse.REMAINDER, help="Pass through to the standalone agent entry")
+    add = commands.add_parser("install", help="Copy complete skill folders into an explicit skills directory")
+    add.add_argument("names", nargs="*", help="One or more names from the catalog")
+    pick = add.add_mutually_exclusive_group()
+    pick.add_argument("--team", choices=sorted(read("workflows/teams.json")))
+    pick.add_argument("--all", action="store_true", help="Include all 121 folders")
+    add.add_argument("--to", type=Path, required=True, help="Local skills directory outside the repository")
+    add.add_argument("--zip", action="store_true", help="Create one portable ZIP per selected skill")
+    add.add_argument("--dry-run", action="store_true", help="Check the selection and conflicts without writing")
     args = cli.parse_args()
+    if args.command == "agent":
+        return agent(select(args.id), args.arguments)
+    if args.command == "install":
+        if args.names and (args.team or args.all):
+            raise ValueError("Use names, --team or --all separately.")
+        install(args)
+        return 0
     if args.command == "pack":
         pack(args.team, args.to)
         return 0
@@ -235,7 +356,18 @@ def main():
         print(len(matches), "matches out of 121")
         return 0 if matches else 1
     if args.command == "check":
-        print(len(catalog()), "skills,", sum(len(unit(r)) for r in catalog()), "checked files")
+        for name, expected in read("checks/materials.json")["common"].items():
+            if hashlib.sha256(get(name).replace(b"\r\n", b"\n")).hexdigest() != expected:
+                raise ValueError("The common files differ from the inventory.")
+        files = 0
+        for row in catalog():
+            contents = unit(row)
+            files += len(contents)
+            if row["mode"] != "procedure":
+                canonical = get("tools/agent_" + row["mode"] + ".py")
+                if contents["scripts/agent.py"].replace(b"\r\n", b"\n") != canonical.replace(b"\r\n", b"\n"):
+                    raise ValueError("A standalone agent entry differs from its source.")
+        print(len(catalog()), "skills,", files, "checked files")
     elif args.command == "play":
         return subprocess.call([sys.executable, "-I", "-B", "-S", "workflows/play.py", args.playbook,
                                 "--practice" if args.practice else "--demo"], cwd=ROOT, timeout=100)

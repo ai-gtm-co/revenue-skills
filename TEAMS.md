@@ -2,7 +2,7 @@
 
 [All 121 skills](CATALOG.md) · [Folder review](docs/bring-your-data.md) · [Meeting agenda](docs/agenda.md)
 
-Pick one business question. Preview a pack, then copy it into a new private folder. Each pack has complete skill folders, the example commands, expected results for runnable checks, terms and a file inventory. Nothing is installed.
+Pick one business question. Preview a pack, then copy it into a new private folder. Each pack has complete skill folders, the example commands, expected results for runnable checks, terms and a file inventory. The pack command creates a standalone copy. For an agent’s skills directory, use [the installer](docs/agents.md#install-a-folder) and choose a team such as `python -I -B -S gtm.py install --team migration --to ../skills --dry-run`. Omit `--dry-run` to install after previewing the selection.
 
 ~~~sh
 python -I -B -S gtm.py pack

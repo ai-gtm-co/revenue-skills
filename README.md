@@ -5,9 +5,13 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-[**Find a skill**](CATALOG.md) &nbsp; · &nbsp; [8 team packs](TEAMS.md) &nbsp; · &nbsp; [29 playbooks](workflows/README.md) &nbsp; · &nbsp; [Map a CSV](docs/projection.md) &nbsp; · &nbsp; [Warehouse SQL](warehouse/README.md)
+[**Give one to an agent**](docs/agents.md) &nbsp; · &nbsp; [Find a skill](CATALOG.md) &nbsp; · &nbsp; [8 team packs](TEAMS.md) &nbsp; · &nbsp; [29 playbooks](workflows/README.md) &nbsp; · &nbsp; [Map a CSV](docs/projection.md) &nbsp; · &nbsp; [Warehouse SQL](warehouse/README.md)
 
-The library includes **116 executable skills and five human review procedures**. Run one locally, copy a team pack or plan a meeting from several results. No account required. The tools can write local files. They never send a message or update a CRM.
+**121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
+
+> Use $gtm-lead-response to review the inbound desk. Who needs a person now? Separate overdue leads from those just reaching the target. Show the evidence for each decision.
+
+[See the queue and its first human replies](docs/agents.md) · [Install a skill](#take-one-skill-to-work) · [Inspect all 121 requests](catalog.json)
 
 | What is on your desk? | Decision to make | Start here |
 | --- | --- | --- |
@@ -97,16 +101,19 @@ The second command copies 11 skills to a new folder. Open its README for the sta
 
 ## Take one skill to work
 
-[Pick the evidence](docs/materials.md) before mapping a private export. The 105 typed reviews accept a documented JSON shape. The other 11 executable reviews define specialized contracts such as a pair of CSV files and a period. Python runs 114 examples. Two require Node.js 22.13 or newer, including when used in the discovery or capacity playbook.
+Download the current main branch and extract the full folder. With Python 3.12, run from the repository root. Replace `../skills` with the skills directory used by your agent. The first two commands inspect the requirements and preview the installation. The last one copies only the chosen skill.
 
 ```sh
-python -I -B -S gtm.py check
-python -I -B -S gtm.py copy data-quality --to ../quality-review
-cd ../quality-review
-python -I -B -S scripts/run.py --demo
+python -I -B -S gtm.py agent lead-response --describe
+python -I -B -S gtm.py install lead-response --to ../skills --dry-run
+python -I -B -S gtm.py install lead-response --to ../skills
 ```
 
-The destination must be new, in an existing parent outside the checkout. The copied folder includes the instructions, example, code and terms for this skill. The recorded result and cross-skill commands stay in the full library. Use [the export guide](workflows/operate.md) to map columns and bring a separately prepared roster. Keep live records out of Git and limit the first comparison to a small, authorized period.
+**Prefer a ZIP?** Run `python -I -B -S gtm.py install lead-response --zip --to ../bundles` for a single upload-ready folder. Use `--all` in place of the name to build 121 separate ZIPs. Each contains only the listed skill files.
+
+You can also copy [the entire folder](skills/gtm-lead-response) by hand. Keep the folder name, instructions, references, scripts and license together. Reload the client’s skills if needed. [The agent guide](docs/agents.md) covers other runtimes, reply procedures, blank maps and independent rosters.
+
+**Already have an export?** Start with `--headers` to inspect column names. Use `--init` to create empty templates in a new private directory. A missing register still lets you find broken rows. It blocks population claims. [Pick the evidence](docs/materials.md) for a specific decision or use [the export guide](workflows/operate.md) for a multi-step review.
 
 - [Review a migration with your own agenda](workflows/patterns.md). Start with `python -I -B -S workflows/play.py migration --plan` and inspect the file list.
 - [Read the warehouse dictionary](warehouse/README.md). Compare grain, keys and currencies before joining any totals. The local models use SQLite.
@@ -147,6 +154,6 @@ The forecast review is absent, so this example exits 4. Three holds stay visible
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
-Revenue Skills 0.3.0. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+The agent installer and CSV commands are on main. The 0.3.0 release predates them. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)

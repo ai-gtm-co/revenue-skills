@@ -1,5 +1,7 @@
 # Five reply procedures
 
+Give an agent one complete folder. Each procedure includes an intake checklist and a worked handoff. For example, [the mixed reply brief](../skills/gtm-reply-triage/references/brief.md) separates a human quote request, a billing issue and a marketing stop.
+
 Use these when a person needs to interpret buyer evidence. A corrected quantity can change the plan and price while an opt-out continues. The five guides do not classify messages automatically or change a CRM. Use invented or appropriately coded evidence.
 
 | Procedure | Decision |

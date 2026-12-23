@@ -1,0 +1,75 @@
+{
+  "schema": "gtm-lead-response/1",
+  "scope": "midmarket",
+  "as_of": "2026-11-18",
+  "currency": "USD",
+  "parameters": {
+    "cut_minute": 615,
+    "target_minutes": 15
+  },
+  "tables": {
+    "leads": {
+      "fields": {
+        "id": {
+          "header": "Row Key",
+          "format": "exact"
+        },
+        "queue": {
+          "header": "Team",
+          "format": "exact"
+        },
+        "arrived": {
+          "header": "Entered minute",
+          "format": "exact"
+        }
+      },
+      "discard": [
+        "Channel"
+      ]
+    },
+    "shifts": {
+      "fields": {
+        "id": {
+          "header": "Window",
+          "format": "exact"
+        },
+        "queue": {
+          "header": "Team",
+          "format": "exact"
+        },
+        "start": {
+          "header": "From min",
+          "format": "exact"
+        },
+        "end": {
+          "header": "Until min",
+          "format": "exact"
+        }
+      },
+      "discard": []
+    },
+    "replies": {
+      "fields": {
+        "id": {
+          "header": "Activity",
+          "format": "exact"
+        },
+        "lead": {
+          "header": "Lead Key",
+          "format": "exact"
+        },
+        "at": {
+          "header": "Minute",
+          "format": "exact"
+        },
+        "kind": {
+          "header": "Actor",
+          "format": "exact"
+        }
+      },
+      "discard": [
+        "Private tag"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Activity,Lead Key,Minute,Actor,Private tag
+EV1,D01,534,bot,internal
+EV2,D01,578,human,internal
+EV3,D02,572,bot,internal
+EV4,D03,569,human,internal
+EV5,D04,592,human,internal
+EV6,D05,603,bot,internal

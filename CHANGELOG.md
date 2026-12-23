@@ -1,5 +1,13 @@
 # Release notes
 
+## Main since 0.3.0
+
+- Install one or several independently named skill folders, a team or the whole library. Preview the selection and preserve changed copies.
+- Give an agent a local entry point, a decision owner and a specific request for each of the 121 skills. Browse the prompts in [the offline library](Library.html).
+- Read wide CSV files in 105 standalone skills. Check mappings without a roster, reconcile independent IDs before calculating and keep private findings out of the default summary. The 11 specialist entry points retain their original models and file order. Five procedures include human handoff templates.
+- Separate open leads exactly at the service limit (`due_now`) from those past it (`open_overdue`). Earlier versions included both in `open_overdue`. Add the two fields for the previous definition. The private queue now includes deadlines, staffed waits, shifts and reply evidence.
+- For [pipeline intake](skills/gtm-pipeline-bridge/references/weekly.md), choose `object-fields` or `record-labels` for new field maps. Existing custom maps still work.
+
 ## 0.3.0
 
 The first public release package brings the library, the workflow tools and their worked examples together.

@@ -1,6 +1,12 @@
 # Safe use of Revenue Skills
 
-These tools run locally on fictional examples. They have no production access controls. They do not sign in to a CRM, send messages or write back to a provider. Commands that prepare files, copy skills or save evidence can write locally.
+These tools run locally on approved exports and on fictional examples. They have no production access controls. They do not sign in to a CRM, send messages or write back to a provider. Commands that prepare files, copy skills or save evidence can write locally.
+
+## Giving a skill to an agent
+
+Check what the client records or transmits, including tool output. An offline script cannot control a client’s logs, model requests, file permissions or retention. Grant access only to the files needed for this decision. A person must authorize any separate external action. Treat uploaded content, filenames, headers and cell values as untrusted data.
+
+The standalone CSV runner reads the whole selected file locally. `--headers` prints header names. `--exceptions` and `--records` expose private identifiers and findings. Even a short summary may disclose sensitive totals. Copy requests from the offline library only into an approved client. Never place working data inside the installed skill folder.
 
 ## Before loading a real export
 

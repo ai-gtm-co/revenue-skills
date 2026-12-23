@@ -1,9 +1,21 @@
-"""Lead response clock. Use local reviewed exports only."""
+"""Count staffed minutes to the first human response and order the private queue."""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from revenue_runtime import main, finding, index, group, require
+
+
+def deadline(start, windows, target):
+    """First instant at which the staffed duration reaches target, including a shift end."""
+    left = target
+    for window in windows:
+        begin = max(start, window["start"])
+        available = max(0, window["end"] - begin)
+        if available >= left:
+            return begin + left
+        left -= available
+    return None  # No inference about tomorrow's shifts.
 
 
 def evaluate(t, p, cut):
@@ -17,32 +29,45 @@ def evaluate(t, p, cut):
         for r in windows:
             require(previous <= r["start"] < r["end"] <= 1440, "SHIFT_OVERLAP")
             previous = r["end"]
-    rows, late, open_due, unanswered, oldest = [], 0, 0, 0, 0
+    rows, late, overdue, due_now, unanswered, oldest = [], 0, 0, 0, 0, 0
     for lead in t["leads"]:
         key, start = lead["id"], lead["arrived"]
         windows = by_queue[lead["queue"]]
         require(windows and start <= now, "CALENDAR")
         require(all(start <= r["at"] <= now for r in replies[key]), "REPLY_TIME")
-        first = min((r["at"] for r in replies[key] if r["kind"] == "human"), default=None)
+        reply = min((r for r in replies[key] if r["kind"] == "human"),
+                    key=lambda r: (r["at"], r["id"]), default=None)
+        first = reply["at"] if reply else None
         end = now if first is None else first
         wait = sum(max(0, min(end, w["end"]) - max(start, w["start"])) for w in windows)
+        shift = next((w["id"] for w in windows if w["start"] <= now < w["end"]), None)
         issues = []
         if first is None:
             unanswered += 1
             oldest = max(oldest, wait)
-            if wait >= target:
-                open_due += 1
+            if wait > target:
+                overdue += 1
                 issues.append("OPEN_OVERDUE")
+            elif wait == target:
+                due_now += 1
+                issues.append("DUE_NOW")
         elif wait > target:
             late += 1
             issues.append("REPLIED_LATE")
-        rows.append(finding(key, issues, staffed_minutes=wait, human_at=first, censored=first is None,
-                            remaining_minutes=max(target - wait, 0) if first is None else None))
-    return rows, dict(replied_late=late, open_overdue=open_due, unanswered=unanswered, oldest_wait_minutes=oldest)
+        rows.append(finding(key, issues, queue=lead["queue"], shift_at_cut=shift,
+                            due_at=deadline(start, windows, target), minutes_late=max(0, wait - target),
+                            staffed_minutes=wait, human_at=first, human_event=reply["id"] if reply else None,
+                            censored=first is None, remaining_minutes=max(target - wait, 0) if first is None else None))
+    queue = sorted((r for r in rows if r["issues"]),
+                   key=lambda r: (not r["values"]["censored"], -r["values"]["staffed_minutes"], r["id"]))
+    for rank, record in enumerate(queue, 1):
+        record["values"]["rank"] = rank
+    return rows, dict(replied_late=late, open_overdue=overdue, due_now=due_now, unanswered=unanswered,
+                      oldest_wait_minutes=oldest)
 
 
 OWNER = 'inbound operations'
-NEXT = 'Match the oldest overdue lead to its shift owner and verify the first human reply.'
+NEXT = 'Check unanswered leads first with the current shift owner. Verify delayed human replies separately.'
 
 
 if __name__ == "__main__":

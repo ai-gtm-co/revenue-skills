@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="515" viewBox="0 0 1100 515" role="img" aria-labelledby="t d">
+<title id="t">The inbound queue at 10:15 UTC</title><desc id="d">Fictional desk. D02 and D05 still need a person. D03 received a late reply. The target is 15 staffed minutes.</desc>
+<rect width="1100" height="515" fill="#ffffff"/>
+<path d="M34 2H1066" fill="none" stroke="#0e142a" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="42" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="22" font-weight="615" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Inbound desk</text>
+<text x="1066" y="42" fill="#163fff" font-family="Consolas,monospace" font-size="21" font-weight="530" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">10:15 UTC</text>
+<text x="34" y="104" fill="#0e142a" font-family="Newsreader,Georgia,serif" font-size="57" font-weight="510" text-anchor="start" letter-spacing="-1.4" style="font-variant-numeric:tabular-nums">Two leads need a reply.</text>
+<text x="34" y="152" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Minutes waited while the desk was staffed</text>
+<text x="144.0" y="210" fill="#48556a" font-family="Consolas,monospace" font-size="19" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">0</text>
+<path d="M144.0 223V448" fill="none" stroke="#d6dfe7" stroke-width="1.1" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352.33" y="210" fill="#163fff" font-family="Consolas,monospace" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0" style="font-variant-numeric:tabular-nums">15 min target</text>
+<path d="M352.33 223V448" fill="none" stroke="#163fff" stroke-width="2.2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560.67" y="210" fill="#48556a" font-family="Consolas,monospace" font-size="19" font-weight="520" text-anchor="middle" letter-spacing="0" style="font-variant-numeric:tabular-nums">30</text>
+<path d="M560.67 223V448" fill="none" stroke="#d6dfe7" stroke-width="1.1" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="769.0" y="210" fill="#48556a" font-family="Consolas,monospace" font-size="19" font-weight="520" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">45</text>
+<path d="M769.0 223V448" fill="none" stroke="#d6dfe7" stroke-width="1.1" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="255" fill="#0e142a" font-family="Consolas,monospace" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">D02</text>
+<text x="852" y="256" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="21" font-weight="560" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">44 min</text>
+<text x="876" y="256" fill="#ad3722" font-family="Geist,Arial,sans-serif" font-size="20" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Open, 29 min late</text>
+<rect x="144" y="241" width="208.32999999999998" height="16" fill="#163fff"/>
+<rect x="352.33" y="241" width="402.78000000000003" height="16" fill="#ad3722"/>
+<circle cx="755.11" cy="249" r="7" stroke="#ad3722" stroke-width="2.5" fill="#ffffff"/>
+<text x="34" y="301" fill="#0e142a" font-family="Consolas,monospace" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">D05</text>
+<text x="852" y="302" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="21" font-weight="560" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">15 min</text>
+<text x="876" y="302" fill="#163fff" font-family="Geist,Arial,sans-serif" font-size="20" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Due now</text>
+<rect x="144" y="287" width="208.32999999999998" height="16" fill="#163fff"/>
+<circle cx="352.33" cy="295" r="7" stroke="#163fff" stroke-width="2.5" fill="#ffffff"/>
+<text x="34" y="347" fill="#0e142a" font-family="Consolas,monospace" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">D03</text>
+<text x="852" y="348" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="21" font-weight="560" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">17 min</text>
+<text x="876" y="348" fill="#ad3722" font-family="Geist,Arial,sans-serif" font-size="20" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Replied 2 min late</text>
+<rect x="144" y="333" width="208.32999999999998" height="16" fill="#616f86"/>
+<rect x="352.33" y="333" width="27.78000000000003" height="16" fill="#ad3722"/>
+<circle cx="380.11" cy="341" r="5" stroke="#ad3722" stroke-width="2.5" fill="#ad3722"/>
+<text x="34" y="393" fill="#0e142a" font-family="Consolas,monospace" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">D01</text>
+<text x="852" y="394" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="21" font-weight="560" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">15 min</text>
+<text x="876" y="394" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="20" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Replied on time</text>
+<rect x="144" y="379" width="208.32999999999998" height="16" fill="#616f86"/>
+<circle cx="352.33" cy="387" r="5" stroke="#48556a" stroke-width="2.5" fill="#48556a"/>
+<text x="34" y="439" fill="#0e142a" font-family="Consolas,monospace" font-size="21" font-weight="550" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">D04</text>
+<text x="852" y="440" fill="#0e142a" font-family="Geist,Arial,sans-serif" font-size="21" font-weight="560" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">2 min</text>
+<text x="876" y="440" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="20" font-weight="520" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Replied on time</text>
+<rect x="144" y="425" width="27.78" height="16" fill="#616f86"/>
+<circle cx="171.78" cy="433" r="5" stroke="#48556a" stroke-width="2.5" fill="#48556a"/>
+<path d="M34 473H1066" fill="none" stroke="#d6dfe7" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="503" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="19" font-weight="450" text-anchor="start" letter-spacing="0" style="font-variant-numeric:tabular-nums">Open circles mark unanswered leads.</text>
+<text x="1066" y="503" fill="#48556a" font-family="Geist,Arial,sans-serif" font-size="18" font-weight="460" text-anchor="end" letter-spacing="0" style="font-variant-numeric:tabular-nums">Fictional shift</text>
+</svg>
