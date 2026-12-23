@@ -5,7 +5,7 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-[**Find a skill**](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
+[**Check an export**](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
@@ -22,7 +22,25 @@
 | Two pipeline snapshots | What moved, what vanished and what did we know at the cutoff? | [Pipeline bridge](skills/gtm-pipeline-bridge/SKILL.md) · [Hindsight check](skills/gtm-hindsight-check/SKILL.md) |
 | A renewal book | Which notice dates are close and where is an amendment missing? | [Renewal calendar](skills/gtm-renewal-calendar/SKILL.md) · [Expansion signals](skills/gtm-expansion-signals/SKILL.md) |
 
-Already have data? [Check the column map](#start-with-a-crm-export) or [review a private folder](docs/bring-your-data.md). Exploring first? [Pick one of nine starters](STARTER.md) or [browse offline](#explore-without-a-terminal).
+## Start with one open pipeline export
+
+A forecast call starts in ten minutes. Which opportunities need an owner, a new close date or a check for duplicate rows? Try the [five-row example](examples/ops/open-deals.csv) using Python 3.12 or newer.
+
+~~~sh
+python -I -B -S ops.py triage examples/ops/open-deals.csv --as-of 2026-12-01
+~~~
+
+**Four rows need review.** One deal is past its close date. Another has no owner. The same opportunity appears twice, so summing the report would count it twice. Expect `HOLD` and exit 3. Add `--out ../exceptions.csv` to save row numbers, record IDs, owners, suggested review dates and actions in a new private file.
+
+With your own file, start with `python -I -B -S ops.py inspect ../export.xlsx`. The reader recognizes spreadsheet, delimited and JSON layouts. It suggests matching reviews and identifies missing evidence. [Map custom fields and regional formats](docs/operations.md#read-the-plan-once-reuse-it-on-the-next-cut) or [choose a read-only source](docs/operations.md#read-an-approved-source).
+
+| Next question | Workflow |
+| --- | --- |
+| What cleared, reopened or disappeared? | [Track a review queue](docs/operations.md#carry-work-into-the-next-review) |
+| Can another reviewer reproduce this decision? | [Carry evidence across tools](docs/operations.md#carry-one-decision-across-tools) |
+| Would a different ranking have put better deals on the calendar? | [Compare historical outcomes at equal capacity](docs/operations.md#would-another-ranking-have-picked-better-opportunities) |
+
+[Review a private folder](docs/bring-your-data.md) · [Pick one of nine starters](STARTER.md) · [Browse offline](#explore-without-a-terminal)
 
 Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
 
@@ -79,7 +97,7 @@ Five issue flags affect two accounts. Count exposure once per account. If the in
 
 **Before using real records**, read the [output and storage guide](SECURITY.md#what-the-output-can-reveal). A short memo can include IDs and amounts. Aggregate results can reveal individual deals. Keep inputs, logs and outputs in a private workspace outside the repository.
 
-A report may include extra fields, a dollar amount instead of cents, or an owner column with an unfamiliar name. The [CSV mapping guide](docs/projection.md) shows how to select fields, declare unit conversions and check coverage before using any of the 105 typed skills.
+Run `python -I -B -S ops.py inspect ../export.csv --target gtm-data-quality/accounts --plan ../account-map.json` to draft an account mapping. A report may include extra fields, regional amounts or an unfamiliar owner column. The [CSV mapping guide](docs/projection.md) shows how to select fields, declare unit conversions and check coverage before using any of the 105 typed skills.
 
 ~~~sh
 python -I -B -S workflows/intake.py --skill gtm-data-quality --init ../wide

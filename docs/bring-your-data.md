@@ -1,5 +1,7 @@
 # Bring your own data
 
+Have one export? [Inspect its columns, map fields or build a pipeline worklist](operations.md).
+
 [Overview](../README.md) · [Operator guide](operator-guide.md) · [Workflow contract](../workflow.json) · [Decision schema](decision.schema.json)
 
 **Data steward** · Reconcile account quality with a separately prepared population and report distinct exposure.

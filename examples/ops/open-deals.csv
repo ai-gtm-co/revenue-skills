@@ -1,0 +1,6 @@
+Record ID,Deal owner ID,Deal stage,Amount,Deal currency,Close date,Pipeline
+D-03,R-2,discovery,8500.00,USD,2026-11-28,new
+D-08,,proposal,17400.00,USD,2026-12-18,new
+D-15,R-4,qualified,12200.00,EUR,2026-12-22,new
+D-19,R-2,proposal,7200.50,EUR,2026-12-30,expansion
+D-19,R-2,proposal,7200.50,EUR,2026-12-30,expansion

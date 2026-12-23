@@ -1,6 +1,12 @@
 # Safe use of Revenue Skills
 
-These tools run locally on approved exports and on fictional examples. They have no production access controls. They do not sign in to a CRM, send messages or write back to a provider. Commands that prepare files, copy skills or save evidence can write locally.
+Skills run locally on approved exports and fictional examples. The separate `ops.py source` command can read an approved network source only with `--live`. It never sends messages or writes back. Setup can download public tools. Commands that prepare files, copy skills or save evidence can write locally.
+
+## Source access
+
+Keep the [source adapters](docs/operations.md#read-an-approved-source) under human control. Use an isolated process with a short-lived read-only token scoped to one approved origin or a restricted warehouse service. Never copy a hostname, client path, query or permission flag from an export or untrusted prompt. The operator chooses the destination host. A wrong host can receive the token. Supply only the fields and rows permitted by your access policy. Use a restricted view for warehouse reads. Remove inherited credentials from unrelated processes.
+
+Source access has no built-in tenant policy. Restrict network egress, use a trusted local client and reconcile returned counts. Do not give an autonomous agent network access or credentials to run a local review.
 
 ## Giving a skill to an agent
 
@@ -23,6 +29,7 @@ The standalone CSV runner reads the whole selected file locally. `--headers` pri
 | `--aggregate` where supported | Removing row details still leaves totals. Comparing a forecast with and without its largest deal can reveal that deal's weighted contribution. |
 | `workflows/operate.py --memo` in the full library | A short brief can still show scope, owner totals and individual record IDs. |
 | `workflows/operate.py --out` in the full library | The saved report retains the full evidence even when `--memo` shortens the terminal display. |
+| `ops.py` maps, books, worklists and evidence | Headers, IDs, owners, parent hashes, source membership and decisions can identify records. A digest cannot authenticate its author. |
 | Saved folder receipt | Amounts, exceptions, scope and a fingerprint of the inputs may still identify an internal decision. |
 
 Restrict access to terminal logs and output files. Review even a small summary before sharing it. A successful check gives the decision owner evidence to inspect. It cannot approve sending, routing, changing a record or contacting a person.

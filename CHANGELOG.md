@@ -2,6 +2,8 @@
 
 ## Main since 0.3.0
 
+- [Inspect CRM exports](docs/operations.md) and save reusable mappings for delimited files, spreadsheets and JSON. Triage an open pipeline, keep a dated worklist, replay shared evidence and compare ranked decisions with observed outcomes. Read-only network adapters require explicit opt-in.
+
 - Install one or several independently named skill folders, a team or the whole library. Preview the selection and preserve changed copies.
 - Give an agent a local entry point, a decision owner and a specific request for each of the 121 skills. Browse the prompts in [the offline library](Library.html).
 - Read wide CSV files in 105 standalone skills. Check mappings without a roster, reconcile independent IDs before calculating and keep private findings out of the default summary. The 11 specialist entry points retain their original models and file order. Five procedures include human handoff templates.
