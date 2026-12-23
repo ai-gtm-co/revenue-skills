@@ -5,6 +5,8 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Connect tools](docs/routes.md)
+
 [**Give one to an agent**](docs/agents.md) &nbsp; · &nbsp; [Find a skill](CATALOG.md) &nbsp; · &nbsp; [8 team packs](TEAMS.md) &nbsp; · &nbsp; [29 playbooks](workflows/README.md) &nbsp; · &nbsp; [Map a CSV](docs/projection.md) &nbsp; · &nbsp; [Warehouse SQL](warehouse/README.md)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
