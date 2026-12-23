@@ -1,0 +1,79 @@
+{
+  "approval-graph": {
+    "files": 43,
+    "node": false,
+    "repository": "MotiveGraph/approval-graph",
+    "revision": "6e5407b9f2e12b770d794eb393a126897dce7f0a",
+    "sha256": "211003685820db8d67ff294cea816f819a7479a03f1afac67fb530398b3482bd"
+  },
+  "crm-diff": {
+    "files": 122,
+    "node": false,
+    "repository": "samuelgtm/crm-diff",
+    "revision": "9b8b5cfe2ad7d323b25039718f1462da7d88b8e1",
+    "sha256": "9393d8fc14369208f735d17bca2f8e802d1bccb74311842eb02e6b9542852101"
+  },
+  "deal-desk": {
+    "files": 42,
+    "node": true,
+    "repository": "MotiveGraph/deal-desk",
+    "revision": "004d743fde8eb483b8d68053a141ef3ac4f5e94d",
+    "sha256": "279bd870c6c5de0515fdb9d473e0f15b3c697b53b6028d34a08535cff78a990e"
+  },
+  "deal-triage": {
+    "files": 39,
+    "node": false,
+    "repository": "samuelgtm/deal-triage",
+    "revision": "d2f915b21ef9dd4488a1b2497b840deae33cacd9",
+    "sha256": "79cf3ba519b496dcfa70a7b78d54f24073c4e07a7128b27a76e402da1c898e78"
+  },
+  "delivery-recovery": {
+    "files": 41,
+    "node": false,
+    "repository": "MotiveGraph/delivery-recovery",
+    "revision": "652fa7d0fa760b6176aa839f800e7bf56375fa9f",
+    "sha256": "e3d3e55a2404896c0ea66bbdc2cf9585d85c5fef01533a99f9ce7f16ff1fe8c1"
+  },
+  "forecast-backtest": {
+    "files": 56,
+    "node": false,
+    "repository": "ai-gtm-co/forecast-backtest",
+    "revision": "8b849d263049ab8ae23984cb2ef7d79249ada373",
+    "sha256": "8c7a3cb1187f0faf88161cbb4b26bf4d69e5c59aee723a9d271127f41261644f"
+  },
+  "lead-routing": {
+    "files": 42,
+    "node": false,
+    "repository": "samuelgtm/lead-routing",
+    "revision": "e4418974b7868ca5f7cd1960fb81c4591825ed04",
+    "sha256": "809448fcacb076fd50e07b783f060ba32006337a637877536bd3d4d2f51944d6"
+  },
+  "reply-desk": {
+    "files": 79,
+    "node": true,
+    "repository": "ai-gtm-co/reply-desk",
+    "revision": "b828190f3f87a6b91581d240c72778b34d6d9c20",
+    "sha256": "6f3da37fdcbded3bc2387d81be9282e7d809fcd8af374473e17aee6ee74101fa"
+  },
+  "sales-claim-checker": {
+    "files": 38,
+    "node": false,
+    "repository": "samuelgtm/sales-claim-checker",
+    "revision": "1b3edaed4472a37c0e5e4f2cc2fc09a4d52ca9a8",
+    "sha256": "9a5dfcb9965a455964ccb34f11c8ab0287ac4d70718f9a5045e5e766486d23ae"
+  },
+  "wait-or-act": {
+    "files": 48,
+    "node": true,
+    "repository": "MotiveGraph/wait-or-act",
+    "revision": "79c0827867cb2496be31b1f56f3b999e9a04ef8e",
+    "sha256": "cecdf2ca2a2f78c4bf8b070be2bf9714503636a82f29e70ac71a448cfeb1a1f4"
+  },
+  "weekly-close": {
+    "files": 90,
+    "node": false,
+    "repository": "ai-gtm-co/weekly-close",
+    "revision": "3e0f2b27a07400e934c3b3472b055fe6eb061815",
+    "sha256": "1ed8672883762d98bb3f7d990a92ddf77a423a2b9b38b9c39f80b1668c7278b4"
+  }
+}

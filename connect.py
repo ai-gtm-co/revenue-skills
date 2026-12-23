@@ -24,7 +24,7 @@ SHARED = {"deal-triage": {"branch-queue.json": "queue.json"},
 
 
 def call(tool, *args):
-    script = ROOT.parent / tool / "agent.py"
+    script = (ROOT if tool == "revenue-skills" else ROOT.parent / tool) / "agent.py"
     if script.resolve() != script or not script.is_file():
         raise Problem("CHECKOUT", "Place the trusted checkout beside revenue-skills.", tool_required=tool)
     proc = subprocess.run([sys.executable, "-I", "-B", "-S", str(script), *map(str, args)],

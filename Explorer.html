@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Workflow explorer · Revenue Skills</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101c32;--muted:#516078;--line:#d5dde5;--blue:#173ffa;--paper:#fff;--tint:#eff3ff;--stop:#992d16;--quiet:#f4f6f8;--ok:#086253}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:0 36px 50px}
+header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-size:18px;letter-spacing:-.04em}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:var(--paper);min-height:44px;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ts-button{color:white;background:#193deb;border-color:#193deb;font-weight:600}
+.ts-button:hover{background:#102dbd}
+small,.muted,footer{color:var(--muted);font-size:14px}
+.intro{margin:30px 0 28px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1{font:normal clamp(33px,4.3vw,54px)/1.06 Georgia,serif;letter-spacing:-.045em;max-width:740px;text-wrap:balance}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.22}
+label{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:7px}
+select{width:220px;font-size:17px;font-weight:600}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;margin-bottom:28px}
+nav:before{content:"";position:absolute;height:2px;left:4%;right:4%;background:var(--line);top:50%}
+nav button{position:relative;text-align:left;padding:16px 18px;display:grid;gap:6px}
+nav button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 -3px var(--blue);background:var(--tint)}
+nav strong{font-size:17px;letter-spacing:-.03em}
+nav .row{gap:6px}
+.status{font-size:13px;font-weight:650;color:var(--stop)}
+.status[data-state=REVIEW]{color:var(--ok)}
+.status[data-state=Pending]{color:var(--muted)}
+.panel{display:grid;grid-template-columns:1fr 1.15fr;gap:38px;border-block:1px solid var(--line);padding:28px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 20px}
+.controls button{font-size:15px;font-weight:600}
+.controls button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:var(--blue)}
+#control{margin-top:22px;color:var(--muted);font-size:14px;font-weight:600}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+th:first-child{text-align:left;width:39%;font-weight:500;padding-left:0}
+thead th{font-size:13px;color:var(--muted)}
+.active{color:var(--blue);background:var(--tint);font-weight:650}
+#graphic{display:flex;gap:4px;margin:14px 0 5px}
+#graphic span{flex:1;text-align:center;background:var(--quiet);padding:5px 0;font-size:13px;font-weight:600;border-bottom:3px solid var(--stop)}
+#graphic .usable{color:white;background:#193deb;border-color:#193deb}
+#finding{background:var(--quiet);padding:14px 16px;border-left:3px solid var(--blue);font-size:15px}
+#pending{color:var(--stop);font-weight:600;margin:12px 0}
+#pending:empty{display:none}
+section{min-width:0}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details p{margin-top:10px}
+#routeNote{max-width:880px;margin:20px 0;font-size:15px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:850px){
+ main{padding:0 22px 30px}.panel{grid-template-columns:1fr;gap:18px}.intro{align-items:stretch;flex-direction:column;margin:20px 0}select{width:100%}
+ nav{gap:14px}nav button{padding:11px}nav .row{flex-wrap:wrap}nav strong{font-size:15px}
+}
+@media(max-width:600px){
+ main{padding-inline:16px}header{padding:14px 0}header small{display:block}header .row{display:block}
+ button{font-size:14px}nav{grid-template-columns:1fr;gap:6px;margin-bottom:18px}nav button{gap:1px;padding:8px 12px}
+ nav:before{display:none}nav button[aria-pressed=true]{box-shadow:inset 3px 0 var(--blue)}
+ th,td{font-size:14px;padding:10px 4px}th:first-child{width:35%}footer{align-items:flex-start;flex-direction:column}
+ .panel{padding:20px 0}h2{font-size:21px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101724;--ink:#f3f5fc;--muted:#aebdd1;--line:#39465a;--blue:#a9bfff;--tint:#1c3057;--stop:#ffb799;--quiet:#1d2838;--ok:#83dfca}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><b>Revenue Skills</b><small>Offline explorer</small></div><button class="ts-button" id="download">Save review brief</button></header>
+<noscript>This local explorer needs JavaScript. The route guide also contains the six workflows.</noscript>
+<div class="row intro"><h1 id="title"></h1><div><label for="route">Review workflow</label><select id="route"></select></div></div>
+<nav aria-label="Review steps"></nav>
+<div class="panel">
+<section><h2 id="question"></h2><div id="control"></div>
+<div class="controls" role="group" aria-labelledby="control"><button id="before"></button><button id="after"></button></div>
+<p id="finding" aria-live="polite"></p><p id="pending"></p>
+</section>
+<section>
+<table aria-label="Fictional replay results"><thead><tr><th scope="col">Evidence</th><th scope="col">Original</th><th scope="col">Changed</th></tr></thead><tbody></tbody></table>
+<div id="plot"><div id="graphic"></div><small>Blue = usable territory · Underlined = fallback</small></div>
+<details><summary>Agent request</summary><p id="request"></p></details>
+</section>
+</div>
+<p id="routeNote"></p>
+<code id="command"></code>
+<footer><span>Fictional cases · Switch inputs to compare recorded results. No live actions.</span><button id="reset">Reset workflow</button></footer>
+</main>
+<script>
+"use strict";
+const {routes,titles,cases,states}={"routes": {"correction": ["deal-triage", "approval-graph", "delivery-recovery"], "inbound": ["lead-routing", "deal-triage", "approval-graph"], "outbound": ["sales-claim-checker", "reply-desk", "delivery-recovery"], "pipeline": ["crm-diff", "weekly-close", "forecast-backtest"], "quality": ["revenue-skills", "crm-diff", "weekly-close"], "terms": ["deal-desk", "wait-or-act", "approval-graph"]}, "titles": {"correction": ["A corrected office changes an approval", "Schedule the dispute", "Trace affected approvals", "Rehearse recovery", "Territory operations checks who can review the case. The approval owner traces the correction before the integration owner tests recovery. The queue and readback are shared."], "pipeline": ["Will the pipeline change survive review?", "Check the migration", "Explain the bridge", "Check the ranking", "Confirm the same population and period across the migration and close. Evaluate the ranking separately on frozen history before reallocating review capacity."], "inbound": ["Which inbound leads need an owner?", "Find fallback arrivals", "Allocate reviewers", "Check approvals", "Reconcile lead references against a separately approved queue. A routing gap alone cannot establish ownership or justify an approval."], "terms": ["Can a quote wait for a decision?", "Price commitments", "Check the deadline", "Trace dependencies", "Align the quote clock and response policy. Ask the approver to verify that the register covers those terms before relying on a review wave."], "outbound": ["Which follow-ups need to stop?", "Check the source", "Respect contact stops", "Check delivery evidence", "Use the current source permission, then inspect suppression evidence. Only rehearse recovery for an identified event with its original receipt."], "quality": ["Can this export support a close?", "Check membership", "Reconcile the migration", "Verify the close", "Compare the independent account register and migration roster before drawing a conclusion from a weekly bridge. Keep unresolved balances separate by currency."]}, "cases": {"lead-routing": ["Lead Routing", "How many leads need a fallback?", "L4 arrival", "4,000 ms", "3,999 ms", "Leads with a usable territory", "5 of 10", "6 of 10", "Fallback queue", "5 leads", "4 leads", "The territory expires at 4,000 ms. Moving one arrival across that boundary changes the queue even though coverage stays at 76.25% of the window.", "Give routing operations a shift handoff. Separate time coverage from arrival coverage, break down fallback demand by cause and identify the event clocks to verify."], "deal-triage": ["Deal Triage", "Who can take the overdue case?", "Staffed slots", "1", "0", "Overdue without a reviewer", "0 cases", "1 case", "Waiting for assignment", "$0.00", "$46,500.01", "With no slot available, escalate the staffing gap. The same $46,500.01 stays on hold in both runs, even after someone takes the case.", "Prepare the staffing request. Show cases covered, cases overdue without a reviewer, extra slots required and waiting exposure for each currency. Preserve the existing hold and due time."], "approval-graph": ["Approval Graph", "Which approvals can still stand?", "Approval register", "Complete", "Partial", "Reviews to reopen", "2 decisions", "Unknown", "Unaffected decisions", "1 decision", "Unknown", "The complete register puts territory review before commission review. With one part missing, the reviewer cannot clear the other decisions. Request the full register.", "Write a dependency-ordered review plan. Separate direct impacts, later review waves and unchanged decisions. State which conclusions require a complete register."], "delivery-recovery": ["Delivery Recovery", "Is a retry safe after a timeout?", "Receipt supplied", "Original event", "Unlinked reversal", "Confirmed simulated effects", "1 effect", "Unknown", "Resubmission", "None", "Blocked", "Read back the original event before retrying. A reversal without its predecessor cannot establish what happened. Ask for the event pair.", "Prepare an incident note. Separate the lost response from the observed effect, check the deadline and explain what event evidence is needed before anyone considers a retry. Label the rehearsal as local."], "crm-diff": ["CRM Diff", "Can the migration team sign off?", "Staged deals page", "Present", "Missing", "USD held", "$46,500.01", "Unknown", "EUR reconciled", "€18.24", "Unknown", "Matching totals still leave a site dispute. If the staged page goes missing, withdraw both figures and request the original page before considering cutover.", "Write a cutover exception report. Show source, staged, held and missing values by currency. Distinguish roster failures from site disputes and name the smallest export or crosswalk correction to request."], "weekly-close": ["Weekly Close", "Can finance use this week’s movement?", "Current export", "Roster matched", "One row missing", "USD headline change", "+$5,922.99", "Unknown", "EUR still open", "€75.19", "Unknown", "Under the current rules, deal movement accounts for $4,923 of the USD change. If an expected row disappears, recover the snapshot before explaining movement.", "Draft the finance bridge by currency. Separate changes in the deals from changes in the stage rules, label the basis used for each figure and list unreconciled items for the owner."], "forecast-backtest": ["Forecast Backtest", "Should the challenger take the review slot?", "Frozen history", "All eligible deals", "One deal missing", "Wins captured by baseline", "2 wins", "Unknown", "Wins captured by challenger", "2 wins", "Unknown", "At one slot a week the early lead reverses in the later window. Keep the current ranking until the full population and tie sensitivity can be checked.", "Write a model selection memo at the frozen weekly capacity. Compare captured outcomes in both windows, identify the effect of ties and explain whether a switch is justified."], "reply-desk": ["Reply Desk", "Which proposed changes survive a missing reply?", "Event export", "All events", "Last event omitted", "Held threads", "9 of 18", "10 of 18", "Proposed changes", "4 proposals", "3 proposals", "Recover the missing event before releasing the extra thread. Four known stop cases still refer to three known contacts. Treat the full suppression count as unknown.", "Prepare a suppression-first inbox review. Distinguish known stop cases from distinct contacts. Summarize held threads, pending changes and proposals. Flag incomplete coverage before suggesting any follow-up."], "sales-claim-checker": ["Sales Claim Checker", "Can the editor still use this source?", "Permission clock", "Tick 28", "Tick 29", "Drafts assessed", "4 drafts", "Unavailable", "Drafts to withhold", "1 draft", "Unavailable", "At expiry, withhold the entire action list. Renew permission and check the source revision before handing a rewrite to an editor.", "Prepare an editorial queue grouped by comparison, citation repair, rewrite and withholding. Separate draft counts from claim uses. If the permission window is closed, request fresh evidence and omit the action list."], "deal-desk": ["Deal Desk", "What does keeping both promises cost?", "Quote clock", "Minute 7", "Minute 10", "Flexible contribution", "$3,025", "Unavailable", "Cost of both commitments", "$790", "Unavailable", "Keeping both commitments leaves $2,235 at minute 7. Once the approval expires, refresh the terms before quoting a cost.", "Draft a deal desk memo. Compare flexible and committed contribution, quantify the joint cost once and identify the minimum release count. Explain what expires and who needs to review it."], "wait-or-act": ["Wait or Act", "How long can we wait for a reply?", "Expected delay", "2 minutes", "6 minutes", "Worst loss", "$50", "$1,150", "Time left after waiting", "3 minutes", "1 minute late", "The last safe wait is five minutes. A six-minute reply arrives after the fallback closes. Take the immediate option to the owner for review.", "Give the deal owner a timing recommendation. State the last safe wait, time left, worst loss and floor check. Explain how a late reply changes the fallback."], "revenue-skills": ["Revenue Skills", "Is the account cleanup estimate reliable?", "Account roster", "All members present", "Final row omitted", "Distinct affected accounts", "2 accounts", "Unknown", "Exposed value", "$470", "Unknown", "Five issue flags affect two accounts. Count exposure once per account. If the independent register still lists a missing member, recover that row before quoting exposure.", "Prepare a data quality brief for the account steward. Separate distinct records from overlapping flags, show exposure once per account and list the membership evidence required before a merge."]}, "states": {"approval-graph": ["HOLD", "UNVERIFIED"], "crm-diff": ["HOLD", "UNVERIFIED"], "deal-desk": ["REVIEW", "HOLD"], "deal-triage": ["HOLD", "HOLD"], "delivery-recovery": ["REVIEW", "INVALID"], "forecast-backtest": ["HOLD", "UNVERIFIED"], "lead-routing": ["HOLD", "HOLD"], "reply-desk": ["HOLD", "HOLD"], "revenue-skills": ["HOLD", "UNVERIFIED"], "sales-claim-checker": ["HOLD", "UNVERIFIED"], "wait-or-act": ["REVIEW", "HOLD"], "weekly-close": ["HOLD", "UNVERIFIED"]}};
+const find=q=>document.querySelector(q),by=id=>document.getElementById(id);
+const txt=(id,x)=>by(id).textContent=x;
+const names={correction:"Correction",pipeline:"Pipeline",inbound:"Inbound",outbound:"Outbound",terms:"Deal terms",quality:"Data quality"};
+let route="inbound",index=0,choices=[0,0,0];
+for(const k of Object.keys(names))by("route").add(new Option(names[k],k));
+by("route").value=route;
+const tools=()=>routes[route];
+const result=i=>states[tools()[i]][choices[i]];
+const stopped=i=>tools().slice(0,i).some((_,j)=>["INVALID","UNVERIFIED"].includes(result(j)));
+const label=i=>stopped(i)?"Pending":result(i);
+const advice=i=>{
+ const c=cases[tools()[i]],k=choices[i];
+ return c[2]+" · "+c[3+k]+". "+c[5]+" — "+c[6+k]+". "+c[8]+" — "+c[9+k]+".";
+};
+function render(){
+ const id=tools()[index],c=cases[id],v=choices[index],title=titles[route];
+ txt("title",title[0]);txt("routeNote",title[4]);txt("command","Original case · python -I -B -S connect.py example "+route);
+ const nav=find("nav");
+ if(!nav.children.length)for(let i=0;i<3;i++){
+   const b=document.createElement("button");
+   b.innerHTML='<span class="row"><strong></strong><span class="status"></span></span><small></small>';
+   b.onclick=()=>{index=i;render()};nav.append(b);
+ }
+ tools().forEach((tool,i)=>{
+   const b=nav.children[i],state=b.querySelector(".status");
+   b.setAttribute("aria-pressed",i===index);b.querySelector("strong").textContent=cases[tool][0];
+   b.querySelector("small").textContent=title[i+1];state.dataset.state=label(i);state.textContent=label(i);
+ });
+ txt("question",c[1]);txt("control",c[2]);txt("before",c[3]);txt("after",c[4]);
+ by("before").setAttribute("aria-pressed",!v);by("after").setAttribute("aria-pressed",!!v);
+ txt("finding",c[11]);by("finding").setAttribute("aria-label",advice(index));
+ txt("pending",stopped(index)?"Preview only. A previous step needs new evidence.":stopped(index+1)?"The review stops here. Repair the input before continuing.":"");
+ txt("request",stopped(index)?"Report the upstream blocker. Leave this review pending.":"Read "+id+"/docs/"+(v?"changed":"example")+"-decision.json. "+(stopped(index+1)?"Report the stop reason and the evidence required to resume. Omit unavailable figures.":c[12])+" Cite the evidence. Preserve holds and take no external action.");
+ const table=find("tbody");table.replaceChildren();
+ for(const values of [c.slice(5,8),c.slice(8,11),["Review",...states[id]]]){
+   const row=table.insertRow();
+   values.forEach((value,j)=>{
+     const cell=document.createElement(j?"td":"th");if(!j)cell.scope="row";
+     cell.textContent=value;if(j===v+1)cell.className="active";row.append(cell);
+   });
+ }
+ find("thead tr").querySelectorAll("th").forEach((th,j)=>th.classList.toggle("active",j===v+1));
+ by("plot").hidden=id!=="lead-routing";by("graphic").replaceChildren();
+ if(id==="lead-routing")for(let i=1;i<=10;i++){
+   const slot=document.createElement("span"),ok=[1,2,3,8,10].includes(i)||(i===4&&v);
+   slot.textContent="L"+i;slot.className=ok?"usable":"fallback";
+   slot.setAttribute("aria-label","Lead "+i+(ok?" usable":" fallback"));by("graphic").append(slot);
+ }
+}
+function reset(){index=0;choices=[0,0,0];find("details").open=false;render()}
+by("route").onchange=e=>{route=e.target.value;reset()};
+by("reset").onclick=reset;
+by("before").onclick=()=>{choices[index]=0;render()};
+by("after").onclick=()=>{choices[index]=1;render()};
+by("download").onclick=()=>{
+ const lines=["Revenue Skills | "+names[route],"Fictional scenario. Independent variations for review only.",titles[route][4]];
+ tools().forEach((tool,i)=>{
+   lines.push("",cases[tool][0]+" | "+label(i));
+   if(!stopped(i))lines.push(advice(i),stopped(i+1)?"Request the missing evidence before continuing.":cases[tool][12]);
+ });
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain"}));
+ a.download=route+"-review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script>
+</body>
+</html>

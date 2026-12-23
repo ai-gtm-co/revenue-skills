@@ -5,9 +5,7 @@
 
 **Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Connect tools](docs/routes.md)
-
-[**Give one to an agent**](docs/agents.md) &nbsp; · &nbsp; [Find a skill](CATALOG.md) &nbsp; · &nbsp; [8 team packs](TEAMS.md) &nbsp; · &nbsp; [29 playbooks](workflows/README.md) &nbsp; · &nbsp; [Map a CSV](docs/projection.md) &nbsp; · &nbsp; [Warehouse SQL](warehouse/README.md)
+[**Find a skill**](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
@@ -63,6 +61,20 @@ python -I -B -S gtm.py demo data-quality
 
 The first command reproduces a pipeline change and a separate data-quality investigation. The second prints the evidence behind the quality decision. All the examples are fictional.
 
+## Is the account cleanup estimate reliable?
+
+Fictional replay with one change to the input.
+
+| Account roster | All members present | Final row omitted |
+| --- | --- | --- |
+| Distinct affected accounts | 2 accounts | Unknown |
+| Exposed value | $470 | Unknown |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+Five issue flags affect two accounts. Count exposure once per account. If the independent register still lists a missing member, recover that row before quoting exposure.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the quality route](docs/routes.md#quality)
+
 ## Start with a CRM export
 
 **Before using real records**, read the [output and storage guide](SECURITY.md#what-the-output-can-reveal). A short memo can include IDs and amounts. Aggregate results can reveal individual deals. Keep inputs, logs and outputs in a private workspace outside the repository.
@@ -78,6 +90,8 @@ This fictional example has eight accounts, four owners and three segments. The s
 
 ## Review a folder of CRM exports
 
+[Account field guide](docs/export-fields.md) · [Agent commands](docs/agent-run.md) · [Map a CSV](docs/projection.md) · [Warehouse SQL](warehouse/README.md)
+
 Start with the [file map](docs/bring-your-data.md#input-map) for accounts, owners, segments and an independent roster. The following command uses the bundled fictional population.
 
 ~~~sh
@@ -91,6 +105,16 @@ Read `total_issue_flags` beside `distinct_affected`. Count each affected row onc
 For paired source and destination exports, [CRM Diff](https://github.com/samuelgtm/crm-diff) checks whether the opportunity still belongs to the correct office.
 
 [Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run connected reviews
+
+For a single decision, the skills in this checkout work on their own. For cross-tool reviews, run this once from Revenue Skills.
+
+```sh
+python -I -B -S setup_routes.py all
+```
+
+Setup checks Python and Node.js and downloads 11 pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
 
 ## Take a team pack
 
@@ -138,6 +162,8 @@ The first migration run contains exceptions. A dependent step can wait for an ea
 
 ## Use a skill in an agent workflow
 
+[Agent setup](docs/agents.md) · [29 playbooks](workflows/README.md) · [8 team packs](TEAMS.md)
+
 Give the agent the [skill instructions](skills/gtm-data-quality/SKILL.md), a permitted local input folder and one decision to prepare. Keep the field mapping and review owner explicit. A useful brief for a migration review is below.
 
 > Compare the account export with the independent roster. List missing references before quoting exposure. Group possible duplicates, count each affected row once and show the owner and source behind each exception. Leave disputed records untouched. Return a private review note with the next check for the data steward.
@@ -155,6 +181,8 @@ python -I -B -S review_queue.py --example --slots 3
 The forecast review is absent, so this example exits 4. Three holds stay visible. [Inspect the agenda](docs/agenda.md) to see how to run a meeting with your own list. The queue counts each distinct check once and keeps overlapping dollar amounts separate.
 
 ## Explore without a terminal
+
+Download the raw [Workflow Explorer](Explorer.html) file and open it locally. Change a fictional input, see which reviews must wait and save the decision brief. No installation or sign-in is required.
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
