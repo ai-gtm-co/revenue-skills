@@ -2,6 +2,8 @@
 
 ## Main since 0.3.0
 
+- [Check packet structure](docs/agent-run.md#check-the-packet-before-review), export a repair list and run the review against the exact checked inputs across all ten tools.
+
 - Reconcile contact restrictions across linked records, prioritize contract notice dates and preserve decision history after CSV sorting.
 - Detect incomplete export pages and separate approval evidence from recovery inputs. Flag comparison gaps and surface held reviews directly in the desk.
 

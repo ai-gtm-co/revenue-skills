@@ -125,6 +125,13 @@ python -I -B -S gtm.py demo data-quality
 
 The first command reproduces a pipeline change and a separate data-quality investigation. The second prints the evidence behind the quality decision. All the examples are fictional.
 
+Before reviewing a fresh account export, [check all six input files](docs/agent-run.md#check-the-packet-before-review). Save the receipt and pass it to the review to catch files that changed between extraction and sign-off.
+
+~~~sh
+python -I -B -S agent.py preflight ../packet --actions ../gaps.csv --save ../ready.json
+python -I -B -S agent.py run ../packet --expect ../ready.json --save ../decision.json
+~~~
+
 ## Is the account cleanup estimate reliable?
 
 Fictional replay with one change to the input.
