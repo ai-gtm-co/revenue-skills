@@ -197,6 +197,8 @@ Setup checks Python and Node.js and downloads nine pinned tools into sibling fol
 
 [Compare two saved reviews](docs/routes.md#compare-two-saved-reviews) to see which tasks changed hands, which holds remain and who reviews the next step.
 
+[Compare retrieval rules and frozen rankings offline](docs/reliability.md) with Forecast Backtest. Inspect the fictional failure ledger and [record a decision](templates/comparison-card.md) before considering automation.
+
 [Reopen a decision history](docs/routes.md#reopen-a-decision-history) to follow a hold through a transfer, closure and reopening. Keep the original packets and receipts with your private index.
 
 ## Take a team pack

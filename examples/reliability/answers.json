@@ -1,0 +1,18 @@
+{
+  "schema": "fictional-answers/1",
+  "cut_id": "F-09",
+  "scope": "fictional-north",
+  "edition": "review-1",
+  "answers": [
+    {"id":"Q1","ref":"A1","value":"W1"},
+    {"id":"Q2","ref":"R1a","value":"March-10"},
+    {"id":"Q3","ref":"R2a","value":"April-15"},
+    {"id":"Q4","ref":"C1","value":"18"},
+    {"id":"Q5","ref":null,"value":null},
+    {"id":"Q6","ref":null,"value":null},
+    {"id":"Q7","ref":"F1","value":"W4"},
+    {"id":"Q8","ref":null,"value":null},
+    {"id":"Q9","ref":"B1","value":"W2"},
+    {"id":"Q10","ref":"D1","value":"8"}
+  ]
+}

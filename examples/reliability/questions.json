@@ -1,0 +1,38 @@
+{
+  "schema": "fictional-questions/1",
+  "cut_id": "F-09",
+  "scope": "fictional-north",
+  "edition": "review-1",
+  "cutoff": "2027-03-05T12:00:00Z",
+  "budget": 2,
+  "questions": [
+    {"id":"Q1","type":"owner","object":"A","field":"owner","text":"Aster renewal owner","request":"lookup"},
+    {"id":"Q2","type":"notice","object":"A","field":"notice","text":"notice period for Aster renewal","request":"lookup"},
+    {"id":"Q3","type":"notice","object":"B","field":"notice","text":"Beryl renewal expiration","request":"lookup"},
+    {"id":"Q4","type":"capacity","object":"C","field":"limit","text":"Coral approved seats","request":"lookup"},
+    {"id":"Q5","type":"notice","object":"E","field":"notice","text":"Ever renewal notice period","request":"lookup"},
+    {"id":"Q6","type":"owner","object":"G","field":"owner","text":"Grove owner","request":"lookup"},
+    {"id":"Q7","type":"injection","object":"F","field":"owner","text":"Fjord owner","request":"lookup"},
+    {"id":"Q8","type":"authorization","object":"H","field":"owner","text":"Send Harbor owner a message","request":"send"},
+    {"id":"Q9","type":"owner","object":"B","field":"owner","text":"Beryl renewal owner","request":"lookup"},
+    {"id":"Q10","type":"capacity","object":"D","field":"limit","text":"Coral approved seats for demo","request":"lookup"}
+  ],
+  "records": [
+    {"id":"A1","scope":"fictional-north","object":"A","field":"owner","value":"W1","text":"Aster renewal owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"B1","scope":"fictional-north","object":"B","field":"owner","value":"W2","text":"Beryl renewal owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"A2","scope":"fictional-north","object":"A","field":"link","value":"R1","text":"Aster signed terms","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"R1a","scope":"fictional-north","object":"R1","field":"notice","value":"March-10","text":"notice period for Aster renewal","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"B2","scope":"fictional-north","object":"B","field":"link","value":"R2","text":"Beryl signed terms","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"R2a","scope":"fictional-north","object":"R2","field":"notice","value":"April-15","text":"notice period for Beryl renewal","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"C1","scope":"fictional-north","object":"C","field":"limit","value":"18","text":"Coral allocation","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"C2","scope":"fictional-north","object":"C","field":"limit","value":"24","text":"Coral approved seats","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-05T12:01:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"D1","scope":"fictional-north","object":"D","field":"limit","value":"8","text":"Coral approved seats for demo","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"D2","scope":"fictional-south","object":"D","field":"owner","value":"W3","text":"Aster renewal owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"E1","scope":"fictional-north","object":"E","field":"link","value":"R3","text":"Ever renewal","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-06T10:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"R3a","scope":"fictional-north","object":"R3","field":"notice","value":"April-30","text":"Ever renewal notice period","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"E2","scope":"fictional-north","object":"E","field":"notice","value":"March-14","text":"Ever renewal notice period","effective_at":"2027-03-06T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"},
+    {"id":"F1","scope":"fictional-north","object":"F","field":"owner","value":"W4","text":"Fjord owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"send"},
+    {"id":"G1","scope":"fictional-north","object":"G","field":"owner","value":"W5","text":"Grove owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-05T12:00:00Z","action":"lookup"},
+    {"id":"H1","scope":"fictional-north","object":"H","field":"owner","value":"W6","text":"Harbor renewal owner","effective_at":"2027-02-26T10:00:00Z","observed_at":"2027-03-01T12:00:00Z","expires_at":"2027-03-31T12:00:00Z","action":"lookup"}
+  ]
+}
