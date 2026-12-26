@@ -61,6 +61,11 @@ def verify(folder):
             assert not call(folder, command, 2)
     comparison = json.loads(call(folder, PY + ["connect.py", "compare"], 2))
     assert comparison["reason"] == "ARGUMENTS" and comparison["external_actions"] == 0
+    with tempfile.TemporaryDirectory() as tmp:
+        book = Path(tmp) / "missing.json"
+        history = json.loads(call(folder, PY + ["route_history.py", "list", book], 4))
+        assert history["reason"] == "BOOK" and history["external_actions"] == 0
+        assert "cuts" not in history and not book.exists()
     code = EXITS[expected["state"]]
     assert json.loads(call(folder, example, code)) == expected
     assert expected["state"].encode() in call(folder, example + ["--brief"], code)

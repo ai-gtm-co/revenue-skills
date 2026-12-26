@@ -207,6 +207,50 @@ Keep the original evidence trusted and separate. Replay cannot authenticate the 
 
 With all companions installed as siblings, run `python -I -B -S checks/check_route_compare.py` to test all six routes offline. Add `--tools-dir ../..` for the grouped layout.
 
+## Reopen a decision history
+
+Keep one private JSON index per route and decision, alongside the [team decision book](team.md#carry-decisions-into-the-next-review). The index records where to find each original packet, saved receipt and independent register. It also records the evidence fingerprint, receipt digest, scope, case, review revision and verified tool editions. It does not copy the evidence or change proposal statuses.
+
+### Try four fictional weeks
+
+Run from the hub with the grouped tools installed. For flat siblings, omit `--tools-dir ../..`. Choose a new folder outside all Git checkouts.
+
+~~~powershell
+$work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+python -I -B -S checks/check_route_history.py --demo $work --tools-dir ../..
+$book = "$work/history.json"
+python -I -B -S route_history.py list $book --tools-dir ../..
+python -I -B -S route_history.py compare $book week-1 week-2 --brief --tools-dir ../..
+python -I -B -S route_history.py compare $book week-2 week-3 --brief --tools-dir ../..
+python -I -B -S route_history.py compare $book week-3 week-4 --brief --tools-dir ../..
+~~~
+
+| Cut | Route | What happened to the same Approval Graph task |
+| --- | --- | --- |
+| week-1 | HOLD | A correction affects a fact the approval depends on. |
+| week-2 | HOLD | The review transfers to `reviewer-2`. Step evidence stays the same. |
+| week-3 | REVIEW | Only currency matters to the revised approval. The correction leaves currency intact, closing the hold. |
+| week-4 | HOLD | The register again depends on the corrected fact. The hold reopens. |
+
+`list` shows the task key under `opened`, `transferred`, `closed` and `reopened` in import order. Closure here means a hold cleared for review. No approval was granted. Choose any two exact cut IDs in either order. Omit `--brief` for the [same comparison JSON and exits](#read-the-comparison) as `connect.py compare`. Comparing a cut with itself keeps current holds visible and shows no changes.
+
+### Add an original review
+
+Use the saved results and packets from the [two-review example](#try-the-fictional-quote-in-powershell) with that example's `$work`, `$reference` and `$tools` variables. Keep the register outside **all** packets. Supply the corresponding independent file at each cut, even if its contents stayed the same. Omit `--reference` for routes other than `terms`.
+
+~~~powershell
+$book = "$work/quote-history.json"
+python -I -B -S route_history.py add $book first "$work/before.json" "$work/before" --reference $reference --tools-dir $tools
+python -I -B -S route_history.py add $book second "$work/after.json" "$work/after" --reference $reference --tools-dir $tools
+python -I -B -S route_history.py compare $book first second --brief --tools-dir $tools
+~~~
+
+The first `add` creates the file in an existing private directory. Import cuts in review order. Use distinct labels of up to 80 letters, digits, dots, hyphens or underscores, beginning with a letter or digit. `new_tasks` counts previously unseen task keys. Reimporting the same evidence, even with another label, returns `DUPLICATE` and the original cut ID with zero new cuts and tasks. Reusing a label for different evidence fails. Successful imports and listings exit 0.
+
+Every command replays the whole book offline. Keep original files at their indexed absolute paths and keep the pinned tools available. If an input disappears, check `cut` and `file` in the error and restore that exact file. Changed evidence, ambiguous tasks, altered results or tool drift withhold the listing and comparison. A mismatched route or decision needs its own index. Failed imports leave the book unchanged.
+
+Protect the index, receipts, packets and registers together. The index contains private paths and identifiers. Its checksum detects edits but cannot authenticate a replacement book, prove reviewer independence or establish that a source is still current. No database, dispatch or live lookup is involved. Run `python -I -B -S checks/check_route_history.py --tools-dir ../..` without `--demo` for the regression checks in a temporary folder.
+
 ## Trace a correction
 
 Run from Revenue Skills with Python 3.12. Install the runtime listed by each tool. Routes containing JavaScript tools also use Node.js 22.18.

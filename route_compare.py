@@ -57,6 +57,7 @@ class SavedReview:
                 or (self.wrapped and document.get("schema") != "revenue-agent/1")):
             raise Problem("RECEIPT", "Use a review-route/2 receipt or the full result of run --save.")
         self.route = receipt["route"]
+        self.inputs = receipt.get("inputs")
         self.evidence = receipt.get("evidence_sha256")
         self.expected = digest(canonical(document))
 
@@ -152,23 +153,30 @@ def difference(before, after):
                   next=first["next"])
 
 
-def compare(base, before, after, before_reference=None, after_reference=None):
-    a, b = SavedReview(before, before_reference), SavedReview(after, after_reference)
-    route = a.route
-    if route != b.route:
+def replay_reviews(base, reviews):
+    """Hold results until every cut has replayed and earlier files have been rechecked."""
+    route = reviews[0].route
+    if any(review.route != route for review in reviews):
         raise Problem("ROUTE", "Compare two reviews of the same route.")
-    if route != "terms" and (before_reference or after_reference):
+    if route != "terms" and any(review.reference for review in reviews):
         raise Problem("ARGUMENTS", "Supply offer references only for terms.")
-    if route == "terms" and not (before_reference and after_reference):
+    if route == "terms" and not all(review.reference for review in reviews):
         unverified("REFERENCE_PATH", "Supply --before-reference and --after-reference for terms.")
-    left, right = a.replay(base), b.replay(base)
+    results = [review.replay(base) for review in reviews]
     tools = connect.ROUTES[route]
     versions = pin(base, connect.ROOT, tools, connect.MODULES)
     sources = connect.sources_for(base, tools, connect.PAIRED.get(route))
-    if (identity(left) != identity(right)
-            or a.checked_scopes(sources, versions) != b.checked_scopes(sources, versions)):
+    identities = [(identity(result), review.checked_scopes(sources, versions))
+                  for result, review in zip(results, reviews)]
+    if any(item != identities[0] for item in identities[1:]):
         raise Problem("SCOPE", "Compare the same case, source scopes, currencies and linked decision identities.")
-    return difference(left, right)
+    return results, versions
+
+
+def compare(base, before, after, before_reference=None, after_reference=None):
+    reviews = [SavedReview(before, before_reference), SavedReview(after, after_reference)]
+    results, _ = replay_reviews(base, reviews)
+    return difference(*results)
 
 
 def blocker_text(blockers):

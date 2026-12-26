@@ -124,6 +124,8 @@ A proposal can be `ACCEPTED` or `REJECTED`. Record `COMPLETED` only after verify
 
 Supply `--previous` when recording updates. Keep the same workspace for a second review of the same cut, or build a later cut at or after the last decision time. Older books use exact revisions until their first matching review after the upgrade. Missing items remain visible in history. Held proposals cannot advance to acceptance. Keep the original book for audit.
 
+For connected reviews, keep a [private route history](routes.md#reopen-a-decision-history) alongside the book. Reopen any two cuts to check which holds transferred, cleared or returned before recording a decision.
+
 ## Send each reviewer the right detail
 
 Use a team book for operations and comparable, earlier workspace snapshots for pipeline movement. Keep generated files private. Substitute real owner IDs and cuts.

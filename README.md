@@ -197,6 +197,8 @@ Setup checks Python and Node.js and downloads nine pinned tools into sibling fol
 
 [Compare two saved reviews](docs/routes.md#compare-two-saved-reviews) to see which tasks changed hands, which holds remain and who reviews the next step.
 
+[Reopen a decision history](docs/routes.md#reopen-a-decision-history) to follow a hold through a transfer, closure and reopening. Keep the original packets and receipts with your private index.
+
 ## Take a team pack
 
 A migration steward needs the site crosswalk and evidence for a safe cutover. A growth lead needs campaign windows and conversion corrections. [Choose from eight packs](TEAMS.md) for the decision in front of you. Every skill belongs to one pack.
