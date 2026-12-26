@@ -1,5 +1,7 @@
 # Compare four weekly reviews
 
+[Rehearse four fictional Fridays](four-fridays.md) with the frozen Weekly Close comparison, private review sheets and a replayable score.
+
 Use this only with an authorized team, a local export and a reviewer who can check source evidence. Keep the comparison sheet private. Run both methods on the same frozen case population, including rows neither method flagged. Before looking at the results, choose the materiality rule, a seed per cut, sample size, reviewer and time measurement. Maintain a private lookup for the opaque case IDs.
 
 1. In week one, save how the current spreadsheet review works and how long it takes. Freeze both sets of flags at the same cutoff. Use the [input layout](../examples/ops/review-candidates.csv). One means the method flagged the case or the case met the materiality rule. Zero means it did not.
