@@ -1,0 +1,5 @@
+deal_id,field,expected,proposed,reason
+D-HARBOR,close_date,2027-02-01,2027-02-19,Check the revised contracting window
+D-PINE,close_date,2027-02-01,2027-02-26,Confirm the new review date
+D-TIDE,close_date,2027-02-01,2027-02-16,Review the delivery dependency
+D-QUARTZ,close_date,2027-02-01,2027-02-24,Verify the amended funding date

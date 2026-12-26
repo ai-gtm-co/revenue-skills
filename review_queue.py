@@ -129,31 +129,49 @@ def main():
     group = cli.add_mutually_exclusive_group(required=True)
     group.add_argument("--example", action="store_true", help="Demonstrate a missing check and a duplicate")
     group.add_argument("--files", nargs="+", type=Path, help="Explicit list of supplied decision receipts")
+    group.add_argument("--handoff", type=Path, help="Prepare the close agenda from a desk-cuts/1 index")
+    cli.add_argument("--owner", help="Exact current seller ID for a private close handoff")
     cli.add_argument("--expect", nargs="+", help="Required workflow names in your priority order")
     cli.add_argument("--slots", type=int, default=3, help="Agenda capacity from 0 to 16")
     cli.add_argument("--html", type=Path, help="Optionally write a new private .html agenda outside this project")
     args = cli.parse_args()
     try:
-        index = read(INDEX)
-        if args.example:
+        if args.handoff:
             require(not args.expect)
-            expected = index["example"]
-            sample = ROOT / "examples" / "agenda"
-            inputs = [read(sample / (key + ".json")) for key in expected[:-1]]
-            inputs.append(inputs[0])
+            sys.path.insert(0, str(ROOT / "workflows"))
+            from close_desk import generate
+            report = generate(args.handoff, args.owner, args.html, args.slots)
         else:
-            require(args.expect and len(args.files) <= 64)
-            expected = args.expect
-            inputs = [read(p) for p in args.files]
-        report = agenda(index, expected, inputs, args.slots, "example" if args.example else "supplied")
-        if args.html:
-            save_new(args.html, report)
-    except (OSError, RuntimeError, TypeError, KeyError, ValueError, OverflowError):
-        print("Check the expected list, capacity, output path, receipt edition and mode. "
-              "Use one snapshot per workflow. No usable agenda produced.", file=sys.stderr)
+            require(args.owner is None)
+            report = receipt_agenda(args)
+    except (OSError, RuntimeError, TypeError, KeyError, ValueError, ArithmeticError, AttributeError, IndexError):
+        if args.handoff:
+            print("Check the close index, workspaces, edits, decisions, owner and destination. "
+                  "No usable agenda produced.", file=sys.stderr)
+        else:
+            print("Check the expected list, capacity, output path, receipt edition and mode. "
+                  "Use one snapshot per workflow. No usable agenda produced.", file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2))
     return {"REVIEW": 0, "HOLD": 3, "UNVERIFIED": 4}[report["state"]]
+
+
+def receipt_agenda(args):
+    index = read(INDEX)
+    if args.example:
+        require(not args.expect)
+        expected = index["example"]
+        sample = ROOT / "examples" / "agenda"
+        inputs = [read(sample / (key + ".json")) for key in expected[:-1]]
+        inputs.append(inputs[0])
+    else:
+        require(args.expect and len(args.files) <= 64)
+        expected = args.expect
+        inputs = [read(p) for p in args.files]
+    report = agenda(index, expected, inputs, args.slots, "example" if args.example else "supplied")
+    if args.html:
+        save_new(args.html, report)
+    return report
 
 
 if __name__ == "__main__":

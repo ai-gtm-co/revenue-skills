@@ -1,0 +1,8 @@
+{
+  "schema": "desk-cuts/1",
+  "cuts": [
+    {"workspace": "cut-08", "changes": "edits.csv", "decisions": "book-08"},
+    {"workspace": "cut-15", "changes": "edits.csv", "decisions": "book-15"},
+    {"workspace": "cut-22", "changes": "current.csv", "decisions": "book-22"}
+  ]
+}

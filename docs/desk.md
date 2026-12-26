@@ -4,6 +4,37 @@
 
 Use the desk to prepare a forecast call, review a proposed CRM change and decide which opportunity gets the next available slot. It works from approved exports. Open the generated HTML in a browser. The page needs no server, installation or network connection.
 
+For the next operator, [compare closes and prepare a private handoff](#hand-off-a-close). The read-only close desk puts the oldest observed hold first.
+
+## Hand off a close
+
+**Receiving a handoff.** Open the HTML file locally. Check the seller or team label, current close and as-of time. Start with **Oldest open hold**. Read the current owner, deadline type and source together. Use the record ID and logical row to locate the approved export for that cutoff. Expand **Proposal ID** to match the decision register. Review any coverage warning before relying on the list. Nothing here authorizes an edit or contact.
+
+**Rehearse three fictional Fridays.** From the full Revenue Skills folder, use a new private location outside Git. The first command builds checked workspaces and team decision books from the [fictional exports and edit lists](../examples/close-desk). The remaining commands write new HTML files and intentionally exit 3. The agenda also prints private JSON.
+
+~~~sh
+python -I -B -S checks/check_close_desk.py --example ../practice
+python -I -B -S gtm.py dashboard --handoff ../practice/cuts.json --out ../practice/team.html
+python -I -B -S review_queue.py --handoff ../practice/cuts.json --slots 2 --html ../practice/meeting.html
+python -I -B -S gtm.py dashboard --handoff ../practice/cuts.json --owner S-ALDER --out ../practice/alder.html
+python -I -B -S review_queue.py --handoff ../practice/cuts.json --owner S-BIRCH --html ../practice/birch.html
+~~~
+
+On January 22, **D-HARBOR** still has a proposed close date change based on an old value. S-ALDER took it over from S-BIRCH. It has been held for 14 full days across the three observations. The next step is due January 25. Check [deals.csv, row 4](../examples/close-desk/22/deals.csv) against the [current edit list](../examples/close-desk/current.csv). D-PINE reopened, D-QUARTZ has a new hold, and D-TIDE cleared its mismatch. D-GLASS is missing. Reconcile that gap separately.
+
+**Preparing a real handoff.** Keep one [workspace](workspace.md) per close. Set an explicit offset with `--at` when building each one. Keep original exports, edit lists, scope, mapping, policy and ID namespace consistent. Use the [team decisions command](team.md#carry-decisions-into-the-next-review) with the same scope and the preceding book. Keep the final book for each cutoff. Copy the [index format](../examples/close-desk/cuts.json) into approved storage and supply one to 25 cuts in oldest-first order.
+
+- Set `workspace` to a frozen workspace directory. Set `changes` to that cut's original edit list if it had one. Paths are relative to the index, inside its directory tree. Leave out unused fields.
+- Include `decisions` for every cut to check the team book, workspace binding, proposal revisions and shared decision history. Without books the desk recomputes proposals from the supplied files. It cannot verify that an edit list is the original or report operator decisions in this mode.
+- The cutoff is the default as-of time. For decisions recorded later, include an explicit `"as_of": "2027-01-22T18:00:00-06:00"` in that cut. It must cover the decisions and precede the next cutoff. A single cut gives a first observation with no comparison.
+- Generate a fresh file for each recipient. Use the exact current seller ID with `--owner`. Only that seller's current proposals enter the handoff HTML and agenda JSON. Transfers retain a flag and observed age. Former owners, missing rows, free-form edit reasons, related records, links and team snapshots stay out. Custom filenames appear as table labels. Use the record ID and logical row within that table. Keep the full team desk, evidence and index private. The files have no built-in access control.
+
+**Reading changes.** The comparison uses the existing proposal ID. Owner changes and sorting rows preserve it. A different requested value or task due date can create a separate proposal. Ages count full elapsed 24-hour periods since the first consecutive observed hold. A break resets the clock. An absent held proposal stays in the team evidence list until it returns. The desk cannot infer what happened between observations. Book status describes a review decision. A revised proposal can have book status REOPENED while its underlying check remains held or has cleared.
+
+Deadlines use recorded due times, next steps or deal close dates as labeled. A deal milestone gives context and does not set an approval deadline. Unavailable dates stay unavailable. Row numbers count the header as row 1 in the mapped table. Check the original record ID when a source uses a title block or multiline fields.
+
+Exit 0 means ready for review. Exit 3 preserves holds, missing evidence, coverage warnings or blocks on reusing completed and rejected proposals. Exit 2 means the inputs or destination failed validation. Restore the original files and choose a new output. A successful replay cannot establish live freshness, authenticate a decision or prove that the supplied cuts cover the whole population.
+
 ## Try a complete review
 
 Run from a full Revenue Skills checkout using Python 3.12 or newer. Keep the output in a private folder outside repositories. Choose a new destination on every run.

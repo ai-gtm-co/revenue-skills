@@ -4,6 +4,14 @@ An export owner promised five reports. Four arrived. Someone forwarded one twice
 
 [Read the fictional agenda](../Agenda.html) · [See the JSON](example-agenda.json) · [Inspect the expected checks](../workflows/review-index.json)
 
+For a meeting about [changes since the last close](desk.md#hand-off-a-close), use the same private cut index as the desk.
+
+~~~sh
+python -I -B -S review_queue.py --handoff ../practice/cuts.json --owner S-ALDER --slots 1 --html ../practice/alder-agenda.html
+~~~
+
+Open the HTML locally. The oldest observed hold gets the first available slot. Missing holds on the team agenda and other current work follow. A capacity of zero leaves all work visible outside the slots. The command also prints the scoped `close-handoff/1` JSON. Keep both outputs private. Omit `--owner` only for the full team. Use the receipt workflow below separately for cross-project checks.
+
 ## Rehearse a meeting
 
 Run from the extracted Revenue Skills folder with Python 3.12. This example intentionally exits 4.

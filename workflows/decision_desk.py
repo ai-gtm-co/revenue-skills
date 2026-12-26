@@ -18,6 +18,7 @@ from workspace import load, workspace
 
 def register(commands):
     dashboard = commands.add_parser("dashboard", help="Write a private interactive revenue desk")
+    dashboard.add_argument("--handoff", type=local_path, help="Build a read-only close desk from a desk-cuts/1 index.")
     dashboard.add_argument("--run", type=local_path, help="Results folder from run-all on this workspace")
     dashboard.add_argument("--demo", action="store_true", help="Build the fictional desk without a workspace.")
     dashboard.add_argument("--prior", type=local_path, action="append", default=[],
@@ -76,6 +77,13 @@ def render(payload):
 
 
 def run(args):
+    if getattr(args, "handoff", None):
+        require(not (args.demo or args.folder or args.prior or args.assumptions or args.changes or args.run
+                     or args.decisions or args.slots != 1), "Use --handoff with only --out and optional --owner.")
+        from close_desk import generate
+        report = generate(args.handoff, args.owner, args.out)
+        return dict(state=report["state"], authority="none", external_actions=0,
+                    holds=report["holds"], next="Open the private close desk locally.")
     if getattr(args, "demo", False):
         require(not (args.folder or args.prior or args.assumptions or args.changes or args.run or args.decisions),
                 "Run the demo without external inputs.")
@@ -95,6 +103,17 @@ def run(args):
     return review(args)
 
 
+def prepare(graph, folder, owner, changes):
+    """Use identical evidence and proposal revisions for the desk, register and close comparison."""
+    report = decode(read(folder / "report.json"))
+    for table in graph["records"].values():
+        for row in table.values():
+            for link in row.get("workflow_links", []):
+                link["source_sha256"] = report["files"][link["source"]["file"]]["sha256"]
+    work = proposals.agenda(graph, owner)
+    return report, work, proposals.propose(graph, work, owner, changes)
+
+
 def review(args):
     graph = load(args.folder)
     if args.out:
@@ -108,13 +127,7 @@ def review(args):
             write(args.out, result)
             return dict(state=result["state"], authority="none", deals=len(result["deals"]))
         return result
-    report = decode(read(args.folder / "report.json"))
-    for table in graph["records"].values():
-        for row in table.values():
-            for link in row.get("workflow_links", []):
-                link["source_sha256"] = report["files"][link["source"]["file"]]["sha256"]
-    work = proposals.agenda(graph, args.owner)
-    drafts = proposals.propose(graph, work, args.owner, args.changes)
+    report, work, drafts = prepare(graph, args.folder, args.owner, args.changes)
     import decisions
     if args.command == "decisions":
         return decisions.save(args, graph, drafts)

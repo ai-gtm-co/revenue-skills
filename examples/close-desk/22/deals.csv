@@ -1,0 +1,5 @@
+deal_id,owner,stage,close_date,next_step_date
+D-TIDE,S-BIRCH,proposal,2027-02-01,2027-01-26
+D-QUARTZ,S-BIRCH,discovery,2027-02-07,2027-01-27
+D-HARBOR,S-ALDER,proposal,2027-02-10,2027-01-25
+D-PINE,S-ALDER,qualified,2027-02-14,2027-01-29
