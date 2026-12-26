@@ -136,7 +136,10 @@ def tracks():
 
 
 def pack(team, to):
+    from roles import selections
     routes = tracks()
+    roles = selections(read("workflows/roles.json"), routes)
+    routes.update(roles)
     if team is None:
         if to:
             raise ValueError("Choose a team before copying.")
@@ -255,7 +258,10 @@ def matching_folder(path, files):
 
 def install(args):
     """Install complete, correctly named skills in an explicit destination without replacement."""
-    if args.all:
+    import roles
+    if args.role:
+        rows = roles.selections(read("workflows/roles.json"), tracks())[args.role]["skills"]
+    elif args.all:
         rows = catalog()
     elif args.team:
         rows = tracks()[args.team]["skills"]
@@ -268,6 +274,15 @@ def install(args):
             or dest.is_relative_to(ROOT) or not dest.parent.is_dir() or dest.is_symlink()
             or (dest.exists() and not dest.is_dir())):
         raise ValueError("Choose a private skills folder outside the library with an existing parent.")
+    if args.update or args.remove:
+        if not args.role or args.zip:
+            raise ValueError("Update and removal are available for managed role folders only.")
+    if args.role and not args.zip:
+        mode = "remove" if args.remove else "update" if args.update else "install"
+        units = {row["id"]: unit(row) for row in rows}
+        print(json.dumps(roles.manage(dest, args.role, units, read("catalog.json")["version"], mode, args.dry_run),
+                         indent=2))
+        return
     ready, unchanged = {}, []
     # Inspect the complete selection before creating the first directory.
     for row in rows:
@@ -334,6 +349,14 @@ def main():
     add.add_argument("names", nargs="*", help="One or more names from the catalog")
     pick = add.add_mutually_exclusive_group()
     pick.add_argument("--team", choices=sorted(read("workflows/teams.json")))
+    roles = read("workflows/roles.json")
+    pick.add_argument("--role", choices=sorted(roles), help="Install a small managed role.")
+    action = add.add_mutually_exclusive_group()
+    action.add_argument("--update", action="store_true", help="Update a pristine managed role.")
+    action.add_argument("--remove", action="store_true", help="Remove a pristine managed role.")
+    suggestion = commands.add_parser("suggest", help="Match a question to focused roles without running any skill.")
+    suggestion.add_argument("question")
+    suggestion.add_argument("--role", choices=sorted(roles))
     pick.add_argument("--all", action="store_true", help="Include all 121 folders")
     add.add_argument("--to", type=Path, required=True, help="Local skills directory outside the repository")
     add.add_argument("--zip", action="store_true", help="Create one portable ZIP per selected skill")
@@ -354,9 +377,14 @@ def main():
         return workspace.dispatch(args)
     if args.command == "agent":
         return agent(select(args.id), args.arguments)
+    if args.command == "suggest":
+        from roles import selections, suggest
+        selections(roles, tracks())
+        print(json.dumps(suggest(roles, args.question, args.role), indent=2))
+        return 0
     if args.command == "install":
-        if args.names and (args.team or args.all):
-            raise ValueError("Use names, --team or --all separately.")
+        if args.names and (args.role or args.team or args.all):
+            raise ValueError("Use names, --role, --team or --all separately.")
         install(args)
         return 0
     if args.command == "pack":
@@ -369,6 +397,8 @@ def main():
         print(len(matches), "matches out of 121")
         return 0 if matches else 1
     if args.command == "check":
+        from roles import selections
+        selections(roles, tracks())
         for name, expected in read("checks/materials.json")["common"].items():
             if hashlib.sha256(get(name).replace(b"\r\n", b"\n")).hexdigest() != expected:
                 raise ValueError("The common files differ from the inventory.")

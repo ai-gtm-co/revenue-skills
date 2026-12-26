@@ -1,5 +1,6 @@
 """Optional column, value and stable-key maps for native opportunity exports."""
 import csv
+import lifecycle
 from datetime import datetime, timezone
 from io import StringIO
 import re
@@ -65,6 +66,10 @@ def mapped(path, config):
     spec = mapping(config)
     stream = csv.reader(StringIO(read(path), newline=""), strict=True)
     header = unique(next(stream, []))
+    try:
+        outcome_columns = lifecycle.columns(header)
+    except ValueError:
+        raise Input("Resolve conflicting CRM outcome columns before mapping stages.") from None
     positions = {}
     for field, label in spec["columns"].items():
         need(label in header, f"Header for {field} is missing. Edit the saved map.")
@@ -86,6 +91,9 @@ def mapped(path, config):
             field = "status"
             stage = spec["stages"][x[field]]
             need(re.fullmatch("[a-z][a-z0-9_-]{0,63}", stage), "Stage")
+            expected = stage if stage in ("won", "lost") else "open"
+            status, _ = lifecycle.classify(dict(stage=expected, **lifecycle.evidence(row, outcome_columns)))
+            need(stage != "closed" and status == expected, "Outcome flags disagree with mapped stage")
             field = "currency"
             currency = x[field].upper()
             need(currency in ("USD", "CAD", "EUR", "GBP"), "Currency")
@@ -95,6 +103,6 @@ def mapped(path, config):
             close = close_date(x[field], spec["time"])
         except (KeyError, ValueError, OverflowError, ArithmeticError):
             raise Input(f"Record {n}, {field}. {instructions[field]}.") from None
-        result[k] = dict(id=k, stage=stage, status=stage if stage in ("won", "lost") else "open",
+        result[k] = dict(id=k, stage=stage, status=status,
                          amount=amount, currency=currency, close=close)
     return result

@@ -250,3 +250,9 @@ Check feature availability, wording, cited editions, reader access and reference
 Every runner reads supplied local files, computes a bounded result and prints a report. It has no send, purchase, account edit or CRM write permission. The original fixtures use pseudonymous examples. Each root and component license still requires its own distribution decision. No unit has been cleared for public use.
 
 Inspect [the local component inventory](../checks/materials.json) or run `python -I -B -S gtm.py check` from the root. The [five reply procedures](reply-guides.md) use human judgment. They are separate from these executable reviews.
+
+## Where calculations live
+
+Edit each decision in the owning skill's `scripts/run.py` or its named specialist engine. Shared CSV and file entry points live in `tools/agent_csv.py` and `tools/agent_files.py`. Shared CSV validation lives in `tools/revenue_runtime.py`. Lifecycle decisions live in `workflows/lifecycle.py`. Queue time lives in `workflows/staffed.py`. The corresponding standalone copies travel with installed skills.
+
+After reviewing a change, regenerate those copies with `python -I -B -S tools/sync_units.py --write`. Run the command again without `--write` to check parity, then `python -I -B -S gtm.py check` to verify the full inventory. Do not fix a mismatch by blindly accepting new hashes. Team membership comes from the playbooks and [team definitions](../workflows/teams.json). [Role definitions](../workflows/roles.json) select a smaller set without maintaining a separate calculation.

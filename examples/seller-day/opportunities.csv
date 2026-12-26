@@ -1,0 +1,5 @@
+Opportunity ID,Opportunity Name,Account ID,Owner ID,Owner Name,Stage,Amount,Currency,Next step date,Duration Minutes,Do Not Contact
+D1,Annual extension,A1,S1,Rep 1,proposal,3500.00,USD,2026-12-01,15,false
+D2,Installation,A2,S1,Rep 1,proposal,120000.00,EUR,2026-12-01,15,false
+D3,Region expansion,A3,S1,Rep 1,proposal,28000.00,USD,2026-12-01,15,false
+D4,Package change,A4,S1,Rep 1,proposal,600000.00,USD,2026-12-01,15,true

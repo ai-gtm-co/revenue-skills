@@ -95,7 +95,18 @@ def assess(args, tool, info, files, lock, required):
         with TemporaryDirectory(dir=args.out.parent) as tmp:
             packet = Path(tmp) / "packet"
             hashes = freeze(args, tool, info, files, packet)
-            receipt = connect.call(args.tools_dir, tool, None, "run", packet, *flags)
+            mapping = []
+            if "mapping_sha256" in info:
+                raw = read(args.folder / (tool + ".columns.json"))
+                require(digest(raw) == info["mapping_sha256"], "The reviewed packet mapping changed.")
+                profile = Path(tmp) / "columns.json"
+                write(profile, raw)
+                mapping = ["--map", profile]
+                hashes["@mapping"] = digest(raw)
+            receipt = connect.call(args.tools_dir, tool, None, "run", packet, *flags, *mapping)
+            if mapping and receipt["state"] in ("REVIEW", "HOLD"):
+                require(receipt.get("mapping_sha256") == info["mapping_sha256"],
+                        "The native review used a different mapping.")
             require(receipt["state"] in ("HOLD", "INVALID", "REVIEW", "UNVERIFIED"), "Unexpected result.")
             return dict(state=receipt["state"], owner=receipt.get("owner"), next=receipt.get("next"),
                         reason=receipt.get("reason"), receipt=receipt, inputs=hashes, controls=flags,

@@ -29,7 +29,14 @@ SHARED = {"deal-triage": {"branch-queue.json": "queue.json"},
 
 
 def checkout(base, tool):
-    return ROOT if tool == "revenue-skills" else base / MODULES.get(tool, tool)
+    name = MODULES.get(tool, tool)
+    if name == "revenue-skills":
+        return ROOT
+    # Only interpret an explicitly selected parent containing this exact hub as an owner tree.
+    if base / "ai-gtm-co/revenue-skills" == ROOT:
+        from tools.verify_release import REPOS
+        return base / REPOS[name]
+    return base / name
 
 
 def defaults(tool, paired):
@@ -53,69 +60,119 @@ def call(base, tool, paired, *args):
     return data
 
 
-def init(base, route, folder):
+def init(base, route, folder, strict=False):
+    from route_evidence import pin
+    pin(base, ROOT, ROUTES[route], MODULES)
     tools, paired = ROUTES[route], PAIRED.get(route)
     if folder.exists() or folder.resolve() != folder or any(folder.is_relative_to(checkout(base, s))
                                                            for s in [*tools, "revenue-skills"]):
         raise Problem("FOLDER", "Choose a new private folder outside the tools.")
     folder.mkdir()
     for tool in (["approval-graph"] if route == "correction" else tools):
-        result = call(base, tool, paired, "init", folder / tool)
+        extra = ["--strict"] if strict and tool == "deal-desk" else []
+        result = call(base, tool, paired, "init", folder / tool, *extra)
         if result["state"] != "COPIED":
             raise Problem("INIT", "Check the destination and checkout.", tool_required=tool)
     controls = {s: defaults(s, paired) for s in tools}
     write(folder / "controls.json", json.dumps(controls, indent=2).encode(), ".json")
+    context = dict(schema="route-scope/1", scope="north",
+                   case_id="deal-e9e4bb2e0402636c" if route in ("terms", "inbound", "correction") else route + "-sample",
+                   revision="review-1", assignments={})
+    write(folder / "context.json", json.dumps(context, indent=2).encode(), ".json")
     return record(state="COPIED", fictional=True, steps=tools, combined=paired)
 
 
-def review(base, route, folder):
-    controls = decode(read(folder / "controls.json")) if folder else {}
-    legacy = bool(folder and route in LEGACY and set(controls) == set(LEGACY[route]))
+def review(base, route, folder, reference=None, expect=None):
+    from route_evidence import digest, make, pin, scope, snapshot
+    if folder is None:
+        with tempfile.TemporaryDirectory(prefix="route-example-") as tmp:
+            demo = Path(tmp) / "packet"
+            init(base, route, demo, strict=route == "terms")
+            sample = checkout(base, "deal-desk") / "examples/reviewed-offer.json" if route == "terms" else None
+            return dict(review(base, route, demo, sample), fictional=True)
+
+    controls = decode(read(folder / "controls.json"))
+    legacy = bool(route in LEGACY and set(controls) == set(LEGACY[route]))
     tools = LEGACY[route] if legacy else ROUTES[route]
     paired = None if legacy else PAIRED.get(route)
-    if folder and set(controls) != set(tools):
+    if set(controls) != set(tools):
         raise Problem("CONTROLS", "Use the controls for this route.")
-    frozen = {}
-    if route == "correction" and folder:
-        frozen = {folder / "approval-graph" / name: read(folder / "approval-graph" / name)
-                  for name in SHARED["approval-graph"]}
-    if route == "inbound" and folder and not legacy:
-        paths = [folder / "lead-routing/branch-queue.json", folder / "approval-graph/queue.json"]
-        frozen = {path: read(path) for path in paths}
-        if frozen[paths[0]] != frozen[paths[1]]:
-            raise Problem("QUEUE_MISMATCH", "Supply the same approved queue export to both steps.")
-    results, actions = [], []
+    versions = pin(base, ROOT, tools, MODULES)
+    sources = {}
+    for tool in tools:
+        spec = checkout(base, tool)
+        if tool in MODULES:
+            spec /= tool
+        sources[tool] = list(decode(read(spec / "workflow.json"))["inputs"])
+    if paired == "lead-routing":
+        sources[paired] += ["branch-queue.json", "review-links.csv"]
+    if paired == "deal-desk":
+        sources[paired].append("policy.json")
+
+    def capture():
+        return snapshot(folder, route, tools, paired, sources, reference)
+
+    frozen = capture()
+    scope(frozen, tools)  # Reject invalid reviewer assignments before running any work.
+    if decode(frozen["controls.json"]) != controls:
+        raise Problem("CHANGED", "The route controls changed. Start again.")
+    pins = {name: digest(data) for name, data in frozen.items()}
+    if expect:
+        prior = decode(read(expect))
+        receipt = prior.get("receipt", prior)
+        if (receipt.get("schema") != "review-route/2" or receipt.get("route") != route
+                or receipt.get("authority") != "none" or receipt.get("external_actions") != 0
+                or receipt.get("evidence_sha256") != digest([route, pins, versions])):
+            return record(state="UNVERIFIED", reason="STALE_RECEIPT", route=route, steps=[], actions=[], pending=tools,
+                          next="Inputs, profile, assignments or versions changed. Review a new cut.")
+    results = {}
     with tempfile.TemporaryDirectory(prefix="review-route-") as tmp:
+        staging = Path(tmp)
+        for name, data in frozen.items():
+            path = staging / name
+            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            path.write_bytes(data)
         for tool in tools:
-            if not folder:
-                step = call(base, tool, paired, "example")
-            else:
-                src = folder / tool
-                if route == "correction":
-                    src = Path(tmp) / tool
-                    src.mkdir()
-                    for name, key in SHARED[tool].items():
-                        (src / name).write_bytes(frozen[folder / "approval-graph" / key])
-                settings = controls[tool]
-                if not isinstance(settings, dict) or set(settings) != set(defaults(tool, paired)):
-                    raise Problem("CONTROLS", "Check the time and capacity settings.", tool_required=tool)
-                flags = [x for k, v in settings.items() for x in ("--" + k, str(v))]
-                profile = folder / (tool + ".columns.json")
-                if profile.exists():
-                    flags.extend(["--map", profile])
-                step = call(base, tool, paired, "run", src, *flags)
-            results.append(step)
-            actions.append(dict(tool=tool, state=step["state"], owner=step.get("owner"),
-                                next=step["next"], reason=step.get("reason")))
-            if step["state"] in ("INVALID", "UNVERIFIED"):
-                break
-    if any(read(path) != value for path, value in frozen.items()):
-        raise Problem("CHANGED", "Repeat the review from a frozen packet.")
-    state = next(s for s in ("INVALID", "UNVERIFIED", "HOLD", "REVIEW")
-                 if any(x["state"] == s for x in results))
-    return record(state=state, route=route, steps=results, pending=tools[len(results):],
-                  actions=actions, combined=paired, legacy_independent=legacy,
-                  next=next(row["next"] for row in actions if row["state"] == state))
+            src = staging / tool
+            if route == "correction":
+                src.mkdir(exist_ok=True)
+                for name, key in SHARED[tool].items():
+                    (src / name).write_bytes(frozen["approval-graph/" + key])
+            settings = controls[tool]
+            if not isinstance(settings, dict) or set(settings) != set(defaults(tool, paired)):
+                raise Problem("CONTROLS", "Check time and capacity settings.", tool_required=tool)
+            flags = [x for k, v in settings.items() for x in ("--" + k, str(v))]
+            profile = staging / (tool + ".columns.json")
+            if profile.exists():
+                flags.extend(["--map", profile])
+            if tool == paired == "deal-desk" and reference:
+                flags.extend(["--reference", staging / "@reference"])
+            try:
+                results[tool] = call(base, tool, paired, "run", src, *flags)
+            except Problem as problem:
+                results[tool] = {**problem.data, "tool": tool, "schema": "revenue-agent/1",
+                                 "authority": "none", "external_actions": 0}
+    if frozen != capture() or versions != pin(base, ROOT, tools, MODULES):
+        return record(state="UNVERIFIED", reason="INPUT_CHANGED", route=route, steps=[], actions=[], pending=tools,
+                      next="The packet changed during review. Freeze the complete route again.")
+    receipt = make(route, frozen, paired, versions, results)
+    actions = receipt["steps"]
+    states = {s["state"] for s in actions}
+    if receipt["relationship"]["state"] == "UNVERIFIED":
+        states.add("UNVERIFIED")
+    state = next(s for s in ("INVALID", "UNVERIFIED", "HOLD", "REVIEW") if s in states)
+    message = next((a["next"] for a in actions if a["state"] == state), "Check scope and relationship evidence.")
+    reason = None
+    if receipt["relationship"]["state"] == "UNVERIFIED":
+        reason = "RELATIONSHIP_UNVERIFIED"
+        message = "Check packet identity, the independent reference and every held step. No joint approval."
+    receipt.update(state=state, stable=True)
+    if expect and digest(prior.get("receipt", prior)) != digest(receipt):
+        return record(state="UNVERIFIED", reason="RECEIPT_MISMATCH", route=route, steps=[], actions=[], pending=tools,
+                      next="The saved decision differs from this replay. Review a new cut.")
+    return record(state=state, route=route, steps=list(results.values()), pending=[],
+                  actions=actions, combined=paired, legacy_independent=legacy, receipt=receipt,
+                  reason=reason, next=message)
 
 
 def main():
@@ -124,6 +181,9 @@ def main():
     parser.add_argument("route", choices=list(ROUTES), nargs="?")
     parser.add_argument("folder", nargs="?")
     parser.add_argument("--save")
+    parser.add_argument("--expect", help="A prior review-route/2 result. Refuse any change to the frozen inputs.")
+    parser.add_argument("--strict", action="store_true", help="Create a scoped offer with init terms.")
+    parser.add_argument("--reference", help="Independently reviewed offer reference outside the packet.")
     parser.add_argument("--tools-dir", help="Parent of trusted installed sources")
     args = parser.parse_args()
     if args.command == "describe":
@@ -135,9 +195,14 @@ def main():
         raise Problem("ARGUMENTS", "Use example ROUTE or init/run ROUTE FOLDER.")
     base = absolute(args.tools_dir) if args.tools_dir else ROOT.parent
     folder = absolute(args.folder) if args.folder else None
+    if ((args.strict and (args.command, args.route) != ("init", "terms"))
+            or (args.reference and (args.command, args.route) != ("run", "terms"))
+            or (args.expect and args.command != "run")):
+        raise Problem("ARGUMENTS", "Use --strict with init terms, --reference with run terms or --expect with run.")
     if args.command == "init":
-        return init(base, args.route, folder)
-    output = review(base, args.route, folder)
+        return init(base, args.route, folder, strict=args.strict)
+    output = review(base, args.route, folder, absolute(args.reference) if args.reference else None,
+                    absolute(args.expect) if args.expect else None)
     if args.save:
         dest = absolute(args.save)
         if any(dest.is_relative_to(checkout(base, s)) for s in ROUTES[args.route]):
@@ -150,6 +215,8 @@ if __name__ == "__main__":
     try:
         response = main()
     except Problem as error:
+        if error.data["reason"] in ("INPUT_FILE", "PIN_DRIFT", "CHANGED", "REFERENCE_PATH"):
+            error.data["state"] = "UNVERIFIED"
         response = record(**error.data)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, subprocess.SubprocessError):
         response = record(state="INVALID", reason="PACKET", next="Check the input packet and local runtimes.")

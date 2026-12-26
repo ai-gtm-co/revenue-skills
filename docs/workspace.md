@@ -113,3 +113,15 @@ Use a reviewed [links.csv](../examples/workspace/links.csv) in the export folder
 Links point to original input records. Use [evidence replay](operations.md#carry-one-decision-across-tools) to check the associated decisions. The commands run locally and have no authority to contact anyone or update a system.
 
 A review exits 0. A coverage hold exits 3 and still saves the workspace. Invalid input exits 2. Use up to 100 supported files totaling 96 MiB, with a 32 MiB cap per input or output. Keep every workspace in a restricted directory and remove it according to your retention policy.
+
+## Carry an approved column map into a specialist review
+
+Keep the files in their original named packet, for example exports/weekly-close/current.csv. Run the tool's map command in its own checkout and review all mapped and ignored headers. Check that amounts are already in the units the tool requires. A column mapping renames fields only. Save the approved map beside the export folder, run the native preflight with that map, then from Revenue Skills run the following commands.
+
+~~~sh
+python -I -B -S gtm.py workspace ../exports --packet-map ../weekly-map.json --out ../inspect
+python -I -B -S gtm.py workspace ../exports --packet-map ../weekly-map.json --plan ../inspect/plan.json --prepare weekly-close --out ../review
+python -I -B -S gtm.py run-all ../review --only weekly-close --out ../result
+~~~
+
+Pass the same map when preparing a reviewed cut. Repeat the option once per tool if needed. The workspace saves the exact reviewed bytes, checks the header set and binds the native receipt to the same map. For the original unprepared packet, supply the exports folder to run-all with --exports. A revised mapping or header set requires a fresh inspection. A completed review can still hold a deal for an operator.

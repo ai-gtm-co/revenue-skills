@@ -1,0 +1,231 @@
+{
+  "pipeline": {
+    "team": "forecast",
+    "title": "Weekly pipeline review",
+    "question": "Which deals moved and can we defend the forecast?",
+    "skills": {
+      "gtm-stage-integrity": [
+        "stage evidence",
+        "premature stage",
+        "stage criteria",
+        "stage prerequisites"
+      ],
+      "gtm-pipeline-bridge": [
+        "pipeline movement",
+        "pipeline change",
+        "pipeline snapshots",
+        "pipeline bridge",
+        "moved in pipeline",
+        "pipeline shrank"
+      ],
+      "gtm-pipeline-coverage": [
+        "pipeline coverage",
+        "coverage ratio",
+        "cover quota",
+        "enough pipeline"
+      ],
+      "gtm-forecast-audit": [
+        "forecast bias",
+        "forecast errors",
+        "forecast accuracy",
+        "forecast miss",
+        "forecast audit",
+        "forecast vs actual"
+      ]
+    }
+  },
+  "lead-desk": {
+    "team": "inbound",
+    "title": "Inbound operations",
+    "question": "Who needs an owner or a human reply?",
+    "skills": {
+      "gtm-lead-response": [
+        "first response",
+        "first human",
+        "speed to lead",
+        "staffed minutes",
+        "lead response",
+        "response sla"
+      ],
+      "gtm-route-audit": [
+        "territory assignment",
+        "territory routing",
+        "wrong territory",
+        "misrouted",
+        "routing audit",
+        "routing rules"
+      ],
+      "gtm-contact-eligibility": [
+        "contact eligibility",
+        "contact preferences",
+        "opt outs",
+        "opt out",
+        "suppression list",
+        "marketing consent"
+      ]
+    }
+  },
+  "campaigns": {
+    "team": "growth",
+    "title": "Campaign measurement",
+    "question": "Which sources earned reporting credit and was the holdout intact?",
+    "skills": {
+      "gtm-campaign-attribution": [
+        "campaign credit",
+        "first touch",
+        "last touch",
+        "attribution",
+        "credit allocation"
+      ],
+      "gtm-holdout-integrity": [
+        "contaminated control",
+        "holdout contamination",
+        "holdout integrity",
+        "holdout exposed",
+        "control group"
+      ],
+      "gtm-spend-efficiency": [
+        "acquisition cost",
+        "cost per acquisition",
+        "cost per meeting",
+        "cohort cac",
+        "cost per customer"
+      ]
+    }
+  },
+  "cutover": {
+    "team": "migration",
+    "title": "CRM cutover",
+    "question": "Can we move this CRM population without losing a record?",
+    "skills": {
+      "gtm-crm-migration": [
+        "migration plan",
+        "crm cutover",
+        "plan the migration",
+        "crm migration",
+        "migration sequence"
+      ],
+      "gtm-migration-parity": [
+        "migration readback",
+        "post migration",
+        "migration parity",
+        "after migration",
+        "after import"
+      ],
+      "gtm-data-quality": [
+        "crm data quality",
+        "duplicate ids",
+        "missing ids",
+        "missing fields",
+        "broken references",
+        "duplicate records"
+      ]
+    }
+  },
+  "renewals": {
+    "team": "retention",
+    "title": "Renewal desk",
+    "question": "Which renewal needs action before the notice deadline?",
+    "skills": {
+      "gtm-renewal-calendar": [
+        "notice period",
+        "notice window",
+        "cancellation deadline",
+        "renewal calendar",
+        "notice deadline"
+      ],
+      "gtm-renewal-triage": [
+        "renewal risk",
+        "renewals at risk",
+        "renewal triage",
+        "prioritize renewals",
+        "at risk renewals"
+      ],
+      "gtm-expansion-signals": [
+        "expansion readiness",
+        "expansion signals",
+        "ready to expand",
+        "upsell signals"
+      ]
+    }
+  },
+  "seller": {
+    "team": "sales",
+    "title": "Account planning",
+    "question": "What do we know about the buying group and our claims?",
+    "skills": {
+      "gtm-motive-brief": [
+        "account brief",
+        "motive brief",
+        "account research",
+        "buyer motives"
+      ],
+      "gtm-buying-group": [
+        "buying group",
+        "buying committee",
+        "missing stakeholders",
+        "decision makers"
+      ],
+      "gtm-claim-review": [
+        "unsupported claims",
+        "claim evidence",
+        "sales claims",
+        "claim review",
+        "product claims"
+      ]
+    }
+  },
+  "billing": {
+    "team": "commercial",
+    "title": "Billing operations",
+    "question": "What was billed, received or still needs reconciliation?",
+    "skills": {
+      "gtm-invoice-reconciliation": [
+        "invoice reconciliation",
+        "billing schedule",
+        "invoices match",
+        "contract vs invoice"
+      ],
+      "gtm-collections-aging": [
+        "unapplied cash",
+        "receivables aging",
+        "past due invoices",
+        "overdue invoices",
+        "aging report"
+      ],
+      "gtm-payment-recovery": [
+        "failed payments",
+        "payment recovery",
+        "card declines",
+        "failed charges"
+      ]
+    }
+  },
+  "data-ops": {
+    "team": "data",
+    "title": "Warehouse operations",
+    "question": "Which pipeline or reporting cut needs repair?",
+    "skills": {
+      "gtm-schema-impact": [
+        "schema change",
+        "schema impact",
+        "column rename",
+        "dropped column",
+        "renamed column"
+      ],
+      "gtm-partition-health": [
+        "partition health",
+        "missing partitions",
+        "warehouse partitions",
+        "missing partition"
+      ],
+      "gtm-late-arrivals": [
+        "late arrivals",
+        "late revenue",
+        "late records",
+        "late arriving",
+        "restate revenue"
+      ]
+    }
+  }
+}

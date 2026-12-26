@@ -295,7 +295,7 @@ def summarize(data, mode, counts, limit, offset, include_all):
                     out["differences"][table] = dict(missing=len(expected - observed),
                                                      unexpected=len(observed - expected))
         return dict(out, state="UNVERIFIED")
-    out.update(state=result["state"], checked=result["total"], held=result["held"],
+    out.update(coverage_basis=result["coverage_basis"], state=result["state"], checked=result["total"], held=result["held"],
                reviewable=result["reviewable"], verify=CARD["verify"],
                metrics={k: result["metrics"][k] for k in CARD["metrics"]})
     if limit:
@@ -317,6 +317,7 @@ def brief(report):
         lines.append("Fictional example")
     if report.get("population") == "CHECKED":
         lines.append(f'{report["checked"]:,} checked, {report["held"]:,} held for review as of {report["as_of"]}.')
+        lines.append(report["coverage_basis"])
         for name, value in report["metrics"].items():
             if isinstance(value, (dict, list)):
                 continue

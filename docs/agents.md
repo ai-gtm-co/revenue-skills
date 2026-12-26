@@ -131,3 +131,7 @@ python -I -B -S gtm.py agent pipeline-bridge --files PRIVATE/prior.csv PRIVATE/c
 ## End the review
 
 Keep the source revision, reviewed map, cutoff, currency and result together in the approved workspace. On a correction, compare like cohorts and explain membership changes before claiming a repair. These skills prepare decisions. They do not send, enroll, publish, change a CRM or verify effects in another service.
+
+## A focused agent installation
+
+Start with [one of eight small role packs](../TEAMS.md#start-small-with-a-role) for a weekly pipeline review, lead desk, campaign check, migration, renewal, seller brief, billing review or warehouse task. Preview suggestions locally. Restrict agent access to the selected skill directory and authorized inputs. The installer does not change an agent's configuration, authorize external calls or alter CRM data.

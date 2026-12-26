@@ -22,7 +22,7 @@ The [example export](../examples/ops/open-deals.csv) has five rows. Four need re
 | D-08 | The owner is blank. | The routing desk confirms the assignment. |
 | D-19, twice | Two rows claim the same deal. | R-2 checks whether a joined report multiplied the deal. Keep both rows visible until reconciled. |
 
-Use `--as-of` for the local date of your export. The suggested review date is one calendar day later. Triage treats every input row as open. It cannot identify wins or losses in your custom stage taxonomy. It lists missing columns separately from row exceptions. A zero count with missing columns leaves those checks outstanding. Population stays unverified until you supply independent controls.
+Use `--as-of` for the local date of your export. The suggested review date is one calendar day later. Triage checks each deal against the CRM outcome flags and the same stage rules as the seller workspace. Only open, uniquely identified records can enter the overdue queue. It lists missing columns separately from row exceptions. A zero count with missing columns leaves those checks outstanding. Population stays unverified until you supply independent controls.
 
 ## What can I run with this file?
 
@@ -156,3 +156,38 @@ For a network read, a human must independently verify the host and scope. Set up
 Append `--live --out ../selected.csv` to the chosen command after approval. Use a scoped view or account. The adapters have no row filters. The default 10,000-row cap stops an oversized read without saving a partial table. The HTTPS adapters refuse redirects, changed origins and repeated cursors. A successful read still needs independent reconciliation. The HTTPS modes have local fixture coverage. The warehouse example requires your own approved client. Confirm the version and permissions in your own environment before operational use.
 
 `REVIEW` exits 0. `INVALID` exits 2. `HOLD` exits 3. `UNVERIFIED` exits 4. No state authorizes a message, account change or external action.
+
+## Review the stages in each pipeline
+
+Keep the raw export intact. Run the two commands below from Revenue Skills, pausing between them to review the private plan.
+
+~~~sh
+python -I -B -S ops.py inspect ../deals.csv --target pipeline-review --plan ../deals-map.json
+python -I -B -S ops.py triage ../deals.csv --plan ../deals-map.json --as-of 2026-12-20 --out ../exceptions.csv
+~~~
+
+In the saved plan, review each label under `lifecycle.pipelines`. Choose open, won, lost or closed. Use closed only when the outcome is unknown. Leave a null label for review. The empty pipeline key covers a file without a pipeline column. Keep a separate plan for each CRM view. Row counts describe the inspected file. In a seller workspace the same settings live in the deal file's plan.
+
+A single false win flag cannot establish an open deal. Both outcome flags, the closed flag and any mapped status must agree. A new pipeline, a conflicting flag or an unknown stage without enough evidence belongs in the repair queue. CRM flags do not determine which stages finance includes in a reporting definition. For the standalone pipeline bridge, review its own stage map. That skill requires an explicit win or loss for a closed deal and checks exported flags before comparing cuts.
+
+## Confirm the format once
+
+For an opportunities report, choose the detail rows with the opportunity ID, owner, stage, amount, currency, close date and the closed and won flags. For a deal view, include Record ID, Deal owner, Deal stage, Amount, Deal currency, Close date, Pipeline and the separate closed-won and closed-lost properties when available. Keep the original IDs as text. Use the inspection command above before changing anything in a spreadsheet.
+
+A column containing 12/19/2026 can establish month-first dates. A column of 10/11/2026 alone cannot. The inspector suggests a common format only if all nonblank values agree. Check the plan before passing it to triage. An amount such as 12,500.00 uses major units with grouped thousands. Currency scale still needs separate confirmation. Revisit the plan if the export settings change.
+
+The reader recognizes a final two-field Grand Total line on a deal report or a full-width total with only its amount populated. Review the excluded footer in the original file. A total is never evidence of a missing deal's identity. Other widths, mid-file footers, conflicting dates and malformed money require repair. Named tool packets retain their strict CSV reader.
+
+## See what was left out
+
+~~~sh
+python -I -B -S ops.py triage examples/ops/open-deals.csv --as-of 2026-12-01 --scope north --control examples/ops/report-counts.json --out ../repair.csv
+~~~
+
+Five rows match the separate report totals. Only two have an owner and a unique ID. Both copies of the duplicated deal are excluded. Their raw row amounts remain visible in the excluded group, so never treat that group as distinct pipeline. A missing amount contributes to the unknown count. Review the original record number to correct the source. An overdue deal can still be a valid open record.
+
+Supply your own count, currencies and page coverage from the same separately observed reporting scope and date. Use plain major-unit decimal strings. Record the control origin accurately. An ID list copied from the export cannot prove completeness. An independent report can corroborate totals while missing a wrong site assignment. Keep private identifiers out of support reports.
+
+The completed preview exits 3 when exceptions need attention. A control mismatch exits 4. Add --strict to require both a matching report and zero excluded rows before continuing. A report never authorizes a signed close or CRM change. If coverage is unavailable, review exceptions locally and obtain the missing evidence.
+
+[Compare a review with the current process](field-review.md) using a private, blinded sample.

@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
+import lifecycle
 from ops_map import units
 
 from ops_io import require
@@ -48,6 +49,9 @@ def build(tables, issues, at):
             if not ref or counts[ref] != 1:
                 reject("DUPLICATE_ID" if ref else "MISSING_ID", primary)
                 continue
+            if row.get("duration_minutes") and not 1 <= int(row["duration_minutes"]) <= 1440:
+                reject("CHECK_DURATION", "duration_minutes")
+                continue
             if row.get("policy_excluded"):
                 continue
             if row.get("invalid"):
@@ -75,15 +79,13 @@ def build(tables, issues, at):
                         reject("CHECK_DATE_OR_OFFSET", "due_at")
                         continue
             if table == "deals":
-                stage = norm(row.get("stage", ""))
-                terminal = stage in {"won", "lost", "closed", "closed won", "closed lost", "closedwon", "closedlost"}
-                if terminal and row.get("is_closed") == "false":
-                    reject("CONFLICTING_STAGE", "is_closed")
+                if "lifecycle" not in row:
+                    row["lifecycle"], row["lifecycle_evidence"] = lifecycle.classify(row)
+                if row["lifecycle"] == "unresolved":
+                    reject(row["lifecycle_evidence"].upper(), "stage")
+                    row["policy_excluded"] = True
                     continue
-                if not stage and "is_closed" not in row:
-                    reject("CHECK_STAGE", "stage")
-                    continue
-                row["finished"] = terminal or row.get("is_closed") == "true"
+                row["finished"] = row["lifecycle"] != "open"
             if table == "activities" and row.get("deal_id") and not tables["deals"]:
                 reject("DEAL_EXPORT_MISSING", "deal_id")
                 row["unlinked_deal"] = row.pop("deal_id")
@@ -130,17 +132,18 @@ def build(tables, issues, at):
     # A positive restriction wins across exact contact links. Never use a shared
     # account, address or display name to infer that two people are identical.
     restricted = defaultdict(list)
-    for table, rows in records.items():
-        for ref, row in rows.items():
-            if row.get("contact_id") and row.get("do_not_contact") == "true":
-                restricted[row["contact_id"]].append(dict(table=table, record=ref, source=row["source"]))
+    for table, rows in tables.items():
+        for row in rows:
+            person_id = row.get("contact_id") or row.get("unlinked_contact")
+            if person_id and row.get("do_not_contact") == "true":
+                restricted[person_id].append(dict(table=table, record=row.get(IDS[table], ""), source=row["source"]))
     for key, sources in restricted.items():
         contact = records["contacts"].get(key)
         if contact and contact.get("do_not_contact") != "true":
             contact["restriction_sources"] = sorted(sources, key=lambda x: (x["table"], x["record"]))
     for table in records.values():
         for row in table.values():
-            if row.get("contact_id") in restricted:
+            if (row.get("contact_id") or row.get("unlinked_contact")) in restricted:
                 row["contact_restriction"] = "true"
     for row in records["activities"].values():
         deal = records["deals"].get(row.get("deal_id"), {})
@@ -187,7 +190,8 @@ def notice_date(row):
         return None
 
 
-def brief(graph, owner, limit, machine, *, full=False):
+def brief(graph, owner, limit, machine, *, full=False, minutes=None):
+    from day_plan import detail, plan
     require(1 <= limit <= 100 and owner.strip() == owner and owner, "Choose a seller ID and a limit from 1 to 100.")
     at = instant(graph["at"])
     today = at.date()
@@ -211,7 +215,10 @@ def brief(graph, owner, limit, machine, *, full=False):
                     source=row["source"], owner_source=row.get("owner_source", "record"),
                     contact_restriction=restriction)
         related = data["deals"].get(row.get("deal_id"), {})
-        notes = []
+        detail(graph, item, owner)
+        if row.get("due_at"):
+            item["exact_due"] = row["due_at"]
+        notes = [item[k] for k in ("account_name", "deal_name", "owner_name", "record_url") if item.get(k)]
         if related and related.get("owner") == owner:
             facts = [related["deal_id"], related.get("stage"), money(related)]
             if related.get("close_date"):
@@ -244,7 +251,9 @@ def brief(graph, owner, limit, machine, *, full=False):
                 continue
             if row.get("deal_id"):
                 planned.add(row["deal_id"])
-            if kind == "meeting" and due >= at:
+            default = graph.get("seller", {}).get("minutes", {}).get("meeting", 30)
+            length = int(row.get("duration_minutes") or default)
+            if kind == "meeting" and (due >= at or (minutes is not None and due + timedelta(minutes=length) > at)):
                 add(table, row, 0, "meeting", when, "On today's calendar",
                     "Review the account timeline and confirm the decision needed in the meeting.", True)
                 continue
@@ -299,29 +308,48 @@ def brief(graph, owner, limit, machine, *, full=False):
             add("accounts", row, 5, "expansion", None, "Expansion signal in the account export",
                 "Compare the signal with existing opportunities before opening another deal.")
 
-    calendar.sort(key=lambda r: (r["due"], r["record"]))
+    calendar.sort(key=lambda r: (due_time(r["exact_due"], at), r["record"]))
     tasks.sort(key=lambda r: (r["priority"], r["due"] or "9999", r["table"], r["record"]))
     if full:
         limit = len(tasks)
     result = dict(state="HOLD" if graph["issues"] else "REVIEW", at=graph["at"], owner=owner,
                   meetings=calendar, priorities=tasks[:limit], remaining=max(0, len(tasks) - limit),
                   issues=graph["issues"], authority="none", population="UNVERIFIED")
+    if minutes is not None:
+        tasks, comparison = plan(tasks, calendar, at, minutes, limit)
+        if comparison["needs_review"]:
+            result["state"] = "HOLD"
+        result.update(priorities=tasks, capacity=comparison, remaining=0)
     if machine:
         return result
     lines = [f"Morning brief for {owner}  |  {graph['at']}", "Private review. Confirm identity and permission before contact."]
     if graph["issues"]:
         lines.append(f"Coverage warning. Review {graph['issues']} issues in issues.json before relying on this list.")
+    if minutes is not None:
+        c = result["capacity"]
+        lines.append(f"{c['used_minutes']} of {c['available_minutes']} free minutes planned. "
+                     f"Window ends at {c['end']}. Review meeting durations and permission.")
+        lines.append("Previous order    " + (", ".join(c["baseline"]) or "none"))
+        lines.append("Displaced    " + (", ".join(c["displaced"]) or "none"))
+        if c["meeting_conflicts"]:
+            lines.append("Check meeting times    " + ", ".join(c["meeting_conflicts"]))
+        for held in c["blocked"]:
+            lines.append(f"Blocked    {held['key']}    {held['action']}")
+        for skip in c["skipped"]:
+            lines.append(f"Deferred    {skip['key']}    {skip['reason']}    {skip['minutes']} minutes")
     for title, rows in (("Today's remaining meetings", calendar), ("Ranked work", tasks[:limit])):
         lines.extend(["", title])
         if not rows:
             lines.append("No matching items in the linked records.")
         for n, item in enumerate(rows, 1):
             where = item["source"]
-            labels = [item["type"], item["record"], item["account"] if item["table"] != "accounts" else None, item["due"]]
+            labels = [item.get("start"), item["type"], item["record"], item["account"] if item["table"] != "accounts" else None, item["due"]]
             lines.append(f"{n}. " + "  |  ".join(v for v in labels if v))
             if item["context"]:
                 lines.append("   " + "  |  ".join(item["context"]))
-            lines.append(f"   {item['reason']}. {item['action']}")
+            if minutes is not None:
+                lines.append(f"   {item['duration_minutes']} minutes ({item['duration_basis']})")
+            lines.append(f"   {item.get('why', item['reason']).rstrip('.')}. {item['action']}")
             lines.append(f"   {where['file']} · row {where['row']}")
     if result["remaining"]:
         lines.append(f"\n{result['remaining']} more items. Increase --limit to review them.")

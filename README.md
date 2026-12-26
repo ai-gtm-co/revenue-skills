@@ -3,9 +3,17 @@
   <img src="docs/cover.svg" width="1200" alt="Revenue Skills · 121 GTM skills, 29 playbooks and 8 packs for revenue teams.">
 </picture></h1>
 
-**Take a revenue decision from a messy export to a review someone can act on.** Map the fields you have, check what’s missing and give the owner a list of exceptions with the evidence behind them.
+**Start with one CRM export.** Find the deals that need attention before your pipeline call. Keep the source file intact and give each owner a private list of rows to check.
 
-[**Run a team review**](docs/team.md) · [Try Revenue desk](docs/desk.md) · [Check an export](docs/operations.md) · [Find a skill](CATALOG.md) · [Try an agent prompt](docs/starter.md) · [CSV templates](docs/templates.md) · [Set up workflows](#run-connected-reviews) · [Offline explorer](#explore-without-a-terminal)
+```sh
+python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv
+```
+
+**Four open deals, one closed win, no excluded rows.** Deal D12 is past its close date. The review returns HOLD (3) and points the owner to row 3. A clean import alone cannot establish that the export includes the full pipeline.
+
+Use Python 3.12 and a fresh output path. Replace the [five-row CSV](examples/workspace/opportunities.csv) and date with your own. No account or companion download is needed. Keep the review outside the project.
+
+[Map your export](docs/operations.md) · [Plan a seller's day](STARTER.md#fit-a-sellers-work-around-a-meeting) · [Install a role](TEAMS.md#start-small-with-a-role) · [Review a weekly close](docs/team.md) · [Open the offline desk](docs/desk.md) · [Find a skill](CATALOG.md)
 
 **121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
@@ -257,6 +265,17 @@ Download the raw [Workflow Explorer](Explorer.html) file and open it locally. Ch
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
-The agent installer and CSV commands are on main. The 0.3.0 release predates them. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+Version 0.4.0 includes the installer, CSV tools and the offline desk. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
+
+## See an exception get resolved
+
+```sh
+python -I -B -S replay.py slot-release --stage before --brief
+python -I -B -S replay.py slot-release --stage after --brief
+```
+
+An expired reservation is still tying up capacity. A release receipt frees the slot and leaves the confirmed booking intact. The first command returns HOLD (3). The second returns REVIEW (0). Neither command contacts a buyer or changes a booking.
+
+[Replay all eight decisions](docs/routes.md#replay-a-single-repair) · [Verify the release and its companion versions](docs/release.md) · [Plan a four-week field review](docs/field-review.md)

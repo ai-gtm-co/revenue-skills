@@ -5,7 +5,7 @@
     "Constrained and flexible contribution",
     "Number of alternatives and minimum releases"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "alternatives": 2,
@@ -16,7 +16,7 @@
     "minutes_left": 3,
     "unit": "USD-cent"
   },
-  "input_sha256": "307fbfd057fd391371bb4557b19d074394985c0778a089608e6c4f168cfed93d",
+  "input_sha256": "b8ed9189a9089f06fa413471c47374d59827ddd3d7a3e6e9c41b90afebabf8aa",
   "mode": "example",
   "next": "Show the owner the opportunity cost once. Compare each alternative and its displaced work before changing terms.",
   "owner": "Commercial owner",

@@ -31,10 +31,13 @@ def parser():
     scan.add_argument("--sheet", type=int, default=1)
     scan.add_argument("--encoding", choices=["auto", "utf-8-sig", "utf-16", "cp1252", "latin-1"], default="auto")
     scan.add_argument("--delimiter", choices=["auto", ",", ";", "|", "tab"], default="auto")
-    quick = cmd("triage", "Find exceptions in one open-deals export without companion files.")
+    quick = cmd("triage", "Check a deal export and isolate unresolved stages before ranking open deals.")
     quick.add_argument("file", type=local_path)
     quick.add_argument("--as-of", required=True, help="Cut date, YYYY-MM-DD.")
     quick.add_argument("--plan", type=local_path, help="Optional reviewed pipeline-review mapping.")
+    quick.add_argument("--control", type=local_path, help="Separate report-counts/1 file.")
+    quick.add_argument("--scope", help="Exact scope key for the separate report.")
+    quick.add_argument("--strict", action="store_true", help="Return UNVERIFIED for partial or unsupported coverage.")
     quick.add_argument("--out", type=local_path, help="New private CSV of record-level exceptions.")
     apply = cmd("convert", "Apply a reviewed mapping to an export. Unselected columns stay behind.")
     apply.add_argument("file", type=local_path)
@@ -83,12 +86,17 @@ def parser():
     score.add_argument("--days", type=int, required=True, help="Outcome horizon.")
     score.add_argument("--capacity", type=int, required=True, help="Available slots per window.")
     score.add_argument("--out", type=local_path, help="New private file including record IDs and changed picks.")
+    import field_review
+    field_review.register(cmd, local_path)
     return p
 
 
 def run(args):
     if getattr(args, "out", None):
         private(args.out)
+    if args.command == "pilot":
+        from field_review import pilot
+        return pilot(args)
     if args.command == "targets":
         return {"targets": [{"name": n, "fields": f, "also_need": a} for n, f, a in contracts() if args.filter in n]}
     if args.command == "inspect":

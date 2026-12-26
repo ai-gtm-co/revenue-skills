@@ -1,5 +1,7 @@
 """Discover contracts from column names and convert with a reviewed, reusable map."""
 from collections import Counter
+import lifecycle
+from population import Coverage
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 import re
@@ -126,6 +128,8 @@ def inspect(args):
     data = read(args.file)
     options = dict(header_row=args.header_row, sheet=args.sheet, encoding=args.encoding,
                    delimiter="\t" if args.delimiter == "tab" else args.delimiter)
+    if not args.fields and args.target in (None, "pipeline-review", "weekly-close"):
+        options["deal_report"] = True
     headers, rows, layout = parse(data, **options)
     codes = {h: key(h) for h in headers}
     custom = args.fields.split(",") if args.fields else []
@@ -153,6 +157,10 @@ def inspect(args):
         response["next"] = "Specify --target or --fields and save --plan to map custom labels."
     if target:
         _, _, name, mapping, missing, ambiguous, _ = ranked[0]
+        if name in ("pipeline-review", "weekly-close"):
+            hints = format_hints(headers, rows, mapping, layout)
+            response["column_review"] = hints
+            mapping = proposed(mapping, hints)
         used = {v["from"] for v in mapping.values()}
         issues = {}
         for f, spec in mapping.items():
@@ -174,8 +182,11 @@ def inspect(args):
                     issues[f] = issue
         response.update(checks=issues, unused=len(headers) - len(used), fields=mapping if args.headers else list(mapping))
         if args.plan:
-            write(args.plan, dict(schema="export-map/1", target=name, options=options, layout=layout,
-                                  headers=headers, fields=mapping, alternatives=ambiguous))
+            plan = dict(schema="export-map/1", target=name, options=options, layout=layout,
+                        headers=headers, fields=mapping, alternatives=ambiguous)
+            if name in ("pipeline-review", "weekly-close"):
+                plan["lifecycle"] = lifecycle.profile(headers, rows, mapping["stage"]["from"])
+            write(args.plan, plan)
             response["next"] = "Review the plan. Fill null sources and confirm units, dates and stage codes. Run convert --approve."
     else:
         require(not args.plan, "Choose --target or --fields when saving a plan.")
@@ -241,6 +252,50 @@ def transform(cell, spec, layout):
     raise Stop("Unsupported format.")
 
 
+def format_hints(headers, rows, mapping, layout):
+    """Propose a single common interpretation. Never decide an ambiguous date by voting."""
+    result = {}
+    for name in ("close_date", "amount_minor"):
+        spec = mapping.get(name, {})
+        if spec.get("from") not in headers or "lookup" in spec:
+            continue
+        i = headers.index(spec["from"])
+        formats = (("iso-calendar", "mdy", "dmy", "dmy-dot") if name == "close_date"
+                   else ("major-2", "major-2-grouped", "major-2-comma"))
+        if spec["format"] not in formats:
+            continue
+        possible, count = set(formats), 0
+        for row in rows:
+            cell = row[i].strip()
+            if not cell:
+                continue
+            count += 1
+            for fmt in list(possible):
+                try:
+                    transform(cell, {"format": fmt}, layout)
+                except (ValueError, KeyError, ArithmeticError, OverflowError):
+                    possible.remove(fmt)
+            if not possible:
+                break
+        if not count:
+            continue
+        if name == "amount_minor" and "major-2" in possible:
+            continue
+        if len(possible) == 1:
+            choice = next(iter(possible))
+            if choice != spec["format"]:
+                result[name] = {"suggested": choice, "matching_rows": count}
+        elif not possible:
+            result[name] = {"review": "mixed_or_invalid"}
+        else:
+            result[name] = {"review": "ambiguous", "choose": sorted(possible)}
+    return result
+
+
+def proposed(mapping, hints):
+    return {k: dict(v, format=hints.get(k, {}).get("suggested", v["format"])) for k, v in mapping.items()}
+
+
 def units(currency, fmt):
     """Catch common scale errors. A plan still needs independent currency review."""
     if not fmt.startswith("major-"):
@@ -300,7 +355,7 @@ def convert(args):
 
 
 def triage(args):
-    """A one-file exception list for an open pipeline. No inferred stage semantics or totals."""
+    """Separate open-deal work from closed deals and unresolved evidence."""
     data = read(args.file)
     cut = date.fromisoformat(args.as_of)
     target = "pipeline-review"
@@ -313,9 +368,16 @@ def triage(args):
         require(layout == plan["layout"] and set(headers) == set(plan["headers"]), "Layout changed. Inspect again.")
         mapping = plan["fields"]
     else:
-        headers, rows, layout = parse(data)
+        headers, rows, layout = parse(data, deal_report=True)
         mapping, _, _ = suggest({h: key(h) for h in headers}, target, fields)
-    require(rows, "Supply open deals.")
+    require(rows, "Supply a deal export.")
+    try:
+        outcome_columns = lifecycle.columns(headers)
+    except ValueError:
+        raise Stop("Resolve competing closed, won, lost or pipeline columns before triage.") from None
+    stage_map = plan.get("lifecycle") if args.plan else None
+    statuses = Counter()
+    hints = format_hints(headers, rows, mapping, layout)
     selected = [s["from"] for s in mapping.values() if s.get("from") is not None]
     require(len(set(selected)) == len(selected) and set(selected) <= set(headers), "Check the field map.")
     absent = [f for f in fields if mapping[f].get("from") is None and "constant" not in mapping[f]]
@@ -330,7 +392,8 @@ def triage(args):
 
     ids = Counter(get(row, "deal_id").strip() for row in rows)
     counts, queue = Counter(), []
-    for n, row in enumerate(rows, 2):
+    coverage = Coverage()
+    for n, row in enumerate(rows, layout.get("header_row", 1) + 1):
         values, issues = {}, []
         for f in fields:
             if f in absent:
@@ -349,7 +412,14 @@ def triage(args):
         ref = get(row, "deal_id").strip()
         if ref and ids[ref] > 1:
             issues.append("duplicate_id")
-        if "close_date" in values:
+        outcome, reason = lifecycle.classify(dict(values, **lifecycle.evidence(row, outcome_columns)), stage_map)
+        statuses[outcome] += 1
+        if outcome == "unresolved":
+            issues.append(reason)
+        if len(values.get("amount_minor", "")) > 19:
+            issues.append("check_amount_minor")
+        group = coverage.observe(values, outcome, [*issues, *absent])
+        if group == "open" and "close_date" in values:
             try:
                 if date.fromisoformat(values["close_date"]) < cut:
                     issues.append("past_close")
@@ -358,17 +428,29 @@ def triage(args):
         if issues:
             counts.update(issues)
             todo = []
+            if outcome == "unresolved":
+                todo.append("Review the stage in this pipeline and check the CRM outcome flags.")
             if any(k.endswith(("_id", "_owner")) for k in issues):
                 todo.append("Verify the record ID and accountable owner in the source.")
             if any(k.endswith(("_minor", "_currency")) for k in issues):
                 todo.append("Confirm the amount, currency and export format.")
             if any(k.endswith(("_stage", "_close_date")) or k == "past_close" for k in issues):
                 todo.append("Confirm the current stage and next buyer commitment before moving the close date.")
-            queue.append([n, ref, values.get("owner", "unassigned"), (cut + timedelta(days=1)).isoformat(),
-                          " ".join(issues), " ".join(todo)])
+            def label(value):
+                unsafe = not value.isprintable() or re.match(r"[=+@\-＝＋－＠]", value.lstrip())
+                return "[see source row]" if unsafe else value
+            queue.append([n, label(ref), label(values.get("owner", "unassigned")),
+                          (cut + timedelta(days=1)).isoformat(), " ".join(issues), " ".join(todo), group])
+    report = coverage.report(args.control, args.scope, args.as_of)
+    mismatch = report["control"]["state"] == "MISMATCH"
+    strict_hold = args.strict and (report["excluded_rows"] or not args.control)
     if args.out:
-        write(args.out, csv_bytes(["row", "deal_id", "owner", "review_by", "issues", "action"], queue))
-    return dict(state="HOLD" if absent or queue else "REVIEW", population="UNVERIFIED", rows=len(rows),
+        write(args.out, csv_bytes(["row", "deal_id", "owner", "review_by", "issues", "action", "group"], queue))
+    return dict(state="UNVERIFIED" if mismatch or strict_hold else "HOLD" if absent or queue else "REVIEW",
+                population="UNVERIFIED", rows=len(rows), coverage=report, execution="COMPLETED",
+                lifecycle=dict(statuses), column_review=hints, excluded_footer=layout.get("excluded_footer"),
                 flagged_rows=len(queue), issues=dict(counts), unavailable_fields=absent, input_sha256=digest(data),
-                next="Map missing or ambiguous fields with inspect --target pipeline-review, then reconcile the export."
-                if absent else "Review exceptions against the open pipeline and verify the source population.")
+                next="Check independent report scope, page coverage and excluded rows before using these totals."
+                if mismatch or strict_hold else "Map missing fields with inspect --target pipeline-review."
+                if absent else "Inspect the file with --target pipeline-review --plan and confirm column formats."
+                if hints else "Review exceptions against the open pipeline and verify the source population.")

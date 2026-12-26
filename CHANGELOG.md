@@ -1,6 +1,14 @@
 # Release notes
 
-## Main since 0.3.0
+## 0.4.0
+
+- Link CRM status evidence, reusable import maps, independent population checks and owner repair queues.
+- Review staffed response across calendar days. Compare seller priorities at equal capacity.
+- Bind connected decisions to the actual evidence and replay one repair at a time.
+- Select small role packs, protect installed edits and verify canonical skill runtimes.
+- Distribute the installer, agent entry, private workspace tools and versioned release metadata together.
+
+### Earlier changes included in this release
 
 - [Check packet structure](docs/agent-run.md#check-the-packet-before-review), export a repair list and run the review against the exact checked inputs across all ten tools.
 

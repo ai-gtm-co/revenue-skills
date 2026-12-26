@@ -49,7 +49,7 @@ flowchart TD
     B -->|Same queue export| C["Approval Graph"]
 ```
 
-[Lead Routing and Deal Triage](https://github.com/samuelgtm/lead-routing/blob/main/docs/combined.md) share one packet in `lead-routing/`. Supply the identical queue export as `lead-routing/branch-queue.json` and `approval-graph/queue.json`. The latter also needs an independently prepared [readback and register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/bring-your-data.md). The route stops if the queue files differ. A staffed case remains on hold until the required evidence is reviewed.
+[Lead Routing and Deal Triage](https://github.com/samuelgtm/lead-routing/blob/main/docs/combined.md) share one packet in `lead-routing/`. Supply the identical queue export as `lead-routing/branch-queue.json` and `approval-graph/queue.json`. The latter also needs an independently prepared [readback and register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/bring-your-data.md). Different queue files or an unrelated case mark the relationship UNVERIFIED. Individual findings remain available. A staffed case remains on hold until the required evidence is reviewed.
 
 `python -I -B -S connect.py example inbound`
 
@@ -122,9 +122,37 @@ flowchart TD
     B -.-> C["Approval Graph"]
 ```
 
-[Deal Desk](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md) reads `deal-desk/approvals.csv` and `deal-desk/policy.json`. The clock, contribution values and expiry must agree. The [approval register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md) is separate evidence. The owner must establish whether it covers the offer.
+[Deal Desk](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md) reads `deal-desk/approvals.csv` and `deal-desk/policy.json`. Use the strict offer contract and a separate register for an identified quote. The [approval register](https://github.com/MotiveGraph/approval-graph/blob/main/docs/starter.md) supplies evidence about a branch correction. Shared context does not grant offer approval.
 
 `python -I -B -S connect.py example terms`
+
+## Keep tools grouped by owner
+
+For a checked-out portfolio organized as `OWNER/REPOSITORY`, run these commands from `ai-gtm-co/revenue-skills`. The path `../..` must point to the common parent of `ai-gtm-co`, `MotiveGraph` and `samuelgtm`. The grouped layout only checks installed tools. It never downloads into another owner’s directory. The default flat setup still works for a new installation.
+
+~~~sh
+python -I -B -S setup_routes.py all --check --tools-dir ../..
+python -I -B -S connect.py example terms --tools-dir ../..
+python -I -B -S replay.py terms --stage after --brief --tools-dir ../..
+~~~
+
+The fictional offer reaches review. The independent approval stays on hold, so the route exits 3. To reproduce the distribution from clean Git checkouts, run `python -I -B -S tools/build_release.py ../../../new-release --by-owner` with a new output folder.
+
+## Inspect what the route actually joined
+
+The review-route/2 receipt preserves each step's state, code revision, evidence hashes, control fingerprint and a separate owner task key. Look at relationship before relying on a combined finding. SHARED_CONTEXT lists the specific checked keys. INDEPENDENT collects separate findings. UNVERIFIED means a required connection was missing or disputed, even if another step is on HOLD. Every command is review-only.
+
+~~~sh
+python -I -B -S connect.py init terms ../quotes --strict
+python -I -B -S connect.py run terms ../quotes --reference ../deal-desk/examples/reviewed-offer.json --save ../terms.json
+python -I -B -S connect.py run terms ../quotes --reference ../deal-desk/examples/reviewed-offer.json --expect ../terms.json
+~~~
+
+The reference in this command is for the bundled example only. For your review use an independent approved register outside the packet, including a context entry that names the exact quote, revision, object, branch reference, snapshot and approval ID. Replace the fictional scope, case ID, evidence revision and optional assignments in context.json. Keep the case ID stable for one incident. The assignment controls the work queue, never permission to change an account. Use one reviewer ID per assigned tool. IDs start with a letter or digit, use at most 80 ASCII letters, digits, dots, underscores or hyphens, and name only tools in that route. Omit an assignment to use its default queue. An invalid assignment stops before the first review runs.
+
+A changed packet during execution withholds task output. A changed input revision at resume returns `STALE_RECEIPT`. If the saved receipt itself disagrees with an unchanged replay, `RECEIPT_MISMATCH` also withholds the results. These are consistency checks. A receipt alone cannot establish who authorized a reviewer or signed a reference.
+
+Each route freezes every required input, control and approved column map before running any step. Its execution folder contains only those files. Recheck after the run and compare the evidence fingerprint on resume. If anything changed, start a fresh review. Changing the owner changes the evidence edition while preserving the task key. Old independent packets cannot establish a joined approval. Run the [paired offer check](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md) for a price and timing decision.
 
 ## Trace a correction
 
@@ -150,3 +178,54 @@ Replace every starter file before using supplied evidence. Each tool has its own
 Outbound, pipeline and quality organize independent reviews into one ordered work list. They do not infer identity, generate missing approvals or convert one tool’s result into another tool’s evidence. For example, a forecast comparison needs history beyond a pair of snapshots.
 
 Read `actions` for owner assignments, `steps` for full results and `pending` for skipped reviews. A hold persists across subsequent checks. Invalid or unverified input stops the route. Exit codes follow [the agent interface](agent-run.md). Every path ends in review. No messages, reservations or CRM writes occur.
+
+## Review the repair, one fact at a time
+
+The paired [case list](../examples/recovery.json) includes standalone slot-release and renewal-terms, plus correction, inbound, terms, pipeline, quality and outbound using the pinned companions. Substitute one of those names for terms. Leave off --brief to receive a machine-readable decision-replay/1 receipt.
+
+~~~sh
+python -I -B -S replay.py terms --stage before --brief
+python -I -B -S replay.py terms --stage after --brief
+~~~
+
+At three minutes the reply reaches expiry. At two minutes the quote becomes reviewable. The separate commission check still holds the whole route. The operator's task key is stable while the evidence fingerprint changes. The same separation matters for renewals. Supplying one contract term resolves the missing input without making an overdue notice timely.
+
+## Reopen approvals after a deal transfer
+
+Run these from the hub with CRM Diff and Approval Graph installed alongside it. Choose a new private file for each saved receipt.
+
+```sh
+python -I -B -S ../crm-diff/commercial.py ../crm-diff/examples/commercial --review ../crm-diff/examples/commercial-review.json --save ../event.json --brief
+python -I -B -S ../approval-graph/commercial.py ../event.json ../approval-graph/examples/commercial/register.json --save ../impact.json --brief
+python -I -B -S ../approval-graph/commercial.py ../event.json ../approval-graph/examples/commercial/register.json --prior ../impact.json --brief
+```
+
+This fictional deal changed commercial owner. Coverage, terms and release need review. Credit stays unchanged on the facts it used. The final command returns the same HOLD and no new task keys. The branch correction route remains separate. A transfer of review responsibility never means a commercial owner changed.
+
+## Check buyer evidence and draft claims
+
+[Reply Desk](https://github.com/ai-gtm-co/reply-desk#start-with-the-actual-reply) reads a local message and proposes byte ranges for review. Keep the original message, the separate grant and the exact confirmed receipt. [Sales Claim Checker](https://github.com/samuelgtm/sales-claim-checker#check-a-draft-against-a-buyer-reply) reopens the evidence and combines it with the editorial register. The examples use the same fictional bytes. Neither path can grant permission or send a reply.
+
+## Replay a single repair
+
+The [recovery register](../examples/recovery.json) names the starting evidence, one change and what must remain protected. Choose a row from the table and run each side separately. The first two cases work in a standalone Revenue Skills download. The others use [pinned companions](release.md).
+
+```sh
+python -I -B -S replay.py terms --stage before --brief
+python -I -B -S replay.py terms --stage after --brief
+```
+
+The offer starts at minute seven. Waiting three minutes reaches the exclusive deadline. A two-minute wait leaves a minute to spare. The timing decision moves to REVIEW. The branch approval still needs its own owner, so both commands return HOLD (3).
+
+| Case | Changed evidence | What the operator still has to decide |
+| --- | --- | --- |
+| `slot-release` | Match the expired hold to its release receipt | Review the freed slot and retain the confirmed booking |
+| `renewal-terms` | Restore a missing 30-day notice term | Resolve the late notice and assign upcoming work |
+| `terms` | Advance the reply by one minute | Recheck commitments and independent approvals |
+| `correction` | Restore a complete approval register | Review territory and commission, preserve credit |
+| `inbound` | Add one staffed reviewer | Resolve four unmatched arrivals without resetting clocks |
+| `outbound` | Supply valid reading permission at the same cut | Review stale claims and reply restrictions |
+| `pipeline` | Recover the missing deal from the original export | Reconcile the separate EUR 75.19 open item |
+| `quality` | Correct one verified source key | Resolve the remaining ownership, freshness and permission gaps |
+
+Omit `--brief` for `decision-replay/1`. Compare `evidence_sha256` and `focus_state` at the same `task_key`. Read `state` for the whole review, `tasks` for individual decisions and `remaining` for the unresolved work. A changed evidence digest identifies a different edition. It must never serve as an approval.

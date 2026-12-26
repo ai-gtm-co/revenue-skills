@@ -1,0 +1,13 @@
+{
+  "schema": "report-counts/1",
+  "basis": "separate_report",
+  "scope": "north",
+  "as_of": "2026-12-01",
+  "rows": 5,
+  "expected_pages": 1,
+  "received_pages": 1,
+  "totals": {
+    "USD": "25900.00",
+    "EUR": "26601.00"
+  }
+}

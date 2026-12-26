@@ -167,3 +167,31 @@ python -I -B -S gtm.py pack data --to ../data-review
 - **Fulfillment and weekly reporting** · [shipment grain](skills/gtm-shipment-grain/SKILL.md), [settlement links](skills/gtm-settlement-links/SKILL.md), [queue bridge](skills/gtm-queue-bridge/SKILL.md), [feed closure](skills/gtm-feed-closure/SKILL.md)
 - **Workflow economics** · [effort budget](skills/gtm-effort-budget/SKILL.md), [staffing queue](skills/gtm-staffing-queue/SKILL.md), [rework drivers](skills/gtm-rework-drivers/SKILL.md), [automation payback](skills/gtm-automation-payback/SKILL.md)
 - **Capacity and experiment design** · [territory capacity](skills/gtm-territory-capacity/SKILL.md), [reopen review](skills/gtm-reopen-review/SKILL.md), [pilot pairs](skills/gtm-pilot-pairs/SKILL.md), [policy review](skills/gtm-policy-review/SKILL.md)
+
+## Start small with a role
+
+For a Monday pipeline review, install just the four skills below. Inspect the first command, then use a private destination where your agent discovers skill folders.
+
+```sh
+python -I -B -S gtm.py pack pipeline
+python -I -B -S gtm.py install --role pipeline --to ../skills --dry-run
+python -I -B -S gtm.py install --role pipeline --to ../skills
+python -I -B -S gtm.py suggest "What caused our pipeline movement since Friday?" --role pipeline
+```
+
+| Role | Team | Included decisions |
+| --- | --- | --- |
+| `pipeline` | forecast | Stage evidence, movement bridge, coverage, forecast accuracy |
+| `lead-desk` | inbound | Contact eligibility, routing, staffed response |
+| `campaigns` | growth | Attribution, holdout integrity, acquisition cost |
+| `cutover` | migration | Data quality, migration planning, readback |
+| `renewals` | retention | Notice deadlines, renewal triage, expansion signals |
+| `seller` | sales | Account brief, buying group, claim review |
+| `billing` | commercial | Billing schedule, receivables, payment recovery |
+| `data-ops` | data | Schema impact, partition health, late arrivals |
+
+Each role selects three or four complete Python skills from the corresponding team. For a portable copy use `gtm.py pack pipeline --to ../pipeline-pack`. The folder includes an inventory. Run its example from the pack root. A pack is independent of the managed installation.
+
+From a new release, add `--update --dry-run` to the install command to preview an upgrade. Use `--remove --dry-run` to preview removal. Omit `--dry-run` only for the intended operation. An unchanged install is a no-op. A managed role records its version and exact file hashes in `.revenue-ROLE.json`. Keep that receipt. Local modifications, unmanaged folders, changed membership, extra files or links stop the operation before replacement. Preserve local edits and use a fresh destination in those cases. Avoid concurrent editing. An interrupted folder swap can leave a lock or private staging directory. Preserve both until you have reconciled the installed files and receipt.
+
+The [selection rules](workflows/roles.json) match literal English phrases. `suggest` can return SUGGEST, CLARIFY, NO_MATCH or DECLINE. It never runs a skill. Use `find` for the entire catalog. The [58 routing examples](checks/selection.json) cover the 25 role skills, ambiguity, requests for external actions and unrelated questions. Run `python -I -B -S checks/check_roles.py` to see mismatches and unsafe suggestions. This is a deterministic regression set. It provides no estimate of a model's accuracy.

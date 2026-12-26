@@ -1,0 +1,7 @@
+case_id,baseline,proposed,material
+A01,1,0,0
+A02,0,1,0
+A03,1,1,0
+A04,0,0,1
+A05,0,0,0
+A06,0,0,0

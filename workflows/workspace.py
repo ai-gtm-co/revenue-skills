@@ -7,22 +7,29 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import lifecycle
+import packet_profiles
 from local_paths import local_path
 from ops_io import ROOT, Stop, csv_bytes, decode, digest, parse, private, read, require, write
-from ops_map import GROUPS, NATIVE, contracts, key, suggest, transform, units
+from ops_map import GROUPS, NATIVE, contracts, format_hints, key, proposed, suggest, transform, units
 from seller import LINKS, build, brief, context, instant
 
 INPUTS = decode(read(ROOT / "workflows/workspace_inputs.json"))
 PACKET_PATHS = {tool + "/" + dest: (tool, dest) for tool, fields in INPUTS.items() for dest in fields}
 SUFFIXES = {".csv", ".tsv", ".psv", ".xlsx", ".json", ".jsonl", ".ndjson"}
 FIELDS = {
-    "accounts": "account_id owner renewal_date risk expansion notice_days",
+    "accounts": "account_id owner renewal_date risk expansion notice_days account_name owner_name",
     "contacts": "contact_id account_id do_not_contact",
-    "deals": "deal_id account_id contact_id owner stage is_closed amount_minor currency close_date next_step_date last_activity do_not_contact",
-    "activities": "activity_id account_id contact_id deal_id owner kind due_at status do_not_contact",
-    "leads": "lead_ref account_id contact_id owner due_at status received_ms do_not_contact territory arrived_at",
+    "deals": "deal_id account_id contact_id owner stage is_closed is_won is_lost pipeline amount_minor currency close_date next_step_date last_activity do_not_contact deal_name owner_name duration_minutes",
+    "activities": "activity_id account_id contact_id deal_id owner kind due_at status do_not_contact owner_name duration_minutes",
+    "leads": "lead_ref account_id contact_id owner due_at status received_ms do_not_contact territory arrived_at queue owner_name duration_minutes",
 }
 EXTRA = {
+    "deal_name": "opportunityname dealname",
+    "account_name": "companyname organizationname",
+    "owner_name": "salesrepname assignedtoname opportunityownername dealownername",
+    "duration_minutes": "estimatedminutes durationinminutes meetingminutes effortminutes",
+    "queue": "queueid queuename inboundqueue responsequeue",
     "notice_days": "noticeperioddays renewalnoticedays cancellationnoticedays",
     "territory": "territoryid territoryname salesregion",
     "arrived_at": "receivedat createdat createddate createdtime datecreated",
@@ -37,7 +44,7 @@ EXTRA = {
     "status": "activitystatus taskstatus leadstatus",
     "owner": "assignedto assignedtoid repid sellerid dealowner opportunityowner recordowner",
     "renewal_date": "contractenddate nextrenewaldate",
-    "is_closed": "closed isclosedwonlost",
+    **{name: " ".join(aliases) for name, aliases in lifecycle.ALIASES.items()},
 }
 PRIMARY = {role: value.split()[0] for role, value in FIELDS.items()}
 
@@ -57,7 +64,7 @@ REFERENCES = {
 }
 
 
-def attach(graph, bridges, tools, paths, inventory, issues):
+def attach(graph, bridges, tools, paths, inventory, issues, profiles):
     """Bind one unambiguous source reference per reviewed link. No claim about its validity."""
     counts = Counter((r[0], r[1]) for r in bridges)
     requested = {tool for tool, *_ in bridges if tool in REFERENCES}
@@ -71,7 +78,14 @@ def attach(graph, bridges, tools, paths, inventory, issues):
         require(digest(data) == inventory[name]["sha256"], "Evidence changed. Rebuild the workspace.")
         if dest.endswith(".csv"):
             headers, rows, _ = parse(data)
-            values = [(r[headers.index(field)], {"row": n}) for n, r in enumerate(rows, 2)]
+            if tool in profiles:
+                if tool == "crm-diff":
+                    field = decode(read(paths["crm-diff/map.json"]))["source"]["columns"]["deals"]["deal_id"]
+                elif tool == "revenue-skills":
+                    field = decode(read(paths["revenue-skills/tables/columns.json"]))["tables"]["accounts"]["id"]
+                field = profiles[tool]["tables"][dest]["fields"][field]
+            index = headers.index(field)
+            values = [(r[index], {"row": n}) for n, r in enumerate(rows, 2)]
         else:
             parent, attr = field.split(".")
             obj = decode(data).get(parent, [])
@@ -120,6 +134,8 @@ def draft(headers, role):
     uncertain = {}
     for name, spec in fields.items():
         aliases = {key(name)} | GROUPS.get(name, set()) | set(EXTRA.get(name, "").split())
+        if (role, name) in (("accounts", "account_name"), ("deals", "deal_name")):
+            aliases.add("name")
         if name == PRIMARY[role]:
             aliases |= GROUPS["id"]
         if name == "amount_minor":
@@ -130,9 +146,9 @@ def draft(headers, role):
         spec["from"] = hits[0] if len(hits) == 1 else None
         if name in ("renewal_date", "next_step_date", "last_activity"):
             spec["format"] = "iso-calendar"
-        if name in ("risk", "expansion", "do_not_contact", "is_closed"):
+        if name in ("risk", "expansion", "do_not_contact", *lifecycle.FLAGS):
             spec["format"] = "yes-no"
-        if name in ("received_ms", "notice_days"):
+        if name in ("received_ms", "notice_days", "duration_minutes"):
             spec["format"] = "integer"
     return fields, uncertain
 
@@ -226,10 +242,13 @@ def inputs(folder):
     return {p.relative_to(folder).as_posix(): p for p in sorted(paths)}
 
 
-def scan(args, paths, rules=None):
+def scan(args, paths, rules, profiles):
     rules = rules or {}
     prior = decode(read(args.plan)) if args.plan else None
+    bindings = {tool: p["hash"] for tool, p in profiles.items()}
     if prior is not None:
+        require(prior.get("packet_maps", {}) == bindings,
+                "Repeat the same --packet-map options or inspect a new workspace.")
         require(prior.get("policy") == rules.get("identity"), "Policy changed. Inspect a fresh workspace first.")
         require(prior["schema"] == "workspace-map/1" and prior["files"].keys() == paths.keys(),
                 "The file set changed. Inspect a new workspace before reusing the plan.")
@@ -251,7 +270,7 @@ def scan(args, paths, rules=None):
                 obj = decode(data)
             except ValueError:
                 pass
-        options = old["options"] if old else {}
+        options = old["options"] if old else {"deal_report": name not in PACKET_PATHS}
         native = list(packet_matches(name, None, obj))
         if native:
             headers, rows, layout = [], [], {"format": "control"}
@@ -267,6 +286,10 @@ def scan(args, paths, rules=None):
                 plans[name] = dict(options={}, layout=None, headers=[], role=None, fields={})
                 continue
             native = list(packet_matches(name, headers, obj))
+            tool, dest = PACKET_PATHS.get(name, (None, None))
+            if tool in profiles and dest in profiles[tool]["tables"]:
+                packet_profiles.match(profiles[tool], dest, headers, layout)
+                native = [(tool, dest)]
         if name in PACKET_PATHS and PACKET_PATHS[name] not in native:
             issues.append(dict(file=name, issue="PACKET_MISMATCH"))
             plans[name] = dict(options=options, layout=layout, headers=headers, role=None, fields={})
@@ -278,6 +301,8 @@ def scan(args, paths, rules=None):
         for tool, dst in native:
             available.setdefault((tool, dst), []).append(name)
         file["rows"] = len(rows)
+        if layout.get("excluded_footer"):
+            file["excluded_footer"] = layout["excluded_footer"]
         if headers:
             if tuple(headers) not in cache:
                 cache[tuple(headers)] = skill_matches(headers, definitions)
@@ -305,7 +330,7 @@ def scan(args, paths, rules=None):
                 if not plan["fields"].get(field, {}).get("from"):
                     issues.append(dict(file=name, field=field, issue="AMBIGUOUS_COLUMN"))
                     unresolved.add(field)
-            if unresolved & {"account_id", "contact_id", "deal_id", "owner", "do_not_contact", "is_closed"}:
+            if unresolved & {"account_id", "contact_id", "deal_id", "owner", "do_not_contact", "pipeline", *lifecycle.FLAGS}:
                 continue
             if not plan["fields"].get(PRIMARY[role], {}).get("from"):
                 issues.append(dict(file=name, issue="MAP_PRIMARY_ID"))
@@ -316,11 +341,23 @@ def scan(args, paths, rules=None):
                 require("lookup" not in stage, "Choose a single source of stage definitions.")
                 fields = dict(plan["fields"], stage=dict(stage, lookup=rules["stage_aliases"]))
                 mapping = dict(plan, fields=fields)
+            if role == "deals" and "lifecycle" not in plan:
+                plan["lifecycle"] = lifecycle.profile(headers, rows, mapping["fields"].get("stage", {}).get("from"))
+            if role == "deals" and not old:
+                hints = format_hints(headers, rows, mapping["fields"], layout)
+                if hints:
+                    file["column_review"] = hints
+                    # Save a proposed interpretation, but make the first preview reflect raw defaults.
+                    mapping = dict(mapping)
+                    plan["fields"] = proposed(plan["fields"], hints)
             for n, record in project(headers, rows, layout, mapping):
+                if role == "deals":
+                    status, reason = lifecycle.classify(record, plan["lifecycle"])
+                    record.update(lifecycle=status, lifecycle_evidence=reason)
                 tables[role].append(dict(record, source=dict(file=name, row=n)))
         elif not native and name != "links.csv":
             issues.append(dict(file=name, issue="UNASSIGNED_TABLE"))
-    return tables, available, dict(schema="workspace-map/1", files=plans), inventory, issues, bridges
+    return tables, available, dict(schema="workspace-map/1", files=plans, packet_maps=bindings), inventory, issues, bridges
 
 
 def projection(tool, tables):
@@ -385,7 +422,8 @@ def workspace(args):
     paths = inputs(args.folder)
     import operating
     rules = operating.policy(getattr(args, "policy", None))
-    tables, available, plan, inventory, issues, bridges = scan(args, paths, rules)
+    profiles = packet_profiles.approved(getattr(args, "packet_map", None), paths, INPUTS)
+    tables, available, plan, inventory, issues, bridges = scan(args, paths, rules, profiles)
     if rules:
         plan["policy"] = rules["identity"]
         operating.apply(tables, issues, at, rules)
@@ -396,7 +434,10 @@ def workspace(args):
         folder = Path(tmp) / "workspace"
         folder.mkdir(mode=0o700)
         tools = packets(args, folder, paths, available, inventory, tables)
-        attach(graph, bridges, tools, paths, inventory, issues)
+        for tool, profile in profiles.items():
+            tools[tool]["mapping_sha256"] = profile["hash"]
+            write(folder / (tool + ".columns.json"), profile["raw"])
+        attach(graph, bridges, tools, paths, inventory, issues, profiles)
         write(folder / "plan.json", plan)
         write(folder / "context.json", graph)
         write(folder / "issues.json", issues)
@@ -427,10 +468,13 @@ def register(commands):
     make.add_argument("--at", help="Cutoff instant with offset, default now in local time.")
     make.add_argument("--policy", type=local_path, help="Reviewed operating-policy/1 file.")
     make.add_argument("--plan", type=local_path, help="Reviewed plan from a previous cut.")
+    make.add_argument("--packet-map", type=local_path, action="append",
+                      help="Approved agent.py map for a named packet. Repeat once per tool on each cut.")
     make.add_argument("--prepare", choices=[*INPUTS, "all"], help="Stage available inputs after reviewing the plan.")
     morning = commands.add_parser("morning", help="Rank one seller's work at the workspace cutoff")
     morning.add_argument("--owner", required=True)
     morning.add_argument("--limit", type=int, default=8)
+    morning.add_argument("--minutes", type=int, help="Compare a private day plan in this many wall-clock minutes.")
     morning.add_argument("--json", action="store_true", help="Return the machine-readable brief.")
     trace = commands.add_parser("context", help="Trace a record through its account and source rows")
     focus = trace.add_mutually_exclusive_group(required=True)
@@ -456,18 +500,22 @@ def dispatch(args):
             result = workspace(args)
         else:
             graph = load(args.folder)
+            review_hold = bool(graph["issues"])
             if args.command == "context":
                 result = context(graph, args)
             else:
-                result = brief(graph, args.owner, args.limit, args.json)
+                result = brief(graph, args.owner, args.limit, True, minutes=args.minutes)
+                review_hold = result["state"] == "HOLD"
+                if not args.json:
+                    result = brief(graph, args.owner, args.limit, False, minutes=args.minutes)
             if args.out:
                 write(args.out, result.encode() if isinstance(result, str) else result)
                 print("Saved a private review. No external action taken.")
-                return 3 if graph["issues"] else 0
+                return 3 if review_hold else 0
         print(result if isinstance(result, str) else json.dumps(result, indent=2, allow_nan=False))
         if isinstance(result, dict):
             return {"REVIEW": 0, "INVALID": 2, "HOLD": 3, "UNVERIFIED": 4}.get(result.get("state"), 2)
-        return 3 if graph["issues"] else 0
+        return 3 if review_hold else 0
     except FileExistsError:
         print(json.dumps(dict(state="INVALID", next="The destination exists. Choose a new private output path.")))
     except Stop as exc:

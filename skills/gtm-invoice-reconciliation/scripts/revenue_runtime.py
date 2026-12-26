@@ -164,6 +164,7 @@ def run(data, schema, evaluate, owner, next_check, *, aggregate=False):
                   reviewable=len(rows) - held, issues=dict(sorted(issues.items())), metrics=metrics,
                   next=next_check if held else "Review the checked result with " + owner +
                   " and confirm the source is still current before relying on it.")
+    result["coverage_basis"] = "Supplied IDs match. Source independence and completeness are unverified."
     if not aggregate:
         result["records"] = rows
     return result

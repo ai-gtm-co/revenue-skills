@@ -15,7 +15,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from connect import ROUTES, MODULES
+from connect import ROUTES, MODULES, checkout
 
 LIMIT = 32 * 1024 * 1024
 
@@ -99,11 +99,13 @@ def setup():
     tools = sorted({MODULES.get(s, s) for key, names in ROUTES.items() if args.route in ("all", key)
                     for s in names if s != "revenue-skills"})
     runtime(tools, lock)
+    require(args.check or base / "ai-gtm-co/revenue-skills" != ROOT,
+            "Owner directories are check-only. Install missing tools into a fresh flat parent.")
     if not args.check and not base.exists():
         base.mkdir()
     missing = []
     for tool in tools:
-        folder = base / tool
+        folder = checkout(base, tool)
         require(not folder.is_symlink(), "Linked destination for " + tool)
         if folder.exists():
             try:

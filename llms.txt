@@ -2,6 +2,14 @@
 
 > Reconcile account quality with a separately prepared population and report distinct exposure.
 
+## Version 0.4.0
+
+- Start in the complete repository or extracted release with `python -I -B -S handoff.py --example --brief` using Python 3.12. This example requires no account.
+- [Agent entry](agent.py) uses Python 3.12. Run `python -I -B -S agent.py example` for a machine-readable decision.
+- Carry a pipeline review from raw exports to seller priorities and a repeatable close. Run `python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01`.
+- [License](LICENSE) · [Scope and exclusions](NOTICE.md) · [Report a discrepancy](CONTRIBUTING.md)
+- Keep source data private. REVIEW (0) requires a person. HOLD (3) and UNVERIFIED (4) are completed business outcomes. INVALID (2) means the input needs repair. No result grants authority to act.
+
 ## Operate a review
 
 [Team guide](docs/team.md) covers workspace policies, run-all, decisions and role reports. Require a recipe or explicit tools when coverage matters. Keep review clocks explicit. Inspect every hold and missing input. Read the receipt before suggesting a next step. No command in the team guide grants authority to contact a buyer or change a record.
@@ -52,3 +60,7 @@ Run python -I -B -S handoff.py --example from the complete repository root. The 
 - [Setup and route maps](docs/routes.md) with local dependency checks. [Export headers](docs/templates.md) and [offline scenarios](Explorer.html).
 
 - [Version and input changes](docs/upgrade.md). Discover route-specific controls with `python -I -B -S connect.py describe`. Check `legacy_independent` before reporting paired evidence.
+
+## Offline distribution
+
+[Verify version 0.4.0](docs/release.md) with a pinned manifest and [schema](docs/release-manifest-v1.schema.json). The [eight paired reviews](docs/routes.md#replay-a-single-repair) distinguish the repaired step from independent holds. Try `python -I -B -S replay.py slot-release --stage after --brief` without other repositories. For agents, install a [focused role](TEAMS.md#start-small-with-a-role) and ask for one decision.

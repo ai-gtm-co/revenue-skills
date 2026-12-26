@@ -1,6 +1,8 @@
-"""Optional local policy for one business unit, currency set and fixed-offset calendar."""
+"""Optional local policy for one business unit, currency set and staffed shifts."""
 from datetime import date, datetime, time, timedelta
 import re
+
+import staffed
 
 from impact import figure, scale
 from ops_io import decode, digest, read, require
@@ -18,7 +20,7 @@ def policy(path):
     doc = decode(data)
     require(doc["schema"] == "operating-policy/1" and name(doc["revision"]) and
             set(doc) <= {"schema", "revision", "territories", "stage_aliases", "sla_minutes", "calendar",
-                         "approval_major"}, "Use a named operating-policy/1 revision with supported fields.")
+                         "approval_major", "queues", "seller"}, "Use a named operating-policy/1 revision with supported fields.")
     for field in ("territories", "stage_aliases", "approval_major"):
         if field in doc:
             require(isinstance(doc[field], dict) and doc[field] and all(map(name, doc[field])),
@@ -33,6 +35,11 @@ def policy(path):
         digits = scale(currency)
         require(digits is not None and isinstance(value, str), "Check approval currency and decimal string.")
         limits[currency] = int(figure(value, digits).scaleb(digits))
+    if "seller" in doc:
+        from day_plan import policy as seller_policy
+        doc["seller"] = seller_policy(doc["seller"])
+    if "queues" in doc:
+        require(not ("calendar" in doc or "sla_minutes" in doc), "Choose queue shifts or one fixed calendar.")
     if "calendar" in doc or "sla_minutes" in doc:
         minutes, cal = doc["sla_minutes"], doc["calendar"]
         require(type(minutes) is int and 1 <= minutes <= 10080 and
@@ -71,6 +78,9 @@ def apply(tables, issues, at, rules):
         issues.append(dict(source=row["source"], table=table, issue=code, field=field))
         row["policy_excluded"] = True
 
+    if "queues" in rules:
+        clocks, gaps = staffed.calendars(rules["queues"], [x for x in tables["leads"]
+                                          if norm(x.get("status", "")) not in DONE], at.astimezone(staffed.UTC))
     for row in tables["leads"]:
         if norm(row.get("status", "")) in DONE:
             continue
@@ -78,6 +88,22 @@ def apply(tables, issues, at, rules):
             eligible = rules["territories"].get(row.get("territory"), [])
             if row.get("owner") not in eligible:
                 exception("leads", row, "INELIGIBLE_OWNER" if eligible else "UNKNOWN_TERRITORY", "territory")
+        if "queues" in rules:
+            key = row.get("queue")
+            if key not in clocks:
+                exception("leads", row, gaps.get(key, "MISSING_QUEUE"), "queue")
+                continue
+            try:
+                origin = staffed.instant(row.get("arrived_at", ""))
+                due = clocks[key].due(origin)
+                if origin > at or due is None:
+                    exception("leads", row, "COVERAGE_GAP", "arrived_at")
+                    continue
+                if row.get("due_at"):
+                    due = min(due, due_time(row["due_at"], at))
+                row["due_at"] = due.astimezone(at.tzinfo).isoformat()
+            except (ValueError, TypeError, OverflowError):
+                exception("leads", row, "CHECK_SLA_TIMES", "arrived_at")
         if "calendar" in rules:
             try:
                 due = deadline(row.get("arrived_at", ""), at, rules)
@@ -93,6 +119,8 @@ def apply(tables, issues, at, rules):
 
 def approvals(graph, rules):
     graph["policy"] = rules["identity"]
+    if "seller" in rules:
+        graph["seller"] = rules["seller"]
     if not rules["limits"]:
         return
     for row in graph["records"]["deals"].values():

@@ -41,7 +41,8 @@ def evaluate(t, p, cut):
         end = now if first is None else first
         wait = sum(max(0, min(end, w["end"]) - max(start, w["start"])) for w in windows)
         shift = next((w["id"] for w in windows if w["start"] <= now < w["end"]), None)
-        issues = []
+        due = deadline(start, windows, target)
+        issues = ["COVERAGE_GAP"] if due is None and first is None else []
         if first is None:
             unanswered += 1
             oldest = max(oldest, wait)
@@ -55,7 +56,7 @@ def evaluate(t, p, cut):
             late += 1
             issues.append("REPLIED_LATE")
         rows.append(finding(key, issues, queue=lead["queue"], shift_at_cut=shift,
-                            due_at=deadline(start, windows, target), minutes_late=max(0, wait - target),
+                            due_at=due, minutes_late=max(0, wait - target),
                             staffed_minutes=wait, human_at=first, human_event=reply["id"] if reply else None,
                             censored=first is None, remaining_minutes=max(target - wait, 0) if first is None else None))
     queue = sorted((r for r in rows if r["issues"]),
@@ -71,4 +72,7 @@ NEXT = 'Check unanswered leads first with the current shift owner. Verify delaye
 
 
 if __name__ == "__main__":
+    if "--clock" in sys.argv[1:]:
+        from staffed import main as staffed_main
+        raise SystemExit(staffed_main())
     main(__file__, evaluate, OWNER, NEXT)

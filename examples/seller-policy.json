@@ -1,0 +1,13 @@
+{
+  "schema": "operating-policy/1",
+  "revision": "seller-1",
+  "seller": {
+    "record_bases": {
+      "deals": "https://crm.example/opportunities/"
+    },
+    "minutes": {
+      "lead": 10,
+      "follow-up": 15
+    }
+  }
+}

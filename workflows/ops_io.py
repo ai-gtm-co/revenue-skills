@@ -202,14 +202,15 @@ def complete_page(obj, count):
                 require(value.isascii() and value.isdigit() and int(value) == count, message)
 
 
-def parse(data, *, header_row=1, sheet=1, encoding="auto", delimiter="auto"):
+def parse(data, *, header_row=1, sheet=1, encoding="auto", delimiter="auto", deal_report=False):
     try:
-        return parse_table(data, header_row=header_row, sheet=sheet, encoding=encoding, delimiter=delimiter)
+        return parse_table(data, header_row=header_row, sheet=sheet, encoding=encoding,
+                           delimiter=delimiter, deal_report=deal_report)
     except csv.Error:
         raise Stop("Check CSV quoting, delimiter and field length. No partial rows were accepted.") from None
 
 
-def parse_table(data, *, header_row, sheet, encoding, delimiter):
+def parse_table(data, *, header_row, sheet, encoding, delimiter, deal_report=False):
     require(header_row >= 1 and sheet >= 1, "Sheet and header row numbers start at one.")
     if data.startswith(b"PK\x03\x04"):
         return workbook(data, sheet, header_row)
@@ -251,5 +252,18 @@ def parse_table(data, *, header_row, sheet, encoding, delimiter):
                     "Split the export into smaller batches.")
             rows.append(row)
     require(rows, "No header row.")
-    return (*table(rows[0], rows[1:]), {"format": "delimited", "encoding": encoding,
-                                       "delimiter": delimiter, "header_row": header_row})
+    layout = {"format": "delimited", "encoding": encoding, "delimiter": delimiter, "header_row": header_row}
+    if deal_report and len(rows) > 2 and len(rows[0]) >= 4:
+        # Only a trailing report total in a recognizable deal view. No generic "skip bad rows".
+        names = [re.sub(r"[\W_]+", "", normalized(s)) for s in rows[0]]
+        amounts = {i for i, k in enumerate(names) if k in ("amount", "dealamount", "amountminor", "opportunityamount")}
+        last = rows[-1]
+        populated = [i for i, v in enumerate(last) if v.strip()]
+        if (amounts and set(names) & {"stage", "stagename", "dealstage"}
+                and normalized(last[0]) in ("grand total", "grand totals")
+                and len(populated) == 2 and populated[0] == 0
+                and (len(last) == 2 or len(last) == len(names) and populated[1] in amounts)
+                and re.fullmatch(r"\d+(?:[., ]\d+)*", last[populated[1]].strip())):
+            rows.pop()
+            layout["excluded_footer"] = "grand_total"
+    return (*table(rows[0], rows[1:]), layout)

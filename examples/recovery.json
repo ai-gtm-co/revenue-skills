@@ -1,0 +1,58 @@
+{
+  "slot-release": {
+    "tool": "slot-obligations",
+    "case": "H1",
+    "before": "An expired hold has no matching release receipt.",
+    "after": "Release H1 with revision rev1.",
+    "remaining": "The confirmed S4 booking remains protected."
+  },
+  "renewal-terms": {
+    "tool": "renewal",
+    "case": "A13",
+    "before": "The contract notice period is missing.",
+    "after": "Record the reviewed 30-day notice for A13.",
+    "remaining": "The late notice and other upcoming renewal still need their owners."
+  },
+  "terms": {
+    "tool": "deal-desk",
+    "case": "offer-17",
+    "before": "A three-minute wait reaches the exclusive expiry at minute 10.",
+    "after": "Reduce the request to two minutes. The reply can arrive at minute nine.",
+    "remaining": "The branch and commission decisions still require review. No offer is approved."
+  },
+  "correction": {
+    "tool": "approval-graph",
+    "case": "decision-22",
+    "before": "The approval register is incomplete.",
+    "after": "Supply the independently reconciled register for the same snapshot.",
+    "remaining": "Territory and commission must be checked again. Credit is unaffected."
+  },
+  "inbound": {
+    "tool": "lead-routing",
+    "case": "L4",
+    "before": "The linked fallback has no staffed slot.",
+    "after": "Make one reviewer available at the original cutoff.",
+    "remaining": "The original deadline stands. Four arrivals still need a match."
+  },
+  "outbound": {
+    "tool": "sales-claim-checker",
+    "case": "E2",
+    "before": "The permission to use the source has expired.",
+    "after": "Supply reviewed permission through tick 29 at the same decision time.",
+    "remaining": "Edited claims and the reply queue still need review. Nothing sends."
+  },
+  "pipeline": {
+    "tool": "weekly-close",
+    "case": "nov-13",
+    "before": "One current deal is absent from the snapshot.",
+    "after": "Recover the missing row Q-15 from the original export.",
+    "remaining": "The separate EUR 75.19 question and migration review stay open."
+  },
+  "quality": {
+    "tool": "revenue-skills",
+    "case": "A5",
+    "before": "Two accounts share the external key OR-104.",
+    "after": "Correct only the verified A5 source key to OR-105.",
+    "remaining": "A4 still needs an owner, fresh evidence and permission review."
+  }
+}

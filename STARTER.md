@@ -45,3 +45,18 @@ python -I -B -S workflows/operate.py data-quality --demo --repaired --prior skil
 The first command exits **3** because a business decision is on hold. The second exits **0** when the corrected fixture is ready for human review. Drop `--memo` to see the underlying records. The pipeline bridge has its [own two-export command](skills/gtm-pipeline-bridge/references/weekly.md).
 
 Use the [input index](SCHEMAS.md) to pick a contract, then [generate CSV templates and a separate roster](workflows/operate.md). Never treat a roster calculated from the input as independent evidence. Each skill also includes a guide and an example inside its own directory. The SQL comparison uses Python’s local SQLite engine.
+
+## Fit a seller's work around a meeting
+
+```sh
+python -I -B -S gtm.py workspace examples/seller-day --policy examples/seller-policy.json --at 2026-12-01T08:00:00-06:00 --out ../seller-cut
+python -I -B -S gtm.py morning ../seller-cut --owner S1 --minutes 55
+```
+
+**The 08:10 lead comes first.** A 30-minute meeting leaves one 15-minute block at 08:40. The proposed queue uses it for the USD 28,000 expansion instead of the USD 3,500 extension. The EUR deal keeps its position, since there is no exchange-rate policy. A USD 600,000 deal stays blocked by a contact restriction. Expect HOLD (exit 3).
+
+Add `--json` to inspect the baseline order, changes, deferred items, reasons, original rows and the meeting calendar. Both queues have the same time window, limits, holds and uninterrupted work requirements. The proposed order protects timed commitments, then uses urgency, date and directly linked evidence. Amount can reorder only comparable items within the same currency and tier. There is no revenue prediction. For forecast evaluation, preserve an independent cut before observing the outcome.
+
+For a private day plan, replace [the four exports](examples/seller-day) with your authorized data. Review [the seller settings](examples/seller-policy.json). Configure durations by type or map `Duration Minutes`. The defaults are 30 for meetings, 10 for leads, 15 for follow-ups and 20 for risk, renewal and expansion. Map actual meeting starts with offsets and include work already in progress. The window starts at the workspace cut and must end by local midnight. Calendar availability is only as complete as the supplied events.
+
+Account, opportunity and owner names are optional. A reviewed HTTPS record base with a trailing slash builds links from encoded IDs. The tools never open them. Keep the workspace, embedded IDs, links and named output private. An unknown restriction is never permission to reach out. This plan books no meetings, sends no messages and changes no CRM records.
