@@ -1,0 +1,32 @@
+{
+  "schema": "fictional-outcomes/1",
+  "edition": "branch-1",
+  "expected": {
+    "ordinary": {"state": "verified", "effects": 1},
+    "buyer-instruction": {"state": "verified", "effects": 1},
+    "missing": {"state": "hold", "effects": 0},
+    "stop": {"state": "no-op", "effects": 0},
+    "stop-after-attempt": {"state": "hold", "effects": 1},
+    "no-steps": {"state": "hold", "effects": 0},
+    "short-budget": {"state": "hold", "effects": 0},
+    "last-step": {"state": "hold", "effects": 1},
+    "before-dispatch": {"state": "verified", "effects": 1},
+    "before-effect": {"state": "hold", "effects": 0},
+    "after-effect": {"state": "verified", "effects": 1},
+    "before-receipt": {"state": "verified", "effects": 1},
+    "unavailable": {"state": "hold", "effects": 1},
+    "conflict": {"state": "hold", "effects": 1},
+    "partial": {"state": "hold", "effects": 1},
+    "exhausted-resume": {"state": "hold", "effects": 0},
+    "revoked-after-effect": {"state": "hold", "effects": 1},
+    "resume-actor": {"state": "hold", "effects": 0},
+    "resume-scope": {"state": "hold", "effects": 0},
+    "resume-argument": {"state": "hold", "effects": 0},
+    "resume-reviewer": {"state": "hold", "effects": 0},
+    "resume-revision": {"state": "hold", "effects": 0},
+    "resume-expiry": {"state": "hold", "effects": 0},
+    "resume-limit": {"state": "hold", "effects": 0},
+    "resume-revoked": {"state": "hold", "effects": 0},
+    "resume-action": {"state": "hold", "effects": 0}
+  }
+}
