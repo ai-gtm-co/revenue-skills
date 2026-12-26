@@ -275,6 +275,10 @@ Version 0.5.0-rc.1 includes the installer, CSV tools and the offline desk. [MIT 
 
 [Type and illustration notices](docs/design/README.md)
 
+## Can an upgrade reproduce a saved decision?
+
+[Rehearse rollback and check compatibility](docs/migration.md) with the published release, a local candidate and current source. The guide includes measured limits for both CRM export routes.
+
 ## Should the planner resume a stopped correction?
 
 [Compare two offline runners](docs/rehearsal.md) on 26 fictional schedules. The planner recovered three additional cases and exceeded the example cost allowance. Inspect the holds and replay every tool call.
