@@ -1,5 +1,9 @@
 # Verify the tools behind a decision
 
+The **0.5.0-rc.1 candidate** pairs Revenue Skills and its packs with nine unchanged v0.4.0 companions. Use each product’s exact artifact URL from the manifest. The hub version applies to the manifest and receipts. Candidate links describe intended locations until publication. The verifier also accepts the frozen v0.4.0 distribution with its original schema and independently trusted manifest digest.
+
+For [route comparisons](routes.md#compare-two-saved-reviews), keep the original packets and registers with the matching tool versions. Replay older reviews with their original tools. Create fresh receipts for a comparison if an entry point or edition changed. Never edit an old receipt to make it match.
+
 Use the [versioned distribution](https://github.com/ai-gtm-co/revenue-skills/releases/tag/v0.4.0) for offline work. The Revenue Skills ZIP includes all 121 skill folders, the CLI, CRM import tools, seller workspace, offline desk, local examples and operating guides. Extract the entire ZIP. Run commands from the folder that contains `gtm.py`. The core needs Python 3.12. Some specialist examples use Node.js 22.18.
 
 ## Start without companion repositories
@@ -36,6 +40,8 @@ The first command checks the index, schema, source and companion references, pai
 5. Stop on unknown versions, changed pins, missing authority fields or broken evidence links. Keep the last verified release available. The separate `skill-packs-v1.json` lists eight team and eight role downloads. Verify their ZIP digests and the inventory in each `pack.json` before installing.
 
 ## Rebuild from source
+
+For owner-grouped checkouts, run `python -I -B -S tools/build_release.py ../../../new-distribution --by-owner`. Choose a fresh destination. The builder checks all six route comparisons against extracted files and rejects incorrect product editions. The single-product archive check works without companions.
 
 For maintainers, `python -I -B -S tools/check_archive.py` checks a clean Git archive. Inside an extracted package the same command checks the supplied files. It runs the published example, its documented changed-input case and targeted engine checks. The [workflow guide](routes.md) explains how to read HOLD and UNVERIFIED.
 

@@ -5,7 +5,7 @@
     "Duplicate groups and affected rows",
     "Exposure counted once per row"
   ],
-  "edition": "0.4.0",
+  "edition": "0.5.0-rc.1",
   "external_actions": 0,
   "facts": {
     "affected_groups": 1,
@@ -16,7 +16,7 @@
     "multiple_defects": 1,
     "total_issue_flags": 5
   },
-  "input_sha256": "fd1f6229c6045fee382bd41a51ddf88c2210259e6973c6a9ea2d11dfb6c37bdf",
+  "input_sha256": "4d6bc6a2072f449fb2e9bfb0a7200cdbf801f28c997cfa9a13934fd7c5107e17",
   "mode": "example",
   "next": "Resolve the highest-exposure identity groups against the steward roster. Count each row once.",
   "owner": "Data steward",

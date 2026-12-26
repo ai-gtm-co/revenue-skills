@@ -2,7 +2,7 @@
 
 > Reconcile account quality with a separately prepared population and report distinct exposure.
 
-## Version 0.4.0
+## Version 0.5.0-rc.1
 
 - Start in the complete repository or extracted release with `python -I -B -S handoff.py --example --brief` using Python 3.12. This example requires no account.
 - [Agent entry](agent.py) uses Python 3.12. Run `python -I -B -S agent.py example` for a machine-readable decision.
@@ -63,4 +63,4 @@ Run python -I -B -S handoff.py --example from the complete repository root. The 
 
 ## Offline distribution
 
-[Verify version 0.4.0](docs/release.md) with a pinned manifest and [schema](docs/release-manifest-v1.schema.json). The [eight paired reviews](docs/routes.md#replay-a-single-repair) distinguish the repaired step from independent holds. Try `python -I -B -S replay.py slot-release --stage after --brief` without other repositories. For agents, install a [focused role](TEAMS.md#start-small-with-a-role) and ask for one decision.
+[Verify version 0.5.0-rc.1](docs/release.md) with a pinned manifest and [schema](docs/release-manifest-v1.schema.json). The [eight paired reviews](docs/routes.md#replay-a-single-repair) distinguish the repaired step from independent holds. Try `python -I -B -S replay.py slot-release --stage after --brief` without other repositories. For agents, install a [focused role](TEAMS.md#start-small-with-a-role) and ask for one decision.

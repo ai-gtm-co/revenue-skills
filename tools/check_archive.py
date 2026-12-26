@@ -42,7 +42,25 @@ def verify(folder):
     assert expected["state"] in schema["properties"]["state"]["enum"]
     assert (folder / "LICENSE").is_file() and (folder / "Handbook.html").is_file()
     for name in ("README.md", "llms.txt"):
-        assert "0.4.0" in (folder / name).read_text("utf-8")
+        assert spec["version"] in (folder / name).read_text("utf-8")
+    assert read(folder / "catalog.json")["version"] == spec["version"]
+    assert read(folder / "examples/agenda/revenue-skills.json") == expected
+    agenda = json.loads(call(folder, PY + ["review_queue.py", "--example", "--slots", "3"], 4))
+    assert agenda == read(folder / "docs/example-agenda.json")
+    with tempfile.TemporaryDirectory() as tmp:
+        # Valid decisions from another edition must not enter a mixed-version meeting.
+        for key in ("revenue-skills", "weekly-close"):
+            wrong = read(folder / "examples/agenda" / (key + ".json"))
+            wrong.update(mode="supplied")
+            path = Path(tmp) / (key + ".json")
+            command = PY + ["review_queue.py", "--files", path, "--expect", key]
+            path.write_text(json.dumps(wrong), encoding="utf-8")
+            call(folder, command, EXITS[wrong["state"]])
+            wrong["edition"] = "0.4.0" if key == "revenue-skills" else spec["version"]
+            path.write_text(json.dumps(wrong), encoding="utf-8")
+            assert not call(folder, command, 2)
+    comparison = json.loads(call(folder, PY + ["connect.py", "compare"], 2))
+    assert comparison["reason"] == "ARGUMENTS" and comparison["external_actions"] == 0
     code = EXITS[expected["state"]]
     assert json.loads(call(folder, example, code)) == expected
     assert expected["state"].encode() in call(folder, example + ["--brief"], code)

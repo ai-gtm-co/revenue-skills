@@ -9,8 +9,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "ai-gtm-co/revenue-skills"
-VERSION = "0.4.0"
-TAG = "v" + VERSION
+VERSION = "0.5.0-rc.1"
+PREVIOUS = "0.4.0"
+PREVIOUS_SCHEMA_SHA256 = "d1efdf4e48c1b911c16febb3b5ce7894f399a839c7cd60c56dfb09c8ed58cc05"
 INDEX = "release-manifest-v1.json"
 SCHEMA = "release-manifest-v1.schema.json"
 PAIRS = "recovery-receipts-v1.json"
@@ -85,8 +86,13 @@ def validate(value, spec, definitions):
             need(re.fullmatch(spec["pattern"], value), "Malformed manifest field.")
 
 
-def url(repo, name):
-    return f"https://github.com/{repo}/releases/download/{TAG}/{name}"
+def edition(repo, release=VERSION):
+    # The distribution follows the hub. All nine pinned companions retain their published versions.
+    return release if repo == HUB else PREVIOUS
+
+
+def url(repo, name, release=VERSION):
+    return f"https://github.com/{repo}/releases/download/v{edition(repo, release)}/{name}"
 
 
 def entry(name):
@@ -129,7 +135,8 @@ def read_member(z, name, path):
     return z.read(name + "/" + path)
 
 
-def verify_product(folder, name, product, pins):
+def verify_product(folder, name, product, pins, release):
+    version = edition(REPOS[name], release)
     asset = product["artifact"]
     archive = local(folder, asset["name"])
     need(pin(archive.read_bytes()) == asset["sha256"], "Wrong artifact digest.")
@@ -140,13 +147,13 @@ def verify_product(folder, name, product, pins):
         spec = decode(member("workflow.json"))
         expected = decode(member("docs/example-decision.json"))
         schema = decode(member(spec["output"]))
-        need(spec["version"] == expected["edition"] == VERSION and expected["authority"] == "none"
+        need(spec["version"] == expected["edition"] == version and expected["authority"] == "none"
              and expected["external_actions"] == 0, "Example identity.")
         need(product["examples"] == sorted(spec["inputs"].values()) and
              product["runtime_floor"] == spec["runtime"] and " ".join(product["argv"]) in spec["commands"]
              and product["output_schema"] == spec["output"] and
              schema["properties"]["schema"]["const"] == expected["schema"] and
-             schema["properties"]["edition"]["const"] == VERSION, "Command or schema drift.")
+             schema["properties"]["edition"]["const"] == version, "Command or schema drift.")
         need(product["state"] == expected["state"] and product["owner"] == expected["owner"]
              and product["next_action"] == expected["next"], "Wrong expected result.")
         for path in [entry(name)[-2], "agent.py", "README.md", "llms.txt", "LICENSE",
@@ -157,6 +164,9 @@ def verify_product(folder, name, product, pins):
         need((b"Apache License" if name=="deal-desk" else b"MIT License") in member("LICENSE"), "Wrong terms.")
         if name == "revenue-skills":
             need(decode(member("tools/routes.lock.json")) == pins, "Companion lock mismatch.")
+            if release == VERSION:
+                need(member("route_compare.py") and member("checks/check_route_compare.py"),
+                     "Missing route comparison files.")
 
 
 def verify(folder, expected_sha, index_only=False):
@@ -164,8 +174,13 @@ def verify(folder, expected_sha, index_only=False):
     raw = local(folder, INDEX).read_bytes()
     need(pin(raw) == expected_sha, "Wrong manifest digest.")
     index = decode(raw)
-    trusted = (ROOT / "docs" / SCHEMA).read_bytes()
-    need(trusted == local(folder, SCHEMA).read_bytes(), "Use the schema from this verifier's edition.")
+    release = index["version"]
+    trusted = local(folder, SCHEMA).read_bytes()
+    if release == PREVIOUS:
+        need(pin(trusted) == PREVIOUS_SCHEMA_SHA256, "Wrong previous release schema.")
+    else:
+        need(release == VERSION and trusted == (ROOT / "docs" / SCHEMA).read_bytes(),
+             "Unsupported release or schema.")
     schema = decode(trusted)
     validate(index, schema, schema["$defs"])
     need(index["schema_sha256"] == pin(trusted), "Schema digest.")
@@ -174,8 +189,8 @@ def verify(folder, expected_sha, index_only=False):
     pins = {}
     for name, p in rows.items():
         repo, rev, artifact = REPOS[name], p["revision"], p["artifact"]
-        need(p["repository"] == repo and artifact["name"] == f"{name}-{VERSION}.zip" and
-             artifact["url"] == url(repo, artifact["name"]) and artifact["files"] > 0, "Wrong artifact identity.")
+        need(p["repository"] == repo and artifact["name"] == f"{name}-{edition(repo, release)}.zip" and
+             artifact["url"] == url(repo, artifact["name"], release) and artifact["files"] > 0, "Wrong artifact identity.")
         need(p["source_url"] == f"https://github.com/{repo}/tree/{rev}" and
              p["guide_url"] == f"https://github.com/{repo}/blob/{rev}/docs/bring-your-data.md", "Wrong source link.")
         node = name in ("deal-desk", "reply-desk")
@@ -188,7 +203,8 @@ def verify(folder, expected_sha, index_only=False):
                               sha256=artifact["tree_sha256"], node=node)
     need(index["companion_pins"] == [pins[k] for k in sorted(pins)], "Wrong companion revision.")
     paired = local(folder, PAIRS).read_bytes()
-    need(pin(paired) == index["receipts_sha256"] and index["receipts_url"] == url(HUB, PAIRS), "Receipt digest.")
+    receipts_url = url(HUB, PAIRS, release)
+    need(pin(paired) == index["receipts_sha256"] and index["receipts_url"] == receipts_url, "Receipt digest.")
     receipts = decode(paired)
     need(set(receipts) == set(CASES) and [x["scenario"] for x in index["pairs"]] == list(CASES), "Pair roster.")
     for pair in index["pairs"]:
@@ -202,7 +218,7 @@ def verify(folder, expected_sha, index_only=False):
             need(row["schema"] == "decision-replay/1" and row["fictional"] is True and row["authority"] == "none"
                  and row["external_actions"] == 0 and row["scenario"] == case and row["stage"] == stage
                  and row["state"] == ref["state"] and ref["expected_exit"] == STATES[row["state"]]
-                 and ref["url"] == url(HUB, PAIRS) + "#/" + case + "/" + stage and
+                 and ref["url"] == receipts_url + "#/" + case + "/" + stage and
                  ref["argv"] == PY + ["replay.py",case,"--stage",stage], "Invalid receipt reference.")
             for step in row["tasks"]:
                 companion = {"deal-triage":"lead-routing","wait-or-act":"deal-desk"}.get(step["tool"],step["tool"])
@@ -214,7 +230,7 @@ def verify(folder, expected_sha, index_only=False):
         need(sorted(dependencies) == pair["requires"], "Incorrect companion list.")
     if not index_only:
         for name, product in rows.items():
-            verify_product(folder, name, product, pins)
+            verify_product(folder, name, product, pins, release)
     return index
 
 

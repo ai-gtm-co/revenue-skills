@@ -195,6 +195,8 @@ python -I -B -S setup_routes.py all
 
 Setup checks Python and Node.js and downloads nine pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. [Upgrade an existing installation](docs/upgrade.md) without replacing your files. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
 
+[Compare two saved reviews](docs/routes.md#compare-two-saved-reviews) to see which tasks changed hands, which holds remain and who reviews the next step.
+
 ## Take a team pack
 
 A migration steward needs the site crosswalk and evidence for a safe cutover. A growth lead needs campaign windows and conversion corrections. [Choose from eight packs](TEAMS.md) for the decision in front of you. Every skill belongs to one pack.
@@ -265,7 +267,7 @@ Download the raw [Workflow Explorer](Explorer.html) file and open it locally. Ch
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
-Version 0.4.0 includes the installer, CSV tools and the offline desk. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+Version 0.5.0-rc.1 includes the installer, CSV tools and the offline desk. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
 

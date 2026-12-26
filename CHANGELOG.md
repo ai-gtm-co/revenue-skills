@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.5.0-rc.1
+
+- Compare two saved route reviews against their original packets. Separate reviewer transfers from changes to evidence, blockers and decisions.
+- Resolve relative tool paths in owner-grouped installations.
+- Keep nine companions at v0.4.0. Check each product against its own edition and exercise all six route comparisons from extracted ZIPs.
+
 ## 0.4.0
 
 - Link CRM status evidence, reusable import maps, independent population checks and owner repair queues.

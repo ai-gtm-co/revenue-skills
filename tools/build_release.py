@@ -10,7 +10,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify_release import (CASES, HUB, INDEX, PAIRS, REPOS, ROOT, SCHEMA, STAGES, STATES, VERSION,
-                            PY, decode, entry, need, pin, rights, safe_path, tree, url, verify)
+                            PY, decode, edition, entry, need, pin, rights, safe_path, tree, url, verify)
 
 BIN = [sys.executable, "-I", "-B", "-S"]
 
@@ -20,10 +20,10 @@ def write(path, data):
         out.write(data if isinstance(data, bytes) else (json.dumps(data, indent=2, sort_keys=True) + "\n").encode())
 
 
-def run(root, argv, accepted=(0,)):
+def run(root, argv, accepted=(0,), timeout=240):
     out = subprocess.run(argv, cwd=root, env=dict(os.environ, GIT_ALLOW_PROTOCOL="file",
                          GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1"),
-                         stdin=subprocess.DEVNULL, capture_output=True, timeout=240)
+                         stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
     need(out.returncode in accepted, f"Check {root.name} {Path(argv[0]).name} {argv[-1]} exit {out.returncode}.")
     return out.stdout, out.returncode
 
@@ -55,7 +55,7 @@ def package(root, names, target, prefix):
 
 def product(name, repo, staging, dest, lock):
     revision, members = snapshot(repo)
-    target = dest / f"{name}-{VERSION}.zip"
+    target = dest / f"{name}-{edition(REPOS[name])}.zip"
     digest = package(repo, members, target, name)
     tree_hash, total = tree(target, name)
     need(snapshot(repo) == (revision, members), "Checkout changed while packaging.")
@@ -143,8 +143,11 @@ def build(dest, by_owner=False):
         print("Checking ten extracted artifacts", flush=True)
         with ThreadPoolExecutor(3) as pool:
             entries = list(pool.map(lambda item:probe(item,staging), products))
-        for check in ("check_import.py","check_staffed.py","check_routes.py"):
-            run(hub,BIN + ["checks/"+check] + ([] if check=="check_routes.py" else ["--connected"]))
+        for check in ("check_import.py", "check_staffed.py"):
+            run(hub, BIN + ["checks/" + check, "--connected"])
+        run(hub, BIN + ["checks/check_routes.py"])
+        print("Comparing six routes from extracted artifacts", flush=True)
+        run(hub, BIN + ["checks/check_route_compare.py"], timeout=900)
         run(staging/"sales-claim-checker", BIN + ["check_buyer.py","--connected"])
         event = decode(run(staging/"crm-diff", BIN + ["commercial.py", "examples/commercial",
                        "--review","examples/commercial-review.json"])[0])
@@ -161,6 +164,7 @@ def build(dest, by_owner=False):
             receipts_url=url(HUB, PAIRS), receipts_sha256=pin((assets/PAIRS).read_bytes()),schema_sha256=pin(schema)))
         digest = pin((assets/INDEX).read_bytes())
         verify(assets, digest)
+        run(hub, BIN + ["checks/check_release_editions.py", str(assets)])
         print("Checking team and role packs", flush=True)
         write(assets / "skill-packs-v1.json",packs(hub,assets,base))
         checksums = "".join(pin(f.read_bytes())+"  "+f.name+"\n" for f in sorted(assets.iterdir()))

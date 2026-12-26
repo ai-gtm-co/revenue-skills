@@ -33,7 +33,7 @@ Open the new HTML file locally. It contains standard discussion questions, role 
 3. Supply workflow names after `--expect` and paths after `--files`. Choose from 0 to 16 discussion slots. One slot means one topic. The tool cannot infer reviewer workload from file size or revenue.
 4. Open the original local result with the responsible owner. Record the decision, outstanding evidence, deadline and next review date in the team's own system. Keep suppressed contacts suppressed, including when another check passes.
 
-If Weekly Close supplied a decision in the same edition and period, combine the two.
+If Weekly Close supplied a decision in its listed edition for the same period, combine the two.
 
 ~~~sh
 python -I -B -S review_queue.py --expect weekly-close revenue-skills --files ../weekly.json ../quality.json --slots 2 --html ../close-meeting.html
@@ -43,11 +43,11 @@ python -I -B -S review_queue.py --expect weekly-close revenue-skills --files ../
 
 | First applicable condition | Outcome | Action |
 | --- | --- | --- |
-| Bad file, extra check, mixed editions or different receipts for one workflow | Exit 2 | Stop. Select the intended cut explicitly and rerun. |
+| Bad file, extra check, wrong workflow edition or different receipts for one workflow | Exit 2 | Stop. Select the intended cut explicitly and rerun. |
 | Missing, invalid or unverified evidence | Exit 4 | Reacquire the missing evidence. Keep every other hold visible. |
 | At least one hold | Exit 3 | Keep the restriction in force. Review blocked items first. |
 | Every check ready for review | Exit 0 | Ask each owner to review the evidence. Nothing has been approved. |
 
-The program checks the edition, envelope, scope labels and expected fact names. It trusts the origin and substance of a supplied receipt. It does not authenticate evidence, reconcile periods or recalculate results. A folder derived from a fictional template also has supplied mode. Verify the actual inputs yourself. Two equal receipts count once. Distinct files for one workflow require separate runs. Up to 64 files of 256 KiB each are accepted.
+The program checks each workflow against its listed edition and verifies the envelope, scope labels and expected fact names. It trusts the origin and substance of a supplied receipt. It does not authenticate evidence, reconcile periods or recalculate results. A folder derived from a fictional template also has supplied mode. Verify the actual inputs yourself. Two equal receipts count once. Distinct files for one workflow require separate runs. Up to 64 files of 256 KiB each are accepted.
 
 A site dispute can appear in a migration review, assignment backlog and commission recheck. Adding the three amounts would count the same deal more than once. This agenda deliberately makes no monetary aggregation. Keep currency and account-level reconciliation in the source tool.

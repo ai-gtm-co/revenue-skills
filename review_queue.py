@@ -45,7 +45,7 @@ def read(path):
 def validate(item, index, mode):
     key = item["workflow"]
     spec = index["workflows"][key]
-    require(item["schema"] == "revenue-decision/1" and item["edition"] == index["edition"]
+    require(item["schema"] == "revenue-decision/1" and item["edition"] == spec.get("edition", index["edition"])
             and item["owner"] == spec["owner"] and item["mode"] == mode
             and item["authority"] == "none" and type(item["external_actions"]) is int
             and item["external_actions"] == 0 and item["unchecked"] == spec["unchecked"]

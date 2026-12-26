@@ -280,6 +280,7 @@
       ]
     },
     "revenue-skills": {
+      "edition": "0.5.0-rc.1",
       "checked": [
         "Population of accounts, owners and segments",
         "Duplicate groups and affected rows",
