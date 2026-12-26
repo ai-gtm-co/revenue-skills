@@ -1,0 +1,312 @@
+{
+  "schema": "quarter-manifest/1",
+  "case_id": "R-17",
+  "fictional": true,
+  "usability": "unverified",
+  "human_timings": null,
+  "authority": "none",
+  "external_actions": 0,
+  "model": null,
+  "guide": "ai-gtm-co/revenue-skills/docs/quarter.md",
+  "runner": "ai-gtm-co/revenue-skills/quarter.py",
+  "scenario": "ai-gtm-co/revenue-skills/examples/quarter/register.json",
+  "products": {
+    "ai-gtm-co/revenue-skills": {
+      "base_revision": "71536658929126dece6df1a8ea9c44ec5eaf6bdf",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "cbd3b3737c727ab16fc77bc17685b5c5c39094eb591e857ecfabcb546ee4fbab",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "docs/quarter.md": "1a59a49bdc0601c12c3d6d410875d898fef6b77511c21427d8c23714e94cf349",
+        "examples/quarter/forecast.json": "036a8e66b5357532d9c815379775ef26eaefc8930db661e792bc69b999f57c39",
+        "examples/quarter/labels.json": "01f908e8fd72e2f8c0aa6cad28ebad493644f5483169842c7a724a085be7a668",
+        "examples/quarter/register.json": "0a0de44e484c67169fe5cdd5b459ebeca54c954104e05900a95fcc1edb380ebc",
+        "quarter_engine.py": "bbab8bd9faf662a0000deeac35038fd0e70ab76ac6102e7dfe891630475b714c"
+      }
+    },
+    "ai-gtm-co/weekly-close": {
+      "base_revision": "d0d35ee00c48b62d7fe829b5756c5d6d3051aad1",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "cases/inbound.json": "2413d3181f94420649de94ba31b62062b6684aa068618ff70acb851c70d7748b",
+        "cases/weekly/__init__.py": "36fd4aeced1668649adf07684793f469fd6840d89aeb7772acdd7c8b6a60b3f5",
+        "cases/weekly/bridge.py": "9065d183e6f2b9374f16c50f2c2734a14f42fa80eb8b4fd1bd4ba1e0e7298941",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "process_events.py": "5b5968af5fca77d89c2fdd764321921e7d131dde826e63f0d3415909afb0697e",
+        "quarter_views.py": "cc7c46d4a3d64ff3d00d67d8dd2e57273d355e52f94bc15c5cd69dda51e3973c"
+      }
+    },
+    "ai-gtm-co/forecast-backtest": {
+      "base_revision": "9b13f4941b0f2ff8c3ce6d654f1276abf1a405ae",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "forecast/__init__.py": "78d3f22a5efa0c2c5457545c1fa37b05f96d794bed655b9b975bec34ee9a0144",
+        "forecast/historical.py": "6ccd35deffce1f3b2d833677f6f4187877ea2eac2f7cba30f8cc9b813a7d1114",
+        "quarter_compare.py": "14c78f4791a2fd62aa9bc0d4ef27084f3cae5f36f8c07dba8a24a1275df9c339"
+      }
+    },
+    "ai-gtm-co/reply-desk": {
+      "base_revision": "56cf701557b5a733a4055eef901deb0e7b0b19fd",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "engine.mjs": "6c170191f3b1625d61b10573132a46169ce73226f16ffe47e88c1c11aeec8abb",
+        "example/renewal.json": "a95ca6faacd5270ae2c30b33b5b541910c9a59bbad2a7059763aa2f472b89274",
+        "renewal_evidence.py": "3c3059f59cc6d5131328fa76d16b7f427d206fd77cfdedb9e7bb7fa07d08567f",
+        "reply-evidence.mjs": "3f89a384c9d6998fcdf47f3871685b1c207088a6b9bfafd4bf59d29adbad73ec"
+      }
+    },
+    "MotiveGraph/approval-graph": {
+      "base_revision": "6fde07484f490a9a46171bff5878f169ce3ad9fe",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "consent.py": "259a1a7d28806c3d179bce52aa555c71f57d4ded6f78886182468fdbaa96dafc",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "examples/consent.json": "79046e2325533eb6e4d6e0aba25aaa2910f007427d5947071b5e19dad7044c13",
+        "examples/renewal.json": "9f75c8626fb1dadb9cf677cade8ec2009826360843a34bf400adc8d37da90ad8",
+        "renewal_review.py": "8c4a3f249db22ab06e8c0595af401c2e6ce6dc5771304c9b42e8165a883a8e37"
+      }
+    },
+    "MotiveGraph/deal-desk": {
+      "base_revision": "ed96194115390241afb3274919239b0078842073",
+      "files": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "docs/design/README.md": "84e03a5e530a9ef33c7b092aa0ccc18e7c7d6b37f194c6e2512d447410f3aeb0",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "examples/renewal.json": "cdeacd504e0e5fc9f5f5b11759063c8ea304a7afb8db79786aeaa8a0f8e30dac",
+        "renewal_options.py": "a4c327c34251842f333419756912196317be02807723351ac46fe80efdf6b37e"
+      }
+    },
+    "MotiveGraph/delivery-recovery": {
+      "base_revision": "d563fbc353dde1d2befdecdee3063a4fdf59b200",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "motivegraph_ledger/__init__.py": "dc42978984f7e6f6b7f6962b28035cec64c28839784779186d4d98f8f96a1abe",
+        "motivegraph_ledger/graph.py": "f3c55eb4622a5ae80bc4312f45fabd41f34c8b9af04f6fcd0136f86e54e9d006",
+        "motivegraph_ledger/provider.py": "478763498a078b0df4805819e1273fea46a714cad401673a7e1bb2abce8150de",
+        "simulator.py": "0e9dfb94ca0cf46123c4af54d68a0722a30ccd16407ee92c5da93d8d78086dfe"
+      }
+    },
+    "samuelgtm/crm-diff": {
+      "base_revision": "75648df476a3bbc6ced7e9810164e9dc0e4d15c0",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "crm_reconcile/__init__.py": "07b347be4feee37b96f9b926f833d24494a43d4d50cf2d5e4279f63423d5ef39",
+        "crm_reconcile/inputs.py": "af694e443a81c89c689b7f8cbdfaa139143f5a46a0957ed4321ad21223c89c55",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7"
+      }
+    },
+    "samuelgtm/lead-routing": {
+      "base_revision": "c0d8ef217079302a358a6a0fca9ad5498673e058",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "examples/stable.json": "aff935d2bfc9760c69083ef5d075767a1eca51ef57b00b2bd6c41265811d799a",
+        "examples/unstable.json": "c4d0f782554425a7133be9b867d995805080c36d0d271edd29852a24232fd161",
+        "handoff.py": "3bf7ad67785d4b11e141db87299d4a050e9218756ca49d6171d8204c7c455a64",
+        "simulate.py": "1628b93d6076439acb180f3954b9d3ac44e06ab48f39afed380b1febfe21e4d3"
+      }
+    },
+    "samuelgtm/sales-claim-checker": {
+      "base_revision": "70e6ee26ceea64470d7f7e017cf0b2d3e44360de",
+      "files": {
+        "LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
+        "NOTICE.md": "1b3ce17f11fa473f90d462886a2fb9795a48e203641f6c3f47782cc19a25148d",
+        "docs/design/geist-OFL.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
+        "docs/design/ibm-plex-mono-OFL.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+        "docs/design/newsreader-OFL.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+        "sales_content_review/__init__.py": "dc42978984f7e6f6b7f6962b28035cec64c28839784779186d4d98f8f96a1abe",
+        "sales_content_review/local.py": "061960a4a9aa34f034c3dd9f4e08593f0c123886353bf018df0aa0a5759320ab",
+        "sales_content_review/route.py": "f0d8556a017237e66cba409aceff0bfb38a31c54887e8d1c8980298cf099776c"
+      }
+    }
+  },
+  "expected": {
+    "snapshots": [
+      {
+        "id": "W01",
+        "date": "2027-01-06",
+        "event": "freeze",
+        "state": "REVIEW",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "desk-a",
+        "oldest": null,
+        "evidence_sha256": "f9b603a251eed3c2134c34852c895b752798cb4005d8d9991a4120eb5d84a5ef"
+      },
+      {
+        "id": "W02",
+        "date": "2027-01-13",
+        "event": "migration",
+        "state": "REVIEW",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "desk-a",
+        "oldest": null,
+        "evidence_sha256": "6cebd9154b2160addf81b3f0728dea982facff740ec49c2aeedc6db35079297d"
+      },
+      {
+        "id": "W03",
+        "date": "2027-01-20",
+        "event": "opt-out",
+        "state": "REVIEW",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "desk-a",
+        "oldest": null,
+        "evidence_sha256": "8a60a6ca51df9b2de3276412f953504bd0efb2f3e790a760d938ee40d903c291"
+      },
+      {
+        "id": "W04",
+        "date": "2027-01-27",
+        "event": "lost-page",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "controller",
+        "oldest": "W04/R-17/missing-page/page-2",
+        "evidence_sha256": "1e5ba105f0ae2c8d42932553441209cea82d33550ccc2941b34e94fe9dad5d94"
+      },
+      {
+        "id": "W05",
+        "date": "2027-02-03",
+        "event": "control-check",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "controller",
+        "oldest": "W04/R-17/missing-page/page-2",
+        "evidence_sha256": "4d39f8077435e457dfc2ba79452dc63799673dd4292bdd52622d81acc83269e0"
+      },
+      {
+        "id": "W06",
+        "date": "2027-02-10",
+        "event": "carry-forward",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-1",
+        "next_owner": "controller",
+        "oldest": "W04/R-17/missing-page/page-2",
+        "evidence_sha256": "a8a836c84e08519e47cc8c515755b177233218ff1519d18934571d435b669efd"
+      },
+      {
+        "id": "W07",
+        "date": "2027-02-17",
+        "event": "operator-takeover",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-a",
+        "operator": "operator-2",
+        "next_owner": "controller",
+        "oldest": "W04/R-17/missing-page/page-2",
+        "evidence_sha256": "2a7cf18b7c0461ce0bf4019baa26a3a311555459f5cfc26e53d5e0ff53051cd2"
+      },
+      {
+        "id": "W08",
+        "date": "2027-02-24",
+        "event": "restore-and-revise",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "5ff1588ed63c6348040c8ca26f0df5ec63e21f1d28ced7934a8d300a1c8e9844"
+      },
+      {
+        "id": "W09",
+        "date": "2027-03-03",
+        "event": "notice-overdue",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "68a6e167a8a7a443e8a0742b5b52a28d20ef76443b9070a8a0c981fd99d0ab21"
+      },
+      {
+        "id": "W10",
+        "date": "2027-03-10",
+        "event": "renewal-review",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "404d8839e72463f123107da8f7c3fc15415c918e7a695dae57c336af1e397df8"
+      },
+      {
+        "id": "W11",
+        "date": "2027-03-17",
+        "event": "shorter-shift",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "e23c770289d4bbf9509f69f58748e5d336ef383a911ed428095b15a40c4e158b"
+      },
+      {
+        "id": "W12",
+        "date": "2027-03-24",
+        "event": "interrupted-delivery",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "7f931477efd27840e0bda1f3ccf5e3cc5f0614dbc35f6f1075595080febb4b46"
+      },
+      {
+        "id": "W13",
+        "date": "2027-03-31",
+        "event": "quarter-close",
+        "state": "HOLD",
+        "seller": "seller-a",
+        "reviewer": "desk-b",
+        "operator": "operator-2",
+        "next_owner": "renewal-desk",
+        "oldest": "W08/R-17/notice",
+        "evidence_sha256": "7ce499776c20bf9fc9afc36b61a45d0c151ffedf43d4b7dae874a8fc2aaa9155"
+      }
+    ],
+    "comparison_sha256": "55212493e849dbe191b809c76870b0d06d1a49e2e905f6666136ab3da3c4c6e2"
+  }
+}

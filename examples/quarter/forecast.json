@@ -1,0 +1,11 @@
+{
+  "schema": "fictional-quarter/1",
+  "scope": "fictional-west",
+  "frozen_on": "2027-01-06",
+  "predictions": [
+    {"case_id":"R-17","observed_on":"2027-01-05","deadline":"2027-03-24","percent":70,"policy":"eligible"},
+    {"case_id":"R-09","observed_on":"2027-01-05","deadline":"2027-04-15","percent":60,"policy":"eligible"},
+    {"case_id":"R-21","observed_on":"2027-01-04","deadline":"2027-03-24","percent":80,"policy":"manual-override"},
+    {"case_id":"R-31","observed_on":"2027-01-06","deadline":"2027-03-24","percent":35,"policy":"eligible"}
+  ]
+}

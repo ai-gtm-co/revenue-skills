@@ -1,0 +1,10 @@
+{
+  "schema": "fictional-labels/1",
+  "forecast_sha256": "cadeae07453308b6d85ae1979e885cdc58e3623b77a67d90b7cad5bad2587b6d",
+  "events": [
+    {"id":"v1","case_id":"R-17","effective_on":"2027-03-22","recorded_on":"2027-03-24","result":"won","replaces":null},
+    {"id":"manual","case_id":"R-21","effective_on":"2027-03-23","recorded_on":"2027-03-24","result":"won","replaces":null},
+    {"id":"early","case_id":"R-09","effective_on":"2027-03-24","recorded_on":"2027-03-25","result":"won","replaces":null},
+    {"id":"v2","case_id":"R-17","effective_on":"2027-03-22","recorded_on":"2027-04-02","result":"lost","replaces":"v1"}
+  ]
+}

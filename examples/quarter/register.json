@@ -1,0 +1,28 @@
+{
+  "schema": "fictional-west/1",
+  "case_id": "R-17",
+  "week_03_reply": "Please send a quote for 10 seats. Stop marketing.",
+  "branch": "north",
+  "inbound_link": {"lead":"L1","opportunity":"O1","case_id":"R-17"},
+  "headers": {
+    "legacy": ["deal_id","amount"],
+    "migrated": ["Open Amount","Opportunity ID"]
+  },
+  "controls_minor": {"R-17":12000,"R-09":9000},
+  "restored_at_W08": {"W04":[12000,"R-17"],"W05":[12000,"R-17"],"W06":[12000,"R-17"],"W07":[12000,"R-17"]},
+  "cuts": [
+    {"id":"W01","date":"2027-01-06","event":"freeze","format":"legacy","pages":[["R-09",9000],["R-17",12000]]},
+    {"id":"W02","date":"2027-01-13","event":"migration","format":"migrated","pages":[[9000,"R-09"],[12000,"R-17"]]},
+    {"id":"W03","date":"2027-01-20","event":"opt-out","format":"migrated","pages":[[9000,"R-09"],[12000,"R-17"]]},
+    {"id":"W04","date":"2027-01-27","event":"lost-page","format":"migrated","pages":[[9000,"R-09"]]},
+    {"id":"W05","date":"2027-02-03","event":"control-check","format":"migrated","pages":[[9000,"R-09"]]},
+    {"id":"W06","date":"2027-02-10","event":"carry-forward","format":"migrated","pages":[[9000,"R-09"]]},
+    {"id":"W07","date":"2027-02-17","event":"operator-takeover","format":"migrated","pages":[[9000,"R-09"]]},
+    {"id":"W08","date":"2027-02-24","event":"restore-and-revise","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]},
+    {"id":"W09","date":"2027-03-03","event":"notice-overdue","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]},
+    {"id":"W10","date":"2027-03-10","event":"renewal-review","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]},
+    {"id":"W11","date":"2027-03-17","event":"shorter-shift","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]},
+    {"id":"W12","date":"2027-03-24","event":"interrupted-delivery","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]},
+    {"id":"W13","date":"2027-03-31","event":"quarter-close","format":"migrated","pages":[[9000,"R-09"],[11000,"R-17"]]}
+  ]
+}
