@@ -85,7 +85,7 @@ flowchart TD
     B -.-> C
 ```
 
-Confirm the same population and period across the migration and close. Evaluate the ranking separately on frozen history before reallocating review capacity.
+Use the [strict weekly review](#prove-which-deals-the-close-covers) to reconcile the migration and close at one cutoff. Evaluate the ranking separately on frozen history before reallocating review capacity.
 
 [CRM Diff](https://github.com/samuelgtm/crm-diff/blob/main/docs/starter.md) · [Weekly Close](https://github.com/ai-gtm-co/weekly-close/blob/main/docs/starter.md) · [Forecast Backtest](https://github.com/ai-gtm-co/forecast-backtest/blob/main/docs/starter.md)
 
@@ -272,9 +272,60 @@ python -I -B -S connect.py run pipeline ../week --save ../week-review.json
 
 Replace every starter file before using supplied evidence. Each tool has its own folder and independent controls. For a saved column mapping, place `weekly-close.columns.json` or the corresponding tool name in the packet root next to `controls.json`. Match populations and dates before interpreting results together.
 
-Outbound, pipeline and quality organize independent reviews into one ordered work list. They do not infer identity, generate missing approvals or convert one tool’s result into another tool’s evidence. For example, a forecast comparison needs history beyond a pair of snapshots.
+Outbound, ordinary pipeline and quality organize independent reviews into one ordered work list. They do not infer identity, generate missing approvals or convert one tool’s result into another tool’s evidence. For example, a forecast comparison needs history beyond a pair of snapshots.
 
 Read `actions` for owner assignments, `steps` for full results and `pending` for skipped reviews. A hold persists across subsequent checks. Invalid or unverified input stops the route. Exit codes follow [the agent interface](agent-run.md). Every path ends in review. No messages, reservations or CRM writes occur.
+
+### Prove which deals the close covers
+
+Run from Revenue Skills with the pinned companions installed as siblings. Append `--tools-dir ../..` to each command for an installation grouped by owner. All checks run locally. Keep the packets, receipts, index and temporary files in approved private storage outside Git and the tools.
+
+~~~sh
+python -I -B -S setup_routes.py pipeline --check
+python -I -B -S connect.py example pipeline --strict
+~~~
+
+**The fictional close matches three deals.** Read `receipt.relationship.shared.population` in the JSON. At the November 30 cutoff, the USD book has 4,672,401 cents including 22,400 already won. The new rule reports 4,650,001 USD cents and 1,824 EUR cents. The scope entry explains why one deal appeared since the previous week. The close is ready for review. CRM Diff still holds a branch dispute and Forecast Backtest still holds a ranking change. Expect **HOLD (3)** for the route. No step authorizes approval or a write.
+
+#### Reopen a one-cent correction
+
+Create two fresh fictional packets. In `../first/weekly-close/current.csv` only, change `4650001` to `4650002`. Leave the second packet intact. Run the remaining commands even when a review exits 3.
+
+~~~sh
+python -I -B -S connect.py init pipeline ../first --strict
+python -I -B -S connect.py init pipeline ../fixed --strict
+~~~
+
+~~~sh
+python -I -B -S connect.py run pipeline ../first --strict --save ../first.json
+python -I -B -S connect.py run pipeline ../fixed --strict --save ../fixed.json
+python -I -B -S route_history.py add ../history.json first ../first.json ../first
+python -I -B -S route_history.py add ../history.json fixed ../fixed.json ../fixed
+python -I -B -S route_history.py list ../history.json
+python -I -B -S route_history.py compare ../history.json first fixed --brief
+~~~
+
+Only Weekly Close moves from HOLD to REVIEW. The other two holds persist. The [history index](#reopen-a-decision-history) replays every original packet, including the reviewed mapping and exact tool revisions. Retain all originals. An unverified cut cannot enter history. Run `python -I -B -S checks/check_close_population.py` to exercise this correction and the refusals automatically in temporary folders.
+
+#### Prepare a supplied cut
+
+1. Start with a new strict packet. Replace all three tools’ fictional evidence. Supply CRM Diff’s paired full exports, confirmed `map.json`, crosswalk, registry and independent steward roster. The roster resolves aliases before comparison. Use the reviewed CRM export map directly. An additional `crm-diff.columns.json` is unsupported here.
+2. Supply Weekly Close’s previous and current exports, independent control and policy. Use the staged system as `policy.source` and the exact CRM cutoff as `policy.current`. Include the full canonical deal roster, including closed deals. Use integer hundredths in USD, EUR, CAD or GBP. Weekly stages other than `won` and `lost` count as open before applying the close window and reporting rule. Record evidence for every membership change. Review and approve `weekly-close.columns.json` even for identical headers.
+3. In `context.json`, set `case_id` to the CRM workspace, `scope` to the common scope and `revision` to the cut label. Have the reviewer maintain `weekly-close.population` in `controls.json` against the original sources. Verify both system names, workspace, scope, UTC cutoff, full population, currency scale 2 and `close_revision` from the weekly policy. Set `approved` to true only after checking the mappings. Keep independent controls and original evidence separately. These checks cannot authenticate a reviewer or prove a live export is fresh.
+4. Record the CRM map revision and SHA-256 digests of the exact approved map, branch crosswalk and weekly profile bytes. The identity digest covers both sides’ alias and primary association tables. The weekly rules digest covers the revision, stages and both inclusion lists. Inspect the proposed `mapping` object against the independent review copy. Compare it to the retained record before accepting it. This command reads the files and leaves approval with the reviewer.
+
+~~~sh
+python -I -B -S connect.py mapping pipeline ../review-copy
+~~~
+
+Run `connect.py run pipeline PACKET --strict --save RECEIPT.json` for each new cut. The flag requires a population control. A packet containing the control always runs the check, including during replay. A legacy pipeline packet without it has independent findings only.
+
+#### Investigate a discrepancy
+
+- Inspect the Weekly Close **step** and its population proof alongside the native weekly `decision`. The decision describes the weekly bridge alone. A successful population check leaves any existing weekly hold in place.
+- A complete comparison lists each mismatched canonical deal once under `differences`. Use its opaque reference, reasons and CSV record numbers (header is 1) to inspect the original source, staged and current rows. A missing side is null. Equal totals can hide a swap. Use `membership_changes` for the separate previous-to-current explanation.
+- For each currency, follow source to staged to current using the two signed deltas. Subtract closed and outside-rule-or-window amounts from current to recover reported value. Disputed figures describe overlapping observations of the same deals. Never add those columns, convert currencies or treat an absent observation as a known zero.
+- `unknown_exposure.deals` counts distinct deals with at least one missing observation. If pages, IDs, mapping, source or cutoff cannot be verified, exposure is unbounded, the count is null and the population proof withholds money. A missing required file can stop the route before a receipt exists. Restore the complete evidence and run a fresh review. Treat both INVALID (2) and UNVERIFIED (4) as stops.
 
 ## Review the repair, one fact at a time
 

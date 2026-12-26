@@ -101,7 +101,9 @@ def identity(result):
     proof = result["receipt"]
     context, shared = proof["context"], proof["relationship"]["shared"]
     binding = next((s["binding"] for s in result["steps"] if "binding" in s), {})
+    population = shared.get("population", {})
     return (context["scope"], context["case_id"], shared.get("reference"), shared.get("event"),
+            population.get("workspace"), population.get("source"), population.get("staged"),
             shared.get("approval_id"), binding.get("identity"), binding.get("clock"), binding.get("unit"))
 
 
@@ -111,6 +113,8 @@ def task_view(task, step):
     if task["state"] == "HOLD":
         counts = {name: facts[name] for name in HOLD_COUNTS.get(task["tool"], ()) if name in facts}
         blockers = dict(codes=[task["reason"] or "HOLD", *facts.get("reasons", [])], counts=counts)
+        if "population" in step:
+            blockers["codes"] += step["population"]["reasons"]
     view = dict(state=task["state"], owner=task["owner"], blockers=blockers, next=task["next"])
     if task["tool"] == "deal-desk":
         view["requested_wait_minutes"] = facts.get("requested_wait_minutes")
@@ -120,7 +124,7 @@ def task_view(task, step):
 def step_evidence(task, step):
     # An assignment is part of the route edition, not a change to every step's inputs.
     return (task["control_sha256"], step.get("decision", step)["input_sha256"],
-            step.get("mapping_sha256"), step.get("source_sha256"))
+            step.get("mapping_sha256"), step.get("source_sha256"), step.get("population"))
 
 
 def difference(before, after):
@@ -164,7 +168,8 @@ def replay_reviews(base, reviews):
         unverified("REFERENCE_PATH", "Supply --before-reference and --after-reference for terms.")
     results = [review.replay(base) for review in reviews]
     tools = connect.ROUTES[route]
-    versions = pin(base, connect.ROOT, tools, connect.MODULES)
+    linked = "population" in results[0]["receipt"]["relationship"]["shared"]
+    versions = pin(base, connect.ROOT, tools, connect.MODULES, linked)
     sources = connect.sources_for(base, tools, connect.PAIRED.get(route))
     identities = [(identity(result), review.checked_scopes(sources, versions))
                   for result, review in zip(results, reviews)]

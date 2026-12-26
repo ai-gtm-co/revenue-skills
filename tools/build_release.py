@@ -150,6 +150,8 @@ def build(dest, by_owner=False):
         run(hub, BIN + ["checks/check_route_compare.py"], timeout=900)
         print("Reopening four saved reviews from extracted artifacts", flush=True)
         run(hub, BIN + ["checks/check_route_history.py"], timeout=900)
+        print("Reconciling weekly populations from extracted artifacts", flush=True)
+        run(hub, BIN + ["checks/check_close_population.py"], timeout=900)
         run(staging/"sales-claim-checker", BIN + ["check_buyer.py","--connected"])
         event = decode(run(staging/"crm-diff", BIN + ["commercial.py", "examples/commercial",
                        "--review","examples/commercial-review.json"])[0])

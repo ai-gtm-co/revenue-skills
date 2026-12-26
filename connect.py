@@ -7,7 +7,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from agent import Parser, Problem, absolute, decode, read, record, write, EXITS
+from agent import Parser, Problem, absolute, decode, read, record, write, EXITS, LIMIT
 
 ROUTES = {
     "correction": ["deal-triage", "approval-graph", "delivery-recovery"],
@@ -67,17 +67,25 @@ def init(base, route, folder, strict=False):
     if folder.exists() or folder.resolve() != folder or any(folder.is_relative_to(checkout(base, s))
                                                            for s in [*tools, "revenue-skills"]):
         raise Problem("FOLDER", "Choose a new private folder outside the tools.")
-    folder.mkdir()
+    population = route == "pipeline" and strict
+    if population and any((p / ".git").exists() for p in folder.parents):
+        raise Problem("FOLDER", "Choose a private folder outside Git.")
+    folder.mkdir(mode=0o700)
     for tool in (["approval-graph"] if route == "correction" else tools):
+        if population and tool == "weekly-close":
+            continue
         extra = ["--strict"] if strict and tool == "deal-desk" else []
         result = call(base, tool, paired, "init", folder / tool, *extra)
         if result["state"] != "COPIED":
             raise Problem("INIT", "Check the destination and checkout.", tool_required=tool)
     controls = {s: defaults(s, paired) for s in tools}
-    write(folder / "controls.json", json.dumps(controls, indent=2).encode(), ".json")
     context = dict(schema="route-scope/1", scope="north",
                    case_id="deal-e9e4bb2e0402636c" if route in ("terms", "inbound", "correction") else route + "-sample",
                    revision="review-1", assignments={})
+    if population:
+        from close_population import example
+        example(folder, controls, context)
+    write(folder / "controls.json", json.dumps(controls, indent=2).encode(), ".json")
     write(folder / "context.json", json.dumps(context, indent=2).encode(), ".json")
     return record(state="COPIED", fictional=True, steps=tools, combined=paired)
 
@@ -96,12 +104,12 @@ def sources_for(base, tools, paired):
     return sources
 
 
-def review(base, route, folder, reference=None, expect=None):
+def review(base, route, folder, reference=None, expect=None, strict=False):
     from route_evidence import digest, make, pin, scope, snapshot
     if folder is None:
         with tempfile.TemporaryDirectory(prefix="route-example-") as tmp:
             demo = Path(tmp) / "packet"
-            init(base, route, demo, strict=route == "terms")
+            init(base, route, demo, strict=strict or route == "terms")
             sample = checkout(base, "deal-desk") / "examples/reviewed-offer.json" if route == "terms" else None
             return dict(review(base, route, demo, sample), fictional=True)
 
@@ -111,14 +119,24 @@ def review(base, route, folder, reference=None, expect=None):
     paired = None if legacy else PAIRED.get(route)
     if set(controls) != set(tools):
         raise Problem("CONTROLS", "Use the controls for this route.")
-    versions = pin(base, ROOT, tools, MODULES)
+    linked = route == "pipeline" and controls["weekly-close"] != {}
+    if linked and (not isinstance(controls["weekly-close"], dict) or set(controls["weekly-close"]) != {"population"}):
+        raise Problem("CONTROLS", "Supply the reviewed population control for this close.")
+    if strict and not linked:
+        raise Problem("CONTROLS", "Supply the reviewed population control for this close.")
+    versions = pin(base, ROOT, tools, MODULES, linked)
     sources = sources_for(base, tools, paired)
 
     def capture():
         return snapshot(folder, route, tools, paired, sources, reference)
 
-    frozen = capture()
-    scope(frozen, tools)  # Reject invalid reviewer assignments before running any work.
+    try:
+        frozen = capture()
+    except Problem as error:
+        if linked and error.data["reason"] == "INPUT_FILE":
+            error.data.update(unknown_exposure=dict(unbounded=True, deals=None))
+        raise
+    context = scope(frozen, tools)  # Reject invalid reviewer assignments before running any work.
     if decode(frozen["controls.json"]) != controls:
         raise Problem("CHANGED", "The route controls changed. Start again.")
     pins = {name: digest(data) for name, data in frozen.items()}
@@ -143,7 +161,7 @@ def review(base, route, folder, reference=None, expect=None):
                 src.mkdir(exist_ok=True)
                 for name, key in SHARED[tool].items():
                     (src / name).write_bytes(frozen["approval-graph/" + key])
-            settings = controls[tool]
+            settings = {} if linked and tool == "weekly-close" else controls[tool]
             if not isinstance(settings, dict) or set(settings) != set(defaults(tool, paired)):
                 raise Problem("CONTROLS", "Check time and capacity settings.", tool_required=tool)
             flags = [x for k, v in settings.items() for x in ("--" + k, str(v))]
@@ -157,7 +175,10 @@ def review(base, route, folder, reference=None, expect=None):
             except Problem as problem:
                 results[tool] = {**problem.data, "tool": tool, "schema": "revenue-agent/1",
                                  "authority": "none", "external_actions": 0}
-    if frozen != capture() or versions != pin(base, ROOT, tools, MODULES):
+        if linked:
+            from close_population import reconcile
+            reconcile(staging, frozen, results, context, checkout(base, "crm-diff"), checkout(base, "weekly-close"))
+    if frozen != capture() or versions != pin(base, ROOT, tools, MODULES, linked):
         return record(state="UNVERIFIED", reason="INPUT_CHANGED", route=route, steps=[], actions=[], pending=tools,
                       next="The packet changed during review. Freeze the complete route again.")
     receipt = make(route, frozen, paired, versions, results)
@@ -182,12 +203,12 @@ def review(base, route, folder, reference=None, expect=None):
 
 def arguments():
     parser = Parser(allow_abbrev=False)
-    parser.add_argument("command", choices=["describe", "example", "init", "run", "compare"])
+    parser.add_argument("command", choices=["describe", "example", "init", "run", "compare", "mapping"])
     parser.add_argument("route", choices=list(ROUTES), nargs="?")
     parser.add_argument("folder", nargs="?")
     parser.add_argument("--save")
     parser.add_argument("--expect", help="A prior review-route/2 result. Refuse any change to the frozen inputs.")
-    parser.add_argument("--strict", action="store_true", help="Create a scoped offer with init terms.")
+    parser.add_argument("--strict", action="store_true", help="Create a scoped offer or check a pipeline population.")
     parser.add_argument("--reference", help="Independently reviewed offer reference outside the packet.")
     parser.add_argument("--tools-dir", help="Parent of trusted installed sources")
     comparison = parser.add_argument_group("compare two review-route/2 receipts against their original packets")
@@ -216,22 +237,36 @@ def main(args=None):
                       parameters=CONTROLS, route_parameters={
                           route: {s: defaults(s, PAIRED.get(route)) for s in tools}
                           for route, tools in ROUTES.items()})
+    if args.command == "mapping":
+        if (args.route != "pipeline" or not args.folder or args.strict or args.reference or args.expect or args.save):
+            raise Problem("ARGUMENTS", "Use mapping pipeline FOLDER to inspect proposed digests.")
+        from close_population import proposed_mapping
+        from route_history import location
+        return record(state="PROPOSED", approved=False, mapping=proposed_mapping(location(args.folder)),
+                      next="Check column meanings, units, aliases, stages and crosswalk against independent records.")
     if not args.route or bool(args.folder) != (args.command in ("run", "init")):
         raise Problem("ARGUMENTS", "Use example ROUTE or init/run ROUTE FOLDER.")
     folder = absolute(args.folder) if args.folder else None
-    if ((args.strict and (args.command, args.route) != ("init", "terms"))
+    if ((args.strict and (args.command, args.route) != ("init", "terms") and args.route != "pipeline")
             or (args.reference and (args.command, args.route) != ("run", "terms"))
             or (args.expect and args.command != "run")):
-        raise Problem("ARGUMENTS", "Use --strict with init terms, --reference with run terms or --expect with run.")
+        raise Problem("ARGUMENTS", "Use --strict with init terms or pipeline, --reference with run terms or --expect with run.")
     if args.command == "init":
         return init(base, args.route, folder, strict=args.strict)
     output = review(base, args.route, folder, absolute(args.reference) if args.reference else None,
-                    absolute(args.expect) if args.expect else None)
+                    absolute(args.expect) if args.expect else None, strict=args.strict)
     if args.save:
         dest = absolute(args.save)
         if any(dest.is_relative_to(checkout(base, s)) for s in ROUTES[args.route]):
             raise Problem("OUTPUT_PATH", "Save outside the tool checkouts.")
-        write(dest, (json.dumps(output, indent=2) + "\n").encode(), ".json")
+        population = args.route == "pipeline" and (args.strict or any(
+            "population" in step for step in output.get("steps", [])))
+        if population and folder and dest.is_relative_to(folder):
+            raise Problem("OUTPUT_PATH", "Keep the close receipt outside the original packet.")
+        data = (json.dumps(output, indent=2) + "\n").encode()
+        if population and len(data) > LIMIT:
+            raise Problem("SIZE", "Use a smaller complete scope so history can replay the saved review.")
+        write(dest, data, ".json")
     return output
 
 

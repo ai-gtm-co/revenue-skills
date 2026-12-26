@@ -15,7 +15,7 @@ def digest(data):
         data, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()).hexdigest()
 
 
-def pin(base, root, names, modules):
+def pin(base, root, names, modules, linked=False):
     """Validate companions before running them. Pin the hub by the bytes of its own entry points."""
     import setup_routes
     from connect import checkout
@@ -36,6 +36,9 @@ def pin(base, root, names, modules):
             revision = lock[tool]["revision"]
         spec = path / name / "workflow.json" if name in modules else path / "workflow.json"
         pins[name] = dict(edition=decode(read(spec))["version"], revision=revision)
+    if linked:
+        pins["weekly-close"]["population_revision"] = digest({
+            k: digest(read(root / k)) for k in ("close_population.py", "connect.py", "route_evidence.py")})
     return pins
 
 
@@ -77,6 +80,13 @@ def scope(files, tools):
 
 def relationship(route, files, paired, steps, context):
     """Business approvals remain independent even where an object and revision are shared."""
+    if route == "pipeline" and "population" in steps["weekly-close"]:
+        proof = steps["weekly-close"]["population"]
+        verified = proof["state"] != "UNVERIFIED"
+        return dict(state="SHARED_CONTEXT" if verified else "UNVERIFIED",
+                    checked=["close_population"] if verified else [],
+                    shared=dict(reference=context["case_id"] if context else None, population=proof),
+                    independent=["forecast-backtest"] if verified else list(steps))
     if route in ("pipeline", "quality", "outbound"):
         return dict(state="INDEPENDENT", checked=[], shared={}, independent=list(steps))
     failure = dict(state="UNVERIFIED", checked=[], shared={}, independent=list(steps))
