@@ -1,5 +1,8 @@
 """Rehearse a terms review, a reviewer change and an unrelated branch packet offline."""
+import argparse
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,14 +19,20 @@ def write(path, obj):
     path.write_text(json.dumps(obj), encoding="utf-8")
 
 
-def check():
-    base = ROOT.parent
+def check(base):
+    # A relative parent must select the same pinned bytes as its absolute equivalent.
+    relative = os.path.relpath(base, ROOT)
+    result = subprocess.run([sys.executable, "-I", "-B", "-S", "replay.py", "terms", "--stage", "after",
+                             "--tools-dir", relative], cwd=ROOT, capture_output=True, timeout=90)
+    replay = json.loads(result.stdout)
+    assert result.returncode == 3 and replay["state"] == "HOLD" and replay["focus_state"] == "REVIEW", replay
+    assert replay["authority"] == "none" and replay["external_actions"] == 0
     with TemporaryDirectory() as work:
         tmp = Path(work)
         folder = tmp / "terms"
         init(base, "terms", folder, strict=True)
         ref = tmp / "independent.json"
-        register = json.loads((base / "deal-desk/examples/reviewed-offer.json").read_bytes())
+        register = json.loads((connect.checkout(base, "deal-desk") / "examples/reviewed-offer.json").read_bytes())
         write(ref, register)
 
         def run(expected, prior=None):
@@ -95,4 +104,6 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--tools-dir", default=ROOT.parent)
+    check(Path(os.path.abspath(parser.parse_args().tools_dir)))

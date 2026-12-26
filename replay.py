@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT / "workflows")]
 import connect
-from agent import EXITS, Problem, decode, read
+from agent import EXITS, Problem, absolute, decode, read
 from ops_io import require
 from recipes import renewals
 from workspace import load, workspace
@@ -117,7 +117,7 @@ def main():
     parser.add_argument("--brief", action="store_true", help="Print the operator summary instead of JSON.")
     args = parser.parse_args()
     try:
-        result = replay(args.case, args.stage, args.tools_dir.absolute())
+        result = replay(args.case, args.stage, absolute(args.tools_dir))
     except (Problem, ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
         result = dict(schema="decision-replay/1", state="UNVERIFIED", authority="none", external_actions=0,
                       reason=error.data["reason"] if isinstance(error, Problem) else "CHECK_EXAMPLE_INPUTS",
