@@ -82,6 +82,20 @@ def init(base, route, folder, strict=False):
     return record(state="COPIED", fictional=True, steps=tools, combined=paired)
 
 
+def sources_for(base, tools, paired):
+    sources = {}
+    for tool in tools:
+        spec = checkout(base, tool)
+        if tool in MODULES:
+            spec /= tool
+        sources[tool] = list(decode(read(spec / "workflow.json"))["inputs"])
+    if paired == "lead-routing":
+        sources[paired] += ["branch-queue.json", "review-links.csv"]
+    if paired == "deal-desk":
+        sources[paired].append("policy.json")
+    return sources
+
+
 def review(base, route, folder, reference=None, expect=None):
     from route_evidence import digest, make, pin, scope, snapshot
     if folder is None:
@@ -98,16 +112,7 @@ def review(base, route, folder, reference=None, expect=None):
     if set(controls) != set(tools):
         raise Problem("CONTROLS", "Use the controls for this route.")
     versions = pin(base, ROOT, tools, MODULES)
-    sources = {}
-    for tool in tools:
-        spec = checkout(base, tool)
-        if tool in MODULES:
-            spec /= tool
-        sources[tool] = list(decode(read(spec / "workflow.json"))["inputs"])
-    if paired == "lead-routing":
-        sources[paired] += ["branch-queue.json", "review-links.csv"]
-    if paired == "deal-desk":
-        sources[paired].append("policy.json")
+    sources = sources_for(base, tools, paired)
 
     def capture():
         return snapshot(folder, route, tools, paired, sources, reference)
@@ -175,9 +180,9 @@ def review(base, route, folder, reference=None, expect=None):
                   reason=reason, next=message)
 
 
-def main():
+def arguments():
     parser = Parser(allow_abbrev=False)
-    parser.add_argument("command", choices=["describe", "example", "init", "run"])
+    parser.add_argument("command", choices=["describe", "example", "init", "run", "compare"])
     parser.add_argument("route", choices=list(ROUTES), nargs="?")
     parser.add_argument("folder", nargs="?")
     parser.add_argument("--save")
@@ -185,7 +190,27 @@ def main():
     parser.add_argument("--strict", action="store_true", help="Create a scoped offer with init terms.")
     parser.add_argument("--reference", help="Independently reviewed offer reference outside the packet.")
     parser.add_argument("--tools-dir", help="Parent of trusted installed sources")
-    args = parser.parse_args()
+    comparison = parser.add_argument_group("compare two review-route/2 receipts against their original packets")
+    for side in ("before", "after"):
+        comparison.add_argument("--" + side, nargs=2, metavar=("RECEIPT", "PACKET"), type=absolute)
+        comparison.add_argument("--" + side + "-reference", metavar="FILE", type=absolute,
+                                help="Separate offer register for this terms packet.")
+    comparison.add_argument("--brief", action="store_true", help="Print the comparison for an operator.")
+    return parser.parse_args()
+
+
+def main(args=None):
+    if args is None:
+        args = arguments()
+    base = absolute(args.tools_dir) if args.tools_dir else ROOT.parent
+    if args.command == "compare":
+        from route_compare import compare
+        if (not args.before or not args.after or args.route or args.folder or args.strict
+                or args.save is not None or args.expect is not None or args.reference is not None):
+            raise Problem("ARGUMENTS", "Use compare --before RECEIPT PACKET --after RECEIPT PACKET.")
+        return compare(base, args.before, args.after, args.before_reference, args.after_reference)
+    if args.before or args.after or args.before_reference or args.after_reference or args.brief:
+        raise Problem("ARGUMENTS", "Use the comparison options only with compare.")
     if args.command == "describe":
         return record(state="DESCRIBED", routes=ROUTES, modules=MODULES, paired=PAIRED,
                       parameters=CONTROLS, route_parameters={
@@ -193,7 +218,6 @@ def main():
                           for route, tools in ROUTES.items()})
     if not args.route or bool(args.folder) != (args.command in ("run", "init")):
         raise Problem("ARGUMENTS", "Use example ROUTE or init/run ROUTE FOLDER.")
-    base = absolute(args.tools_dir) if args.tools_dir else ROOT.parent
     folder = absolute(args.folder) if args.folder else None
     if ((args.strict and (args.command, args.route) != ("init", "terms"))
             or (args.reference and (args.command, args.route) != ("run", "terms"))
@@ -212,13 +236,19 @@ def main():
 
 
 if __name__ == "__main__":
+    args = None
     try:
-        response = main()
+        args = arguments()
+        response = main(args)
     except Problem as error:
         if error.data["reason"] in ("INPUT_FILE", "PIN_DRIFT", "CHANGED", "REFERENCE_PATH"):
             error.data["state"] = "UNVERIFIED"
         response = record(**error.data)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, subprocess.SubprocessError):
         response = record(state="INVALID", reason="PACKET", next="Check the input packet and local runtimes.")
-    print(json.dumps(response))
+    if args and args.command == "compare" and args.brief:
+        from route_compare import brief
+        print("\n".join(brief(response)))
+    else:
+        print(json.dumps(response))
     raise SystemExit(EXITS.get(response["state"], 0))

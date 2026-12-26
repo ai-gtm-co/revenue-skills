@@ -154,6 +154,59 @@ A changed packet during execution withholds task output. A changed input revisio
 
 Each route freezes every required input, control and approved column map before running any step. Its execution folder contains only those files. Recheck after the run and compare the evidence fingerprint on resume. If anything changed, start a fresh review. Changing the owner changes the evidence edition while preserving the task key. Old independent packets cannot establish a joined approval. Run the [paired offer check](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md) for a price and timing decision.
 
+## Compare two saved reviews
+
+Keep each receipt with the **original packet for that review**. Use the full JSON from `connect.py run --save` or its `review-route/2` receipt. A `decision-replay/1` summary omits evidence needed for comparison. The command reads both sides, replays the pinned tools in temporary folders and prints to stdout. It has no save or dispatch option.
+
+~~~sh
+python -I -B -S connect.py compare --before ../first.json ../first --after ../second.json ../second
+~~~
+
+For `terms`, also pass `--before-reference FILE --after-reference FILE`. Use the independently reviewed register for each side, outside its packet. The same file works when the register has not changed. Add `--brief` for the operator view. Add `--tools-dir ../..` for the grouped layout.
+
+### Try the fictional quote in PowerShell
+
+Run from the grouped hub. For flat siblings set `$tools = ".."` and `$reference = "../deal-desk/examples/reviewed-offer.json"`. The example creates a new temporary workspace and leaves both packets there for inspection. Both saves and both comparisons intentionally exit 3.
+
+~~~powershell
+$tools = "../.."
+$reference = "$tools/MotiveGraph/deal-desk/examples/reviewed-offer.json"
+$work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $work | Out-Null
+foreach ($stage in "before", "after") {
+    $packet = "$work/$stage"
+    python -I -B -S connect.py init terms $packet --strict --tools-dir $tools
+    $path = "$packet/deal-desk/policy.json"
+    $data = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+    $data.policy.delay = if ($stage -eq "before") { 3 } else { 2 }
+    [IO.File]::WriteAllText($path, ($data | ConvertTo-Json -Depth 10))
+    python -I -B -S connect.py run terms $packet --reference $reference --save "$work/$stage.json" --tools-dir $tools
+}
+$pair = @("--before", "$work/before.json", "$work/before",
+          "--after", "$work/after.json", "$work/after",
+          "--before-reference", $reference, "--after-reference", $reference, "--tools-dir", $tools)
+python -I -B -S connect.py compare @pair
+python -I -B -S connect.py compare @pair --brief
+~~~
+
+At minute seven, a three-minute wait reaches expiry. Waiting two minutes moves Deal Desk from HOLD to REVIEW. Approval Graph still needs the **Approval register owner** to review dependencies. The whole route stays HOLD and approval stays `NOT_GRANTED`.
+
+### Read the comparison
+
+The JSON uses the `revenue-agent/1` envelope with `comparison` set to `review-route-comparison/1`. `before` and `after` describe the whole route. `state` and the exit code follow the second review. REVIEW exits 0 and HOLD exits 3. Neither grants permission.
+
+- `changed_inputs` lists changed packet paths, including controls, maps, context and the separate register (`@reference`). The two evidence hashes identify the route editions.
+- `changes` matches tasks by `task_key`. Each row separates reassignment, step evidence, state and blockers. Held steps include reason codes and selected counts when available. A reviewer change can change the route fingerprint while leaving step evidence and the task key intact.
+- `held` lists all current holds, including unchanged ones. `next_owner` and `next` follow the first held step in route order, or the first review when none is held. Comparing a review to itself gives an empty `changes` list and keeps existing holds visible.
+
+Supply a scoped `context.json` for each side. For linked routes the case ID must match the branch reference. Legacy independent inbound and terms packets cannot establish that link. Pipeline, quality and outbound checks stay independent. Each tool's JSON inputs keep their own declared scope, case ID and currency across reviews. The tools can cover different populations from one another.
+
+Different routes, scopes, cases, linked decision identities or unsupported receipt schemas are INVALID (2). Missing or ambiguous task keys, stale packets or revisions, altered results and unverified links withhold task output (UNVERIFIED, 4). Each side must reproduce its own inputs, tool revisions, decisions and assignments, including the saved wrapper's steps and actions when present. The quality route also checks the hub entry points, so a code update can require fresh receipts.
+
+Keep the original evidence trusted and separate. Replay cannot authenticate the reviewer, establish source independence or prove an export is current in another system. No messages, approvals or record changes occur.
+
+With all companions installed as siblings, run `python -I -B -S checks/check_route_compare.py` to test all six routes offline. Add `--tools-dir ../..` for the grouped layout.
+
 ## Trace a correction
 
 Run from Revenue Skills with Python 3.12. Install the runtime listed by each tool. Routes containing JavaScript tools also use Node.js 22.18.
