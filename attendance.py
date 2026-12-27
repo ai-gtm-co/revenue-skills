@@ -1,7 +1,9 @@
 """Reconcile supplied monthly USD spend with unique confirmed attendees offline."""
 import argparse
 from collections import Counter, defaultdict
+import csv
 from datetime import datetime
+from io import StringIO
 import json
 from pathlib import Path
 import re
@@ -10,6 +12,14 @@ import sys
 SCHEMA = "campaign-attendance/1"
 DEMO = Path(__file__).resolve().parent / "examples/attendance.json"
 LIMIT = 4 * 1024 * 1024
+ROW_LIMIT = 5000
+CSV_FILES = {
+    "periods": ("Spend.csv", ("Month", "GL code", "Line memo", "Net USD")),
+    "events": ("Events.csv", ("Session", "Title", "Starts UTC", "Ends UTC")),
+    "registrations": ("Bookings.csv", ("Booking", "Session", "CRM Contact", "Cancelled UTC")),
+    "contacts": ("Reviewed contacts.csv", ("CRM Contact", "Person", "Roster Ref")),
+    "checkins": ("Entry.csv", ("Entry ID", "Booking", "First Scan UTC")),
+}
 FIELDS = {
     "periods": "id spend_minor",
     "events": "id start end",
@@ -46,12 +56,103 @@ def instant(value, where):
     raise Invalid(f"{where} needs a UTC timestamp in YYYY-MM-DDTHH:MM:SSZ form.")
 
 
-def rows(data, table):
+def csv_paths(folder):
+    paths = {key: folder / name for key, (name, _) in CSV_FILES.items()}
+    for key, alternate in (("periods", "Ledger.csv"), ("events", "Sessions.csv")):
+        if (folder / alternate).exists():
+            require(not paths[key].exists(), f"Supply only one of {paths[key].name} and {alternate}.")
+            paths[key] = folder / alternate
+    return paths
+
+
+def csv_rows(paths, table):
+    path = paths[table]
+    name, fields = path.name, CSV_FILES[table][1]
+    try:
+        require(path.is_file(), f"Supply {name} as a regular file in the --csv-dir folder.")
+        with path.open("rb") as stream:
+            raw = stream.read(LIMIT + 1)
+        require(len(raw) <= LIMIT, f"Use at most 4 MiB for {name}.")
+        reader = csv.reader(StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+        header = next(reader, [])
+        require(len(header) == len(fields) and set(header) == set(fields),
+                f"Use these headers once each in {name}: {', '.join(fields)}.")
+        for number, values in enumerate(reader, 1):
+            where = f"{name} row {number}"
+            require(number <= ROW_LIMIT, f"Supply up to {ROW_LIMIT} data rows in {name}.")
+            require(len(values) == len(fields), f"Check the {len(fields)} columns and quoting in {where}.")
+            require(all("\0" not in value for value in values), f"Remove null characters from {where}.")
+            yield dict(zip(header, values)), where
+    except OSError:
+        raise Invalid(f"Check local read access to {name} in the --csv-dir folder.") from None
+    except UnicodeDecodeError:
+        raise Invalid(f"Save {name} as UTF-8 CSV.") from None
+    except csv.Error:
+        raise Invalid(f"Check CSV quoting and field lengths in {name} near line {reader.line_num}.") from None
+
+
+def check_month(month, where):
+    require(re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month) and month[:4] != "0000",
+            f"Use YYYY-MM in {where}.")
+
+
+def usd_cents(value, where):
+    match = re.fullmatch(r"(-?)([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.([0-9]{1,2}))?", value)
+    require(match, f"Check Net USD in {where}. Use 1234.56 or quoted thousands.")
+    sign, whole, fraction = match.groups()
+    digits = whole.replace(",", "").lstrip("0") + (fraction or "").ljust(2, "0")
+    require(len(digits) <= 13 and int(digits) <= 10**12, f"Limit Net USD in {where} to 10^12 cents either way.")
+    cents = int(digits)
+    return -cents if sign else cents
+
+
+def load_csv(paths):
+    spend = defaultdict(int)
+    seen = set()
+    for row, where in csv_rows(paths, "periods"):
+        month = row["Month"]
+        check_month(month, where)
+        require(row["GL code"].strip(), f"Supply a GL code in {where}.")
+        cents = usd_cents(row["Net USD"], where)
+        line = month, row["GL code"], row["Line memo"], cents
+        require(line not in seen, f"Check the repeated ledger line in {where}. Distinguish separate line memos.")
+        seen.add(line)
+        spend[month] += cents
+
+    contacts, identities = {}, {}
+    for row, where in csv_rows(paths, "contacts"):
+        contact, person, ref = row["CRM Contact"], row["Person"], row["Roster Ref"]
+        require(identifier(contact), f"Check CRM Contact in {where}.")
+        require(contact not in contacts, f"Remove the repeated CRM Contact in {where}.")
+        if person or ref:
+            require(identifier(person) and identifier(ref), f"Supply both Person and Roster Ref or neither in {where}.")
+            require(identities.setdefault(ref, person) == person, f"Conflicting Roster Ref in {where}.")
+        contacts[contact] = person or None, ref or None
+
+    registrations = []
+    for row, where in csv_rows(paths, "registrations"):
+        contact = row["CRM Contact"]
+        require(not contact or identifier(contact), f"Check CRM Contact in {where}.")
+        person, ref = contacts.get(contact, (None, None))
+        registrations.append(dict(id=row["Booking"], event=row["Session"], person=person,
+                                  identity_ref=ref, cancelled_at=row["Cancelled UTC"] or None))
+    return dict(
+        periods=[dict(id=month, spend_minor=cents) for month, cents in spend.items()],
+        events=[dict(id=row["Session"], start=row["Starts UTC"], end=row["Ends UTC"])
+                for row, _ in csv_rows(paths, "events")],
+        registrations=registrations,
+        checkins=[dict(id=row["Entry ID"], registration=row["Booking"], at=row["First Scan UTC"])
+                  for row, _ in csv_rows(paths, "checkins")],
+    )
+
+
+def rows(data, table, paths):
     source = data[table]
-    require(isinstance(source, list) and len(source) <= 5000, f"Supply up to 5000 rows in {table}.")
+    require(isinstance(source, list) and len(source) <= ROW_LIMIT, f"Supply up to {ROW_LIMIT} rows in {table}.")
+    label = paths[table].name if paths else table
     seen = {}
     for number, row in enumerate(source, 1):
-        where = f"{table} row {number}"
+        where = f"{label} row {number}"
         require(isinstance(row, dict) and row.keys() == set(FIELDS[table].split()),
                 f"{where} must match the documented fields ({FIELDS[table]}).")
         key = row["id"]
@@ -62,35 +163,46 @@ def rows(data, table):
         yield row, where
 
 
-def load(path):
-    require(path.is_file(), "Choose a regular local JSON file.")
+def load_json(path):
+    require(path.is_file(), "Choose a regular local JSON file or use --csv-dir FOLDER for CSV exports.")
     with path.open("rb") as stream:
         raw = stream.read(LIMIT + 1)
     require(len(raw) <= LIMIT, "Use a file of at most 4 MiB.")
-    data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object)
+    try:
+        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        raise Invalid("Check UTF-8 JSON syntax for --input. For CSV exports use --csv-dir FOLDER.") from None
     require(isinstance(data, dict) and data.keys() == {"schema", "currency", *FIELDS}
             and data["schema"] == SCHEMA and data["currency"] == "USD",
             "Use the campaign-attendance/1 fields and one USD ledger.")
+    return data
+
+
+def load(path, csv_input=False):
+    paths = csv_paths(path) if csv_input else None
+    data = load_csv(paths) if paths else load_json(path)
+    prefix = paths["periods"].name + ": " if paths else ""
     spend = {}
-    for row, where in rows(data, "periods"):
+    for row, where in rows(data, "periods", paths):
         month, cents = row["id"], row["spend_minor"]
-        require(re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month) and month[:4] != "0000",
-                f"Use YYYY-MM in {where}.")
-        require(type(cents) is int and 0 <= cents <= 10**12, f"Check integer USD cents in {where}.")
+        check_month(month, where)
+        require(type(cents) is int and 0 <= cents <= 10**12,
+                prefix + "Check monthly net totals. Use 0 through 10^12 USD cents per month."
+                if csv_input else f"Check integer USD cents in {where}.")
         spend[month] = cents
     months = sorted(int(m[:4]) * 12 + int(m[5:]) for m in spend)
     require(months and months[-1] - months[0] + 1 == len(months),
-            "Include every month in the range, even with zero events or spend.")
+            prefix + "Include every month in the range, even with zero events or spend.")
 
     events = {}
-    for row, where in rows(data, "events"):
+    for row, where in rows(data, "events", paths):
         start, end = (instant(row[k], f"{where} {k}") for k in ("start", "end"))
         month = row["start"][:7]
         require(start < end and month in spend, f"Check the event interval and spend month for {where}.")
         events[row["id"]] = month, start, end
 
     registrations, identities = {}, {}
-    for row, where in rows(data, "registrations"):
+    for row, where in rows(data, "registrations", paths):
         event, person, ref = row["event"], row["person"], row["identity_ref"]
         require(identifier(event) and event in events, f"Check the event for {where}.")
         if person is not None or ref is not None:
@@ -102,7 +214,7 @@ def load(path):
         registrations[row["id"]] = row, cancelled
 
     checkins = {}
-    for row, where in rows(data, "checkins"):
+    for row, where in rows(data, "checkins", paths):
         key = row["registration"]
         require(identifier(key) and key in registrations, f"Check the registration for {where}.")
         require(key not in checkins, f"Supply only the first confirmed check-in per registration in {where}.")
@@ -144,8 +256,8 @@ def summarize(cents, event_count, records):
                 cost_per_attendee_minor=None if held else per_person(cents, len(attendees)), next=action)
 
 
-def reconcile(path, private):
-    spend, events, registrations, checkins = load(path)
+def reconcile(path, private, csv_input=False):
+    spend, events, registrations, checkins = load(path, csv_input)
     trace = []
     by_month = defaultdict(list)
     for key, (row, cancelled) in sorted(registrations.items()):
@@ -199,11 +311,14 @@ def main():
     source = cli.add_mutually_exclusive_group(required=True)
     source.add_argument("--demo", action="store_true")
     source.add_argument("--input", type=Path, help="Local campaign-attendance/1 JSON file")
+    source.add_argument("--csv-dir", type=Path, metavar="FOLDER",
+                        help="Local folder with Spend, Events, Bookings, Reviewed contacts and Entry CSV files")
     cli.add_argument("--private", action="store_true", help="Include registration decisions and evidence IDs")
     cli.add_argument("--json", action="store_true", help="Include all counts and costs")
     args = cli.parse_args()
     try:
-        result = reconcile(DEMO if args.demo else args.input, args.private)
+        path = DEMO if args.demo else args.csv_dir or args.input
+        result = reconcile(path, args.private, csv_input=args.csv_dir is not None)
     except Invalid as err:
         result = dict(state="INVALID", error=str(err))
     except (OSError, ValueError, RecursionError):

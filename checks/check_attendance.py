@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 CMD = [sys.executable, "-I", "-B", "-S", ROOT / "attendance.py"]
 DEMO = json.loads((ROOT / "examples/attendance.json").read_text(encoding="utf-8"))
+CSV_DIR = ROOT / "examples/attendance-csv"
 
 
 def check(folder):
@@ -128,7 +129,102 @@ def check(folder):
     run(b"\xff", 2)
 
 
+def check_csv(folder):
+    source = Path(folder) / "fictional exports"
+    source.mkdir()
+    files = {p.name: p.read_text(encoding="utf-8") for p in CSV_DIR.glob("*.csv")}
+    ledger, sessions, bookings, contacts, entry = (
+        "Spend.csv", "Events.csv", "Bookings.csv", "Reviewed contacts.csv", "Entry.csv")
+    assert set(files) == {ledger, sessions, bookings, contacts, entry}
+
+    def run(code=0, *, changes=None, include_trace=False, single=False):
+        expected = {}
+        for name, value in (files | (changes or {})).items():
+            path = source / name
+            if value is None:
+                path.unlink(missing_ok=True)
+                continue
+            expected[name] = value if isinstance(value, bytes) else value.encode("utf-8-sig")
+            path.write_bytes(expected[name])
+        args = ["--input", source / ledger] if single else ["--csv-dir", source]
+        if include_trace:
+            args.append("--private")
+        proc = subprocess.run([*CMD, *args, "--json"], cwd=folder, capture_output=True, timeout=10)
+        assert proc.returncode == code and not proc.stderr, (proc.stdout, proc.stderr)
+        assert {p.name: p.read_bytes() for p in source.iterdir()} == expected
+        result = json.loads(proc.stdout)
+        assert result["mode"] == "local" and result["authority"] == "none" and result["external_actions"] == 0
+        assert result["state"] == {0: "REVIEW", 2: "INVALID", 3: "HOLD"}[code]
+        assert all(token not in proc.stdout for token in
+                   (b"fictional exports", b"LinkA", b"stage hire", b"Moon Workshop", b"SecretValue"))
+        if code == 2:
+            assert result["error"] and not {"trace", "periods", "total"} & result.keys()
+        if not include_trace or code == 2:
+            assert "trace" not in result
+            assert all(token not in proc.stdout for token in (b"Pass1", b"Comet", b"Map51", b"Orbit7", b"Gate1"))
+        return result
+
+    report = run()
+    reordered = "Booking,Entry ID,First Scan UTC\n" + "".join(
+        f"Pass{i},Gate{i},2027-01-15T09:0{i-1}:00Z\n" for i in range(1, 4))
+    assert run(changes={entry: reordered.encode()}) == report
+    jan, feb, mar = report["periods"]
+    assert [p["spend_minor"] for p in (jan, feb, mar)] == [124000, 0, 1001]
+    assert feb["events"] == mar["events"] == 0
+    assert feb["cost_per_attendee_minor"] is mar["cost_per_attendee_minor"] is None
+    total = report["total"]
+    assert total["spend_minor"] == 125001 and total["cost_per_attendee_minor"] == 62501
+    assert total["valid_registrations"] == total["checkins"] == 3 and total["cancelled"] == 1
+    assert total["unique_attendees"] == total["unique_registrants"] == 2
+    detailed = run(include_trace=True)
+    assert detailed["total"] == total
+    assert [r["decision"] for r in detailed["trace"]] == ["ATTENDED"] * 3 + ["CANCELLED"]
+    assert detailed["trace"][0]["identity_ref"] == "Map51"
+    assert detailed["trace"][0]["checkin"]["id"] == "Gate1"
+    empty = run(changes={k: v.splitlines()[0] for k, v in files.items() if k != ledger})
+    assert empty["total"]["events"] == 0 and empty["total"]["spend_minor"] == 125001
+    for changes in ({bookings: files[bookings].replace("LinkA", "")},
+                    {bookings: files[bookings].replace("LinkA", "Missing")},
+                    {contacts: files[contacts].replace("LinkA,Comet,Map51", "LinkA,,")}):
+        held = run(3, changes=changes)
+        assert held["total"]["identity_pending"] == 1
+        assert held["total"]["cost_per_attendee_minor"] is held["total"]["cost_per_registrant_minor"] is None
+    conflict = run(3, changes={entry: files[entry].replace("Pass1", "Pass4")})
+    assert conflict["total"]["cancellation_conflicts"] == 1
+
+    assert "--csv-dir" in run(2, single=True)["error"]
+    for name, content in files.items():
+        assert name in run(2, changes={name: None})["error"]
+        repeated = content.rstrip() + "\n" + content.splitlines()[1]
+        assert name in run(2, changes={name: repeated})["error"]
+    for name, old, new in [
+        (ledger, "Net USD", "GL code"), (ledger, "GL code", "SecretValue"),
+        (ledger, "2027-01", "2027-13"), (ledger, "6100", ""),
+        (ledger, "1,200.11", "12,00.11"), (ledger, "1,200.11", "1.234"),
+        (ledger, "1,200.11", "1e2"), (ledger, "1,200.11", "SecretValue"),
+        (ledger, "10.01", "-0.01"), (ledger, "10.01", "10000000000.01"),
+        (sessions, "09:00:00Z", "10:00:00Z"), (sessions, "09:00:00Z", "09:00"),
+        (bookings, "Orbit7", "SecretValue"), (bookings, "LinkA", "bad id"),
+        (bookings, "LinkA,", "LinkA,SecretValue"), (contacts, "Map51", ""),
+        (contacts, "Map52", "Map51"), (entry, "Pass1", "SecretValue"),
+        (entry, "Pass1", "Pass2"), (entry, "09:00:00Z", "10:00:00Z"),
+    ]:
+        assert old in files[name]
+        assert name in run(2, changes={name: files[name].replace(old, new, 1)}, include_trace=True)["error"]
+    for bad in (b"\xff", b"x" * (4 * 1024 * 1024 + 1), files[entry].rstrip() + '\n"unfinished',
+                files[entry].replace("Pass1", "Pass1,extra"), files[entry].replace("Gate1,", ""),
+                files[entry].splitlines()[0] + "\n" + "Gate1,Pass1,2027-01-15T09:00:00Z\n" * 5001):
+        assert entry in run(2, changes={entry: bad})["error"]
+    gap = files[ledger].replace("2027-02", "2027-04")
+    assert "every month" in run(2, changes={ledger: gap})["error"]
+    for name, alternate in [(ledger, "Ledger.csv"), (sessions, "Sessions.csv")]:
+        assert run(changes={name: None, alternate: files[name]}) == report
+        assert "only one" in run(2, changes={alternate: files[name]})["error"]
+        (source / alternate).unlink()
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as work:
         check(work)
+        check_csv(work)
     print("Attendance checks passed.")

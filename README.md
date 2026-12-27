@@ -25,8 +25,8 @@ Choose a new output path outside all repositories. Keep team files private. [Ask
 
 | Question | What to change | Source needed |
 | --- | --- | --- |
-| [What did each confirmed attendee cost?](docs/attendance.md) | Increase spend in a period with no events and check the overall cost. | Revenue Skills |
-| [Which seat count was known at the time?](https://github.com/samuelgtm/crm-diff/blob/c1222949ca6be2d6560069e847aff3f6a40396b6/docs/correction.md) | Move the recording cutoff by one second without changing the effective date. | CRM Diff |
+| [What did each confirmed attendee cost?](docs/attendance.md) | Increase spend in a period with no events and check the overall cost. | Revenue Skills · five CSV exports or one JSON file |
+| [Which seat count was known at the time?](https://github.com/samuelgtm/crm-diff/blob/a974586b378e732b081a86857233e040e953a78a/docs/correction.md) | Move the recording cutoff by one second without changing the effective date. | CRM Diff |
 | [Can R-17 move from north to west?](docs/portable.md) | Withdraw consent and see who must review the hold. | Revenue Skills, Approval Graph and Delivery Recovery |
 
 For the original exception CSV, run `python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv`. The [five-row example](examples/workspace/opportunities.csv) flags D12 on row 3. Keep the coverage summary with that CSV.

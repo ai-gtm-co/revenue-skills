@@ -14,9 +14,17 @@ extract source ZIPs, remove the revision suffix from each folder name.
 | `MotiveGraph/approval-graph` | [9a65acf · consent rules and register](https://github.com/MotiveGraph/approval-graph/tree/9a65acf21ad5934e86a001e3be392ef775986964) |
 | `MotiveGraph/delivery-recovery` | [5f46c1a · simulator and recovery ledger](https://github.com/MotiveGraph/delivery-recovery/tree/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429) |
 
-Run from `ai-gtm-co/revenue-skills` in PowerShell. Once the sources are
-in place, everything runs offline without accounts, secrets or a prior
-run. This preview leaves the release lock alone.
+**If you downloaded only Revenue Skills**, get the [Approval Graph ZIP](https://github.com/MotiveGraph/approval-graph/archive/9a65acf21ad5934e86a001e3be392ef775986964.zip) and [Delivery Recovery ZIP](https://github.com/MotiveGraph/delivery-recovery/archive/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429.zip) from the pinned sources above. Place `MotiveGraph` beside `ai-gtm-co`. Check the layout from the Revenue Skills root in PowerShell before running a simulation.
+
+~~~powershell
+Test-Path ../../MotiveGraph/approval-graph/consent.py
+Test-Path ../../MotiveGraph/delivery-recovery/reviewed_flow.py
+python -I -B -S portable.py list
+~~~
+
+Expect two `True` values and a list of four tools. If you see `CHECK_SOURCES` (2), verify both folder names, revisions and extracted contents. This preview runs offline once the sources are in place. It needs no account, secrets or previous run and leaves the release lock alone.
+
+## Change consent
 
 ~~~powershell
 '{"case":"ordinary"}' | python -I -B -S portable.py call simulate
@@ -45,6 +53,8 @@ controller to review the withdrawal. The register still matches, but
 the grant is no longer valid. A caller cannot supply a replacement grant.
 
 ## When is a retry safe?
+
+`compare` checks the initial evidence. An unchanged result there cannot confirm delivery. Use `simulate` to exercise the provider response and readback. To resume a paused operation across separate processes, use the [restart walkthrough](https://github.com/MotiveGraph/delivery-recovery/blob/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429/docs/reviewed-flow.md) in Delivery Recovery.
 
 ~~~powershell
 '{"case":"retry"}' | python -I -B -S portable.py call simulate

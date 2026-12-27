@@ -1,10 +1,35 @@
 # What did each confirmed attendee cost?
 
-**USD 230.00 across both months.** One person checked in. April had no events, but its USD 42.50 still belongs in the spend total. Ask the event owner to confirm the empty calendar and finance to reconcile the charge before using that figure.
+From the Revenue Skills source root, run [the command](../attendance.py) offline with Python 3.12 and its standard library. Choose five CSV exports or [one JSON ledger](#replay-the-fictional-ledger). No installation, account or other repository is needed. Keep inputs, aggregates and any `--private` evidence in [private storage](../SECURITY.md). Even a small aggregate can reveal personal information.
+
+## Run five CSV exports
+
+~~~sh
+python -I -B -S attendance.py --csv-dir examples/attendance-csv
+python -I -B -S attendance.py --csv-dir "PRIVATE/event exports" --json
+~~~
+
+The first command runs a [fictional example](../examples/attendance-csv) and exits 0. Three January scans represent two people. February has no activity. March adds USD 10.01 with no events. Divide USD 1,250.01 by two and round once to get **USD 625.01 per attendee**. In the second command, replace the path with your approved folder. No JSON conversion is needed.
+
+Save all five files as comma-separated UTF-8 with or without a BOM. Use the exact headers in any order. Each file can contain up to 4 MiB and 5,000 data rows. Row 1 in a diagnostic means the first record after the header. Keep the headers in empty tables. Supply at least one ledger month.
+
+| File | Headers | What to check |
+| --- | --- | --- |
+| `Spend.csv` or `Ledger.csv` | `Month,GL code,Line memo,Net USD` | Include every `YYYY-MM`, even if a zero line is needed. Supply a GL code for each line. |
+| `Events.csv` or `Sessions.csv` | `Session,Title,Starts UTC,Ends UTC` | Supply one row per session and cover its start month in the ledger. |
+| `Bookings.csv` | `Booking,Session,CRM Contact,Cancelled UTC` | Link each booking to a session. Leave the cancellation blank if none occurred. |
+| `Reviewed contacts.csv` | `CRM Contact,Person,Roster Ref` | Give each contact one reviewed mapping. Multiple contacts can map to the same person. |
+| `Entry.csv` | `Entry ID,Booking,First Scan UTC` | Link each first scan to one booking during its session. |
+
+Choose one filename per row. If both names for a table are present, the import stops so you can identify the correct export.
+
+Use plain USD amounts such as `1234.56` or quote thousands as `"1,234.56"`. Use at most two decimal places and a maximum of 10¹² cents per charge or credit. Credits can be negative. The importer sums integer cents across all GL lines per month. A monthly net must be between zero and 10¹² cents. Repeating the same month, GL code, memo and amount stops the import. Ask finance to distinguish genuine separate charges in the memo.
+
+Use the [ID and UTC formats below](#prepare-one-local-ledger). A blank or unmapped booking contact, or a reviewed contact with both identity fields blank, leaves identity pending for eligible bookings. A partial mapping is invalid. The importer never guesses from a contact ID or title. Add `--private --json` to identify affected bookings. Titles, memos and CRM contact keys stay out of the report.
 
 ## Replay the fictional ledger
 
-From the Revenue Skills source root, use Python 3.12 and its standard library. The [command](../attendance.py) reads one local file and prints a review. No installation, other repository, account or network service is needed.
+**USD 230.00 across both months.** One person checked in. April had no events, but its USD 42.50 still belongs in the spend total. Ask the event owner to confirm the empty calendar and finance to reconcile the charge before using that figure.
 
 ~~~sh
 python -I -B -S attendance.py --demo
@@ -30,7 +55,7 @@ Follow the three registrations in the detailed result.
 
 ## Prepare one local ledger
 
-Use `python -I -B -S attendance.py --input "PRIVATE/ledger.json" --json` with an approved path. Keep the file, aggregates and any `--private` evidence in [private storage](../SECURITY.md). Without that flag the report omits individual IDs. Even a small aggregate can reveal personal information.
+Use `python -I -B -S attendance.py --input "PRIVATE/ledger.json" --json` with an approved JSON file. Both input modes omit individual IDs unless you add `--private`.
 
 Use the example's exact keys, `schema` of `campaign-attendance/1` and `currency` of `USD`. Supply one campaign or other single agreed scope. The UTF-8 JSON file can contain up to 4 MiB and 5,000 rows per array. Each table needs distinct, stable, case-sensitive IDs of 1–64 ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. Use opaque IDs for people and evidence. All timestamps use whole UTC seconds in `YYYY-MM-DDTHH:MM:SSZ` form.
 
@@ -51,6 +76,6 @@ For each cost, divide spend by the corresponding distinct people in that scope. 
 | --- | --- |
 | 0 · REVIEW | Check the calendar, roster, scan log and spend against independent records. A zero denominator produces `null` for that cost. A positive denominator with no spend gives zero. |
 | 3 · HOLD | Ask the steward to resolve an eligible booking with unknown identity or a scan for a cancelled booking. Use `--private --json` to find `IDENTITY_PENDING` or `CANCELLATION_CONFLICT`. Counts describe the available evidence. Both costs are withheld as `null` for affected months and the overall total. Correct the evidence and replay. |
-| 2 · INVALID | Repair the source and rerun the full file. Duplicate IDs, repeated JSON keys, conflicting identity references, missing links, extra fields, invalid times and gaps in the ledger stop the review without totals. A repeated source ID fails even when both rows agree. |
+| 2 · INVALID | Repair the source and rerun the full input. Missing files, duplicate IDs, repeated JSON keys, conflicting identity references, broken session or booking links, extra fields, invalid times and gaps in the ledger stop the review without totals. A repeated source ID fails even when both rows agree. |
 
 The result covers only supplied records. It cannot authenticate a roster or scan, detect every omitted event or boundary month, or verify a spend allocation. Keep [opportunity credit and applied payments](../skills/gtm-campaign-attribution/references/attribution.md) separate. This review cannot estimate incremental sales or return, authorize a spend change or write to a CRM.
