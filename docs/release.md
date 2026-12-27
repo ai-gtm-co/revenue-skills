@@ -1,6 +1,8 @@
 # Verify the tools behind a decision
 
-The **0.5.0-rc.1 candidate** pairs Revenue Skills and its packs with nine unchanged v0.4.0 companions. Use each product’s exact artifact URL from the manifest. The hub version applies to the manifest and receipts. Candidate links describe intended locations until publication. The verifier also accepts the frozen v0.4.0 distribution with its original schema and independently trusted manifest digest.
+The **local 0.5.0-rc.2 candidate** pairs Revenue Skills and its packs with nine unchanged v0.4.0 companions. The hub version applies to the manifest and receipt collection. Candidate URLs are prospective. **v0.4.0 remains the published release.** Its original schema and separately trusted manifest digest still work with this verifier.
+
+Two older bundles shared the label `0.5.0-rc.1`. This verifier refuses both. Select the [matching historical reader](migration.md#which-reader-can-reproduce-the-result) by the full manifest digest. Keep each bundle in a separate directory.
 
 For [route comparisons](routes.md#compare-two-saved-reviews), keep the original packets and registers with the matching tool versions. Replay older reviews with their original tools. Create fresh receipts for a comparison if an entry point or edition changed. Never edit an old receipt to make it match.
 
@@ -38,6 +40,17 @@ The first command checks the index, schema, source and companion references, pai
 3. Each pair points into one hashed fictional receipt file. Resolve the fragment as a JSON Pointer after decoding that file. Keep the same task key while comparing evidence, the focused result and the entire route. An unresolved independent decision can keep the route on HOLD. `requires` lists the needed companion repositories.
 4. Render the requested command as inert text. Never join arguments into a shell command. A website displaying examples needs no tool execution, account credentials or CRM data.
 5. Stop on unknown versions, changed pins, missing authority fields or broken evidence links. Keep the last verified release available. The separate `skill-packs-v1.json` lists eight team and eight role downloads. Verify their ZIP digests and the inventory in each `pack.json` before installing.
+
+## Run the source drills separately
+
+Use the separate owner-grouped source preview with Python 3.12. Neither drill ships in the pinned v0.4.0 companions. Leave the release installation and its lock intact. Run from the parent of `ai-gtm-co` and `MotiveGraph`.
+
+```sh
+python -I -B -S ai-gtm-co/weekly-close/takeover.py --briefing
+python -I -B -S MotiveGraph/approval-graph/reviewer_pack.py --delivery-dir MotiveGraph/delivery-recovery
+```
+
+The [Weekly Close takeover](https://github.com/ai-gtm-co/weekly-close/blob/ee4f1507cb79a2273a6c41f04453f0c4336f8eb8/docs/takeover.md) starts with a missing page and carries open decisions through the last two closes. Keep the combined briefing private. The [Approval Graph reviewer pack](https://github.com/MotiveGraph/approval-graph/blob/eff2973206a14f17ce846d0908a8f72ff071dbb7/docs/reviewer-pack.md) tests a withdrawn grant and a lost response. A possible prior effect still needs reconciliation. Both exercises use fictional records and confer no authority to act.
 
 ## Rebuild from source
 

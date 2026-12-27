@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.5.0-rc.2
+
+- Give the local candidate its own hub, decision and pack edition. The published release remains v0.4.0.
+- Reject mixed receipt editions and check the quality review against the archived hub entry points. Use the original reader for each historical 0.5.0-rc.1 bundle.
+- Keep all nine v0.4.0 pins unchanged. Run the [takeover and withdrawal drills](docs/release.md#run-the-source-drills-separately) in the separate grouped source preview.
+
 ## 0.5.0-rc.1
 
 - Compare two saved route reviews against their original packets. Separate reviewer transfers from changes to evidence, blockers and decisions.

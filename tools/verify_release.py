@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "ai-gtm-co/revenue-skills"
-VERSION = "0.5.0-rc.1"
+VERSION = "0.5.0-rc.2"
 PREVIOUS = "0.4.0"
 PREVIOUS_SCHEMA_SHA256 = "d1efdf4e48c1b911c16febb3b5ce7894f399a839c7cd60c56dfb09c8ed58cc05"
 INDEX = "release-manifest-v1.json"
@@ -135,7 +135,7 @@ def read_member(z, name, path):
     return z.read(name + "/" + path)
 
 
-def verify_product(folder, name, product, pins, release):
+def verify_product(folder, name, product, pins, release, hub_revision):
     version = edition(REPOS[name], release)
     asset = product["artifact"]
     archive = local(folder, asset["name"])
@@ -164,6 +164,12 @@ def verify_product(folder, name, product, pins, release):
         need((b"Apache License" if name=="deal-desk" else b"MIT License") in member("LICENSE"), "Wrong terms.")
         if name == "revenue-skills":
             need(decode(member("tools/routes.lock.json")) == pins, "Companion lock mismatch.")
+            # Reproduce route_evidence.pin from the archived entry points without importing them.
+            files = ("agent.py", "handoff.py", "connect.py", "route_evidence.py", "setup_routes.py",
+                     "tools/routes.lock.json")
+            hashes = {path: pin(member(path)) for path in files}
+            need(pin(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()) == hub_revision,
+                 "Stale hub in a receipt.")
             if release == VERSION:
                 need(member("route_compare.py") and member("checks/check_route_compare.py"),
                      "Missing route comparison files.")
@@ -207,6 +213,7 @@ def verify(folder, expected_sha, index_only=False):
     need(pin(paired) == index["receipts_sha256"] and index["receipts_url"] == receipts_url, "Receipt digest.")
     receipts = decode(paired)
     need(set(receipts) == set(CASES) and [x["scenario"] for x in index["pairs"]] == list(CASES), "Pair roster.")
+    hub_revisions = set()
     for pair in index["pairs"]:
         case = pair["scenario"]
         both = receipts[case]
@@ -220,17 +227,26 @@ def verify(folder, expected_sha, index_only=False):
                  and row["state"] == ref["state"] and ref["expected_exit"] == STATES[row["state"]]
                  and ref["url"] == receipts_url + "#/" + case + "/" + stage and
                  ref["argv"] == PY + ["replay.py",case,"--stage",stage], "Invalid receipt reference.")
+            hub_steps = [step for step in row["tasks"] if step["tool"] == "revenue-skills"]
+            need(len(hub_steps) == (1 if case == "quality" else 0), "Wrong hub receipt roster.")
             for step in row["tasks"]:
                 companion = {"deal-triage":"lead-routing","wait-or-act":"deal-desk"}.get(step["tool"],step["tool"])
                 if companion in pins:
-                    need(step["revision"] == pins[companion]["revision"], "Stale companion in a receipt.")
+                    need(step.get("edition") == PREVIOUS and step["revision"] == pins[companion]["revision"],
+                         "Stale companion in a receipt.")
                     dependencies.add(pins[companion]["repository"])
+                elif companion == "revenue-skills":
+                    need(step.get("edition") == release and re.fullmatch("[0-9a-f]{64}", step.get("revision", "")),
+                         "Wrong hub receipt edition or revision.")
+                    hub_revisions.add(step["revision"])
                 else:
-                    need(companion in {"slot-obligations","renewal","revenue-skills"}, "Unknown tool.")
+                    need(companion in {"slot-obligations","renewal"}, "Unknown tool.")
         need(sorted(dependencies) == pair["requires"], "Incorrect companion list.")
+    need(len(hub_revisions) == 1, "Mixed hub revisions in receipts.")
     if not index_only:
+        hub_revision, = hub_revisions
         for name, product in rows.items():
-            verify_product(folder, name, product, pins, release)
+            verify_product(folder, name, product, pins, release, hub_revision)
     return index
 
 

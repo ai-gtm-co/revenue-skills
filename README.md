@@ -271,7 +271,7 @@ Download the raw [Workflow Explorer](Explorer.html) file and open it locally. Ch
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
-Version 0.5.0-rc.1 includes the installer, CSV tools and the offline desk. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+The local 0.5.0-rc.2 candidate includes the installer, CSV tools and the offline desk. [v0.4.0](https://github.com/ai-gtm-co/revenue-skills/releases/tag/v0.4.0) remains the published release. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
 

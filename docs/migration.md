@@ -7,15 +7,18 @@ Keep the hub, companion sources, original evidence, controls and receipts togeth
 | Reader | Tested inputs | Observed result and recovery |
 | --- | --- | --- |
 | Published [v0.4.0](https://github.com/ai-gtm-co/revenue-skills/releases/tag/v0.4.0) | Its ten ZIPs and `decision-replay/1` pairs | All 16 replayed exactly before and after rollback. Use this edition for its original receipts. |
-| Local 0.5.0-rc.1 candidate | Candidate hub and nine v0.4.0 companions | All 16 candidate receipts replayed exactly. Keep the candidate manifest and its own receipt file. |
-| Current source preview | Same nine pinned companions with each historical receipt set | 14 of 16 matched in each set. Both quality receipts differed. The quality route binds the hub entry points into evidence. Restore the original hub and replay both stages under its manifest. |
+| Original 0.5.0-rc.1 candidate | Candidate hub and nine v0.4.0 companions | All 16 candidate receipts replayed exactly with that reader. Keep the original manifest and its own receipt file. |
+| Later source preview also labeled 0.5.0-rc.1 | Same nine pinned companions with the published and original candidate receipt sets | 14 of 16 matched in each set. Both quality receipts differed. The quality route binds the hub edition and entry points into evidence. Restore the original hub and replay both stages under its manifest. |
+| Local 0.5.0-rc.2 candidate | Its own manifest, packs and nine v0.4.0 companions | Verify the full receipt set against this edition. Keep the [grouped source drills](release.md#run-the-source-drills-separately) in a separate tree. |
 | Current source history | Published `review-route/2` strict terms example, original packet and independent register | `review-route-history/1` replayed the original hold and evidence digest. Keep all three inputs available at their indexed locations. |
 | Current source strict pipeline | `close-population/1` from the fictional controlled cut | Population reconciled. CRM and forecast holds remained. Use this source and its matching controls to replay that preview. |
 | Each hub and its own packs | Eight roles and eight teams per edition | All 16 regenerated inventories passed in each tree. Both archived sets matched every regenerated file. Recover a changed pack in a fresh directory from the matching hub. |
 | Mixed hub decisions | Supplied `revenue-decision/1` from a different edition | Agenda refused in both directions. Run the original edition's `review_queue.py` separately. |
 | Unknown schema or edition | Modified copies of indexes, decisions, history, replay receipts and packs | Stop and restore the last known reader and matching files. Keep the unknown artifact separate until a supported migration exists. |
 
-The current source identifies its hub decisions as 0.5.0-rc.1 too. This label alone cannot identify a source preview. Retain the exact source revision and files. No candidate or preview publication is implied.
+The two historical 0.5.0-rc.1 bundles have different hub revisions and manifests. Their shared edition and pack index cannot distinguish them. Identify each by its independently trusted **full release manifest SHA-256**. Use that bundle's own verifier, agenda reader and replay command. The 0.5.0-rc.2 verifier accepts its own distribution and published v0.4.0 only. For a v0.4.0 decision, open the agenda with the v0.4.0 hub.
+
+Run `python -I -B -S replay.py quality --stage before` and repeat with `--stage after` from the matching hub. Both stages return HOLD (3). Compare the entire output with that stage in `recovery-receipts-v1.json`. Equal totals or states alone cannot establish a match. Isolate a mismatch and restore the original bundle before retrying.
 
 ## Rehearse with fictional inputs
 
@@ -40,7 +43,7 @@ Only use reviewed local distributions. A matching checksum alone cannot establis
 3. Restore the original directory as a unit. Check its entire file inventory, reopen the supplied decision and replay the 16 original receipts. Compare every result with the pinned JSON and expected exit code. The rehearsal does this switch only in temporary storage. Without a candidate it switches the generated pack and decision workspace to the preview and back.
 4. A successful full rehearsal returns 0 with `rollback.unchanged` true. An unexpected failure returns 4. Preserve the old installation and follow the reported recovery step. None of these checks grants authority to act.
 
-One offline rehearsal took 188.6 seconds on Windows AMD64 with 24 logical CPUs, Python 3.12.10 and Node.js 22.18.0. It rechecked 30 original files in each distribution. The separate checksum lists were outside that count. All 60 matched. The simulation covers fictional artifacts and a directory switch on a single machine. It does not test crash durability or a live upgrade.
+The earlier 0.5.0-rc.1 rehearsal took 188.6 seconds on Windows AMD64 with 24 logical CPUs, Python 3.12.10 and Node.js 22.18.0. It rechecked 30 original files in each distribution. The separate checksum lists were outside that count. All 60 matched. The simulation covers fictional artifacts and a directory switch on a single machine. It does not test crash durability or a live upgrade.
 
 ## Repeat the CRM route benchmark
 
