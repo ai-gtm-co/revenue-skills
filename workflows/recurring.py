@@ -25,6 +25,8 @@ def register(cmd, local_path):
     p.add_argument("--exported-on", help="Source snapshot date, YYYY-MM-DD. Must match the cut.")
     p.add_argument("--plan", type=local_path, help="Optional reviewed pipeline-review map, fixed for this book.")
     p.add_argument("--verify", action="store_true", help="Check the book and summarize its latest cut.")
+    p.add_argument("--confirm-reorder", action="store_true",
+                   help="Confirm that columns and their values moved together. Exact headers still required.")
     p.add_argument("--owner", help="With --verify and --out, select one exact current owner.")
     p.add_argument("--out", type=local_path, help="New private owner JSON outside the book.")
 
@@ -52,7 +54,7 @@ def settings(data, cut, prior):
     return config
 
 
-def fingerprint(data, config, plan):
+def fingerprint(data, config, plan, confirm_reorder):
     # Bind both the original bytes and the row multiset, including unused source fields.
     if plan is not None:
         require(config["workflow"] == "pipeline", "Inbound requires the original export without a conversion plan.")
@@ -60,9 +62,16 @@ def fingerprint(data, config, plan):
     else:
         options = {"deal_report": config["workflow"] == "pipeline"}
     headers, rows, layout = parse(data, **options)
-    require(headers == config["headers"] and layout == config["layout"],
-            "Header order or layout changed. Inspect the original export and review the configuration.")
-    hashes = sorted(digest(json.dumps(row, separators=(",", ":")).encode()) for row in rows)
+    expected = config["headers"]
+    require(isinstance(expected, list) and len(headers) == len(expected) == len(set(expected))
+            and set(headers) == set(expected) and layout == config["layout"],
+            "Headers or layout changed. Inspect the original export and review the configuration.")
+    require(headers == expected or confirm_reorder,
+            "Check that values moved with the headers before using --confirm-reorder.")
+    # Preserve the original book's column order when detecting a replay.
+    index = {name: i for i, name in enumerate(headers)}
+    order = [index[name] for name in expected]
+    hashes = sorted(digest(json.dumps([row[i] for i in order], separators=(",", ":")).encode()) for row in rows)
     return digest("".join(hashes).encode())
 
 
@@ -179,7 +188,7 @@ def owner_view(args, item, report):
 def recurring(args):
     book = private(args.book)
     if args.verify:
-        require(all(x is None for x in (args.file, args.config, args.plan, args.as_of, args.exported_on)),
+        require(not args.confirm_reorder and all(x is None for x in (args.file, args.config, args.plan, args.as_of, args.exported_on)),
                 "Use --verify with just the book or add --owner and --out.")
         prior, _, _ = ledger(book)
         require(prior, "No recurring reviews in this book.")
@@ -207,7 +216,7 @@ def recurring(args):
         require(raw_hash == prior["input_sha256"] and digest(config_data) == prior["config_sha256"],
                 "A different review already exists for this date. Preserve the original cut.")
         return summary(prior)
-    row_hash = fingerprint(data, config, plan)
+    row_hash = fingerprint(data, config, plan, args.confirm_reorder)
     require(raw_hash not in seen and row_hash not in seen, "Previously recorded input. Check the source snapshot.")
     revision = f"{(int(prior['revision']) if prior else 0) + 1:06d}"
     with TemporaryDirectory(dir=book.parent) as tmp:
@@ -230,6 +239,7 @@ def recurring(args):
                     version=config["version"], config_sha256=digest(config_data), plan_sha256=plan_hash,
                     input_sha256=raw_hash, rows_sha256=row_hash, report_sha256=digest(payload),
                     as_of=cut, exported_on=args.exported_on, rows=report["rows"], exploratory=True,
+                    confirmed_reorder=args.confirm_reorder,
                     population="UNVERIFIED", authority="none", state="HOLD" if hold else report["state"], **tracking)
         write(folder / "review.json", item)
         write(folder / "digest.txt", (digest(read(folder / "review.json")) + "\n").encode())

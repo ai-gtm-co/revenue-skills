@@ -1,5 +1,6 @@
 """Exercise recurring reviews through the offline CLI using only fictional data."""
 from hashlib import sha256
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -160,6 +161,22 @@ def inbound(folder):
     replacement.write_text(json.dumps(updated))
     assert cut(fresh, book, replacement, day)["revision"] == "000003"
     assert load(book / "000003/review.json")["version"] == 2
+    reordered = folder / "reordered.csv"
+    with fresh.open(newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    def reverse_columns():
+        with reordered.open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(row[::-1] for row in rows)
+    reverse_columns()
+    day = "2026-04-12"
+    cut(reordered, book, replacement, day, "--confirm-reorder", code=2)
+    rows[1][rows[0].index("Request")] = "New service"
+    reverse_columns()
+    cut(reordered, book, replacement, day, code=2)
+    assert cut(reordered, book, replacement, day, "--confirm-reorder")["revision"] == "000004"
+    rows[0][0] = "Unexpected"
+    reverse_columns()
+    cut(reordered, book, replacement, "2026-04-13", "--confirm-reorder", code=2)
 
 
 def identity(folder):
