@@ -1,21 +1,71 @@
-# Check a fictional branch correction from two clients
+# Can R-17 move from north to west?
 
-Should R-17 move from north to west? Look up the register, check the
-reviewed revision and rehearse the correction. An effect can exist even
-when the integration owner still needs to investigate.
+The branch controller reviewed one fictional change on register revision
+`map-7`. Predict what happens if that permission is withdrawn while the
+deal, branches and revision stay the same.
 
-Use trusted local sources in this layout. Python 3.12 needs only the
-standard library. Run the commands below from Revenue Skills. This source
-preview does not use or change the release lock.
+**Setup.** Use Python 3.12 (standard library only). Put these complete
+source trees under one parent, using the folder names below. If you
+extract source ZIPs, remove the revision suffix from each folder name.
+
+| Folder | Source |
+| --- | --- |
+| `ai-gtm-co/revenue-skills` | This checkout, including [portable.py](../portable.py) and [its tests](../checks/check_portable.py) |
+| `MotiveGraph/approval-graph` | [9a65acf · consent rules and register](https://github.com/MotiveGraph/approval-graph/tree/9a65acf21ad5934e86a001e3be392ef775986964) |
+| `MotiveGraph/delivery-recovery` | [5f46c1a · simulator and recovery ledger](https://github.com/MotiveGraph/delivery-recovery/tree/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429) |
+
+Run from `ai-gtm-co/revenue-skills` in PowerShell. Once the sources are
+in place, everything runs offline without accounts, secrets or a prior
+run. This preview leaves the release lock alone.
+
+~~~powershell
+'{"case":"ordinary"}' | python -I -B -S portable.py call simulate
+$LASTEXITCODE
+'{"case":"revoked"}' | python -I -B -S portable.py call simulate
+$LASTEXITCODE
+'{"case":"ordinary","grant":true}' | python -I -B -S portable.py call simulate
+$LASTEXITCODE
+~~~
+
+Each call starts fresh. Check `"fictional":true`, `"authority":"none"` and
+`"external_actions":0` on all three results.
 
 ~~~text
-ai-gtm-co/revenue-skills/portable.py
-MotiveGraph/approval-graph/consent.py
-MotiveGraph/approval-graph/examples/consent.json
-MotiveGraph/delivery-recovery/reviewed_flow.py
-MotiveGraph/delivery-recovery/simulator.py
-MotiveGraph/delivery-recovery/motivegraph_ledger/
+simulate accepts only case
+  ├─ extra grant field → invalid (2) · INVALID_ARGUMENTS · facts: {}
+  └─ R-17 · north → west · map-7
+       ├─ revoked  → hold (3) · NO_CONSENT · 0 dispatches, 0 effects
+       └─ ordinary → dispatch → verify receipt → verified (0) · MATCHED_READBACK
 ~~~
+
+For `ordinary`, look for `"ledger":"confirmed"` and `"effects":1` in
+`facts`. Change only `case` to `revoked` and the result names
+`"next_owner":"branch-controller"`. Leave R-17 where it is and ask the
+controller to review the withdrawal. The register still matches, but
+the grant is no longer valid. A caller cannot supply a replacement grant.
+
+## When is a retry safe?
+
+~~~powershell
+'{"case":"retry"}' | python -I -B -S portable.py call simulate
+$LASTEXITCODE
+'{"case":"uncertain"}' | python -I -B -S portable.py call simulate
+$LASTEXITCODE
+python -I -B -S checks/check_portable.py
+~~~
+
+- `retry` exits 0. The first interruption came before submission. Two
+  dispatches led to one provider attempt and one confirmed effect.
+- `uncertain` exits 3 with `CHECK_PROVIDER`. One effect landed, but
+  readback failed. The integration owner must investigate the original
+  attempt. Do not resubmit based on the exit code.
+
+The `stale` case stops before any dispatch. The [tests](../checks/check_portable.py)
+also pause **after** the west change, record a newer edit to east in a
+temporary SQLite register and resume twice. A receipt verifies the original
+change. East must survive with no second submission, even if readback fails.
+See the [consent rules](https://github.com/MotiveGraph/approval-graph/blob/9a65acf21ad5934e86a001e3be392ef775986964/docs/consent.md)
+and [recovery ledger](https://github.com/MotiveGraph/delivery-recovery/blob/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429/docs/reviewed-flow.md).
 
 ## Quickstart
 

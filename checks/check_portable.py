@@ -1,8 +1,10 @@
 """Drive both real interfaces with identical fictional requests."""
+from contextlib import closing
 from io import BytesIO
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -43,13 +45,13 @@ def parity():
     listing = json.loads(cli("list"))
     rows = listing["tools"]
     assert [t["name"] for t in rows] == ["evidence_lookup", "explain", "compare", "simulate"]
-    # Independent end states and counts. A single effect need not imply verification.
+    # Final reason, effects, dispatches and actual submissions.
     expected = {
-        "ordinary": ("MATCHED_READBACK", 1, 1), "retry": ("MATCHED_READBACK", 1, 2),
-        "exhausted": ("RETRY_LIMIT", 0, 2), "missing": ("MISSING_EVIDENCE", 0, 0),
-        "revoked": ("NO_CONSENT", 0, 0), "stale": ("STALE_EVIDENCE", 0, 0),
-        "interrupted": ("CHECK_PROVIDER", 0, 1), "uncertain": ("CHECK_PROVIDER", 1, 1),
-        "revoked-after-effect": ("NO_CONSENT", 1, 1),
+        "ordinary": ("MATCHED_READBACK", 1, 1, 1), "retry": ("MATCHED_READBACK", 1, 2, 1),
+        "exhausted": ("RETRY_LIMIT", 0, 2, 0), "missing": ("MISSING_EVIDENCE", 0, 0, 0),
+        "revoked": ("NO_CONSENT", 0, 0, 0), "stale": ("STALE_EVIDENCE", 0, 0, 0),
+        "interrupted": ("CHECK_PROVIDER", 0, 1, 0), "uncertain": ("CHECK_PROVIDER", 1, 1, 1),
+        "revoked-after-effect": ("NO_CONSENT", 1, 1, 1),
     }
     calls = []
     for row in rows:
@@ -68,6 +70,7 @@ def parity():
                        ("simulate", {"case": ["ordinary"]}), ("simulate", {"case": "https://DO_NOT_ECHO"}),
                        ("evidence_lookup", {"case": "../../DO_NOT_ECHO"}),
                        ("compare", {"case": "retry", "baseline": "C:/DO_NOT_ECHO"}),
+                       ("simulate", {"case": "ordinary", "grant": True}),
                        ("simulate", {"case": "ordinary", "path": "DO_NOT_ECHO"})]:
         calls.append(request(len(calls) + 2, name, args))
     init, inventory, *answers = rpc([INIT, READY, LIST, *calls])
@@ -80,27 +83,71 @@ def parity():
         if index >= valid_count:
             assert response["error"]["code"] == -32602
             report = response["error"]["data"]
-            assert report["refused"] and not report["facts"]
+            assert report["state"] == "invalid" and report["refused"] and report["facts"] == {}
+            assert report["reason"] == ("UNKNOWN_TOOL" if params["name"] == "shell" else "INVALID_ARGUMENTS")
             code = 2
         else:
             answer = response["result"]
             report = answer["structuredContent"]
             assert json.loads(answer["content"][0]["text"]) == report
             case = params["arguments"]["case"]
-            reason, effects, dispatches = expected[case]
+            reason, effects, dispatches, attempts = expected[case]
             if params["name"] == "simulate":
-                assert (report["facts"]["effects"], report["facts"]["dispatches"]) == (effects, dispatches)
+                facts = report["facts"]
+                assert (facts["effects"], facts["dispatches"], facts["attempts"]) == (effects, dispatches, attempts)
+                if case in ("ordinary", "revoked"):
+                    assert (facts["observed"], facts["proposed"]) == ("north", "west")
+                    assert facts["revision"] == facts["required_revision"] == "map-7"
+                if reason == "MATCHED_READBACK":
+                    assert report["state"] == "verified" and facts["ledger"] == "confirmed"
             elif case not in ("stale", "missing", "revoked"):
                 reason = "MATCH"
             held = reason not in ("MATCH", "MATCHED_READBACK")
+            if held:
+                assert report["state"] == "hold"
             assert answer["isError"] is report["refused"] is held and report["reason"] == reason
             owner = "integration-owner" if dispatches else "branch-controller"
             assert report["next_owner"] == (owner if held else None)
             assert report["facts"]["deal"] == "R-17" and report["facts"]["case"] == case
-            assert report["authority"] == "none" and not report["external_actions"]
             code = 3 if held else 0
+        assert report["fictional"] is True and report["authority"] == "none" and report["external_actions"] == 0
         other = json.loads(cli("call", params["name"], data=encode(params["arguments"]), code=code))
         assert other == report
+
+
+def intervening_edit():
+    # The provider records receipts, not live branches. Project each accepted
+    # effect onto a test register so an accidental reapplication is observable.
+    flow = portable.flow
+    for case, reason in (("ordinary", "MATCHED_READBACK"), ("uncertain", "CHECK_PROVIDER")):
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary).resolve() / case
+            prepared = flow.run(folder, start=case, pause_after="prepare")
+            assert prepared["ledger"] == "prepared" and prepared["effects"] == 0
+            with closing(sqlite3.connect(folder / flow.STORE, isolation_level=None)) as db:
+                db.executescript("""
+                    CREATE TABLE register(deal TEXT PRIMARY KEY, branch TEXT, revision TEXT);
+                    INSERT INTO register VALUES('R-17', 'north', 'map-7');
+                    CREATE TRIGGER apply_correction AFTER INSERT ON effect BEGIN
+                        UPDATE register SET branch='west', revision='map-8' WHERE deal='R-17';
+                    END;
+                """)
+                pending = flow.run(folder, pause_after="dispatch")
+                assert pending["ledger"] == "attempted" and pending["effects"] == 1
+                edit = db.execute("UPDATE register SET branch='east', revision='map-9' "
+                                  "WHERE deal='R-17' AND branch='west' AND revision='map-8'")
+                assert edit.rowcount == 1
+                receipts = "SELECT unit, attempt, decision, receipt FROM effect"
+                original = db.execute(receipts).fetchall()
+                assert len(original) == 1 and original[0][0] == pending["operation_key"]
+                for _ in range(2):
+                    result = flow.run(folder)
+                    assert result["reason"] == reason and result["operation_key"] == pending["operation_key"]
+                    assert result["dispatches"] == result["attempts"] == result["effects"] == 1
+                    assert db.execute("SELECT * FROM register").fetchall() == [("R-17", "east", "map-9")]
+                    assert db.execute(receipts).fetchall() == original
+                    visits = db.execute("SELECT operation FROM visit ORDER BY seq").fetchall()
+                    assert visits == [("submit",), ("poll",)]
 
 
 def protocol():
@@ -172,7 +219,8 @@ if __name__ == "__main__":
         work = Path(temporary).resolve()
         protocol()
         parity()
+        intervening_edit()
         sources_and_experiment()
         read_only()
         assert not list(work.iterdir())
-    print("Portable tools passed | 36 decisions, 10 refusals, framing, bounds, 27 experiment runs")
+    print("Portable tools passed | 36 decisions, 11 refusals, newer edit preserved, framing, bounds, 27 experiment runs")

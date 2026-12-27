@@ -21,6 +21,8 @@ python -I -B -S ops.py pipeline examples/call-review/opportunities.csv --as-of 2
 
 Choose a new output path outside all repositories. Keep team files private. [Ask a coding agent](docs/agent-tasks.md) · [Repeat the review](docs/recurring.md) · [Map custom headers](docs/operations.md) · [See all 121 skills](CATALOG.md)
 
+**[Can R-17 move from north to west?](docs/portable.md)** Rehearse a fictional branch change offline. Change one input to withdraw consent and see who must review the hold. This walkthrough needs two companion source trees.
+
 For the original exception CSV, run `python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv`. The [five-row example](examples/workspace/opportunities.csv) flags D12 on row 3. Keep the coverage summary with that CSV.
 
 For a recurring close, [verify the export job and roster](docs/intake.md) before comparing weeks. The date you supply cannot establish when the source was captured. [Prepare a seller handoff](docs/team.md#prepare-a-dated-handoff) through the next meeting. For campaign reviews, [check holds, full results and register freshness](docs/marketing.md). Keep reports private and review the decision even when a command finishes successfully.
