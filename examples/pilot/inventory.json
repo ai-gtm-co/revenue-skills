@@ -1,0 +1,35 @@
+{
+  "dispatch": {
+    "task": "Check queue transfers before assigning a lead",
+    "objective": "Reduce repeated transfers without increasing late completions.",
+    "owner": "shift-lead",
+    "data_rights": true,
+    "manual_control_tested": true,
+    "review_budget_minutes": 900,
+    "change_hours": 6,
+    "volume": 240,
+    "human_fallback": "The shift lead restores earliest-deadline order and reviews every transfer."
+  },
+  "lookup": {
+    "task": "Find the record supporting a renewal answer",
+    "objective": "Reduce unsupported answers while preserving abstentions.",
+    "owner": "desk-lead",
+    "data_rights": null,
+    "manual_control_tested": false,
+    "review_budget_minutes": 120,
+    "change_hours": 10,
+    "volume": 100,
+    "human_fallback": "The desk lead withholds the answer pending an authorized citation check."
+  },
+  "close": {
+    "task": "Reconcile both pages of each weekly export",
+    "objective": "Detect every incomplete cut before certification.",
+    "owner": null,
+    "data_rights": true,
+    "manual_control_tested": true,
+    "review_budget_minutes": 60,
+    "change_hours": 4,
+    "volume": 13,
+    "human_fallback": "The controller holds certification and reconciles the original cut by hand."
+  }
+}
