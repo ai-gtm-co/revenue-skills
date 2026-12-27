@@ -1,0 +1,19 @@
+{
+  "schema": "campaign-attendance/1",
+  "currency": "USD",
+  "periods": [
+    {"id": "2026-03", "spend_minor": 18750},
+    {"id": "2026-04", "spend_minor": 4250}
+  ],
+  "events": [
+    {"id": "KiteLab", "start": "2026-03-18T16:00:00Z", "end": "2026-03-18T17:00:00Z"}
+  ],
+  "registrations": [
+    {"id": "Seat21", "event": "KiteLab", "person": "Mint", "identity_ref": "Roster8", "cancelled_at": null},
+    {"id": "Seat29", "event": "KiteLab", "person": "Mint", "identity_ref": "Roster8", "cancelled_at": null},
+    {"id": "Seat54", "event": "KiteLab", "person": "Ochre", "identity_ref": "Roster9", "cancelled_at": "2026-03-18T16:00:00Z"}
+  ],
+  "checkins": [
+    {"id": "Scan67", "registration": "Seat29", "at": "2026-03-18T16:04:00Z"}
+  ]
+}
