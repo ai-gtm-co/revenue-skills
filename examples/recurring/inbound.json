@@ -1,0 +1,13 @@
+{
+  "schema": "recurring-config/1",
+  "workflow": "inbound",
+  "scope": "fictional-leads",
+  "version": 1,
+  "valid_from": "2026-04-09",
+  "valid_through": "2026-04-30",
+  "headers": [
+    "Lead ID", "Lead Owner", "Submitted At", "State/Prov",
+    "Email", "Request", "Contact Status", "Email Opt Out"
+  ],
+  "layout": {"format": "delimited", "encoding": "utf-8-sig", "delimiter": ",", "header_row": 1}
+}

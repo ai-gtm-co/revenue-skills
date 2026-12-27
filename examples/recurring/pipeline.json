@@ -1,0 +1,14 @@
+{
+  "schema": "recurring-config/1",
+  "workflow": "pipeline",
+  "scope": "fictional-opportunities",
+  "version": 1,
+  "valid_from": "2027-01-15",
+  "valid_through": "2027-01-31",
+  "headers": [
+    "Opportunity Record ID", "Opportunity Owner ID", "Opportunity Stage",
+    "Opportunity Amount", "Opportunity Currency", "Opportunity Close Date",
+    "Next Step", "Next Step Due", "Do Not Contact"
+  ],
+  "layout": {"format": "delimited", "encoding": "utf-8-sig", "delimiter": ",", "header_row": 1}
+}

@@ -3,15 +3,25 @@
   <img src="docs/cover.svg" width="1200" alt="Revenue Skills · 121 GTM skills, 29 playbooks and 8 packs for revenue teams.">
 </picture></h1>
 
-**Start with one CRM export.** Find the deals that need attention before your pipeline call. Keep the source file intact and give each owner a private list of rows to check.
+**What do you need before the next meeting?** Run a local review with Python 3.12 from the current source tree. No account or companion download is needed for these three jobs.
+
+| File in hand | Start here | First useful answer |
+| --- | --- | --- |
+| One opportunity report | [Prepare my pipeline call](docs/pipeline-call.md) | Which dates slipped past and which questions belong to each owner? |
+| One raw lead list | [Prepare inbound standup](docs/standup.md) | Who has a listed owner and which restrictions or ID conflicts need attention? |
+| Two dated exports | [Explain the week](docs/week.md) | How much moved under the same stage rule, and what disappeared? |
 
 ```sh
-python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv
+python -I -B -S ops.py pipeline examples/call-review/opportunities.csv --as-of 2027-01-15 --out ../call.json
 ```
 
-**Four open deals, one closed win, no excluded rows.** Deal D12 is past its close date. The review returns HOLD (3) and points the owner to row 3. A clean import alone cannot establish that the export includes the full pipeline.
+**Three overdue deals in four eligible rows.** The [nine-row example](examples/call-review/opportunities.csv) returns HOLD (3) and saves the private review. Row 2 shows a missed close date and a past next step. Ask Desk-East what happened before changing either date. Missing currency can limit financial coverage while leaving the date check available.
 
-Use Python 3.12 and a fresh output path. Replace the [five-row CSV](examples/workspace/opportunities.csv) and date with your own. No account or companion download is needed. Keep the review outside the project.
+> Use the pipeline example, then inspect my export. Show which checks covered which rows. Keep duplicates with operations, preserve contact restrictions and draft separate internal questions for each confirmed owner. Leave the CRM untouched.
+
+Choose a new output path outside all repositories. Keep team files private. [Ask a coding agent](docs/agent-tasks.md) · [Repeat the review](docs/recurring.md) · [Map custom headers](docs/operations.md) · [See all 121 skills](CATALOG.md)
+
+For the original exception CSV, run `python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv`. The [five-row example](examples/workspace/opportunities.csv) flags D12 on row 3. Keep the coverage summary with that CSV.
 
 For a recurring close, [verify the export job and roster](docs/intake.md) before comparing weeks. The date you supply cannot establish when the source was captured. [Prepare a seller handoff](docs/team.md#prepare-a-dated-handoff) through the next meeting. For campaign reviews, [check holds, full results and register freshness](docs/marketing.md). Keep reports private and review the decision even when a command finishes successfully.
 

@@ -387,8 +387,12 @@ def convert(args):
         require(len(set(row[0] for row in output)) == len(output), "Resolve duplicate deal IDs before conversion.")
     result = csv_bytes(contract, output)
     write(args.out, result)
+    guidance = "Reconcile the row count and totals against the source, then run the native review."
+    if plan["target"] == "leads":
+        guidance = ("Staging only. This table omits contact restrictions. Run ops.py inbound on the "
+                    "original export before standup. Never infer permission from owner or email.")
     return dict(rows=len(output), columns=len(contract), input_sha256=digest(data), output_sha256=digest(result),
-                next="Reconcile the row count and totals against the source, then run the native review.")
+                next=guidance)
 
 
 def pipeline_source(data, plan):
@@ -499,6 +503,8 @@ def triage(args):
                 lifecycle=dict(statuses), column_review=hints, excluded_footer=layout.get("excluded_footer"),
                 flagged_rows=len(queue), issues=dict(counts), unavailable_fields=absent, input_sha256=digest(data),
                 next="Check independent deal_ids, scope, page coverage, totals and excluded rows before using this cut."
-                if mismatch or strict_hold else "Map missing fields with inspect --target pipeline-review."
+                if mismatch or strict_hold else "Map missing fields with inspect --target pipeline-review. "
+                "For independent date checks on the original export use ops.py pipeline. "
+                "Keep this coverage summary with the repair CSV."
                 if absent else "Inspect the file with --target pipeline-review --plan and confirm column formats."
                 if hints else "Review exceptions against the open pipeline and verify the source population.")

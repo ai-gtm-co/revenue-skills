@@ -92,7 +92,9 @@ def parser():
     import call_review
     import standup
     import week_review
-    for workflow in (call_review, standup, week_review):
+    import operator_tasks
+    import recurring
+    for workflow in (call_review, standup, week_review, operator_tasks, recurring):
         workflow.register(cmd, local_path)
     return p
 
@@ -100,6 +102,12 @@ def parser():
 def run(args):
     if getattr(args, "out", None):
         private(args.out)
+    if args.command == "task":
+        from operator_tasks import task
+        return task(args)
+    if args.command == "recurring":
+        from recurring import recurring
+        return recurring(args)
     if args.command == "pipeline":
         from call_review import pipeline
         return pipeline(args)

@@ -2,6 +2,8 @@
 
 [All skills](../CATALOG.md) · [Install a folder](#install-a-folder) · [Use an export](#use-an-export) · [Inspect the runner](../tools/agent_csv.py) · [Safety and storage](../SECURITY.md)
 
+For a pipeline call, inbound standup or weekly comparison, [start with the local task guide](agent-tasks.md). Run `python -I -B -S ops.py task` from the source root to see the three decisions and their inputs. The guide includes prompts for coding agents and a way to read a saved report without printing the full queue.
+
 A manager asks which leads still need a person. A reply count alone misses a break in staffed coverage and the lead who only heard from a bot. Give the agent a staffed calendar and the original arrival and reply events. Ask for a queue the shift lead can use.
 
 > Use $gtm-lead-response to review the inbound desk at 10:15 UTC. Our target is 15 staffed minutes. Tell me who needs a human now, which replies arrived late and which events support that decision. Keep lead IDs in my private queue. Leave ownership and messages untouched.
