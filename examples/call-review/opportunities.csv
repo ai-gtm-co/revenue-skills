@@ -1,0 +1,10 @@
+Opportunity Record ID,Opportunity Owner ID,Opportunity Stage,Opportunity Amount,Opportunity Currency,Opportunity Close Date,Next Step,Next Step Due,Do Not Contact
+F-101,Desk-East,Proposal,2150.75,EUR,2027-01-06,Check scope,2027-01-04,no
+F-102,Desk-West,Discovery,3700.00,USD,2027-01-31,,2027-01-18,no
+F-103,Unassigned,Negotiation,800.25,USD,2027-01-12,Review terms,2027-01-20,no
+F-104,Desk-East,Evaluation,920.00,,2027-01-13,Check restriction,2027-01-16,yes
+F-105,Desk-East,Proposal,250.00,EUR,2027-01-09,Review record,2027-01-11,no
+F-105,Desk-West,Proposal,325.00,EUR,2027-01-09,Review record,2027-01-11,no
+F-106,Desk-West,Closed Won,6200.00,GBP,2027-01-07,,,no
+F-107,Desk-East,Pending verification,915.00,GBP,2027-01-08,,,no
+F-108,Desk-West,Qualified,125.00,GBP,,Check timing,2027-01-15,no

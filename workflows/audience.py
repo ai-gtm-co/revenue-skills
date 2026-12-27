@@ -1,6 +1,6 @@
 """Produce small audience-specific reports. Never embed the source packet or a hidden full-team view."""
 from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 from html import escape
 
@@ -21,6 +21,7 @@ def register(commands):
     cmd.add_argument("--role", required=True, choices=sorted(ROLES))
     cmd.add_argument("--owner", help="Required for a seller report")
     cmd.add_argument("--prior", type=local_path, help="Earlier workspace with the same scope")
+    cmd.add_argument("--through", help="Seller handoff through YYYY-MM-DD inclusive. Requires --prior.")
     cmd.add_argument("--run", type=local_path, help="Results from run-all")
     cmd.add_argument("--decisions", type=local_path, help="Team decisions for operations reporting")
     cmd.add_argument("--out", type=local_path, required=True, help="New .html or .json file")
@@ -67,12 +68,62 @@ def bridge(previous, current):
     return buckets
 
 
+def ownership(deals, before, section, notes):
+    """Count every retained open row once. Do not impute a missing owner or amount."""
+    rows = [d for d in deals.values() if not d["finished"]]
+    unassigned = [d for d in rows if not d.get("owner")]
+    notes.append(f"Open records retained · {len(rows)}. Assigned · {len(rows)-len(unassigned)}. "
+                 f"Unassigned · {len(unassigned)}. RevOps must assign these before seller routing. "
+                 "Triage excludes unassigned rows. Reconcile rejected source rows separately.")
+    if before:
+        transfers = sum(1 for k, d in deals.items() if not d["finished"] and d.get("owner")
+                        and before.get(k, {}).get("owner") and before[k]["owner"] != d["owner"])
+        notes.append(f"Open deals transferred between named owners · {transfers}. Confirm acceptance.")
+    totals = []
+    for unit in sorted({d["currency"] for d in rows if priced(d)}):
+        group = [d for d in rows if priced(d) and d["currency"] == unit]
+        for label, subset in (("Open", group), ("Assigned", [d for d in group if d.get("owner")]),
+                              ("Unassigned", [d for d in group if not d.get("owner")])):
+            totals.append([label, len(subset), cash(unit, sum(int(d["amount_minor"]) for d in subset))])
+    section("Open exposure by assignment", ["Priced records", "Deals", "Amount"], totals)
+    return bool(unassigned)
+
+
+def handoff(items, current, previous, owner, start, end):
+    """Enrich tasks in place or append a current-owner task. Never copy prior seller details."""
+    present = {item["record"]: item for item in items if item["table"] == "deals"}
+    for key, row in sorted(current.items()):
+        if row["finished"] or row.get("owner") != owner:
+            continue
+        old = previous.get(key, {})
+        step = row.get("next_step_date")
+        transfer = old.get("owner") and old["owner"] != owner
+        due = step and start < step <= end
+        if not (transfer or due):
+            continue
+        item = present.get(key)
+        if item is None:
+            item = dict(record=key, due=step, reason="", action="Review the agreed next step internally.")
+            items.append(item)
+        reasons = [item["reason"]]
+        if transfer:
+            reasons.append("Confirm owner handoff")
+        if due:
+            reasons.append("Next step " + step)
+        item["reason"] = " · ".join(filter(None, reasons))
+        if row.get("contact_restriction") == "true" or old.get("contact_restriction") == "true":
+            item["action"] = "Review the recorded contact restriction internally. Do not initiate outreach."
+
+
 def report(args):
     graph = load(args.folder)
     require(not private(args.out).is_relative_to(args.folder) and args.out.suffix in (".html", ".json"),
             "Choose a new report file outside the workspace.")
     require(bool(args.owner) == (args.role == "seller"), "Use --owner only with the seller role.")
-    require(not args.prior or args.role in ("cro", "finance"), "Prior cuts apply to CRO and finance reports.")
+    through = getattr(args, "through", None)
+    require(through is None or (args.prior and args.role == "seller"),
+            "Use --through with a seller and --prior.")
+    require(args.role != "seller" or not args.prior or through, "Choose --through for a seller handoff.")
     require(not args.decisions or args.role == "revops", "Decision counts apply to operations reports.")
     require(not args.run or args.role != "seller", "Keep workspace-wide results separate from seller reports.")
     prior = load(args.prior) if args.prior else None
@@ -84,12 +135,33 @@ def report(args):
     if graph["issues"] or prior and prior["issues"]:
         notes.append("Coverage is incomplete. Reconcile exceptions before using these figures.")
         state = "UNVERIFIED"
+    if prior:
+        from intake import comparison
+        reasons = comparison(args.folder, args.prior)
+        if prior.get("policy") != graph.get("policy"):
+            reasons.append("The operating policy changed. Separate definition changes from commercial movement.")
+        if reasons:
+            notes.extend(reasons)
+            state = "UNVERIFIED"
 
     def section(title, headers, items):
         blocks.append(dict(title=title, columns=headers, rows=list(items)))
 
     if args.role == "seller":
         day = brief(graph, args.owner, 100, True, full=True)
+        if through is not None:
+            start = instant(graph["at"]).date()
+            try:
+                end = date.fromisoformat(through)
+            except ValueError:
+                end = None
+            require(end and end.isoformat() == through and end >= start, "Choose a date on or after the cut.")
+            if reasons:
+                notes.append("Handoff withheld. Only the current worklist follows.")
+            else:
+                handoff(day["priorities"], graph["records"]["deals"], prior["records"]["deals"],
+                        args.owner, start.isoformat(), through)
+                notes.append("Includes transfers and upcoming deal steps through " + through + ".")
         for label, items in (("Meetings", day["meetings"]), ("Next actions", day["priorities"])):
             section(label, ["Record", "Due", "Why", "Review"],
                     ([item["record"], item["due"] or "Unscheduled", item["reason"], item["action"]] for item in items))
@@ -125,9 +197,6 @@ def report(args):
         if prior and (not before or not deals):
             notes.append("One cut has no deal records. Verify its population before interpreting movement.")
             state = "UNVERIFIED"
-        if prior and prior.get("policy") != graph.get("policy"):
-            notes.append("The operating policy changed. Separate definition changes from commercial movement.")
-            state = "UNVERIFIED"
         unseen = sum(not d["finished"] and not priced(d) for d in deals.values())
         prior_unseen = sum(not d["finished"] and not priced(d) for d in before.values())
         notes.append(f"Unpriced open records excluded from totals · {unseen} current, {prior_unseen} earlier.")
@@ -147,6 +216,15 @@ def report(args):
                 section(currency + " movement", ["Category", "Amount"],
                         ([k.replace("_", " ").capitalize(), cash(currency, bucket[k])] for k in order))
             notes.append("Closed rows leave open pipeline. Absences need source reconciliation. Currency changes and lost or restored pricing move through reclassification.")
+            closed = defaultdict(Counter)
+            for key, row in before.items():
+                if priced(row) and key in deals and deals[key]["finished"]:
+                    tag = deals[key]["lifecycle"]
+                    closed[row["currency"], tag].update(count=1, amount=int(row["amount_minor"]))
+            section("Closed since prior cut", ["CRM outcome", "Deals", "Prior open value"],
+                    ([tag, values["count"], cash(currency, values["amount"])]
+                     for (currency, tag), values in sorted(closed.items())))
+            notes.append("CRM outcomes are not billing evidence. Verify executed contracts and booking dates.")
         else:
             day = instant(graph["at"]).date()
             for currency, bucket in sorted(amounts.items()):
@@ -165,6 +243,9 @@ def report(args):
         else:
             notes.append("No specialist review attached.")
         notes.append("Open pipeline is an estimate. Keep currencies separate and verify scope before comparing snapshots.")
+    if args.role != "seller":
+        if ownership(graph["records"]["deals"], prior["records"]["deals"] if prior else {}, section, notes):
+            state = "UNVERIFIED"
     doc = dict(schema="audience-report/1", role=args.role, title=ROLES[args.role], state=state, at=graph["at"],
                prior=prior["at"] if prior else None, owner=args.owner, authority="none", sections=blocks, notes=notes)
     write(args.out, html(doc) if args.out.suffix == ".html" else doc)

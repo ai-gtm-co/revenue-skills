@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from revenue_runtime import main, finding, group, require, allocate, days
+from revenue_runtime import finding, group, require, allocate, days
 
 
 def evaluate(t, p, cut):
@@ -32,4 +32,5 @@ NEXT = 'Trace unattributed opportunities to their account and event timestamps b
 
 
 if __name__ == "__main__":
-    main(__file__, evaluate, OWNER, NEXT)
+    from agent import detail_main
+    raise SystemExit(detail_main())

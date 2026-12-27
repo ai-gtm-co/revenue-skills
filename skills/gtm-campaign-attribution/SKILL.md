@@ -15,7 +15,9 @@ Choose the opportunity creation date as the anchor. Deduplicate campaign members
 
 Use [the model comparison](references/attribution.md) with the operator’s files. From this folder, run `python -I -B -S scripts/attribution.py --csv PRIVATE/projection.json --register PRIVATE/scope.json --roster PRIVATE/roster.csv`. Add `--history PRIVATE/history.csv` for late evidence. For applied payments, request finance’s per-deal file and independent total. Without them, label the result opportunity value.
 
-Give the operator the amount that moved between campaigns, how much remains unattributed and which evidence to inspect. Express money in familiar currency units. Reserve `--private --json` for an authorized analyst who needs deal-level allocations. If many deals share a touch, check opportunity links before claiming any source was responsible for a sale.
+Give the operator the amount that moved between campaigns, how much remains unattributed and which evidence to inspect. Express money in familiar currency units. Reserve `--private --json` for an authorized analyst who needs deal-level allocations. Check shared touches and explicit links. Allocated credit alone cannot identify what caused a sale.
+
+The agent, detail and before/after commands only use event dates and account matches. For what was known at creation, run `scripts/attribution.py --input PRIVATE/input.json --history PRIVATE/history.csv --json`. Repeat with `--restated` to separate later recordings. On an unverified population, add `--private --json` for a restricted ID comparison and withhold every allocation.
 
 ## Return the decision
 
@@ -25,7 +27,7 @@ Trace unattributed opportunities to their account and event timestamps before co
 
 ## Who gets the residual cent when two eligible touches tie?
 
-Trace one opportunity and each eligible campaign. Reassign the same budget under a second credit rule. Conserved credit explains bookkeeping. It cannot establish incremental impact.
+Trace one opportunity and each eligible campaign. Allocate the same opportunity value under a second credit rule. Conserved credit explains bookkeeping. It cannot establish incremental impact.
 
 ## Work from the operator’s files
 
@@ -47,4 +49,4 @@ Lead with the state, scope and cutoff. For a checked population, explain `alloca
 
 Read the JSON even on a nonzero exit. INVALID (2) needs an input repair. UNVERIFIED (4) blocks conclusions. HOLD (3) identifies exceptions. REVIEW (0) still needs a person. No external action is authorized.
 
-Use `python -I -B -S scripts/agent.py --demo` for an explicitly fictional run. For detail use `scripts/run.py PRIVATE/input.json`. For changes use `scripts/compare.py --before first.json --after second.json` with the same Python flags. Distinguish a removed ID from a repaired one. Check policy and time changes before comparing. See the [decision card](references/decision.json).
+Use `python -I -B -S scripts/agent.py --demo` for an explicitly fictional run. For private detail use `scripts/run.py PRIVATE/input.json` and read `result.state`. Both `--demo` commands exit 3. Use `--aggregate` to omit rows from the detail or comparison command. For changes use `scripts/compare.py --before first.json --after second.json` with the same Python flags. Distinguish a removed ID from a repaired one. Check policy and time changes before comparing. See the [decision card](references/decision.json).

@@ -15,14 +15,13 @@ def plain(file):
     return file
 
 
-def read_case(folder, recipe):
+def read_case(folder, recipe, private, review_date):
     if recipe["records"]:
         sys.path.insert(0, str(HERE))
         import revenue_runtime as rt
-        import run
+        import agent
         source = rt.load(plain(folder / "input.json" if folder.is_dir() else folder))
-        schema = rt.load(BASE / "references/input.schema.json")
-        result = rt.run(source, schema, run.evaluate, run.OWNER, run.NEXT)
+        result = agent.review(source, review_date, True, private_ids=private)
         return result, source["parameters"]
     inputs = [plain(folder / x) for x in recipe["files"]]
     proc = subprocess.run([sys.executable, "-I", "-B", "-S", HERE / "handoff.py", *inputs],
@@ -42,7 +41,10 @@ def compare(left, right, recipe, aggregate):
                   related=recipe["related"])
     if recipe["records"]:
         if any(r["population"] != "CHECKED" for r in (a, b)):
-            return dict(header, state="HOLD", basis="UNVERIFIED", next="Reconcile both populations before comparing.")
+            diagnostics = {side: {k: r[k] for k in ("issues", "differences", "review_date", "valid_through") if k in r}
+                           for side, r in (("before", a), ("after", b)) if r["population"] != "CHECKED"}
+            return dict(header, state="UNVERIFIED", basis="UNVERIFIED", diagnostics=diagnostics,
+                        next="Reconcile both populations and register dates before comparing.")
         if any(a[k] != b[k] for k in ("scope", "currency")):
             return dict(header, state="HOLD", basis="INCOMPATIBLE", next="Choose a common scope and currency.")
         before, after = ({r["id"]: r for r in item["records"]} for item in (a, b))
@@ -76,26 +78,31 @@ def compare(left, right, recipe, aggregate):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("--before", type=Path)
     parser.add_argument("--after", type=Path)
     parser.add_argument("--aggregate", action="store_true", help="Omit record IDs")
+    parser.add_argument("--review-date", help="Check both registers on this intended date")
+    parser.add_argument("--private", action="store_true", help="Include register discrepancy IDs")
     args = parser.parse_args()
+    if args.private and args.aggregate:
+        parser.error("Choose either --private or --aggregate")
     if (args.demo and (args.before or args.after)) or (not args.demo and not (args.before and args.after)):
         parser.error("Choose --demo or pair --before with --after")
     try:
         config = json.loads((BASE / "references/decision.json").read_bytes())
         examples = BASE / "examples"
         alternative = examples / ("repaired.json" if config["records"] else "alternate")
-        a = read_case(examples if args.demo else args.before, config)
-        b = read_case(alternative if args.demo else args.after, config)
+        a = read_case(examples if args.demo else args.before, config, args.private, args.review_date)
+        b = read_case(alternative if args.demo else args.after, config, args.private, args.review_date)
         result = compare(a, b, config, args.aggregate)
         result["mode"] = "synthetic" if args.demo else "local"
         print(json.dumps(result, allow_nan=False, indent=2))
+        return {"REVIEW": 0, "HOLD": 3, "UNVERIFIED": 4}[result["state"]]
     except (ValueError, OSError, TypeError, OverflowError, RecursionError, KeyError, subprocess.SubprocessError):
         parser.error("Check both cases against references/input.md")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

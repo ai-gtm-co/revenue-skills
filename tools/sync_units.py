@@ -29,6 +29,9 @@ def main():
         native = prefix + "revenue_runtime.py" in unit["files"]
         if prefix + "agent.py" in unit["files"]:
             generated[prefix + "agent.py"] = "tools/agent_csv.py" if native else "tools/agent_files.py"
+        if name in {"gtm-campaign-attribution", "gtm-creative-clearance"}:
+            generated[prefix + "agent_csv.py"] = "tools/agent_csv.py"
+            generated[prefix + "agent.py"] = "tools/agent_marketing.py"
         if native:
             generated[prefix + "revenue_runtime.py"] = "tools/revenue_runtime.py"
         if name == "gtm-lead-response":

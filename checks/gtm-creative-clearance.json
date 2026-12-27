@@ -24,8 +24,10 @@
         "id": "A",
         "issues": [],
         "values": {
+          "approval": "RA",
           "changed": [],
-          "covered": true
+          "covered": true,
+          "uncovered": []
         }
       },
       {
@@ -34,43 +36,58 @@
           "SUBJECT_MISMATCH"
         ],
         "values": {
+          "approval": "RB",
           "changed": [
             "revision"
           ],
-          "covered": false
+          "covered": false,
+          "uncovered": [
+            {
+              "first": "2026-12-01",
+              "until": "2026-12-06"
+            }
+          ]
         }
       },
       {
         "id": "C",
         "issues": [],
         "values": {
+          "approval": "RC",
           "changed": [],
-          "covered": true
+          "covered": true,
+          "uncovered": []
         }
       },
       {
         "id": "D",
         "issues": [],
         "values": {
+          "approval": "RD",
           "changed": [],
-          "covered": true
+          "covered": true,
+          "uncovered": []
         }
       },
       {
         "id": "E",
         "issues": [],
         "values": {
+          "approval": "RE",
           "changed": [],
-          "covered": true
+          "covered": true,
+          "uncovered": []
         }
       }
     ],
+    "review_date": "2026-11-30",
     "reviewable": 4,
     "schema": "revenue-check/1",
     "scope": "north",
     "skill": "gtm-creative-clearance",
     "state": "HOLD",
-    "total": 5
+    "total": 5,
+    "valid_through": "2026-12-01"
   },
   "version": "gtm.review/1"
 }

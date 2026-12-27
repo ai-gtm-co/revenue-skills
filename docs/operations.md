@@ -8,6 +8,10 @@ A JSON export with another page or a total that disagrees with the record array 
 
 ## One file, one decision
 
+For an internal meeting, [pipeline](pipeline-call.md) separates calendar, ownership and financial checks. It can surface overdue dates when the file lacks currency. [Inbound](standup.md) keeps contact restrictions and ownership disputes visible on the raw lead file. [Week](week.md) matches two sets of opportunities and separates stage selection from changes in value. Each produces an aggregate response and can save private JSON with coverage alongside evidence.
+
+Keep the original exports. A mapped four-column leads table omits restriction fields and cannot serve as a contact list. The original triage CSV below is a repair list. Keep its console coverage with it. An empty or short list can mean a check was unavailable.
+
 **Which open deals need attention before the forecast call?** Export the open pipeline at one cutoff, one row per opportunity. Include the stable ID, owner, stage, amount, currency and close date. Omit notes and buyer details.
 
 ~~~sh
@@ -188,6 +192,6 @@ Five rows match the separate report totals. Only two have an owner and a unique 
 
 Supply your own count, currencies and page coverage from the same separately observed reporting scope and date. Use plain major-unit decimal strings. Record the control origin accurately. An ID list copied from the export cannot prove completeness. An independent report can corroborate totals while missing a wrong site assignment. Keep private identifiers out of support reports.
 
-The completed preview exits 3 when exceptions need attention. A control mismatch exits 4. Add --strict to require both a matching report and zero excluded rows before continuing. A report never authorizes a signed close or CRM change. If coverage is unavailable, review exceptions locally and obtain the missing evidence.
+The completed preview exits 3 when exceptions need attention. A control mismatch exits 4. With `--strict`, include the independently supplied `deal_ids` array in the control. Both the ID roster and the report totals must match, with zero excluded rows. Use [export receipts](intake.md) to check freshness before comparing cuts. A report never authorizes a signed close or CRM change. If coverage is unavailable, review exceptions locally and obtain the missing evidence.
 
 [Compare a review with the current process](field-review.md) using a private, blinded sample.

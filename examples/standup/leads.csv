@@ -1,0 +1,13 @@
+Lead ID,Lead Owner,Submitted At,State/Prov,Email,Request,Contact Status,Email Opt Out
+0072,Desk-B,2026-04-09T09:12:00-04:00,VT,lab@opal.example,"Catalog, spring",OK,no
+0073,Desk-A,2026-04-09T13:16:00Z,MA,supplies@rill.example,Sample,OK,yes
+0074,Desk-A,2026-04-09T13:22:00Z,MA,store@dune.example,Stock,OK,no
+0075,Unassigned,2026-04-09T13:24:00Z,NY,shop@orbit.example,Parts,OK,no
+0076,Desk-B,2026-04-09T13:30:00Z,NY,studio@lime.example,Tour,OK,no
+0074,Desk-B,2026-04-09T13:22:00Z,MA,store@dune.example,Stock,Do not contact,no
+0077, Desk-A ,2026-04-09T13:35:00Z,,buyer@vine.example,Service,OK,no
+0078,Desk-B,04/09/2026 09:40,VT,SHOP@orbit.example,Returns,OK,no
+0079,Desk-A,2026-04-09T13:46:00Z,NY,dock@keel.example,Parts,OK,no
+,Desk-B,2026-04-09T13:49:00Z,VT,press@loop.example,Estimate,OK,no
+0081,,2026-04-09T13:54:00Z,NY,store@pearl.example,Trial,,no
+0082,Desk-A,2026-04-09T14:02:00Z,NY,desk@cape.example,Availability,OK,no

@@ -21,6 +21,8 @@ D01 also waited 15 minutes. The desk was open for seven minutes before the break
 
 For any of the 105 CSV skills, append `--brief` to an input, CSV or demo command. For example, run `python -I -B -S gtm.py agent campaign-attribution --demo --brief`. The summary shows money and rates in business units. Leave off the flag to get the machine-readable receipt, private records or full diagnostics. For campaign mix, compare [three models and net applied payments](../skills/gtm-campaign-attribution/references/attribution.md) before drawing a budget conclusion.
 
+For the two marketing skills, [check the decision and intended review date](marketing.md) before routing a result to a person. A page of clear placements can hide holds on later pages.
+
 ## Install a folder
 
 Use the current main branch. Each [skill folder](../skills) includes its own instructions, supporting files and license. Copy the entire folder into a skill directory recognized by your agent. Keep the `gtm-` name intact. If your client loads individual instructions, select the folder’s `SKILL.md` and allow access to its local references. A client that can only read text can help collect the inputs and interpret an existing result.

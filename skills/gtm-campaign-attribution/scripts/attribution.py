@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent
-from agent import require, rt
+from agent import core, require, rt
 
 RULES = ("first", "equal", "last")
 
@@ -21,21 +21,25 @@ def amount(text):
     return int(Decimal(text) * 100)
 
 
-def extra(source, fields, expected):
-    headers, rows = agent.source(source, "supplement")
+def extra(source, fields, expected, private):
+    headers, rows = core.source(source, "supplement")
     require(headers == fields.split(), "SUPPLEMENT_COLUMNS", expected=fields)
-    result = {}
+    result, ids = {}, []
     for n, row in enumerate(rows, 1):
-        require(len(row) == len(headers) and row[0] not in result and row[0] in expected,
+        require(n <= 5000 and len(row) == len(headers) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", row[0]),
                 "SUPPLEMENT_KEY_OR_WIDTH", record=n)
+        ids.append(row[0])
         result[row[0]] = row[1:]
-    require(result.keys() == expected, "INCOMPLETE_SUPPLEMENT")
+    require(len(ids) == len(result) and result.keys() == expected, "INCOMPLETE_SUPPLEMENT",
+            differences=agent.differences(ids, expected, private), key=headers[0])
     return result
 
 
 def analyze(data, args):
-    check = agent.summarize(data, "synthetic" if args.demo else "local", None, None, 0, False)
+    check = agent.summarize(data, "synthetic" if args.demo else "local", None, None, 0, False,
+                            args.review_date, args.private)
     if check["population"] != "CHECKED":
+        check.pop("timing", None)
         return check
     deals = {r["id"]: r for r in data["tables"]["opportunities"]}
     touches = {r["id"]: r for r in data["tables"]["touches"]}
@@ -43,13 +47,13 @@ def analyze(data, args):
     unit, cut = data["currency"], data["as_of"]
     cash, links, dates = {}, {}, {}
     if args.applied:
-        book = extra(args.applied, "opportunity currency as_of applied", deals.keys())
+        book = extra(args.applied, "opportunity currency as_of applied", deals.keys(), args.private)
         for deal, (currency, at, value) in book.items():
             require((currency, at) == (unit, cut), "MIXED_PAYMENT_CUT")
             cash[deal] = amount(value)
         require(sum(cash.values()) == amount(args.applied_total), "PAYMENT_TOTAL_MISMATCH")
     if args.history:
-        history = extra(args.history, "touch recorded opportunity", touches.keys())
+        history = extra(args.history, "touch recorded opportunity", touches.keys(), args.private)
         for key, (recorded, target) in history.items():
             touch = touches[key]
             require(date.fromisoformat(recorded).isoformat() == recorded and touch["at"] <= recorded <= cut,
@@ -108,11 +112,14 @@ def analyze(data, args):
     repeat = sum(n > 1 for n in reused.values())
     basis = "applied payments" if args.applied else "opportunity value"
     result = dict(state="HOLD" if unlinked or repeat else "REVIEW", currency=unit, as_of=cut, basis=basis,
+                  population="CHECKED", review_date=check["review_date"], valid_through=check["valid_through"],
                   timing=("restated" if args.restated else "known at opening") if args.history else "event dates only",
                   opportunities=len(audit), unattributed_deals=unlinked, multi_deal_touches=repeat,
                   excluded_pairs=dict(reasons), total_minor=total, unattributed_minor=missing, shifted_minor=moved,
-                  next="Check missing links and touches shared across deals before comparing performance."
-                  if unlinked or repeat else "Check margins, spend and a comparable holdout before moving budget.")
+                  next="Verify missing or shared links with marketing operations. Credit does not measure lift."
+                  if unlinked or repeat else "Reconcile exposure-period costs and outcomes before interpreting credit.")
+    if not args.history:
+        result["next"] = "Add --history to check explicit links and what was known at opening. Credit does not measure lift."
     if args.private:
         result["campaigns"] = {k: {**{m: by_model[m][k] for m in RULES}, "change": changes[k]} for k in campaigns}
         result["trace"] = audit
@@ -145,6 +152,7 @@ def main():
     cli.add_argument("--roster")
     cli.add_argument("--table", action="append", default=[])
     cli.add_argument("--history", help="Recording dates and optional deal links by touch ID")
+    cli.add_argument("--review-date", help="Intended review date, defaults to the packet cutoff")
     cli.add_argument("--restated", action="store_true")
     cli.add_argument("--applied", help="Net applied payments per opportunity")
     cli.add_argument("--applied-total", help="Independent finance total, in major units")
@@ -152,21 +160,22 @@ def main():
     cli.add_argument("--json", action="store_true")
     args = cli.parse_args()
     try:
-        require(bool(args.applied) == bool(args.applied_total) and (not args.restated or args.history)
+        require(all(v != "" for v in (args.history, args.applied, args.applied_total, args.roster, args.register))
+                and bool(args.applied) == bool(args.applied_total) and (not args.restated or args.history)
                 and (args.csv or not (args.register or args.roster or args.table))
                 and not (args.demo and (args.history or args.applied)), "ARGUMENTS")
         if args.csv:
             require(args.register, "REQUIRE_INDEPENDENT_CONTROL")
-            data, _ = agent.project(args.csv, agent.bindings(args.table))
-            data["control"] = agent.control(args.register, args.roster)
+            data, _ = agent.project(args)
+            data["control"] = core.control(args.register, args.roster)
         else:
-            data = agent.read(agent.BASE / "examples/input.json" if args.demo else args.input, "input")
+            data = core.read(agent.BASE / "examples/input.json" if args.demo else args.input, "input")
         result = analyze(data, args)
     except agent.InputError as err:
         result = dict(state="INVALID", error=err.detail)
     except (OSError, csv.Error, ValueError, TypeError, KeyError, RecursionError, ArithmeticError, IndexError):
         result = dict(state="INVALID", error={"code": "CHECK_INPUT_CONTRACT"})
-    result.update(schema="campaign-comparison/1", mode="synthetic" if args.demo else "local",
+    result.update(schema="campaign-comparison/1", skill="gtm-campaign-attribution", mode="synthetic" if args.demo else "local",
                   external_actions=0, authority="none")
     print(json.dumps(result, indent=2) if args.json else ("Fictional example\n" if args.demo else "") + brief(result))
     return agent.CODES[result["state"]]

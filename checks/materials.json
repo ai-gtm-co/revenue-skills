@@ -4,6 +4,7 @@
     "skills.json": "6035c135ba994b271ff62d29809db377631e634fa0b9fcab3a8e8a693ef09dc2",
     "tools/agent_csv.py": "8747033196ac923144a4d97f78130ba34c3f2e866883c1345f2e11858775801b",
     "tools/agent_files.py": "5cf60a7cb6bcdcebed037ca0a81728518a454492bfa4e0c2f26ff31fdc9cd6db",
+    "tools/agent_marketing.py": "cc65be2e667a4e80debecbeab5b7181ab6096f0c137071d28a90f24fd1fcfa6b",
     "tools/revenue_runtime.py": "a01e406a27603d4276942b6f855e10bd50ff5688486cacccaacab90ae12a26d9"
   },
   "released": [],
@@ -219,23 +220,24 @@
     "gtm-campaign-attribution": {
       "authority": "none",
       "files": {
-        "checks/gtm-campaign-attribution.json": "ed1654b2297bc4b20b3615f998d347befd3ea8a96c1692e0b96e00ae66103231",
+        "checks/gtm-campaign-attribution.json": "fa9b0da81d0776f762b8ff3ec6640d8ee2c5a600bbc041833e267e50e17c2665",
         "skills/gtm-campaign-attribution/LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
-        "skills/gtm-campaign-attribution/SKILL.md": "66b011e0b220987c8fee4ec11bd2de3127d079025f08b1616b5359be7dab16ed",
+        "skills/gtm-campaign-attribution/SKILL.md": "ab428fdcfa9d955339bcac377125c1c0ecb129a5cf7a4746abde692adf278985",
         "skills/gtm-campaign-attribution/examples/applied.csv": "2deeea75d9236966096ed5193a5f79e25d643be1f71a96273579b237f0fddd02",
         "skills/gtm-campaign-attribution/examples/history.csv": "a4e96f89e3e0033275291da972a30469867bfac64aa575db35233a66e94eeb73",
         "skills/gtm-campaign-attribution/examples/hold.json": "9729974c9385cf21c287877db19308b1fe4ab89fbd6ce65862f837fe3eb5ddaa",
         "skills/gtm-campaign-attribution/examples/input.json": "f6faa7ccb5e12d2e14349508d3ac2e877c0e08aa64970d8bc00d67b36ffd5633",
         "skills/gtm-campaign-attribution/examples/repaired.json": "322d936eb288a027858c555a01ed0978255f6f5a780aec198111b0e65910adcb",
-        "skills/gtm-campaign-attribution/references/attribution.md": "1d3b07fc667a55e79ac6962e2be6cb594e7ed2b58e69310b0662bd11844ef55f",
+        "skills/gtm-campaign-attribution/references/attribution.md": "68fde2f6c27e0bf23a589006cd38382f38bb309bb7a1e470d5b5932df644fb4f",
         "skills/gtm-campaign-attribution/references/decision.json": "c375e5f7c0b616fa0447a4c9e88737234e20c30473be07d4e877942e088e69e8",
-        "skills/gtm-campaign-attribution/references/input.md": "a990207ab9c78636df85feef07a37fb05209d18350c6dd5df40e9d2b2337a092",
+        "skills/gtm-campaign-attribution/references/input.md": "a1e91941bf8ded4cd5c21c2c2f9e3cd08864891b279cd5f1d06d69657587eea4",
         "skills/gtm-campaign-attribution/references/input.schema.json": "4de0b6e051e4f0c2d50e67a61bc4829bfe8c921b0d81ded46645b6402546962a",
-        "skills/gtm-campaign-attribution/scripts/agent.py": "8747033196ac923144a4d97f78130ba34c3f2e866883c1345f2e11858775801b",
-        "skills/gtm-campaign-attribution/scripts/attribution.py": "5a0c0848e87c2fa02a7c2392774cf0773cbe236c0855b828d4206fde8ed65621",
-        "skills/gtm-campaign-attribution/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
+        "skills/gtm-campaign-attribution/scripts/agent.py": "cc65be2e667a4e80debecbeab5b7181ab6096f0c137071d28a90f24fd1fcfa6b",
+        "skills/gtm-campaign-attribution/scripts/agent_csv.py": "8747033196ac923144a4d97f78130ba34c3f2e866883c1345f2e11858775801b",
+        "skills/gtm-campaign-attribution/scripts/attribution.py": "f4f81eb1a2d85b22739a50984c4b77316d6457ca63778d07b5bbd2b6d227caf8",
+        "skills/gtm-campaign-attribution/scripts/compare.py": "467d9dfdfa169cc239f7381cb6821aceb10ff273dab5292002e0eff66ab1fbe8",
         "skills/gtm-campaign-attribution/scripts/revenue_runtime.py": "a01e406a27603d4276942b6f855e10bd50ff5688486cacccaacab90ae12a26d9",
-        "skills/gtm-campaign-attribution/scripts/run.py": "5ead35db2fb06b7aa5568a82978b92e92ced64335edac7ba93b9f5aca5ffeeeb"
+        "skills/gtm-campaign-attribution/scripts/run.py": "c74f016b05fdb10aee12040f0921e448139f64130ac5b3b390b3cc92c8ce8695"
       },
       "runner": "python",
       "terms": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac"
@@ -539,19 +541,20 @@
     "gtm-creative-clearance": {
       "authority": "none",
       "files": {
-        "checks/gtm-creative-clearance.json": "3e01eecb267ee6787f9d37e190cb4bb26327af1cbf6714c5624b9d30ed84d7eb",
+        "checks/gtm-creative-clearance.json": "6411c7bd4b8159374e6dd5a43fa33e7f67e0ab5ec727d53cb5ca8e2c147fb8dd",
         "skills/gtm-creative-clearance/LICENSE": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac",
-        "skills/gtm-creative-clearance/SKILL.md": "ebb1795cccb91d2e087cad2a7dc121906becdf462f82ec3e0a7d2438c4469eb5",
+        "skills/gtm-creative-clearance/SKILL.md": "7e0dd67bb1dce0cd35eec95fcdfef96365c435ade62b2f4bea7706c5c67c8ebb",
         "skills/gtm-creative-clearance/examples/hold.json": "52ec36fc9b1a30574f829f61a2308a793da3cab31cbd95fed6e5eaa1e412e81d",
         "skills/gtm-creative-clearance/examples/input.json": "81479a904b9058359f6bf857443abd5b34502628a6bda606c1a1826e8c373287",
         "skills/gtm-creative-clearance/examples/repaired.json": "15b817048127add96901217489765124cb9bcc74faf61f47125e3f5ffc4bf7f7",
         "skills/gtm-creative-clearance/references/decision.json": "ae0ab39e759c5777e681002fa41de6f0ccb1358f704e472386f147725b430875",
-        "skills/gtm-creative-clearance/references/input.md": "c9ec51be044e09226c5f91a3d178c4b9eaa4539fbfb9d7ebbae2a42e9b5747e3",
+        "skills/gtm-creative-clearance/references/input.md": "b9d1b2fdee8626a306fd0e39f565889e4c1be1f4ddbc46c07436b72b9c4c082f",
         "skills/gtm-creative-clearance/references/input.schema.json": "93eba8dc7fa4717a643e4c7de29a5d6993d8c0e90744ff48eee31208e58795d6",
-        "skills/gtm-creative-clearance/scripts/agent.py": "8747033196ac923144a4d97f78130ba34c3f2e866883c1345f2e11858775801b",
-        "skills/gtm-creative-clearance/scripts/compare.py": "aa096bb55ef1d3b2e76702e9c2aed95676c9cd6309a1ea304788ced5188449f1",
+        "skills/gtm-creative-clearance/scripts/agent.py": "cc65be2e667a4e80debecbeab5b7181ab6096f0c137071d28a90f24fd1fcfa6b",
+        "skills/gtm-creative-clearance/scripts/agent_csv.py": "8747033196ac923144a4d97f78130ba34c3f2e866883c1345f2e11858775801b",
+        "skills/gtm-creative-clearance/scripts/compare.py": "467d9dfdfa169cc239f7381cb6821aceb10ff273dab5292002e0eff66ab1fbe8",
         "skills/gtm-creative-clearance/scripts/revenue_runtime.py": "a01e406a27603d4276942b6f855e10bd50ff5688486cacccaacab90ae12a26d9",
-        "skills/gtm-creative-clearance/scripts/run.py": "35997dd3d7178e5c84bdb1a7bb7dc5a8ea4add919588053933e2170990675b01"
+        "skills/gtm-creative-clearance/scripts/run.py": "dfb5cd0eb4bfe79e919f46bca939113d14c56c2355d8c7d1b4c9bb0666d1af97"
       },
       "runner": "python",
       "terms": "0d6045d87e4abc6defc73156a02d5ca681eddbeb52d404e9fe51a659c8b3c2ac"

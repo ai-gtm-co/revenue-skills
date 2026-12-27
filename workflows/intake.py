@@ -12,6 +12,7 @@ import unicodedata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from local_paths import local_path
+from export_receipt import comparison
 from exports import TYPED
 from library import ROOT, INVENTORY, checked, plain, rt, skill
 from tabular import cell

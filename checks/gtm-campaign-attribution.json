@@ -17,7 +17,7 @@
       "residual_minor": 0,
       "unattributed_minor": 4000
     },
-    "next": "Trace unattributed opportunities to their account and event timestamps before considering a model change.",
+    "next": "Check deal links and recording dates with attribution.py --history before interpreting account-level credit.",
     "owner": "marketing operations",
     "population": "CHECKED",
     "records": [
@@ -43,12 +43,15 @@
         }
       }
     ],
+    "review_date": "2026-11-30",
     "reviewable": 1,
     "schema": "revenue-check/1",
     "scope": "north",
     "skill": "gtm-campaign-attribution",
     "state": "HOLD",
-    "total": 2
+    "timing": "event dates only",
+    "total": 2,
+    "valid_through": "2026-12-01"
   },
   "version": "gtm.review/1"
 }

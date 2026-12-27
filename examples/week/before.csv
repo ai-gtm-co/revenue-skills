@@ -1,0 +1,6 @@
+Opportunity ID,Stage,Amount,Currency,Owner,Close Date
+R1,Proposal,3200.00,USD,North,2027-01-19
+R2,Negotiation,710.00,EUR,East,2027-01-18
+R3,Closed Lost,500.00,USD,North,2027-01-12
+R4,Discovery,260.80,EUR,West,2027-02-10
+R5,Proposal,1400.00,USD,West,2027-01-15

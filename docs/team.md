@@ -55,6 +55,19 @@ python -I -B -S gtm.py run-all ../cut --recipe outbound --exports ../packets --c
 
 Replace example tick `28` with the actual permission clock. Review known stops first. Withhold unsupported claims and isolate uncertain deliveries by event ID. A missing acknowledgement leaves the outcome unknown. Verify original effects before considering a retry.
 
+### Prepare a dated handoff
+
+Use two [receipt-checked workspaces](intake.md) for the same reporting scope. Choose the earlier and later cut explicitly. Keep each output outside both workspaces. For a Friday close with a meeting the following Monday, run these commands from the repository root with your own date and owner.
+
+~~~sh
+python -I -B -S gtm.py report ../today --role revops --prior ../earlier --out ../coverage.json
+python -I -B -S gtm.py report ../today --role seller --owner S1 --prior ../earlier --through 2027-03-15 --out ../s1.json
+~~~
+
+The seller keeps today's priorities. The handoff adds open deals newly transferred from a named owner and upcoming next steps through the chosen day inclusive. A deal already on the list gets a reason on its existing row. Review contact restrictions internally and confirm the current recipient. No file grants permission to send. Missing or inconsistent comparison evidence withholds the supplement and returns UNVERIFIED. Resolve other coverage issues even if the supplemental rows are present.
+
+The CRO, Finance and RevOps reports reconcile priced open value by currency across assigned and unassigned deals. The team keeps unassigned exposure while the seller queue excludes it. Check the counts against rejected source rows before sign-off. Finance separates CRM outcomes at the previous open value. Reconcile actual postings to Finance before using a win for bookings. For executive use, separate verified bookings, remaining target, conditional upside and the evidence cutoff. A manager label or an activity date alone cannot show that a buyer signed.
+
 ### Forecast
 
 **Sales operations** needs [both pipeline snapshots, policy and controls](https://github.com/ai-gtm-co/weekly-close) and [frozen weekly selections with outcomes](https://github.com/ai-gtm-co/forecast-backtest).

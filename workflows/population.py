@@ -3,6 +3,7 @@ from collections import Counter
 from decimal import Decimal
 import re
 
+from export_receipt import reconcile, token
 from ops_io import decode, read, require
 
 
@@ -16,7 +17,7 @@ def display(totals):
     return {k: f"{Decimal(n).scaleb(-scale(k)):,.{scale(k)}f}" for k, n in sorted(totals.items())}
 
 
-def control(path, scope, cut, count, totals, unknown):
+def control(path, scope, cut, count, totals, unknown, ids):
     if not path:
         return {"state": "NO_CONTROL"}
     doc = decode(read(path))
@@ -42,9 +43,22 @@ def control(path, scope, cut, count, totals, unknown):
         expected[code] = int(Decimal(value).scaleb(digits))
     if unknown or expected != dict(totals):
         reasons.append("currency_totals")
-    return dict(state="MISMATCH" if reasons else "COUNTS_AND_AMOUNTS_MATCH", reasons=reasons,
-                independence="OPERATOR_ATTESTED" if "control_origin" not in reasons else "UNVERIFIED",
-                identity="UNCHECKED")
+    identity = "UNCHECKED"
+    if "deal_ids" in doc:
+        roster = doc["deal_ids"]
+        require(isinstance(roster, list) and all(map(token, roster)), "Use an array of exact deal ID strings.")
+        counts, details = reconcile(roster, ids)
+        if counts["blank"] or any(details.values()):
+            reasons.append("deal_ids")
+            identity = "MISMATCH"
+        else:
+            identity = "MATCH"
+    result = dict(state="MISMATCH" if reasons else "COUNTS_AND_AMOUNTS_MATCH", reasons=reasons,
+                  independence="OPERATOR_ATTESTED" if "control_origin" not in reasons else "UNVERIFIED",
+                  identity=identity)
+    if identity != "UNCHECKED":
+        result["counts"] = counts
+    return result
 
 
 class Coverage:
@@ -69,7 +83,7 @@ class Coverage:
             self.amounts[group][currency] += int(amount)
         return group
 
-    def report(self, control_path, scope, cut):
+    def report(self, control_path, scope, cut, ids):
         total = sum(self.counts.values())
         gross = Counter()
         for amounts in self.amounts.values():
@@ -80,5 +94,5 @@ class Coverage:
                     unknown_amount_rows=self.unknown,
                     row_amounts={key: display(value) for key, value in self.amounts.items()},
                     basis="Row amounts include duplicate rows in excluded. Unknown amounts are omitted.",
-                    control=control(control_path, scope, cut, total, gross, self.unknown),
+                    control=control(control_path, scope, cut, total, gross, self.unknown, ids),
                     signoff=False)

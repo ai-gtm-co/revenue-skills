@@ -65,6 +65,16 @@ ROLES = {"close": "close_date", "account": "account_id", "contact": "contact_id"
 ENTITY = {"accounts": "account_id", "targets": "account_id", "contacts": "contact_id",
           "people": "contact_id", "deals": "deal_id", "leads": "lead_ref"}
 
+# Keep opportunity conventions out of contact, lead and other object contracts.
+PIPELINE_ALIASES = {
+    "deal_id": {"opportunityrecordid", "opportunityid18digit", "opportunityid18", "dealidc", "opportunityidc"},
+    "owner": {"opportunityownerid", "hubspotownerid", "assignedtoid", "sellerid", "salesrepid"},
+    "stage": {"opportunitystage", "opportunitystagename", "dealstagename", "salesstagec"},
+    "close_date": {"opportunityclosedate", "expectedclosedatec", "forecastclosedate", "targetclosedate"},
+    "currency": {"opportunitycurrency", "amountcurrency", "dealcurrencyisocode", "hscurrencycode"},
+    "amount": {"amountindealcurrency", "amountinoriginalcurrency"},
+}
+
 
 def key(s):
     return "".join(c for c in normalized(s).removeprefix("properties.") if c.isalnum())
@@ -84,6 +94,8 @@ def candidates(headers, name, field):
     role = ROLES.get(field.lower(), field.lower())
     entity = ENTITY.get(name.split("/")[-1])
     aliases = GROUPS.get(role, set()) | {key(field)}
+    if name == "pipeline-review":
+        aliases |= PIPELINE_ALIASES.get("amount" if role == "amount_minor" else role, set())
     if role == "id":
         aliases |= GROUPS.get(entity, set())
     if role == entity or (role == "deal_id" and name in ("weekly-close", "pipeline-review")) or (
@@ -92,7 +104,8 @@ def candidates(headers, name, field):
     if role == "owner":
         aliases |= {code for h, code in headers.items() if normalized(h).endswith("_owner_id")}
         if name == "pipeline-review" and not any(v in aliases for v in headers.values()):
-            aliases |= GROUPS["deal_owner"] | {"owner", "assignedto", "recordowner"}
+            aliases |= GROUPS["deal_owner"] | {"owner", "assignedto", "recordowner", "dealownername",
+                                               "opportunityownername", "salesrepname"}
     if role == "amount_minor":
         aliases |= GROUPS["amount"]
     return [h for h, code in headers.items() if code in aliases]
@@ -122,6 +135,21 @@ def suggest(headers, target, fields):
             fmt = "iso-calendar"
         mapping[f] = {"from": source, "format": fmt}
     return mapping, missing, ambiguous
+
+
+def call_fields(headers):
+    """Optional call evidence stays separate from the six-field conversion contract."""
+    mapping, alternatives = {}, {}
+    for field, aliases, fmt in (
+        ("next_step", {"nextstep", "nextsteps", "hsnextstep", "dealnextstep", "opportunitynextstep"}, "text"),
+        ("next_step_date", {"nextstepdate", "nextactivitydate", "nextfollowupdate", "nexttaskdate",
+                            "nextstepdue", "nextstepduedate", "nextstepdatec", "hsnextactivitydate"}, "iso-calendar"),
+    ):
+        matches = [h for h in headers if key(h) in aliases]
+        mapping[field] = {"from": matches[0] if len(matches) == 1 else None, "format": fmt}
+        if len(matches) > 1:
+            alternatives[field] = matches
+    return mapping, alternatives
 
 
 def inspect(args):
@@ -186,6 +214,9 @@ def inspect(args):
                         headers=headers, fields=mapping, alternatives=ambiguous)
             if name in ("pipeline-review", "weekly-close"):
                 plan["lifecycle"] = lifecycle.profile(headers, rows, mapping["stage"]["from"])
+            if name == "pipeline-review":
+                extra, plan["call_alternatives"] = call_fields(headers)
+                plan["call_fields"] = proposed(extra, format_hints(headers, rows, extra, layout, ("next_step_date",)))
             write(args.plan, plan)
             response["next"] = "Review the plan. Fill null sources and confirm units, dates and stage codes. Run convert --approve."
     else:
@@ -220,7 +251,11 @@ def transform(cell, spec, layout):
         pattern = r"[0-9]{1,16}" + (r"(?:\.[0-9]{1,3})?" if digits else "")
         require(re.fullmatch(pattern, s), "Check declared currency scale.")
         return str(int(Decimal(s) * 10 ** digits))
-    if fmt in ("major-2", "major-2-comma", "major-2-grouped"):
+    if fmt in ("major-2", "major-2-comma", "major-2-grouped", "major-2-space"):
+        if fmt == "major-2-space":
+            require(re.fullmatch(r"(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?", s),
+                    "Check space-grouped thousands.")
+            s = re.sub(r"[ \u00a0\u202f]", "", s)
         if fmt == "major-2-comma":
             require(re.fullmatch(r"(?:[0-9]{1,3}(?:[. \u00a0\u202f][0-9]{3})+|[0-9]+)(?:,[0-9]{1,2})?", s),
                     "Check decimal comma.")
@@ -247,21 +282,23 @@ def transform(cell, spec, layout):
             return datetime.fromisoformat(s).date().isoformat()
         require(re.fullmatch(r"\d{4}-\d\d-\d\d", s), "Check date order.")
         return date.fromisoformat(s).isoformat()
-    if fmt in ("mdy", "dmy", "dmy-dot"):
-        return datetime.strptime(s, {"mdy": "%m/%d/%Y", "dmy": "%d/%m/%Y", "dmy-dot": "%d.%m.%Y"}[fmt]).date().isoformat()
+    calendars = {"mdy": "%m/%d/%Y", "dmy": "%d/%m/%Y", "dmy-dot": "%d.%m.%Y",
+                 "dmy-dash": "%d-%m-%Y", "mdy-dash": "%m-%d-%Y", "ymd-slash": "%Y/%m/%d"}
+    if fmt in calendars:
+        return datetime.strptime(s, calendars[fmt]).date().isoformat()
     raise Stop("Unsupported format.")
 
 
-def format_hints(headers, rows, mapping, layout):
+def format_hints(headers, rows, mapping, layout, fields=("close_date", "amount_minor")):
     """Propose a single common interpretation. Never decide an ambiguous date by voting."""
     result = {}
-    for name in ("close_date", "amount_minor"):
+    for name in fields:
         spec = mapping.get(name, {})
         if spec.get("from") not in headers or "lookup" in spec:
             continue
         i = headers.index(spec["from"])
-        formats = (("iso-calendar", "mdy", "dmy", "dmy-dot") if name == "close_date"
-                   else ("major-2", "major-2-grouped", "major-2-comma"))
+        formats = (("iso-calendar", "mdy", "dmy", "dmy-dot", "mdy-dash", "dmy-dash", "ymd-slash")
+                   if name != "amount_minor" else ("major-2", "major-2-grouped", "major-2-comma", "major-2-space"))
         if spec["format"] not in formats:
             continue
         possible, count = set(formats), 0
@@ -354,14 +391,11 @@ def convert(args):
                 next="Reconcile the row count and totals against the source, then run the native review.")
 
 
-def triage(args):
-    """Separate open-deal work from closed deals and unresolved evidence."""
-    data = read(args.file)
-    cut = date.fromisoformat(args.as_of)
+def pipeline_source(data, plan):
+    """Share reader, saved-layout checks and lifecycle evidence across pipeline commands."""
     target = "pipeline-review"
     fields = NATIVE[target].split()
-    if args.plan:
-        plan = decode(read(args.plan))
+    if plan is not None:
         require(plan["schema"] == "export-map/1" and plan["target"] == target and set(plan["fields"]) == set(fields),
                 "Use a pipeline-review plan.")
         headers, rows, layout = parse(data, **plan["options"])
@@ -375,6 +409,16 @@ def triage(args):
         outcome_columns = lifecycle.columns(headers)
     except ValueError:
         raise Stop("Resolve competing closed, won, lost or pipeline columns before triage.") from None
+    return headers, rows, layout, mapping, outcome_columns
+
+
+def triage(args):
+    """Separate open-deal work from closed deals and unresolved evidence."""
+    data = read(args.file)
+    cut = date.fromisoformat(args.as_of)
+    plan = decode(read(args.plan)) if args.plan else None
+    headers, rows, layout, mapping, outcome_columns = pipeline_source(data, plan)
+    fields = NATIVE["pipeline-review"].split()
     stage_map = plan.get("lifecycle") if args.plan else None
     statuses = Counter()
     hints = format_hints(headers, rows, mapping, layout)
@@ -441,16 +485,20 @@ def triage(args):
                 return "[see source row]" if unsafe else value
             queue.append([n, label(ref), label(values.get("owner", "unassigned")),
                           (cut + timedelta(days=1)).isoformat(), " ".join(issues), " ".join(todo), group])
-    report = coverage.report(args.control, args.scope, args.as_of)
+    # A constant in a conversion plan is never a source ID. Compare raw text including spaces.
+    id_spec = mapping["deal_id"]
+    id_column = id_spec.get("from") if "constant" not in id_spec else None
+    raw_ids = [row[positions[id_column]] or None for row in rows] if id_column else [None] * len(rows)
+    report = coverage.report(args.control, args.scope, args.as_of, raw_ids)
     mismatch = report["control"]["state"] == "MISMATCH"
-    strict_hold = args.strict and (report["excluded_rows"] or not args.control)
+    strict_hold = args.strict and (report["excluded_rows"] or report["control"].get("identity") != "MATCH")
     if args.out:
         write(args.out, csv_bytes(["row", "deal_id", "owner", "review_by", "issues", "action", "group"], queue))
     return dict(state="UNVERIFIED" if mismatch or strict_hold else "HOLD" if absent or queue else "REVIEW",
                 population="UNVERIFIED", rows=len(rows), coverage=report, execution="COMPLETED",
                 lifecycle=dict(statuses), column_review=hints, excluded_footer=layout.get("excluded_footer"),
                 flagged_rows=len(queue), issues=dict(counts), unavailable_fields=absent, input_sha256=digest(data),
-                next="Check independent report scope, page coverage and excluded rows before using these totals."
+                next="Check independent deal_ids, scope, page coverage, totals and excluded rows before using this cut."
                 if mismatch or strict_hold else "Map missing fields with inspect --target pipeline-review."
                 if absent else "Inspect the file with --target pipeline-review --plan and confirm column formats."
                 if hints else "Review exceptions against the open pipeline and verify the source population.")

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import export_receipt
 import lifecycle
 import packet_profiles
 from local_paths import local_path
@@ -371,7 +372,7 @@ def projection(tool, tables):
     return csv_bytes(fields, [[row[f] for f in fields] for row in rows])
 
 
-def packets(args, folder, sources, available, inventory, tables):
+def packets(args, folder, sources, available, inventory, tables, *, blocked=False):
     report = {}
     for tool, contract in INPUTS.items():
         selected, missing, ambiguous, generated = {}, [], [], {}
@@ -395,7 +396,7 @@ def packets(args, folder, sources, available, inventory, tables):
                     generated[dest] = data
             else:
                 missing.append(dest)
-        materialize = args.prepare and (tool == args.prepare or args.prepare == "all")
+        materialize = not blocked and args.prepare and (tool == args.prepare or args.prepare == "all")
         result = report[tool] = dict(sources=selected, projected=list(generated), missing=missing,
                                      ambiguous=ambiguous, complete=not (missing or ambiguous), prepared=[])
         if materialize:
@@ -430,10 +431,14 @@ def workspace(args):
     graph = build(tables, issues, at)
     if rules:
         operating.approvals(graph, rules)
+    intake, evidence = export_receipt.check(args, at, inventory, plan, tables, graph)
+    blocked = intake["state"] == "UNVERIFIED"
+    if blocked:
+        issues.extend(dict(issue=reason, table="deals") for reason in intake["reasons"])
     with TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp) / "workspace"
         folder.mkdir(mode=0o700)
-        tools = packets(args, folder, paths, available, inventory, tables)
+        tools = packets(args, folder, paths, available, inventory, tables, blocked=blocked)
         for tool, profile in profiles.items():
             tools[tool]["mapping_sha256"] = profile["hash"]
             write(folder / (tool + ".columns.json"), profile["raw"])
@@ -441,31 +446,45 @@ def workspace(args):
         write(folder / "plan.json", plan)
         write(folder / "context.json", graph)
         write(folder / "issues.json", issues)
-        write(folder / "report.json", dict(files=inventory, tools=tools, authority="none"))
-        sums = {name: digest(read(folder / name)) for name in ("context.json", "issues.json", "report.json", "plan.json")}
+        report = dict(files=inventory, tools=tools, intake=intake, authority="none")
+        if evidence:
+            report["receipt"] = dict(job=args.job, scope=args.scope, sha256=digest(evidence["receipt.json"]))
+        write(folder / "report.json", report)
+        for name, data in evidence.items():
+            write(folder / name, data)
+        sums = {name: digest(read(folder / name))
+                for name in ("context.json", "issues.json", "report.json", "plan.json", *evidence)}
         write(folder / "manifest.json", dict(schema="workspace/1", files=sums))
         folder.rename(dest)
-    return dict(state="HOLD" if issues else "REVIEW", cut=at.isoformat(), files=len(paths), issues=len(issues),
+    return dict(state="UNVERIFIED" if blocked else "HOLD" if issues else "REVIEW",
+                intake=intake, cut=at.isoformat(), files=len(paths), issues=len(issues),
                 records={k: len(v) for k, v in graph["records"].items()},
                 tools={tool: dict(found=len(info["sources"]) + len(info["projected"]), missing=info["missing"],
                                   ambiguous=info["ambiguous"], prepared=len(info["prepared"]))
                        for tool, info in tools.items() if info["sources"] or info["projected"] or info["ambiguous"]},
-                next="Check issues.json and report.json. Use morning with this workspace and a seller ID.")
+                next="Resolve export evidence in report.json before using this cut. No tool inputs were prepared."
+                if blocked else "Check issues.json and report.json. Use morning with this workspace and a seller ID.")
 
 
 def load(folder):
     meta = decode(read(folder / "manifest.json"))
     require(meta["schema"] == "workspace/1", "Unknown workspace version.")
-    for name in ("context.json", "issues.json", "report.json", "plan.json"):
+    optional = {"receipt.json", "intake-exceptions.json"} & meta["files"].keys()
+    for name in ("context.json", "issues.json", "report.json", "plan.json", *optional):
         require(digest(read(folder / name)) == meta["files"][name], "Workspace changed. Build a fresh cut.")
     return decode(read(folder / "context.json"))
 
 
 def register(commands):
-    make = commands.add_parser("workspace", help="Match an export folder to reviews and connect records locally")
+    make = commands.add_parser("workspace", allow_abbrev=False,
+                               help="Match an export folder to reviews and connect records locally")
     make.add_argument("folder", type=local_path)
     make.add_argument("--out", type=local_path, help="New private folder. Defaults to a sibling ending in -workspace.")
     make.add_argument("--at", help="Cutoff instant with offset, default now in local time.")
+    make.add_argument("--receipt", type=local_path, help="Independent export-receipt/1 outside the export folder.")
+    make.add_argument("--job", help="Expected export job ID. Required with --receipt.")
+    make.add_argument("--scope", help="Expected population scope. Required with --receipt.")
+    make.add_argument("--receipt-sha256", help="Pin the exact receipt bytes using an independent SHA-256 digest.")
     make.add_argument("--policy", type=local_path, help="Reviewed operating-policy/1 file.")
     make.add_argument("--plan", type=local_path, help="Reviewed plan from a previous cut.")
     make.add_argument("--packet-map", type=local_path, action="append",

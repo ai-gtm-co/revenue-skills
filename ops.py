@@ -37,7 +37,8 @@ def parser():
     quick.add_argument("--plan", type=local_path, help="Optional reviewed pipeline-review mapping.")
     quick.add_argument("--control", type=local_path, help="Separate report-counts/1 file.")
     quick.add_argument("--scope", help="Exact scope key for the separate report.")
-    quick.add_argument("--strict", action="store_true", help="Return UNVERIFIED for partial or unsupported coverage.")
+    quick.add_argument("--strict", action="store_true",
+                       help="Require matching totals, independent deal_ids and no excluded rows.")
     quick.add_argument("--out", type=local_path, help="New private CSV of record-level exceptions.")
     apply = cmd("convert", "Apply a reviewed mapping to an export. Unselected columns stay behind.")
     apply.add_argument("file", type=local_path)
@@ -88,12 +89,26 @@ def parser():
     score.add_argument("--out", type=local_path, help="New private file including record IDs and changed picks.")
     import field_review
     field_review.register(cmd, local_path)
+    import call_review
+    import standup
+    import week_review
+    for workflow in (call_review, standup, week_review):
+        workflow.register(cmd, local_path)
     return p
 
 
 def run(args):
     if getattr(args, "out", None):
         private(args.out)
+    if args.command == "pipeline":
+        from call_review import pipeline
+        return pipeline(args)
+    if args.command == "inbound":
+        from standup import inbound
+        return inbound(args)
+    if args.command == "week":
+        from week_review import week
+        return week(args)
     if args.command == "pilot":
         from field_review import pilot
         return pilot(args)

@@ -14,6 +14,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent
+MARKETING = {"gtm-campaign-attribution", "gtm-creative-clearance"}
 
 
 def get(path):
@@ -98,12 +99,15 @@ def demo(row):
     argv = ([sys.executable, "-I", "-B", "-S", "scripts/run.py", "--demo"] if row["engine"] == "python"
             else ["node", "scripts/run.mjs", "--demo"])
     p = subprocess.run(argv, cwd=base, capture_output=True, stdin=subprocess.DEVNULL, timeout=60)
-    if p.returncode:
+    expected = read("checks/" + row["id"] + ".json")
+    expected_code = ({"HOLD": 3, "REVIEW": 0}[expected["result"]["state"]] if row["id"] in MARKETING else 0)
+    if p.returncode != expected_code:
         raise ValueError("The example stopped. Check the runtime and original files.")
     sample = json.loads(p.stdout)
-    if sample != read("checks/" + row["id"] + ".json") or sample.get("authority") != "none":
+    if sample != expected or sample.get("authority") != "none":
         raise ValueError("The example differs from the recorded result.")
     print(json.dumps(sample, indent=2, allow_nan=False))
+    return p.returncode
 
 
 def tracks():
@@ -407,7 +411,8 @@ def main():
             contents = unit(row)
             files += len(contents)
             if row["mode"] != "procedure":
-                canonical = get("tools/agent_" + row["mode"] + ".py")
+                mode = "marketing" if row["id"] in MARKETING else row["mode"]
+                canonical = get("tools/agent_" + mode + ".py")
                 if contents["scripts/agent.py"].replace(b"\r\n", b"\n") != canonical.replace(b"\r\n", b"\n"):
                     raise ValueError("A standalone agent entry differs from its source.")
         print(len(catalog()), "skills,", files, "checked files")
@@ -419,7 +424,7 @@ def main():
         if args.command == "copy":
             export(row, args.to)
         elif args.command == "demo":
-            demo(row)
+            return demo(row)
         else:
             show(row)
             print(get(row["path"]).decode("utf8"))

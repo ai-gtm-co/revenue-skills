@@ -6,6 +6,19 @@ Placements reference an approval ID. A missing approval, mismatched subject, wit
 
 Use opaque page IDs and revision IDs. The check does not open links or verify authorship of the register.
 
+## Review date and private exceptions
+
+~~~sh
+python -I -B -S scripts/agent.py --input examples/input.json --review-date 2026-12-01 --exceptions 10
+python -I -B -S scripts/run.py examples/repaired.json --review-date 2026-12-02 --aggregate
+~~~
+
+The first returns HOLD (3). The second returns UNVERIFIED (4) without metrics or records. The register expires after December 1 inclusive. A review date earlier than the cutoff is INVALID (2). Omitting the date checks the cutoff only. Keep the original cutoff for issuance evidence. A grant must also remain unexpired on the intended date.
+
+Within each private finding, `values.approval` identifies the requested grant. Each `values.uncovered` interval includes `first` and excludes `until`. An expiry on December 4 for a flight ending December 6 leaves December 4 and 5 uncovered. A missing, withdrawn or mismatched approval leaves the whole flight uncovered. A term can cover every flight day and still fail the issuance or current-validity check. Always read the issues.
+
+The top-level `held` counts all blocked placements once. For an agent page, `page.total` counts the requested selection, `page.held` counts holds on this page and `page.complete` means this page contains the entire selection. While `page.has_more` is true, use `--offset` with `next_offset` on the same packet. On an unverified roster, only `--private` includes discrepancy IDs. Keep all detail output private.
+
 ## Worked example
 
 B retains its approved roundtable creative but the destination changed from r1 to r2. A corrected register with evidence for r2 clears the mismatch. An extended flight still needs term coverage.
