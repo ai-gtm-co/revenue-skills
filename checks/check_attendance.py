@@ -137,7 +137,7 @@ def check_csv(folder):
         "Spend.csv", "Events.csv", "Bookings.csv", "Reviewed contacts.csv", "Entry.csv")
     assert set(files) == {ledger, sessions, bookings, contacts, entry}
 
-    def run(code=0, *, changes=None, include_trace=False, single=False):
+    def run(code=0, *, changes=None, include_trace=False, single=False, exceptions=False):
         expected = {}
         for name, value in (files | (changes or {})).items():
             path = source / name
@@ -147,6 +147,8 @@ def check_csv(folder):
             expected[name] = value if isinstance(value, bytes) else value.encode("utf-8-sig")
             path.write_bytes(expected[name])
         args = ["--input", source / ledger] if single else ["--csv-dir", source]
+        if exceptions:
+            args.append("--exceptions")
         if include_trace:
             args.append("--private")
         proc = subprocess.run([*CMD, *args, "--json"], cwd=folder, capture_output=True, timeout=10)
@@ -158,7 +160,7 @@ def check_csv(folder):
         assert all(token not in proc.stdout for token in
                    (b"fictional exports", b"LinkA", b"stage hire", b"Moon Workshop", b"SecretValue"))
         if code == 2:
-            assert result["error"] and not {"trace", "periods", "total"} & result.keys()
+            assert result["error"] and not {"trace", "periods", "total", "exceptions"} & result.keys()
         if not include_trace or code == 2:
             assert "trace" not in result
             assert all(token not in proc.stdout for token in (b"Pass1", b"Comet", b"Map51", b"Orbit7", b"Gate1"))
@@ -177,6 +179,21 @@ def check_csv(folder):
     assert total["valid_registrations"] == total["checkins"] == 3 and total["cancelled"] == 1
     assert total["unique_attendees"] == total["unique_registrants"] == 2
     detailed = run(include_trace=True)
+    assert "--private" in run(2, exceptions=True)["error"]
+    assert run(include_trace=True, exceptions=True) == dict(report, exceptions=[])
+    # A missing mapping affects two bookings. Reverse input order so that
+    # source row numbers differ from the sorted output positions.
+    header, *items = files[bookings].splitlines()
+    revised = "\n".join([header, *reversed(items)]).replace("LinkA", "Unknown").replace("LinkB", "Unknown")
+    issues = {bookings: revised, entry: files[entry].replace("Pass1", "Pass4")}
+    aggregate = run(3, changes=issues)
+    subset = run(3, changes=issues, include_trace=True, exceptions=True)
+    flagged = subset.pop("exceptions")
+    assert subset == aggregate and aggregate["total"]["registrations"] == 4
+    assert [(r["id"], r["decision"], r["registration_row"], r["checkin_row"]) for r in flagged] == [
+        ("Pass1", "IDENTITY_PENDING", 4, None), ("Pass2", "IDENTITY_PENDING", 3, 2),
+        ("Pass4", "CANCELLATION_CONFLICT", 1, 1)]
+    assert "Pass3" not in str(flagged) and "Roster" not in str(flagged)
     assert detailed["total"] == total
     assert [r["decision"] for r in detailed["trace"]] == ["ATTENDED"] * 3 + ["CANCELLED"]
     assert detailed["trace"][0]["identity_ref"] == "Map51"

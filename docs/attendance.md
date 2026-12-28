@@ -27,6 +27,18 @@ Use plain USD amounts such as `1234.56` or quote thousands as `"1,234.56"`. Use 
 
 Use the [ID and UTC formats below](#prepare-one-local-ledger). A blank or unmapped booking contact, or a reviewed contact with both identity fields blank, leaves identity pending for eligible bookings. A partial mapping is invalid. The importer never guesses from a contact ID or title. Add `--private --json` to identify affected bookings. Titles, memos and CRM contact keys stay out of the report.
 
+## Which bookings are holding up the report?
+
+Run each complete export separately. A replacement covers the same period, so appending it would double-count spend. If the summary says HOLD, run this in an approved private workspace.
+
+~~~sh
+python -I -B -S attendance.py --csv-dir "PRIVATE/event exports" --private --exceptions
+~~~
+
+The summary still covers every booking. The list below it shows only the bookings that block costs. Add `--json` for an `exceptions` array. Each `registration_row` points into Bookings.csv and each `checkin_row` into Entry.csv. Count data records from one, skipping headers. A missing scan has no row number. With JSON input, use the same numbering in `registrations` and `checkins`.
+
+For `IDENTITY_PENDING`, follow the booking’s CRM Contact to Reviewed contacts.csv and check other bookings using that key. A missing mapping can affect unchanged bookings. For `CANCELLATION_CONFLICT`, reconcile the cancellation and scan times with the event owner. Review every flagged row even when the attendee count stays the same. Omit `--exceptions` to inspect the full private trace.
+
 ## Replay the fictional ledger
 
 **USD 230.00 across both months.** One person checked in. April had no events, but its USD 42.50 still belongs in the spend total. Ask the event owner to confirm the empty calendar and finance to reconcile the charge before using that figure.

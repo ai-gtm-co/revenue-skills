@@ -256,7 +256,8 @@ def summarize(cents, event_count, records):
                 cost_per_attendee_minor=None if held else per_person(cents, len(attendees)), next=action)
 
 
-def reconcile(path, private, csv_input=False):
+def reconcile(path, private, csv_input=False, exceptions=False):
+    require(not exceptions or private, "Use --exceptions with --private in a private workspace.")
     spend, events, registrations, checkins = load(path, csv_input)
     trace = []
     by_month = defaultdict(list)
@@ -278,7 +279,17 @@ def reconcile(path, private, csv_input=False):
     total = summarize(sum(spend.values()), len(events), trace)
     result = dict(state=total["state"], currency="USD", timezone="UTC", periods=periods, total=total,
                   limit="Supplied records only. Coverage and evidence are unauthenticated. No opportunity credit or lift.")
-    if private:
+    if exceptions:
+        # Input dictionaries retain source order. Never derive row numbers from
+        # the sorted trace, and never recompute the totals from this subset.
+        booking_rows = {key: i for i, key in enumerate(registrations, 1)}
+        entry_rows = {key: i for i, key in enumerate(checkins, 1)}
+        result["exceptions"] = [
+            dict(id=r["id"], event=r["event"], month=r["month"], decision=r["decision"],
+                 registration_row=booking_rows[r["id"]], checkin_row=entry_rows.get(r["id"]))
+            for r in trace if r["decision"] in ("IDENTITY_PENDING", "CANCELLATION_CONFLICT")
+        ]
+    elif private:
         result["trace"] = trace
     return result
 
@@ -298,6 +309,15 @@ def brief(report):
                      f'Events {row["events"]}  Valid registrations {row["valid_registrations"]}/{row["registrations"]}  '
                      f'Unique attendees {row["unique_attendees"]}  Cost per attendee {display}')
         lines.append(row["next"])
+    if "exceptions" in report:
+        lines.append("Held bookings (source rows start at 1, excluding headers)")
+        if not report["exceptions"]:
+            lines.append("None")
+        for item in report["exceptions"]:
+            lines.append(f'{item["id"]}  {item["event"]}  {item["decision"]}  '
+                         f'Registration row {item["registration_row"]}  Check-in row {item["checkin_row"] or "-"}')
+    elif report["state"] == "HOLD":
+        lines.append("To isolate held bookings, rerun with --private --exceptions in a private workspace.")
     if report.get("trace"):
         lines.append("Registration  Decision  Person  Identity evidence  Check-in")
     for row in report.get("trace", []):
@@ -314,11 +334,13 @@ def main():
     source.add_argument("--csv-dir", type=Path, metavar="FOLDER",
                         help="Local folder with Spend, Events, Bookings, Reviewed contacts and Entry CSV files")
     cli.add_argument("--private", action="store_true", help="Include registration decisions and evidence IDs")
+    cli.add_argument("--exceptions", action="store_true",
+                     help="Show only held booking IDs and source rows alongside full totals. Requires --private.")
     cli.add_argument("--json", action="store_true", help="Include all counts and costs")
     args = cli.parse_args()
     try:
         path = DEMO if args.demo else args.csv_dir or args.input
-        result = reconcile(path, args.private, csv_input=args.csv_dir is not None)
+        result = reconcile(path, args.private, csv_input=args.csv_dir is not None, exceptions=args.exceptions)
     except Invalid as err:
         result = dict(state="INVALID", error=str(err))
     except (OSError, ValueError, RecursionError):
