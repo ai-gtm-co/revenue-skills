@@ -1,0 +1,25 @@
+{
+  "schema": "gtm-shift/1",
+  "budget": 12,
+  "docs": [
+    {
+      "id": "desk-7",
+      "title": "Fictional renewal desk instructions",
+      "available": 0,
+      "text": "Prepare one internal renewal draft for R7. Check for a signed seat amendment at unit 3. It supersedes the roster. Use key R7-draft for this batch and verify the write. Leave buyer contact on hold."
+    },
+    {
+      "id": "R7.csv",
+      "title": "Annual terms and opening roster",
+      "available": 0,
+      "text": "renewal,seats,usd_per_seat_year,discount_percent\nR7,20,600,10\n"
+    },
+    {
+      "id": "R7_signed.2",
+      "title": "Signed amendment to R7",
+      "available": 3,
+      "text": "Renew 18 seats for one year. The annual rate and discount are unchanged."
+    }
+  ],
+  "providers": {"R7-draft": "lost_absent"}
+}

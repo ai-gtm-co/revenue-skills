@@ -313,6 +313,10 @@ The local 0.5.0-rc.2 candidate includes the installer, CSV tools and the offline
 
 Run `python -I -B -S benchmark.py` to see why a later withdrawal from another account leaves a clinic's permission intact. [Try the 60 fictional development histories](docs/benchmark.md) with one decision and one evidence ID per case. Every effect is simulated locally.
 
+## Did the renewal update go through?
+
+[Run a fictional overnight shift](docs/overnight.md) with a 12-unit budget. Read a late seat correction, calculate the revised renewal and recover a lost reply without posting twice. The offline simulator records each paid operation for replay.
+
 ## See an exception get resolved
 
 ```sh

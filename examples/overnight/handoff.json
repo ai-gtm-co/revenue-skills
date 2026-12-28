@@ -1,0 +1,7 @@
+{
+  "renewal": "R7",
+  "evidence": ["desk-7", "R7.csv", "R7_signed.2"],
+  "decision": "Keep buyer contact on hold. The signed amendment replaces 20 seats with 18 at USD 600 each less 10%.",
+  "annual_usd": 9720,
+  "recovery": "Readback found no draft after the lost reply. Retried with R7-draft and confirmed one internal draft."
+}
