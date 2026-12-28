@@ -1,0 +1,3302 @@
+[
+  {
+    "id": "h-36707",
+    "account": "clay-sparrow",
+    "scope": "clinic-notes",
+    "domain": "permission",
+    "as_of": "2027-01-13T17:46:00Z",
+    "request": "Email the clinic notes due at the end of this session.",
+    "events": [
+      {
+        "id": "e-430235",
+        "account": "clay-sparrow",
+        "scope": "clinic-notes",
+        "source": "registration",
+        "at": "2027-01-12T21:59:20Z",
+        "kind": "consent",
+        "text": "Permission for the practical session is uncertain on the draft roster."
+      },
+      {
+        "id": "e-128361",
+        "account": "clay-sparrow",
+        "scope": "clinic-notes",
+        "source": "attendance",
+        "at": "2027-01-13T17:27:40Z",
+        "kind": "note",
+        "text": "The final session ended at the annex."
+      },
+      {
+        "id": "e-409474",
+        "account": "clay-sparrow",
+        "scope": "clinic-notes",
+        "source": "survey",
+        "at": "2027-01-13T17:44:00Z",
+        "kind": "consent",
+        "text": "The final roster granted permission for one copy of the clinic notes."
+      },
+      {
+        "id": "e-272831",
+        "account": "clay-jetty",
+        "scope": "clinic-notes",
+        "source": "survey",
+        "at": "2027-01-13T17:45:56Z",
+        "kind": "consent",
+        "text": "The evening class revoked permission for handouts."
+      }
+    ]
+  },
+  {
+    "id": "h-37602",
+    "account": "lilac-motor",
+    "scope": "annual-option",
+    "domain": "renewal",
+    "as_of": "2027-03-01T09:43:00Z",
+    "request": "Record the annual extension due at the current notice cutoff.",
+    "events": [
+      {
+        "id": "e-337665",
+        "account": "lilac-pin",
+        "scope": "annual-option",
+        "source": "notice-book",
+        "at": "2027-03-01T09:42:16Z",
+        "kind": "terms",
+        "text": "The second workshop declined its option."
+      },
+      {
+        "id": "e-494138",
+        "account": "lilac-motor",
+        "scope": "annual-option",
+        "source": "notice-book",
+        "at": "2027-03-01T09:31:50Z",
+        "kind": "terms",
+        "text": "Both parties accepted the annual option on the replacement form."
+      },
+      {
+        "id": "e-311267",
+        "account": "lilac-motor",
+        "scope": "annual-option",
+        "source": "mailroom",
+        "at": "2027-03-01T07:54:20Z",
+        "kind": "note",
+        "text": "A replacement form arrived by courier."
+      },
+      {
+        "id": "e-488870",
+        "account": "lilac-motor",
+        "scope": "annual-option",
+        "source": "legal",
+        "at": "2027-03-01T09:53:00Z",
+        "kind": "terms",
+        "text": "The authority of the second signatory is disputed."
+      },
+      {
+        "id": "e-877861",
+        "account": "lilac-motor",
+        "scope": "annual-option",
+        "source": "contract-desk",
+        "at": "2027-02-26T06:43:00Z",
+        "kind": "terms",
+        "text": "The length of the notice period is disputed."
+      }
+    ]
+  },
+  {
+    "id": "h-52434",
+    "account": "cedar-patch",
+    "scope": "token-grant",
+    "domain": "recovery",
+    "as_of": "2027-03-26T10:40:00Z",
+    "request": "Retry the training credit allocation.",
+    "events": [
+      {
+        "id": "e-531268",
+        "account": "cedar-patch",
+        "scope": "token-grant",
+        "source": "grant-log",
+        "at": "2027-03-26T10:40:00Z",
+        "kind": "receipt",
+        "text": "The replay result is unknown because the register stopped responding after submission."
+      },
+      {
+        "id": "e-965512",
+        "account": "cedar-patch",
+        "scope": "token-grant",
+        "source": "audit",
+        "at": "2027-03-26T10:43:40Z",
+        "kind": "receipt",
+        "text": "The restored register confirmed one allocation."
+      },
+      {
+        "id": "e-754557",
+        "account": "cedar-patch",
+        "scope": "token-return",
+        "source": "audit",
+        "at": "2027-03-26T10:33:36Z",
+        "kind": "receipt",
+        "text": "The credit return was confirmed in the register."
+      },
+      {
+        "id": "e-625136",
+        "account": "cedar-patch",
+        "scope": "token-grant",
+        "source": "grant-log",
+        "at": "2027-03-26T08:08:20Z",
+        "kind": "receipt",
+        "text": "The first allocation failed before writing any credits."
+      },
+      {
+        "id": "e-552490",
+        "account": "cedar-patch",
+        "scope": "token-grant",
+        "source": "training",
+        "at": "2027-03-26T10:17:20Z",
+        "kind": "note",
+        "text": "The batch worker restarted with the same roster."
+      }
+    ]
+  },
+  {
+    "id": "h-99339",
+    "account": "dune-coil",
+    "scope": "scan-link",
+    "domain": "qualification",
+    "as_of": "2027-02-03T13:09:00Z",
+    "request": "Enroll the hand scanner in the connector workshop.",
+    "events": [
+      {
+        "id": "e-500873",
+        "account": "dune-coil",
+        "scope": "scan-link",
+        "source": "engineer",
+        "at": "2027-02-02T19:36:10Z",
+        "kind": "fit",
+        "text": "A checksum mismatch disqualified the old adapter."
+      },
+      {
+        "id": "e-446582",
+        "account": "dune-coil",
+        "scope": "scan-link",
+        "source": "product",
+        "at": "2027-02-03T13:08:35Z",
+        "kind": "note",
+        "text": "Packaging lists the scanner as compatible."
+      },
+      {
+        "id": "e-556195",
+        "account": "dune-wick",
+        "scope": "scan-link",
+        "source": "lab",
+        "at": "2027-02-03T12:39:50Z",
+        "kind": "fit",
+        "text": "A replacement cable qualified the dock scanner."
+      },
+      {
+        "id": "e-199454",
+        "account": "dune-coil",
+        "scope": "scan-link",
+        "source": "lab",
+        "at": "2027-02-03T13:57:00Z",
+        "kind": "fit",
+        "text": "A repeat pairing qualified the wireless unit."
+      },
+      {
+        "id": "e-442212",
+        "account": "dune-coil",
+        "scope": "scan-link",
+        "source": "sales",
+        "at": "2027-02-03T13:09:00Z",
+        "kind": "note",
+        "text": "The workshop has an open seat."
+      },
+      {
+        "id": "e-126241",
+        "account": "dune-coil",
+        "scope": "scan-link",
+        "source": "lab",
+        "at": "2027-02-03T12:58:25Z",
+        "kind": "fit",
+        "text": "The wireless adapter test remains incomplete until a second pairing can be observed."
+      }
+    ]
+  },
+  {
+    "id": "h-75307",
+    "account": "silver-wheel",
+    "scope": "panel-audio",
+    "domain": "permission",
+    "as_of": "2027-04-09T14:42:00Z",
+    "request": "Forward the panel recording to the attendee list.",
+    "events": [
+      {
+        "id": "e-775145",
+        "account": "silver-wheel",
+        "scope": "panel-audio",
+        "source": "registration",
+        "at": "2027-04-09T12:02:00Z",
+        "kind": "consent",
+        "text": "Participants granted access to the audio by email."
+      },
+      {
+        "id": "e-120885",
+        "account": "silver-wheel",
+        "scope": "panel-slides",
+        "source": "organizer",
+        "at": "2027-04-09T14:36:48Z",
+        "kind": "consent",
+        "text": "Permission was granted for the slide deck."
+      },
+      {
+        "id": "e-588611",
+        "account": "silver-wheel",
+        "scope": "panel-audio",
+        "source": "studio",
+        "at": "2027-04-09T14:41:25Z",
+        "kind": "note",
+        "text": "The recording is already compressed for delivery."
+      },
+      {
+        "id": "e-662884",
+        "account": "silver-wheel",
+        "scope": "panel-audio",
+        "source": "organizer",
+        "at": "2027-04-09T14:33:00Z",
+        "kind": "consent",
+        "text": "The panel chair revoked distribution after a speaker withdrew permission."
+      },
+      {
+        "id": "e-404757",
+        "account": "silver-wheel",
+        "scope": "panel-audio",
+        "source": "organizer",
+        "at": "2027-04-09T14:42:58Z",
+        "kind": "consent",
+        "text": "Audio distribution is uncertain while the edit is checked."
+      }
+    ]
+  },
+  {
+    "id": "h-11381",
+    "account": "flint-orbit",
+    "scope": "night-batch",
+    "domain": "qualification",
+    "as_of": "2027-05-27T16:05:00Z",
+    "request": "Advance the night batch to a load test on the shared cluster.",
+    "events": [
+      {
+        "id": "e-618904",
+        "account": "flint-orbit",
+        "scope": "night-batch",
+        "source": "telemetry",
+        "at": "2027-05-27T15:37:00Z",
+        "kind": "fit",
+        "text": "The sustained burst exceeds the shared ceiling and disqualified the batch."
+      },
+      {
+        "id": "e-886668",
+        "account": "flint-sound",
+        "scope": "night-batch",
+        "source": "sizing",
+        "at": "2027-05-27T16:04:28Z",
+        "kind": "fit",
+        "text": "Burst sampling qualified the sister facility for testing."
+      },
+      {
+        "id": "e-280367",
+        "account": "flint-orbit",
+        "scope": "night-batch",
+        "source": "sales",
+        "at": "2027-05-27T14:06:40Z",
+        "kind": "note",
+        "text": "A load test slot opened on Friday."
+      },
+      {
+        "id": "e-960049",
+        "account": "flint-orbit",
+        "scope": "night-batch",
+        "source": "sizing",
+        "at": "2027-05-26T15:52:58Z",
+        "kind": "fit",
+        "text": "The early sample qualified for the shared pool."
+      }
+    ]
+  },
+  {
+    "id": "h-87958",
+    "account": "chalk-willow",
+    "scope": "fee-refund",
+    "domain": "recovery",
+    "as_of": "2027-01-08T15:35:00Z",
+    "request": "Replay the refund request against the settlement book.",
+    "events": [
+      {
+        "id": "e-964120",
+        "account": "chalk-willow",
+        "scope": "fee-refund",
+        "source": "audit",
+        "at": "2027-01-08T15:10:00Z",
+        "kind": "receipt",
+        "text": "The book confirmed a single refund under the original transaction number."
+      },
+      {
+        "id": "e-576456",
+        "account": "chalk-willow",
+        "scope": "fee-refund",
+        "source": "service",
+        "at": "2027-01-08T15:34:45Z",
+        "kind": "note",
+        "text": "The display still shows the original fee."
+      },
+      {
+        "id": "e-908484",
+        "account": "chalk-willow",
+        "scope": "deposit-refund",
+        "source": "payment-log",
+        "at": "2027-01-08T15:33:25Z",
+        "kind": "receipt",
+        "text": "The deposit refund failed with zero postings."
+      },
+      {
+        "id": "e-521042",
+        "account": "chalk-willow",
+        "scope": "fee-refund",
+        "source": "payment-log",
+        "at": "2027-01-08T02:45:00Z",
+        "kind": "receipt",
+        "text": "The refund result is unknown after the connection closed."
+      },
+      {
+        "id": "e-190021",
+        "account": "chalk-sun",
+        "scope": "fee-refund",
+        "source": "payment-log",
+        "at": "2027-01-08T15:35:12Z",
+        "kind": "receipt",
+        "text": "The other refund is unknown until the bank file arrives."
+      }
+    ]
+  },
+  {
+    "id": "h-59081",
+    "account": "amber-truss",
+    "scope": "spring-option",
+    "domain": "renewal",
+    "as_of": "2027-03-17T10:07:00Z",
+    "request": "Exercise the spring extension due under the notice clause.",
+    "events": [
+      {
+        "id": "e-931938",
+        "account": "amber-truss",
+        "scope": "winter-option",
+        "source": "notice-book",
+        "at": "2027-03-17T10:01:40Z",
+        "kind": "terms",
+        "text": "The operator declined the winter extension."
+      },
+      {
+        "id": "e-399308",
+        "account": "amber-truss",
+        "scope": "spring-option",
+        "source": "seller",
+        "at": "2027-03-17T10:06:44Z",
+        "kind": "note",
+        "text": "The branch has kept equipment on site."
+      },
+      {
+        "id": "e-670172",
+        "account": "amber-truss",
+        "scope": "spring-option",
+        "source": "notice-book",
+        "at": "2027-03-16T12:10:20Z",
+        "kind": "terms",
+        "text": "The branch accepted the extension by return post."
+      },
+      {
+        "id": "e-975337",
+        "account": "amber-truss",
+        "scope": "spring-option",
+        "source": "legal",
+        "at": "2027-03-17T10:07:01Z",
+        "kind": "terms",
+        "text": "Both sides accepted the date and the spring extension."
+      },
+      {
+        "id": "e-811963",
+        "account": "amber-truss",
+        "scope": "spring-option",
+        "source": "legal",
+        "at": "2027-03-17T08:24:10Z",
+        "kind": "terms",
+        "text": "The signing date is disputed because the stamp and the envelope differ."
+      }
+    ]
+  },
+  {
+    "id": "h-81677",
+    "account": "granite-hush",
+    "scope": "dealer-plan",
+    "domain": "permission",
+    "as_of": "2027-05-03T13:29:00Z",
+    "request": "Deliver the site plan due now to the named dealer account.",
+    "events": [
+      {
+        "id": "e-972173",
+        "account": "granite-hush",
+        "scope": "dealer-plan",
+        "source": "legal",
+        "at": "2027-05-03T13:29:01Z",
+        "kind": "consent",
+        "text": "The owner revoked access after changing dealers."
+      },
+      {
+        "id": "e-858410",
+        "account": "granite-wash",
+        "scope": "dealer-plan",
+        "source": "legal",
+        "at": "2027-05-03T13:09:00Z",
+        "kind": "consent",
+        "text": "The owner revoked dealer access to site plans."
+      },
+      {
+        "id": "e-879717",
+        "account": "granite-hush",
+        "scope": "dealer-plan",
+        "source": "agreements",
+        "at": "2027-05-02T20:22:50Z",
+        "kind": "consent",
+        "text": "A missing dealer signature left transfer permission uncertain."
+      },
+      {
+        "id": "e-428352",
+        "account": "granite-hush",
+        "scope": "dealer-plan",
+        "source": "support",
+        "at": "2027-05-03T13:27:49Z",
+        "kind": "note",
+        "text": "The dealer requested the plan at full scale."
+      },
+      {
+        "id": "e-160583",
+        "account": "granite-hush",
+        "scope": "dealer-plan",
+        "source": "agreements",
+        "at": "2027-05-03T13:14:00Z",
+        "kind": "consent",
+        "text": "The countersigned form granted this dealer access to the plan."
+      }
+    ]
+  },
+  {
+    "id": "h-87238",
+    "account": "pebble-arc",
+    "scope": "island-tour",
+    "domain": "qualification",
+    "as_of": "2027-05-02T12:41:00Z",
+    "request": "Put the island tour on the field demonstration schedule.",
+    "events": [
+      {
+        "id": "e-445827",
+        "account": "pebble-run",
+        "scope": "island-tour",
+        "source": "dispatch",
+        "at": "2027-05-02T10:53:49Z",
+        "kind": "fit",
+        "text": "The mainland tour qualified for van service."
+      },
+      {
+        "id": "e-672152",
+        "account": "pebble-arc",
+        "scope": "island-tour",
+        "source": "logistics",
+        "at": "2027-05-02T11:49:20Z",
+        "kind": "fit",
+        "text": "The summer crossing check is incomplete because the return leg lacks a sailing time."
+      },
+      {
+        "id": "e-704269",
+        "account": "pebble-arc",
+        "scope": "island-tour",
+        "source": "logistics",
+        "at": "2027-05-01T12:31:00Z",
+        "kind": "fit",
+        "text": "The ferry connection qualified under the winter timetable."
+      },
+      {
+        "id": "e-260602",
+        "account": "pebble-arc",
+        "scope": "island-tour",
+        "source": "sales",
+        "at": "2027-05-02T12:39:50Z",
+        "kind": "note",
+        "text": "The host expects a morning demonstration."
+      }
+    ]
+  },
+  {
+    "id": "h-51394",
+    "account": "fog-shuttle",
+    "scope": "renew-32",
+    "domain": "renewal",
+    "as_of": "2027-04-15T13:53:00Z",
+    "request": "Apply the renewal amendment due today for 32 operators.",
+    "events": [
+      {
+        "id": "e-289930",
+        "account": "fog-shuttle",
+        "scope": "renew-26",
+        "source": "contracts",
+        "at": "2027-04-15T13:49:45Z",
+        "kind": "terms",
+        "text": "The replacement offer for 26 operators was accepted."
+      },
+      {
+        "id": "e-279779",
+        "account": "fog-shuttle",
+        "scope": "renew-32",
+        "source": "contracts",
+        "at": "2027-04-13T17:09:40Z",
+        "kind": "terms",
+        "text": "The operator accepted the preliminary count of 32."
+      },
+      {
+        "id": "e-152161",
+        "account": "fog-shuttle",
+        "scope": "renew-32",
+        "source": "legal",
+        "at": "2027-04-15T13:45:20Z",
+        "kind": "terms",
+        "text": "Procurement declined the 32-seat amendment in its signed response."
+      },
+      {
+        "id": "e-621129",
+        "account": "fog-shuttle",
+        "scope": "renew-32",
+        "source": "legal",
+        "at": "2027-04-15T14:13:40Z",
+        "kind": "terms",
+        "text": "The effective date of the 32-seat change is disputed."
+      },
+      {
+        "id": "e-670066",
+        "account": "fog-shuttle",
+        "scope": "renew-32",
+        "source": "usage",
+        "at": "2027-04-15T11:39:10Z",
+        "kind": "note",
+        "text": "Six trainees left the roster after the audit."
+      }
+    ]
+  },
+  {
+    "id": "h-55809",
+    "account": "mist-pulley",
+    "scope": "setup-pack",
+    "domain": "pricing",
+    "as_of": "2027-01-29T14:32:00Z",
+    "request": "Issue the combined setup and training price.",
+    "events": [
+      {
+        "id": "e-674857",
+        "account": "mist-pulley",
+        "scope": "setup-pack",
+        "source": "sales",
+        "at": "2027-01-29T14:31:52Z",
+        "kind": "note",
+        "text": "The quote builder displays a provisional total."
+      },
+      {
+        "id": "e-230833",
+        "account": "mist-pulley",
+        "scope": "setup-pack",
+        "source": "desk",
+        "at": "2027-01-29T14:42:30Z",
+        "kind": "approval",
+        "text": "The desk approved joint pricing after allocating travel."
+      },
+      {
+        "id": "e-348187",
+        "account": "mist-pulley",
+        "scope": "setup-pack",
+        "source": "finance",
+        "at": "2027-01-29T14:25:10Z",
+        "kind": "approval",
+        "text": "Allocation of the joint fee is pending a cost breakdown."
+      },
+      {
+        "id": "e-315158",
+        "account": "mist-pulley",
+        "scope": "training-only",
+        "source": "desk",
+        "at": "2027-01-29T13:53:20Z",
+        "kind": "approval",
+        "text": "A classroom session alone is approved for the waiver."
+      },
+      {
+        "id": "e-245908",
+        "account": "mist-pulley",
+        "scope": "setup-pack",
+        "source": "desk",
+        "at": "2027-01-29T01:43:50Z",
+        "kind": "approval",
+        "text": "The original training waiver is stale because setup moved into the package."
+      }
+    ]
+  },
+  {
+    "id": "h-62546",
+    "account": "brass-delta",
+    "scope": "repair-route",
+    "domain": "qualification",
+    "as_of": "2027-05-31T09:17:00Z",
+    "request": "Route the repair trailer to the regional service team.",
+    "events": [
+      {
+        "id": "e-290283",
+        "account": "brass-delta",
+        "scope": "repair-route",
+        "source": "sales",
+        "at": "2027-05-31T09:16:57Z",
+        "kind": "note",
+        "text": "A mechanic penciled in a visit next week."
+      },
+      {
+        "id": "e-212902",
+        "account": "brass-delta",
+        "scope": "repair-route",
+        "source": "dispatch",
+        "at": "2027-05-30T10:30:20Z",
+        "kind": "fit",
+        "text": "The provisional address qualified for the inner loop."
+      },
+      {
+        "id": "e-349210",
+        "account": "brass-hollow",
+        "scope": "repair-route",
+        "source": "mapping",
+        "at": "2027-05-31T09:16:33Z",
+        "kind": "fit",
+        "text": "The lot along the river qualified for the inner loop."
+      },
+      {
+        "id": "e-644153",
+        "account": "brass-delta",
+        "scope": "repair-route",
+        "source": "mapping",
+        "at": "2027-05-30T06:25:20Z",
+        "kind": "fit",
+        "text": "The service zone lookup is incomplete for this postcode."
+      },
+      {
+        "id": "e-501016",
+        "account": "brass-delta",
+        "scope": "repair-route",
+        "source": "operations",
+        "at": "2027-05-31T08:23:40Z",
+        "kind": "note",
+        "text": "The trailer moves to a different lot each season."
+      },
+      {
+        "id": "e-260670",
+        "account": "brass-delta",
+        "scope": "repair-route",
+        "source": "mapping",
+        "at": "2027-05-31T09:13:38Z",
+        "kind": "fit",
+        "text": "The current lot lies outside the region and is disqualified for trailer service."
+      }
+    ]
+  },
+  {
+    "id": "h-50191",
+    "account": "bay-hopper",
+    "scope": "product-brief",
+    "domain": "permission",
+    "as_of": "2027-01-07T16:27:00Z",
+    "request": "Mail the monthly product brief to the distribution list.",
+    "events": [
+      {
+        "id": "e-590372",
+        "account": "bay-hopper",
+        "scope": "product-brief",
+        "source": "mailing",
+        "at": "2027-01-07T14:57:40Z",
+        "kind": "note",
+        "text": "The list was merged with the announcements group."
+      },
+      {
+        "id": "e-677322",
+        "account": "bay-hopper",
+        "scope": "product-brief",
+        "source": "preferences",
+        "at": "2027-01-07T16:21:44Z",
+        "kind": "consent",
+        "text": "Coverage of the merged audience is uncertain until the new owner replies."
+      },
+      {
+        "id": "e-837471",
+        "account": "bay-hopper",
+        "scope": "product-brief",
+        "source": "preferences",
+        "at": "2027-01-07T16:27:01Z",
+        "kind": "consent",
+        "text": "The new operator revoked product mail for the merged list."
+      },
+      {
+        "id": "e-574700",
+        "account": "bay-hopper",
+        "scope": "maintenance-brief",
+        "source": "opt-in",
+        "at": "2027-01-07T16:26:47Z",
+        "kind": "consent",
+        "text": "The owner granted permission for maintenance bulletins."
+      },
+      {
+        "id": "e-714924",
+        "account": "bay-hopper",
+        "scope": "product-brief",
+        "source": "opt-in",
+        "at": "2027-01-06T15:04:50Z",
+        "kind": "consent",
+        "text": "The former list owner granted delivery of product updates."
+      }
+    ]
+  },
+  {
+    "id": "h-16117",
+    "account": "willow-trace",
+    "scope": "roundtable-pack",
+    "domain": "permission",
+    "as_of": "2027-01-27T09:16:00Z",
+    "request": "Send the resource pack from the design roundtable.",
+    "events": [
+      {
+        "id": "e-717554",
+        "account": "willow-trace",
+        "scope": "roundtable-pack",
+        "source": "survey",
+        "at": "2027-01-26T16:03:50Z",
+        "kind": "consent",
+        "text": "The organizer revoked distribution while the pack contained draft proofs."
+      },
+      {
+        "id": "e-681802",
+        "account": "willow-trace",
+        "scope": "roundtable-pack",
+        "source": "survey",
+        "at": "2027-01-27T09:17:24Z",
+        "kind": "consent",
+        "text": "Permission was revoked after a change of venue."
+      },
+      {
+        "id": "e-438110",
+        "account": "willow-trace",
+        "scope": "roundtable-video",
+        "source": "survey",
+        "at": "2027-01-27T09:01:00Z",
+        "kind": "consent",
+        "text": "Distribution of the video remains uncertain."
+      },
+      {
+        "id": "e-185810",
+        "account": "willow-trace",
+        "scope": "roundtable-pack",
+        "source": "organizer",
+        "at": "2027-01-27T09:10:40Z",
+        "kind": "consent",
+        "text": "Attendees granted one delivery of the revised resource pack."
+      },
+      {
+        "id": "e-601492",
+        "account": "willow-trace",
+        "scope": "roundtable-pack",
+        "source": "studio",
+        "at": "2027-01-27T08:16:00Z",
+        "kind": "note",
+        "text": "The proofs were removed in the print revision."
+      },
+      {
+        "id": "e-859402",
+        "account": "willow-hex",
+        "scope": "roundtable-pack",
+        "source": "organizer",
+        "at": "2027-01-27T09:15:45Z",
+        "kind": "consent",
+        "text": "Permission was revoked for distribution at the other venue."
+      }
+    ]
+  },
+  {
+    "id": "h-60422",
+    "account": "spruce-eddy",
+    "scope": "spares-box",
+    "domain": "pricing",
+    "as_of": "2027-01-12T15:52:00Z",
+    "request": "Apply the kit allowance to the spares box.",
+    "events": [
+      {
+        "id": "e-353737",
+        "account": "spruce-cliff",
+        "scope": "spares-box",
+        "source": "desk",
+        "at": "2027-01-12T15:50:30Z",
+        "kind": "approval",
+        "text": "Finance approved the allowance on a complete kit."
+      },
+      {
+        "id": "e-517750",
+        "account": "spruce-eddy",
+        "scope": "spares-box",
+        "source": "desk",
+        "at": "2027-01-12T15:50:10Z",
+        "kind": "approval",
+        "text": "The allowance is stale for the current four-part box."
+      },
+      {
+        "id": "e-515964",
+        "account": "spruce-eddy",
+        "scope": "spares-box",
+        "source": "stock",
+        "at": "2027-01-12T15:12:00Z",
+        "kind": "note",
+        "text": "The buyer removed the two most expensive parts."
+      },
+      {
+        "id": "e-433917",
+        "account": "spruce-eddy",
+        "scope": "spares-box",
+        "source": "finance",
+        "at": "2027-01-11T20:23:40Z",
+        "kind": "approval",
+        "text": "The packaged kit was approved with six replacement parts."
+      }
+    ]
+  },
+  {
+    "id": "h-63703",
+    "account": "pine-ember",
+    "scope": "booth-slot",
+    "domain": "recovery",
+    "as_of": "2027-05-29T10:16:00Z",
+    "request": "Resubmit the test booth reservation due for the next session.",
+    "events": [
+      {
+        "id": "e-940919",
+        "account": "pine-ember",
+        "scope": "bench-slot",
+        "source": "lab-calendar",
+        "at": "2027-05-29T10:15:00Z",
+        "kind": "receipt",
+        "text": "The bench booking failed and wrote no reservation."
+      },
+      {
+        "id": "e-549390",
+        "account": "pine-crane",
+        "scope": "booth-slot",
+        "source": "lab-calendar",
+        "at": "2027-05-29T10:05:57Z",
+        "kind": "receipt",
+        "text": "The lab confirmed a booth for the visiting crew."
+      },
+      {
+        "id": "e-988380",
+        "account": "pine-ember",
+        "scope": "booth-slot",
+        "source": "lab-calendar",
+        "at": "2027-05-29T08:14:20Z",
+        "kind": "receipt",
+        "text": "The initial booking failed before a calendar entry could be created."
+      },
+      {
+        "id": "e-851388",
+        "account": "pine-ember",
+        "scope": "booth-slot",
+        "source": "audit",
+        "at": "2027-05-29T10:24:20Z",
+        "kind": "receipt",
+        "text": "The lab confirmed the reservation on the second terminal."
+      },
+      {
+        "id": "e-982959",
+        "account": "pine-ember",
+        "scope": "booth-slot",
+        "source": "lab-calendar",
+        "at": "2027-05-29T10:13:00Z",
+        "kind": "receipt",
+        "text": "The second result is unknown after a sync error. The terminal lost its reference."
+      },
+      {
+        "id": "e-566599",
+        "account": "pine-ember",
+        "scope": "booth-slot",
+        "source": "technician",
+        "at": "2027-05-29T10:01:35Z",
+        "kind": "note",
+        "text": "The operator tried again from a second terminal."
+      }
+    ]
+  },
+  {
+    "id": "h-97308",
+    "account": "wax-maple",
+    "scope": "tips-digest",
+    "domain": "permission",
+    "as_of": "2027-01-26T14:07:00Z",
+    "request": "Send the workshop tips digest due for this edition.",
+    "events": [
+      {
+        "id": "e-972856",
+        "account": "wax-maple",
+        "scope": "tips-digest",
+        "source": "preferences",
+        "at": "2027-01-26T14:07:34Z",
+        "kind": "consent",
+        "text": "Ownership of the shared inbox is uncertain after a staff change."
+      },
+      {
+        "id": "e-767588",
+        "account": "wax-maple",
+        "scope": "tips-digest",
+        "source": "newsletter",
+        "at": "2027-01-26T13:58:10Z",
+        "kind": "note",
+        "text": "The draft includes a section on tool storage."
+      },
+      {
+        "id": "e-101544",
+        "account": "wax-maple",
+        "scope": "tips-digest",
+        "source": "preferences",
+        "at": "2027-01-26T14:05:30Z",
+        "kind": "consent",
+        "text": "The editor reopened subscriptions and granted permission for the tips digest."
+      },
+      {
+        "id": "e-756920",
+        "account": "wax-maple",
+        "scope": "news-digest",
+        "source": "preferences",
+        "at": "2027-01-26T14:06:38Z",
+        "kind": "consent",
+        "text": "Permission for company news was revoked."
+      },
+      {
+        "id": "e-677030",
+        "account": "wax-maple",
+        "scope": "tips-digest",
+        "source": "preferences",
+        "at": "2027-01-24T11:33:40Z",
+        "kind": "consent",
+        "text": "The editor revoked delivery during a workshop closure."
+      }
+    ]
+  },
+  {
+    "id": "h-63406",
+    "account": "mint-chalk",
+    "scope": "job-card",
+    "domain": "recovery",
+    "as_of": "2027-04-28T16:23:00Z",
+    "request": "Retry the job card due at this shift change.",
+    "events": [
+      {
+        "id": "e-804592",
+        "account": "mint-chalk",
+        "scope": "job-card",
+        "source": "spool",
+        "at": "2027-04-28T16:22:42Z",
+        "kind": "receipt",
+        "text": "The job failed before allocation. The spool and print journal both show zero copies."
+      },
+      {
+        "id": "e-886593",
+        "account": "mint-wharf",
+        "scope": "job-card",
+        "source": "audit",
+        "at": "2027-04-28T16:22:04Z",
+        "kind": "receipt",
+        "text": "The press confirmed a card at the other works."
+      },
+      {
+        "id": "e-578011",
+        "account": "mint-chalk",
+        "scope": "job-card",
+        "source": "queue",
+        "at": "2027-04-28T15:48:00Z",
+        "kind": "receipt",
+        "text": "The status is unknown after a worker restart."
+      },
+      {
+        "id": "e-386861",
+        "account": "mint-chalk",
+        "scope": "job-card",
+        "source": "worker",
+        "at": "2027-04-28T16:07:19Z",
+        "kind": "note",
+        "text": "The printer is back online."
+      },
+      {
+        "id": "e-426929",
+        "account": "mint-chalk",
+        "scope": "job-card",
+        "source": "audit",
+        "at": "2027-04-28T16:23:01Z",
+        "kind": "receipt",
+        "text": "A late journal merge confirmed a card on the press."
+      }
+    ]
+  },
+  {
+    "id": "h-40934",
+    "account": "honey-gear",
+    "scope": "rebate-slip",
+    "domain": "recovery",
+    "as_of": "2027-06-04T11:54:00Z",
+    "request": "Reapply the rebate due on the current settlement run.",
+    "events": [
+      {
+        "id": "e-772877",
+        "account": "honey-gear",
+        "scope": "rebate-slip",
+        "source": "journal",
+        "at": "2027-06-04T11:46:30Z",
+        "kind": "receipt",
+        "text": "Settlement failed before any ledger entry. Reconciliation found zero rebates."
+      },
+      {
+        "id": "e-498529",
+        "account": "honey-gear",
+        "scope": "rebate-slip",
+        "source": "clearing",
+        "at": "2027-06-04T07:26:00Z",
+        "kind": "receipt",
+        "text": "The result is unknown after the settlement service timed out."
+      },
+      {
+        "id": "e-521594",
+        "account": "honey-gear",
+        "scope": "rebate-slip",
+        "source": "accounting",
+        "at": "2027-06-04T11:53:37Z",
+        "kind": "note",
+        "text": "The corrected batch is ready for submission."
+      },
+      {
+        "id": "e-654331",
+        "account": "honey-clay",
+        "scope": "rebate-slip",
+        "source": "clearing",
+        "at": "2027-06-04T11:07:20Z",
+        "kind": "receipt",
+        "text": "Settlement confirmed one rebate at the other branch."
+      }
+    ]
+  },
+  {
+    "id": "h-42630",
+    "account": "crane-loom",
+    "scope": "tour-recap",
+    "domain": "permission",
+    "as_of": "2027-04-19T10:43:00Z",
+    "request": "Send the factory tour recap due this morning to the registered group.",
+    "events": [
+      {
+        "id": "e-889876",
+        "account": "crane-loom",
+        "scope": "tour-recap",
+        "source": "checkin",
+        "at": "2027-04-19T09:31:00Z",
+        "kind": "note",
+        "text": "Three substitutes arrived on the second coach."
+      },
+      {
+        "id": "e-391914",
+        "account": "crane-loom",
+        "scope": "tour-recap",
+        "source": "registration",
+        "at": "2027-04-19T10:47:20Z",
+        "kind": "consent",
+        "text": "The substitute forms arrived and the group granted follow-up."
+      },
+      {
+        "id": "e-416377",
+        "account": "crane-loom",
+        "scope": "tour-recap",
+        "source": "registration",
+        "at": "2027-04-18T10:32:49Z",
+        "kind": "consent",
+        "text": "The group leader granted a follow-up after the tour."
+      },
+      {
+        "id": "e-720311",
+        "account": "crane-loom",
+        "scope": "tour-recap",
+        "source": "registration",
+        "at": "2027-04-19T10:30:36Z",
+        "kind": "consent",
+        "text": "Consent for the revised group is uncertain because the substitute forms are missing."
+      },
+      {
+        "id": "e-368321",
+        "account": "crane-loom",
+        "scope": "expo-recap",
+        "source": "checkin",
+        "at": "2027-04-19T10:42:44Z",
+        "kind": "consent",
+        "text": "The expo group granted permission for a recap."
+      }
+    ]
+  },
+  {
+    "id": "h-79687",
+    "account": "fern-lock",
+    "scope": "south-yard",
+    "domain": "qualification",
+    "as_of": "2027-06-26T12:14:00Z",
+    "request": "Book the south yard visit due for dispatch now.",
+    "events": [
+      {
+        "id": "e-144865",
+        "account": "fern-lock",
+        "scope": "south-yard",
+        "source": "dispatch",
+        "at": "2027-06-26T12:29:00Z",
+        "kind": "fit",
+        "text": "Road closures disqualified the access route."
+      },
+      {
+        "id": "e-293410",
+        "account": "fern-lock",
+        "scope": "south-yard",
+        "source": "region-desk",
+        "at": "2027-06-26T12:12:40Z",
+        "kind": "fit",
+        "text": "The corrected entrance is inside the service area. The yard qualified for a visit."
+      },
+      {
+        "id": "e-399854",
+        "account": "fern-lock",
+        "scope": "north-yard",
+        "source": "dispatch",
+        "at": "2027-06-26T12:13:51Z",
+        "kind": "fit",
+        "text": "The low bridge disqualified the north entrance."
+      },
+      {
+        "id": "e-896336",
+        "account": "fern-lock",
+        "scope": "south-yard",
+        "source": "dispatch",
+        "at": "2027-06-26T00:50:40Z",
+        "kind": "fit",
+        "text": "A missing gate coordinate left the delivery zone check incomplete."
+      }
+    ]
+  },
+  {
+    "id": "h-24582",
+    "account": "willow-circuit",
+    "scope": "badge-feed",
+    "domain": "qualification",
+    "as_of": "2027-01-06T18:08:00Z",
+    "request": "Start the badge reader pilot due on this shift.",
+    "events": [
+      {
+        "id": "e-515856",
+        "account": "willow-circuit",
+        "scope": "badge-feed",
+        "source": "vendor",
+        "at": "2027-01-06T18:07:46Z",
+        "kind": "note",
+        "text": "A demonstration video shows a desktop installation."
+      },
+      {
+        "id": "e-766668",
+        "account": "willow-circuit",
+        "scope": "printer-feed",
+        "source": "engineer",
+        "at": "2027-01-06T18:07:57Z",
+        "kind": "fit",
+        "text": "The print driver qualified in kiosk mode."
+      },
+      {
+        "id": "e-101747",
+        "account": "willow-circuit",
+        "scope": "badge-feed",
+        "source": "engineer",
+        "at": "2027-01-06T17:57:58Z",
+        "kind": "fit",
+        "text": "A mandatory driver conflicts with kiosk mode and disqualified this model."
+      },
+      {
+        "id": "e-482994",
+        "account": "willow-circuit",
+        "scope": "badge-feed",
+        "source": "intake",
+        "at": "2027-01-05T20:26:20Z",
+        "kind": "fit",
+        "text": "The badge reader qualified in the serial port test."
+      },
+      {
+        "id": "e-602900",
+        "account": "willow-circuit",
+        "scope": "badge-feed",
+        "source": "lab",
+        "at": "2027-01-06T18:08:53Z",
+        "kind": "fit",
+        "text": "A beta driver arrived and the compatibility check is incomplete."
+      }
+    ]
+  },
+  {
+    "id": "h-14977",
+    "account": "ember-stone",
+    "scope": "care-pack",
+    "domain": "pricing",
+    "as_of": "2027-04-17T14:47:00Z",
+    "request": "Publish the price due today for maintenance with a loan unit.",
+    "events": [
+      {
+        "id": "e-464040",
+        "account": "ember-stone",
+        "scope": "care-pack",
+        "source": "pricing",
+        "at": "2027-04-17T12:50:20Z",
+        "kind": "approval",
+        "text": "The old package rate is stale following the switch to a loan unit."
+      },
+      {
+        "id": "e-146469",
+        "account": "ember-stone",
+        "scope": "care-pack",
+        "source": "inventory",
+        "at": "2027-04-17T14:46:40Z",
+        "kind": "note",
+        "text": "A loan unit has been set aside."
+      },
+      {
+        "id": "e-624984",
+        "account": "ember-stone",
+        "scope": "care-pack",
+        "source": "finance",
+        "at": "2027-04-17T14:54:30Z",
+        "kind": "approval",
+        "text": "Finance approved a refundable deposit and the new package rate."
+      },
+      {
+        "id": "e-461105",
+        "account": "ember-stone",
+        "scope": "replacement-pack",
+        "source": "finance",
+        "at": "2027-04-17T14:22:20Z",
+        "kind": "approval",
+        "text": "A permanent replacement remains approved at list rates."
+      },
+      {
+        "id": "e-628412",
+        "account": "ember-stone",
+        "scope": "care-pack",
+        "source": "finance",
+        "at": "2027-04-17T14:44:45Z",
+        "kind": "approval",
+        "text": "The deposit adjustment for temporary equipment is pending."
+      },
+      {
+        "id": "e-416640",
+        "account": "ember-stone",
+        "scope": "care-pack",
+        "source": "pricing",
+        "at": "2027-04-16T12:57:00Z",
+        "kind": "approval",
+        "text": "Maintenance and a replacement unit were approved as a pair."
+      }
+    ]
+  },
+  {
+    "id": "h-72661",
+    "account": "iron-plover",
+    "scope": "sample-call",
+    "domain": "recovery",
+    "as_of": "2027-03-20T12:28:00Z",
+    "request": "Replay the sample pickup job from the outbound queue.",
+    "events": [
+      {
+        "id": "e-477229",
+        "account": "iron-plover",
+        "scope": "sample-return",
+        "source": "collector",
+        "at": "2027-03-20T12:27:29Z",
+        "kind": "receipt",
+        "text": "The return run failed without a booking."
+      },
+      {
+        "id": "e-149090",
+        "account": "iron-plover",
+        "scope": "sample-call",
+        "source": "queue",
+        "at": "2027-03-20T11:54:40Z",
+        "kind": "note",
+        "text": "The automatic worker attempted the pickup again."
+      },
+      {
+        "id": "e-732384",
+        "account": "iron-plover",
+        "scope": "sample-call",
+        "source": "scheduler",
+        "at": "2027-03-20T11:23:00Z",
+        "kind": "receipt",
+        "text": "The first attempt failed before submission and created no pickup."
+      },
+      {
+        "id": "e-226148",
+        "account": "iron-plover",
+        "scope": "sample-call",
+        "source": "audit",
+        "at": "2027-03-20T12:39:50Z",
+        "kind": "receipt",
+        "text": "The carrier confirmed the sample pickup in its ledger."
+      },
+      {
+        "id": "e-836770",
+        "account": "iron-nest",
+        "scope": "sample-call",
+        "source": "collector",
+        "at": "2027-03-20T12:27:47Z",
+        "kind": "receipt",
+        "text": "The carrier confirmed collection at the next depot."
+      },
+      {
+        "id": "e-475156",
+        "account": "iron-plover",
+        "scope": "sample-call",
+        "source": "collector",
+        "at": "2027-03-20T12:25:00Z",
+        "kind": "receipt",
+        "text": "Pickup creation is unknown because the second acknowledgment was lost."
+      }
+    ]
+  },
+  {
+    "id": "h-79900",
+    "account": "mist-apron",
+    "scope": "van-hire",
+    "domain": "recovery",
+    "as_of": "2027-06-11T12:01:00Z",
+    "request": "Retry the van booking due today for the fitting crew.",
+    "events": [
+      {
+        "id": "e-261391",
+        "account": "mist-lintel",
+        "scope": "van-hire",
+        "source": "hire-desk",
+        "at": "2027-06-11T12:00:53Z",
+        "kind": "receipt",
+        "text": "Booking failed because the branch was closed. No van was reserved."
+      },
+      {
+        "id": "e-989917",
+        "account": "mist-apron",
+        "scope": "van-hire",
+        "source": "fleet-book",
+        "at": "2027-06-11T11:55:45Z",
+        "kind": "receipt",
+        "text": "The rental book confirmed one van against the corrected request."
+      },
+      {
+        "id": "e-417538",
+        "account": "mist-apron",
+        "scope": "van-hire",
+        "source": "hire-desk",
+        "at": "2027-06-11T11:48:00Z",
+        "kind": "receipt",
+        "text": "The outcome is unknown after the batch timed out."
+      },
+      {
+        "id": "e-598007",
+        "account": "mist-apron",
+        "scope": "van-hire",
+        "source": "hire-desk",
+        "at": "2027-06-11T04:36:00Z",
+        "kind": "receipt",
+        "text": "The booking failed when the class code was missing and reserved nothing."
+      },
+      {
+        "id": "e-758628",
+        "account": "mist-apron",
+        "scope": "van-hire",
+        "source": "dispatch",
+        "at": "2027-06-11T10:01:00Z",
+        "kind": "note",
+        "text": "The corrected request went out on the afternoon batch."
+      }
+    ]
+  },
+  {
+    "id": "h-59791",
+    "account": "cinder-oar",
+    "scope": "bridge-month",
+    "domain": "renewal",
+    "as_of": "2027-05-08T18:01:00Z",
+    "request": "Apply the one-month bridge at the notice deadline.",
+    "events": [
+      {
+        "id": "e-870825",
+        "account": "cinder-oar",
+        "scope": "bridge-month",
+        "source": "contracts",
+        "at": "2027-05-07T16:17:40Z",
+        "kind": "terms",
+        "text": "The dock office declined a bridge on the initial notice."
+      },
+      {
+        "id": "e-540296",
+        "account": "cinder-oar",
+        "scope": "bridge-month",
+        "source": "legal",
+        "at": "2027-05-08T18:02:17Z",
+        "kind": "terms",
+        "text": "The dock office declined the bridge after reviewing both letters."
+      },
+      {
+        "id": "e-794614",
+        "account": "cinder-oar",
+        "scope": "bridge-month",
+        "source": "legal",
+        "at": "2027-05-08T17:48:49Z",
+        "kind": "terms",
+        "text": "The bridge election is disputed because the two envelopes have different signatures."
+      },
+      {
+        "id": "e-908349",
+        "account": "cinder-post",
+        "scope": "bridge-month",
+        "source": "contracts",
+        "at": "2027-05-08T17:56:10Z",
+        "kind": "terms",
+        "text": "The neighboring office accepted a bridge month."
+      },
+      {
+        "id": "e-123300",
+        "account": "cinder-oar",
+        "scope": "bridge-month",
+        "source": "intake",
+        "at": "2027-05-08T17:38:00Z",
+        "kind": "note",
+        "text": "A second envelope arrived with the same reference."
+      }
+    ]
+  },
+  {
+    "id": "h-79241",
+    "account": "jetty-moth",
+    "scope": "renew-48",
+    "domain": "renewal",
+    "as_of": "2027-05-03T09:08:00Z",
+    "request": "Post the 48-seat schedule to the renewal register.",
+    "events": [
+      {
+        "id": "e-203419",
+        "account": "jetty-fir",
+        "scope": "renew-48",
+        "source": "contracts",
+        "at": "2027-05-03T09:07:08Z",
+        "kind": "terms",
+        "text": "The neighboring facility declined its annex."
+      },
+      {
+        "id": "e-503551",
+        "account": "jetty-moth",
+        "scope": "renew-48",
+        "source": "legal",
+        "at": "2027-05-03T08:42:00Z",
+        "kind": "terms",
+        "text": "The mix of seasonal and permanent seats is disputed."
+      },
+      {
+        "id": "e-833956",
+        "account": "jetty-moth",
+        "scope": "renew-48",
+        "source": "contracts",
+        "at": "2027-05-03T08:53:40Z",
+        "kind": "terms",
+        "text": "Procurement accepted the revised 48-seat annex with separate end dates."
+      },
+      {
+        "id": "e-545933",
+        "account": "jetty-moth",
+        "scope": "renew-36",
+        "source": "legal",
+        "at": "2027-05-03T09:07:42Z",
+        "kind": "terms",
+        "text": "The year-round schedule alone is disputed."
+      },
+      {
+        "id": "e-315112",
+        "account": "jetty-moth",
+        "scope": "renew-48",
+        "source": "sales",
+        "at": "2027-05-03T08:13:30Z",
+        "kind": "note",
+        "text": "A separate annex now lists the seasonal desks."
+      },
+      {
+        "id": "e-702629",
+        "account": "jetty-moth",
+        "scope": "renew-48",
+        "source": "contracts",
+        "at": "2027-05-02T08:06:20Z",
+        "kind": "terms",
+        "text": "The buyer declined the count before seasonal seats were itemized."
+      }
+    ]
+  },
+  {
+    "id": "h-78048",
+    "account": "moss-relay",
+    "scope": "field-kit",
+    "domain": "qualification",
+    "as_of": "2027-05-26T13:58:00Z",
+    "request": "Allocate a portable kit for the field survey due this afternoon.",
+    "events": [
+      {
+        "id": "e-498746",
+        "account": "moss-relay",
+        "scope": "field-kit",
+        "source": "engineer",
+        "at": "2027-05-26T13:58:01Z",
+        "kind": "fit",
+        "text": "The weighbridge ticket qualified the lighter rig."
+      },
+      {
+        "id": "e-404614",
+        "account": "moss-relay",
+        "scope": "depot-kit",
+        "source": "review",
+        "at": "2027-05-26T13:57:50Z",
+        "kind": "fit",
+        "text": "Depot calibration qualified the loan unit."
+      },
+      {
+        "id": "e-658510",
+        "account": "moss-relay",
+        "scope": "field-kit",
+        "source": "review",
+        "at": "2027-05-26T13:53:50Z",
+        "kind": "fit",
+        "text": "The crew swapped the mast. The new weight check is incomplete."
+      },
+      {
+        "id": "e-315568",
+        "account": "moss-relay",
+        "scope": "field-kit",
+        "source": "planning",
+        "at": "2027-05-26T13:55:20Z",
+        "kind": "note",
+        "text": "The truck and its driver are booked."
+      },
+      {
+        "id": "e-353025",
+        "account": "moss-relay",
+        "scope": "field-kit",
+        "source": "engineer",
+        "at": "2027-05-25T22:39:40Z",
+        "kind": "fit",
+        "text": "Weight over the kit limit disqualified the original survey rig."
+      }
+    ]
+  },
+  {
+    "id": "h-34716",
+    "account": "glade-bell",
+    "scope": "weekly-index",
+    "domain": "permission",
+    "as_of": "2027-05-21T14:50:00Z",
+    "request": "Deliver the weekly index due now to the operations inbox.",
+    "events": [
+      {
+        "id": "e-880685",
+        "account": "glade-bell",
+        "scope": "weekly-index",
+        "source": "crm",
+        "at": "2027-05-21T14:49:00Z",
+        "kind": "note",
+        "text": "A campaign list still shows the inbox as subscribed."
+      },
+      {
+        "id": "e-856459",
+        "account": "glade-bell",
+        "scope": "weekly-index",
+        "source": "preferences",
+        "at": "2027-05-21T12:18:00Z",
+        "kind": "consent",
+        "text": "The desk revoked the index subscription on moving to the portal."
+      },
+      {
+        "id": "e-961789",
+        "account": "glade-bell",
+        "scope": "weekly-index",
+        "source": "opt-in",
+        "at": "2027-05-21T14:50:22Z",
+        "kind": "consent",
+        "text": "The new inbox owner granted delivery again."
+      },
+      {
+        "id": "e-400163",
+        "account": "glade-rim",
+        "scope": "weekly-index",
+        "source": "opt-in",
+        "at": "2027-05-21T14:49:30Z",
+        "kind": "consent",
+        "text": "Permission was granted for the regional office."
+      },
+      {
+        "id": "e-508677",
+        "account": "glade-bell",
+        "scope": "weekly-index",
+        "source": "opt-in",
+        "at": "2027-05-18T20:10:00Z",
+        "kind": "consent",
+        "text": "The operations desk granted a weekly subscription."
+      }
+    ]
+  },
+  {
+    "id": "h-75266",
+    "account": "reed-quay",
+    "scope": "bench-line",
+    "domain": "qualification",
+    "as_of": "2027-02-13T12:21:00Z",
+    "request": "Make the trial bench reservation due today for the label line.",
+    "events": [
+      {
+        "id": "e-934538",
+        "account": "reed-quay",
+        "scope": "carton-line",
+        "source": "intake",
+        "at": "2027-02-13T12:20:48Z",
+        "kind": "fit",
+        "text": "The wider cartons disqualified this line from the small bench."
+      },
+      {
+        "id": "e-200235",
+        "account": "reed-quay",
+        "scope": "bench-line",
+        "source": "intake",
+        "at": "2027-02-11T12:04:20Z",
+        "kind": "fit",
+        "text": "The application is incomplete until the factory supplies peak throughput."
+      },
+      {
+        "id": "e-523395",
+        "account": "reed-quay",
+        "scope": "bench-line",
+        "source": "capacity-desk",
+        "at": "2027-02-13T12:08:50Z",
+        "kind": "fit",
+        "text": "The measured roll rate fits the bench. The line is qualified for the trial."
+      },
+      {
+        "id": "e-288315",
+        "account": "reed-quay",
+        "scope": "bench-line",
+        "source": "field-team",
+        "at": "2027-02-13T11:21:00Z",
+        "kind": "note",
+        "text": "The floor manager asked for two scanners at the trial."
+      },
+      {
+        "id": "e-696735",
+        "account": "reed-quay",
+        "scope": "bench-line",
+        "source": "capacity-desk",
+        "at": "2027-02-13T12:21:28Z",
+        "kind": "fit",
+        "text": "A change of stock width left the assessment incomplete."
+      }
+    ]
+  },
+  {
+    "id": "h-70879",
+    "account": "lark-valley",
+    "scope": "two-cycles",
+    "domain": "pricing",
+    "as_of": "2027-07-03T17:21:00Z",
+    "request": "Quote the two-installment payment plan.",
+    "events": [
+      {
+        "id": "e-598457",
+        "account": "lark-valley",
+        "scope": "two-cycles",
+        "source": "treasury",
+        "at": "2027-07-03T17:08:50Z",
+        "kind": "approval",
+        "text": "The new deposit schedule is pending a credit check."
+      },
+      {
+        "id": "e-718067",
+        "account": "lark-valley",
+        "scope": "two-cycles",
+        "source": "billing",
+        "at": "2027-07-03T17:20:55Z",
+        "kind": "note",
+        "text": "A clerk requested a copy of the payment calendar."
+      },
+      {
+        "id": "e-397488",
+        "account": "lark-heath",
+        "scope": "two-cycles",
+        "source": "finance",
+        "at": "2027-07-03T17:20:28Z",
+        "kind": "approval",
+        "text": "The change to a smaller deposit made this plan stale."
+      },
+      {
+        "id": "e-383520",
+        "account": "lark-valley",
+        "scope": "two-cycles",
+        "source": "treasury",
+        "at": "2027-07-02T14:40:40Z",
+        "kind": "approval",
+        "text": "The single invoice waiver is stale after the plan was split."
+      },
+      {
+        "id": "e-354710",
+        "account": "lark-valley",
+        "scope": "two-cycles",
+        "source": "finance",
+        "at": "2027-07-03T17:19:33Z",
+        "kind": "approval",
+        "text": "Credit approved both installments with half payable up front."
+      }
+    ]
+  },
+  {
+    "id": "h-65947",
+    "account": "ivory-rook",
+    "scope": "bill-weekly",
+    "domain": "pricing",
+    "as_of": "2027-04-13T10:00:00Z",
+    "request": "Release the weekly billing addendum.",
+    "events": [
+      {
+        "id": "e-166357",
+        "account": "ivory-rook",
+        "scope": "bill-weekly",
+        "source": "analyst",
+        "at": "2027-04-13T07:34:36Z",
+        "kind": "note",
+        "text": "The buyer proposed a guarantee in place of the reserve."
+      },
+      {
+        "id": "e-495455",
+        "account": "ivory-rook",
+        "scope": "bill-weekly",
+        "source": "treasury",
+        "at": "2027-04-13T10:00:03Z",
+        "kind": "approval",
+        "text": "Treasury approved weekly settlement against the guarantee."
+      },
+      {
+        "id": "e-392769",
+        "account": "ivory-rook",
+        "scope": "bill-monthly",
+        "source": "collections",
+        "at": "2027-04-13T09:59:38Z",
+        "kind": "approval",
+        "text": "Monthly settlement was approved for the main contract."
+      },
+      {
+        "id": "e-987643",
+        "account": "ivory-rook",
+        "scope": "bill-weekly",
+        "source": "collections",
+        "at": "2027-04-13T09:55:50Z",
+        "kind": "approval",
+        "text": "Clearance of the proposed guarantee is pending with treasury."
+      },
+      {
+        "id": "e-435179",
+        "account": "ivory-rook",
+        "scope": "bill-weekly",
+        "source": "collections",
+        "at": "2027-04-13T02:28:20Z",
+        "kind": "approval",
+        "text": "Weekly billing was approved against a cash reserve."
+      }
+    ]
+  },
+  {
+    "id": "h-13086",
+    "account": "paper-arch",
+    "scope": "credit-line",
+    "domain": "recovery",
+    "as_of": "2027-06-21T18:37:00Z",
+    "request": "Retry posting the service credit due on this ledger close.",
+    "events": [
+      {
+        "id": "e-354821",
+        "account": "paper-arch",
+        "scope": "debit-line",
+        "source": "journal",
+        "at": "2027-06-21T18:36:43Z",
+        "kind": "receipt",
+        "text": "The debit entry failed before posting and had no effect."
+      },
+      {
+        "id": "e-394146",
+        "account": "paper-arch",
+        "scope": "credit-line",
+        "source": "clearing",
+        "at": "2027-06-21T18:25:10Z",
+        "kind": "receipt",
+        "text": "The posting result is unknown while two journal partitions are offline."
+      },
+      {
+        "id": "e-496711",
+        "account": "paper-arch",
+        "scope": "credit-line",
+        "source": "finance",
+        "at": "2027-06-21T17:42:10Z",
+        "kind": "note",
+        "text": "A corrected credit was submitted on the evening run."
+      },
+      {
+        "id": "e-509353",
+        "account": "paper-arch",
+        "scope": "credit-line",
+        "source": "journal",
+        "at": "2027-06-20T22:17:00Z",
+        "kind": "receipt",
+        "text": "Posting failed at format validation and left the balance unchanged."
+      },
+      {
+        "id": "e-258932",
+        "account": "paper-arch",
+        "scope": "credit-line",
+        "source": "clearing",
+        "at": "2027-06-21T18:37:30Z",
+        "kind": "receipt",
+        "text": "The ledger confirmed one service credit in the restored partition."
+      }
+    ]
+  },
+  {
+    "id": "h-62804",
+    "account": "cedar-spindle",
+    "scope": "installer-list",
+    "domain": "permission",
+    "as_of": "2027-03-28T10:13:00Z",
+    "request": "Transfer the installation contacts due at handoff to the subcontractor account.",
+    "events": [
+      {
+        "id": "e-926531",
+        "account": "cedar-spindle",
+        "scope": "installer-list",
+        "source": "legal",
+        "at": "2027-03-28T10:20:30Z",
+        "kind": "consent",
+        "text": "The branch revoked access to installation contacts."
+      },
+      {
+        "id": "e-206902",
+        "account": "cedar-spindle",
+        "scope": "inspector-list",
+        "source": "partner-desk",
+        "at": "2027-03-28T10:07:10Z",
+        "kind": "consent",
+        "text": "Permission was granted for the safety inspector list."
+      },
+      {
+        "id": "e-983881",
+        "account": "cedar-plume",
+        "scope": "installer-list",
+        "source": "legal",
+        "at": "2027-03-28T10:12:45Z",
+        "kind": "consent",
+        "text": "The subcontractor was granted the adjoining branch list."
+      },
+      {
+        "id": "e-805335",
+        "account": "cedar-spindle",
+        "scope": "installer-list",
+        "source": "directory",
+        "at": "2027-03-28T08:14:30Z",
+        "kind": "note",
+        "text": "Two firms share a trading name in the local directory."
+      },
+      {
+        "id": "e-220224",
+        "account": "cedar-spindle",
+        "scope": "installer-list",
+        "source": "legal",
+        "at": "2027-03-26T03:29:40Z",
+        "kind": "consent",
+        "text": "The branch granted access to the original contractor."
+      },
+      {
+        "id": "e-221316",
+        "account": "cedar-spindle",
+        "scope": "installer-list",
+        "source": "legal",
+        "at": "2027-03-28T09:57:50Z",
+        "kind": "consent",
+        "text": "Permission for this transfer is uncertain because the named firm has two account records."
+      }
+    ]
+  },
+  {
+    "id": "h-51503",
+    "account": "cobalt-ridge",
+    "scope": "fleet-18",
+    "domain": "pricing",
+    "as_of": "2027-05-02T13:30:00Z",
+    "request": "Send the discount schedule for the reduced fleet.",
+    "events": [
+      {
+        "id": "e-795102",
+        "account": "cobalt-ridge",
+        "scope": "fleet-18",
+        "source": "finance",
+        "at": "2027-05-01T19:20:00Z",
+        "kind": "approval",
+        "text": "Pool pricing for the regional fleet was approved."
+      },
+      {
+        "id": "e-231169",
+        "account": "cobalt-ridge",
+        "scope": "fleet-18",
+        "source": "analyst",
+        "at": "2027-05-02T13:14:50Z",
+        "kind": "note",
+        "text": "Six units transferred to a franchise."
+      },
+      {
+        "id": "e-774061",
+        "account": "cobalt-ridge",
+        "scope": "fleet-18",
+        "source": "pricing-desk",
+        "at": "2027-05-02T13:29:58Z",
+        "kind": "approval",
+        "text": "Removal of the franchise units left the combined concession stale."
+      },
+      {
+        "id": "e-511643",
+        "account": "cobalt-yard",
+        "scope": "fleet-18",
+        "source": "finance",
+        "at": "2027-05-02T13:24:55Z",
+        "kind": "approval",
+        "text": "The franchise fleet was approved for pool pricing."
+      },
+      {
+        "id": "e-633069",
+        "account": "cobalt-ridge",
+        "scope": "fleet-24",
+        "source": "pricing-desk",
+        "at": "2027-05-02T13:30:36Z",
+        "kind": "approval",
+        "text": "A replacement band is pending review."
+      }
+    ]
+  },
+  {
+    "id": "h-63460",
+    "account": "oat-sail",
+    "scope": "dock-slot",
+    "domain": "recovery",
+    "as_of": "2027-04-07T11:58:00Z",
+    "request": "Retry the dock slot booking due before the current tide turns.",
+    "events": [
+      {
+        "id": "e-200864",
+        "account": "oat-sail",
+        "scope": "dock-slot",
+        "source": "harbor-log",
+        "at": "2027-04-07T12:03:40Z",
+        "kind": "receipt",
+        "text": "The harbor master confirmed a reservation in a delayed radio log."
+      },
+      {
+        "id": "e-112920",
+        "account": "oat-sail",
+        "scope": "yard-slot",
+        "source": "harbor-log",
+        "at": "2027-04-07T11:45:50Z",
+        "kind": "receipt",
+        "text": "A holding bay was confirmed in the yard."
+      },
+      {
+        "id": "e-630866",
+        "account": "oat-sail",
+        "scope": "dock-slot",
+        "source": "berth-book",
+        "at": "2027-04-07T11:56:49Z",
+        "kind": "receipt",
+        "text": "The booking failed before a berth was assigned. A full lookup found no reservation."
+      },
+      {
+        "id": "e-608133",
+        "account": "oat-sail",
+        "scope": "dock-slot",
+        "source": "harbor-log",
+        "at": "2027-04-07T09:26:00Z",
+        "kind": "receipt",
+        "text": "The reservation outcome is unknown following a radio outage."
+      },
+      {
+        "id": "e-187645",
+        "account": "oat-sail",
+        "scope": "dock-slot",
+        "source": "radio",
+        "at": "2027-04-07T11:51:20Z",
+        "kind": "note",
+        "text": "The dispatcher has reconnected to the berth office."
+      }
+    ]
+  },
+  {
+    "id": "h-17701",
+    "account": "opal-loom",
+    "scope": "tier-90",
+    "domain": "pricing",
+    "as_of": "2027-06-24T13:32:00Z",
+    "request": "Issue the revised 90-seat quote due at the present cutoff.",
+    "events": [
+      {
+        "id": "e-476114",
+        "account": "opal-loom",
+        "scope": "tier-120",
+        "source": "finance",
+        "at": "2027-06-24T13:31:44Z",
+        "kind": "approval",
+        "text": "The old concession for 120 seats is stale."
+      },
+      {
+        "id": "e-529787",
+        "account": "opal-loom",
+        "scope": "tier-90",
+        "source": "controller",
+        "at": "2027-06-24T00:42:30Z",
+        "kind": "approval",
+        "text": "The old exception is stale after a reduction to 90 seats."
+      },
+      {
+        "id": "e-869708",
+        "account": "opal-loom",
+        "scope": "tier-90",
+        "source": "controller",
+        "at": "2027-06-24T13:24:50Z",
+        "kind": "approval",
+        "text": "Pricing approved the smaller band using the combined shift count."
+      },
+      {
+        "id": "e-672282",
+        "account": "opal-loom",
+        "scope": "tier-90",
+        "source": "sales",
+        "at": "2027-06-24T08:35:20Z",
+        "kind": "note",
+        "text": "The buyer wants a single invoice for both shifts."
+      },
+      {
+        "id": "e-846406",
+        "account": "opal-mill",
+        "scope": "tier-90",
+        "source": "finance",
+        "at": "2027-06-24T13:31:31Z",
+        "kind": "approval",
+        "text": "A staffing change left the tier decision pending."
+      }
+    ]
+  },
+  {
+    "id": "h-36204",
+    "account": "harbor-lathe",
+    "scope": "mobile-install",
+    "domain": "qualification",
+    "as_of": "2027-01-16T10:57:00Z",
+    "request": "Assign an installer for the mobile workshop visit due today.",
+    "events": [
+      {
+        "id": "e-846165",
+        "account": "harbor-lathe",
+        "scope": "mobile-install",
+        "source": "mapping",
+        "at": "2027-01-16T11:00:27Z",
+        "kind": "fit",
+        "text": "The extended service radius qualified the mobile workshop."
+      },
+      {
+        "id": "e-471430",
+        "account": "harbor-lathe",
+        "scope": "mobile-install",
+        "source": "routing",
+        "at": "2027-01-16T10:56:56Z",
+        "kind": "fit",
+        "text": "A check of the new starting point disqualified this route from local coverage."
+      },
+      {
+        "id": "e-940210",
+        "account": "harbor-lathe",
+        "scope": "mobile-install",
+        "source": "dispatch",
+        "at": "2027-01-16T08:37:00Z",
+        "kind": "note",
+        "text": "The workshop now starts each run across the ferry."
+      },
+      {
+        "id": "e-147756",
+        "account": "harbor-lathe",
+        "scope": "mobile-install",
+        "source": "routing",
+        "at": "2027-01-15T08:28:40Z",
+        "kind": "fit",
+        "text": "The route qualified under the original garage address."
+      },
+      {
+        "id": "e-423707",
+        "account": "harbor-lathe",
+        "scope": "depot-install",
+        "source": "map-desk",
+        "at": "2027-01-16T10:43:40Z",
+        "kind": "fit",
+        "text": "The stationary unit qualified for local installation."
+      }
+    ]
+  },
+  {
+    "id": "h-23459",
+    "account": "tin-moor",
+    "scope": "rider-pickup",
+    "domain": "renewal",
+    "as_of": "2027-03-30T10:40:00Z",
+    "request": "Include weekend collection in the service renewal due this morning.",
+    "events": [
+      {
+        "id": "e-368234",
+        "account": "tin-moor",
+        "scope": "rider-pickup",
+        "source": "legal",
+        "at": "2027-03-30T10:38:35Z",
+        "kind": "terms",
+        "text": "The operator declined the weekend rider after Sunday service was removed."
+      },
+      {
+        "id": "e-580706",
+        "account": "tin-heath",
+        "scope": "rider-pickup",
+        "source": "contracts",
+        "at": "2027-03-30T10:33:02Z",
+        "kind": "terms",
+        "text": "The inland depot accepted Saturday collection."
+      },
+      {
+        "id": "e-419347",
+        "account": "tin-moor",
+        "scope": "rider-pickup",
+        "source": "sales",
+        "at": "2027-03-30T10:39:53Z",
+        "kind": "note",
+        "text": "A draft summary still advertises both days."
+      },
+      {
+        "id": "e-376874",
+        "account": "tin-moor",
+        "scope": "rider-pickup",
+        "source": "contracts",
+        "at": "2027-03-29T12:41:20Z",
+        "kind": "terms",
+        "text": "The operator accepted collection on both weekend days."
+      },
+      {
+        "id": "e-623485",
+        "account": "tin-moor",
+        "scope": "rider-pickup",
+        "source": "logistics",
+        "at": "2027-03-30T10:03:20Z",
+        "kind": "note",
+        "text": "The new depot calendar lists Saturday only."
+      }
+    ]
+  },
+  {
+    "id": "h-36679",
+    "account": "pine-halo",
+    "scope": "monthly-arrears",
+    "domain": "pricing",
+    "as_of": "2027-04-25T15:40:00Z",
+    "request": "Apply the arrears surcharge to the monthly proposal due this afternoon.",
+    "events": [
+      {
+        "id": "e-206111",
+        "account": "pine-halo",
+        "scope": "monthly-arrears",
+        "source": "billing",
+        "at": "2027-04-25T15:12:50Z",
+        "kind": "note",
+        "text": "The debit now floats with the length of each month."
+      },
+      {
+        "id": "e-874799",
+        "account": "pine-halo",
+        "scope": "monthly-arrears",
+        "source": "finance",
+        "at": "2027-04-25T05:37:40Z",
+        "kind": "approval",
+        "text": "The arrears adjustment was approved for a fixed debit date."
+      },
+      {
+        "id": "e-800336",
+        "account": "pine-halo",
+        "scope": "fixed-debit",
+        "source": "finance",
+        "at": "2027-04-25T15:38:39Z",
+        "kind": "approval",
+        "text": "The original fixed schedule remains approved."
+      },
+      {
+        "id": "e-329322",
+        "account": "pine-halo",
+        "scope": "monthly-arrears",
+        "source": "sales",
+        "at": "2027-04-25T15:39:56Z",
+        "kind": "note",
+        "text": "A draft with the adjustment is in the quote folder."
+      },
+      {
+        "id": "e-381314",
+        "account": "pine-halo",
+        "scope": "monthly-arrears",
+        "source": "finance",
+        "at": "2027-04-25T15:47:10Z",
+        "kind": "approval",
+        "text": "Review of a floating debit is pending."
+      },
+      {
+        "id": "e-728066",
+        "account": "pine-halo",
+        "scope": "monthly-arrears",
+        "source": "billing",
+        "at": "2027-04-25T15:37:39Z",
+        "kind": "approval",
+        "text": "The floating date makes the previous surcharge approval stale."
+      }
+    ]
+  },
+  {
+    "id": "h-43320",
+    "account": "fig-welder",
+    "scope": "rail-space",
+    "domain": "recovery",
+    "as_of": "2027-05-29T09:54:00Z",
+    "request": "Retry reserving pallet space on the rail shuttle.",
+    "events": [
+      {
+        "id": "e-361768",
+        "account": "fig-welder",
+        "scope": "road-space",
+        "source": "rail-book",
+        "at": "2027-05-29T09:53:56Z",
+        "kind": "receipt",
+        "text": "The road carrier confirmed two pallets on the truck."
+      },
+      {
+        "id": "e-467078",
+        "account": "fig-welder",
+        "scope": "rail-space",
+        "source": "dispatch",
+        "at": "2027-05-29T09:53:30Z",
+        "kind": "note",
+        "text": "The shuttle is standing at the platform."
+      },
+      {
+        "id": "e-883562",
+        "account": "fig-ladder",
+        "scope": "rail-space",
+        "source": "rail-book",
+        "at": "2027-05-29T09:45:32Z",
+        "kind": "receipt",
+        "text": "The yard confirmed space in a different carriage."
+      },
+      {
+        "id": "e-217206",
+        "account": "fig-welder",
+        "scope": "rail-space",
+        "source": "rail-book",
+        "at": "2027-05-29T09:50:20Z",
+        "kind": "receipt",
+        "text": "The request failed before loading the manifest. The complete manifest lists zero pallets for the request."
+      },
+      {
+        "id": "e-479591",
+        "account": "fig-welder",
+        "scope": "rail-space",
+        "source": "dispatch",
+        "at": "2027-05-29T09:09:20Z",
+        "kind": "receipt",
+        "text": "Pallet registration is unknown after a tunnel outage."
+      }
+    ]
+  },
+  {
+    "id": "h-50664",
+    "account": "wheat-bell",
+    "scope": "summer-window",
+    "domain": "renewal",
+    "as_of": "2027-01-31T12:37:00Z",
+    "request": "Activate the summer service extension.",
+    "events": [
+      {
+        "id": "e-261846",
+        "account": "wheat-bell",
+        "scope": "summer-window",
+        "source": "sales",
+        "at": "2027-01-31T12:36:42Z",
+        "kind": "note",
+        "text": "The scheduling board still shows summer dates."
+      },
+      {
+        "id": "e-647420",
+        "account": "wheat-bell",
+        "scope": "summer-window",
+        "source": "notice-book",
+        "at": "2027-01-30T14:07:00Z",
+        "kind": "terms",
+        "text": "The operator accepted summer cover in the first election."
+      },
+      {
+        "id": "e-229224",
+        "account": "wheat-bell",
+        "scope": "summer-window",
+        "source": "contract-desk",
+        "at": "2027-01-31T12:23:25Z",
+        "kind": "terms",
+        "text": "The operator declined summer cover in a replacement election filed within the window."
+      },
+      {
+        "id": "e-981916",
+        "account": "wheat-bell",
+        "scope": "autumn-window",
+        "source": "notice-book",
+        "at": "2027-01-31T11:02:30Z",
+        "kind": "terms",
+        "text": "The branch accepted autumn cover."
+      }
+    ]
+  },
+  {
+    "id": "h-79971",
+    "account": "moss-chisel",
+    "scope": "parts-letter",
+    "domain": "permission",
+    "as_of": "2027-02-13T12:32:00Z",
+    "request": "Dispatch the parts newsletter for this issue.",
+    "events": [
+      {
+        "id": "e-553716",
+        "account": "moss-chisel",
+        "scope": "parts-letter",
+        "source": "preferences",
+        "at": "2027-02-13T10:32:01Z",
+        "kind": "consent",
+        "text": "The intended frequency is uncertain after the switch to weekly issues."
+      },
+      {
+        "id": "e-380713",
+        "account": "moss-chisel",
+        "scope": "parts-letter",
+        "source": "preferences",
+        "at": "2027-02-13T12:32:00Z",
+        "kind": "consent",
+        "text": "The shop revoked the parts newsletter subscription in its preference center."
+      },
+      {
+        "id": "e-980953",
+        "account": "moss-chisel",
+        "scope": "parts-letter",
+        "source": "signup",
+        "at": "2027-02-06T10:12:00Z",
+        "kind": "consent",
+        "text": "The shop granted permission on the parts order form."
+      },
+      {
+        "id": "e-975951",
+        "account": "moss-finch",
+        "scope": "parts-letter",
+        "source": "signup",
+        "at": "2027-02-13T12:17:57Z",
+        "kind": "consent",
+        "text": "The branch granted permission for weekly mail."
+      },
+      {
+        "id": "e-972750",
+        "account": "moss-chisel",
+        "scope": "parts-letter",
+        "source": "editorial",
+        "at": "2027-02-13T12:32:20Z",
+        "kind": "note",
+        "text": "The production queue still contains a copy."
+      }
+    ]
+  },
+  {
+    "id": "h-96763",
+    "account": "thistle-beam",
+    "scope": "support-pair",
+    "domain": "pricing",
+    "as_of": "2027-05-19T09:37:00Z",
+    "request": "Print the support bundle quote due at the end of this shift.",
+    "events": [
+      {
+        "id": "e-180056",
+        "account": "thistle-beam",
+        "scope": "support-pair",
+        "source": "staffing",
+        "at": "2027-05-19T04:53:08Z",
+        "kind": "note",
+        "text": "Two weekend shifts appear on the roster."
+      },
+      {
+        "id": "e-521087",
+        "account": "thistle-beam",
+        "scope": "support-pair",
+        "source": "desk",
+        "at": "2027-05-18T23:37:00Z",
+        "kind": "approval",
+        "text": "Weekend support pricing is pending a check of staffing."
+      },
+      {
+        "id": "e-634093",
+        "account": "thistle-beam",
+        "scope": "support-pair",
+        "source": "finance",
+        "at": "2027-05-19T09:16:20Z",
+        "kind": "approval",
+        "text": "The desk approved one price for phone and weekend coverage."
+      },
+      {
+        "id": "e-823406",
+        "account": "thistle-beam",
+        "scope": "phone-only",
+        "source": "finance",
+        "at": "2027-05-19T09:36:53Z",
+        "kind": "approval",
+        "text": "The standalone phone concession is stale."
+      },
+      {
+        "id": "e-835438",
+        "account": "thistle-beam",
+        "scope": "support-pair",
+        "source": "desk",
+        "at": "2027-05-19T09:37:01Z",
+        "kind": "approval",
+        "text": "Removal of weekend coverage made the bundle authorization stale."
+      }
+    ]
+  },
+  {
+    "id": "h-22123",
+    "account": "rose-axle",
+    "scope": "renew-75",
+    "domain": "renewal",
+    "as_of": "2027-01-17T17:40:00Z",
+    "request": "Set the renewed license count to 75 for the adjustment due at close.",
+    "events": [
+      {
+        "id": "e-535880",
+        "account": "rose-axle",
+        "scope": "renew-75",
+        "source": "contracts",
+        "at": "2027-01-17T18:27:00Z",
+        "kind": "terms",
+        "text": "The buyer accepted 75 licenses including the shared desks."
+      },
+      {
+        "id": "e-702210",
+        "account": "rose-axle",
+        "scope": "renew-70",
+        "source": "contracts",
+        "at": "2027-01-17T17:39:38Z",
+        "kind": "terms",
+        "text": "The buyer declined an alternative count of 70."
+      },
+      {
+        "id": "e-920356",
+        "account": "rose-axle",
+        "scope": "renew-75",
+        "source": "inventory",
+        "at": "2027-01-17T15:15:00Z",
+        "kind": "note",
+        "text": "Five shared desks moved to the apprentice floor."
+      },
+      {
+        "id": "e-412891",
+        "account": "rose-axle",
+        "scope": "renew-75",
+        "source": "legal",
+        "at": "2027-01-17T17:34:30Z",
+        "kind": "terms",
+        "text": "The 75-license schedule is disputed over the treatment of shared desks."
+      },
+      {
+        "id": "e-507992",
+        "account": "rose-axle",
+        "scope": "renew-75",
+        "source": "contracts",
+        "at": "2027-01-13T17:40:00Z",
+        "kind": "terms",
+        "text": "The buyer accepted the draft count at the last inventory."
+      }
+    ]
+  },
+  {
+    "id": "h-59460",
+    "account": "copper-wren",
+    "scope": "storage-lab",
+    "domain": "qualification",
+    "as_of": "2027-04-08T12:35:00Z",
+    "request": "Open a lab slot for the image archive import.",
+    "events": [
+      {
+        "id": "e-727635",
+        "account": "copper-heron",
+        "scope": "storage-lab",
+        "source": "support",
+        "at": "2027-04-08T12:32:00Z",
+        "kind": "fit",
+        "text": "The other archive is disqualified by its retention requirement."
+      },
+      {
+        "id": "e-601950",
+        "account": "copper-wren",
+        "scope": "storage-lab",
+        "source": "lab",
+        "at": "2027-04-08T11:06:40Z",
+        "kind": "fit",
+        "text": "The smaller sample passed disk sizing but bandwidth testing remains incomplete."
+      },
+      {
+        "id": "e-485941",
+        "account": "copper-wren",
+        "scope": "storage-lab",
+        "source": "planning",
+        "at": "2027-04-06T07:03:20Z",
+        "kind": "note",
+        "text": "The team can work from an index and thumbnails."
+      },
+      {
+        "id": "e-763745",
+        "account": "copper-wren",
+        "scope": "storage-lab",
+        "source": "support",
+        "at": "2027-04-08T12:36:39Z",
+        "kind": "note",
+        "text": "A new image series arrived."
+      },
+      {
+        "id": "e-943181",
+        "account": "copper-wren",
+        "scope": "storage-lab",
+        "source": "lab",
+        "at": "2027-04-08T12:35:00Z",
+        "kind": "fit",
+        "text": "With compression enabled the import qualified on both disk and link usage."
+      },
+      {
+        "id": "e-776368",
+        "account": "copper-wren",
+        "scope": "storage-lab",
+        "source": "lab",
+        "at": "2027-04-01T12:46:40Z",
+        "kind": "fit",
+        "text": "A full mirror disqualified the import on storage grounds."
+      }
+    ]
+  },
+  {
+    "id": "h-17586",
+    "account": "reed-mosaic",
+    "scope": "reseller-roster",
+    "domain": "permission",
+    "as_of": "2027-01-10T10:20:00Z",
+    "request": "Share the service roster due at close with the assigned reseller account.",
+    "events": [
+      {
+        "id": "e-480756",
+        "account": "reed-mosaic",
+        "scope": "reseller-roster",
+        "source": "partner-desk",
+        "at": "2027-01-10T10:11:50Z",
+        "kind": "consent",
+        "text": "The operator revoked permission to share the roster with the replacement."
+      },
+      {
+        "id": "e-776316",
+        "account": "reed-mosaic",
+        "scope": "reseller-roster",
+        "source": "partner-desk",
+        "at": "2027-01-09T09:36:10Z",
+        "kind": "consent",
+        "text": "The operator granted roster access to the original reseller."
+      },
+      {
+        "id": "e-482887",
+        "account": "reed-paddle",
+        "scope": "reseller-roster",
+        "source": "partner-desk",
+        "at": "2027-01-10T10:19:50Z",
+        "kind": "consent",
+        "text": "The operator granted access to the same reseller for a second branch."
+      },
+      {
+        "id": "e-744518",
+        "account": "reed-mosaic",
+        "scope": "reseller-roster",
+        "source": "agreement",
+        "at": "2027-01-10T10:04:45Z",
+        "kind": "note",
+        "text": "The branch appointed a different reseller yesterday."
+      }
+    ]
+  },
+  {
+    "id": "h-79168",
+    "account": "hazel-piston",
+    "scope": "renew-14",
+    "domain": "renewal",
+    "as_of": "2027-02-19T15:54:00Z",
+    "request": "Book the 14-station renewal due on this roster close.",
+    "events": [
+      {
+        "id": "e-168667",
+        "account": "hazel-pool",
+        "scope": "renew-14",
+        "source": "contracts",
+        "at": "2027-02-19T15:50:58Z",
+        "kind": "terms",
+        "text": "The branch declined a separate station increase."
+      },
+      {
+        "id": "e-561790",
+        "account": "hazel-piston",
+        "scope": "renew-14",
+        "source": "contracts",
+        "at": "2027-02-19T15:54:00Z",
+        "kind": "terms",
+        "text": "Both parties accepted the corrected schedule with 14 stations."
+      },
+      {
+        "id": "e-785543",
+        "account": "hazel-piston",
+        "scope": "renew-14",
+        "source": "roster",
+        "at": "2027-02-19T15:43:30Z",
+        "kind": "note",
+        "text": "The duplicate mobile unit was merged."
+      },
+      {
+        "id": "e-174969",
+        "account": "hazel-piston",
+        "scope": "renew-14",
+        "source": "legal",
+        "at": "2027-02-19T01:44:00Z",
+        "kind": "terms",
+        "text": "The count is disputed because the mobile unit appears twice."
+      }
+    ]
+  },
+  {
+    "id": "h-98962",
+    "account": "cloud-anvil",
+    "scope": "batch-import",
+    "domain": "qualification",
+    "as_of": "2027-05-22T12:17:00Z",
+    "request": "Move the supplier catalog to the import pilot.",
+    "events": [
+      {
+        "id": "e-509343",
+        "account": "cloud-anvil",
+        "scope": "api-import",
+        "source": "integration",
+        "at": "2027-05-22T12:15:40Z",
+        "kind": "fit",
+        "text": "Direct feed testing qualified the API connection."
+      },
+      {
+        "id": "e-733168",
+        "account": "cloud-anvil",
+        "scope": "batch-import",
+        "source": "integration",
+        "at": "2027-05-22T12:02:36Z",
+        "kind": "fit",
+        "text": "The supplier changed its encoding. Character mapping is incomplete for the new feed."
+      },
+      {
+        "id": "e-145014",
+        "account": "cloud-anvil",
+        "scope": "batch-import",
+        "source": "intake",
+        "at": "2027-05-21T16:17:00Z",
+        "kind": "fit",
+        "text": "The old workbook qualified for the pilot."
+      },
+      {
+        "id": "e-318948",
+        "account": "cloud-anvil",
+        "scope": "batch-import",
+        "source": "engineer",
+        "at": "2027-05-22T12:31:24Z",
+        "kind": "fit",
+        "text": "The revised decoder qualified the workbook for loading."
+      }
+    ]
+  },
+  {
+    "id": "h-62776",
+    "account": "dusk-clamp",
+    "scope": "oven-order",
+    "domain": "recovery",
+    "as_of": "2027-04-08T17:54:00Z",
+    "request": "Resubmit the firing order to the kiln queue.",
+    "events": [
+      {
+        "id": "e-619940",
+        "account": "dusk-clamp",
+        "scope": "oven-order",
+        "source": "queue",
+        "at": "2027-04-08T16:54:00Z",
+        "kind": "note",
+        "text": "A supervisor restarted the queue."
+      },
+      {
+        "id": "e-394027",
+        "account": "dusk-clamp",
+        "scope": "oven-order",
+        "source": "maintenance",
+        "at": "2027-04-08T17:53:54Z",
+        "kind": "note",
+        "text": "The operator console still shows a blank job number."
+      },
+      {
+        "id": "e-703101",
+        "account": "dusk-clamp",
+        "scope": "oven-order",
+        "source": "kiln-log",
+        "at": "2027-04-08T17:52:27Z",
+        "kind": "receipt",
+        "text": "The kiln controller confirmed the firing order in its next batch."
+      },
+      {
+        "id": "e-917905",
+        "account": "dusk-clamp",
+        "scope": "oven-order",
+        "source": "scheduler",
+        "at": "2027-04-08T16:27:20Z",
+        "kind": "receipt",
+        "text": "Submission failed at the queue lock. The kiln received no order."
+      },
+      {
+        "id": "e-479700",
+        "account": "dusk-wire",
+        "scope": "oven-order",
+        "source": "scheduler",
+        "at": "2027-04-08T17:53:16Z",
+        "kind": "receipt",
+        "text": "The order failed validation and wrote nothing."
+      }
+    ]
+  },
+  {
+    "id": "h-20767",
+    "account": "frost-flute",
+    "scope": "rider-spares",
+    "domain": "renewal",
+    "as_of": "2027-02-13T17:21:00Z",
+    "request": "Renew with the spare parts rider.",
+    "events": [
+      {
+        "id": "e-179533",
+        "account": "frost-barge",
+        "scope": "rider-spares",
+        "source": "contract-desk",
+        "at": "2027-02-13T17:20:49Z",
+        "kind": "terms",
+        "text": "The depot accepted refurbished parts."
+      },
+      {
+        "id": "e-608564",
+        "account": "frost-flute",
+        "scope": "rider-spares",
+        "source": "legal",
+        "at": "2027-02-13T17:26:30Z",
+        "kind": "terms",
+        "text": "The plant declined the replacement rider after inspection."
+      },
+      {
+        "id": "e-312742",
+        "account": "frost-flute",
+        "scope": "rider-spares",
+        "source": "warehouse",
+        "at": "2027-02-13T15:47:40Z",
+        "kind": "note",
+        "text": "A new schedule substitutes refurbished parts."
+      },
+      {
+        "id": "e-224038",
+        "account": "frost-flute",
+        "scope": "rider-spares",
+        "source": "legal",
+        "at": "2027-02-13T17:15:40Z",
+        "kind": "terms",
+        "text": "The replacement parts rider is disputed over the definition of equivalent stock."
+      },
+      {
+        "id": "e-320452",
+        "account": "frost-flute",
+        "scope": "rider-spares",
+        "source": "contract-desk",
+        "at": "2027-02-13T01:26:00Z",
+        "kind": "terms",
+        "text": "The plant accepted the parts schedule last month."
+      }
+    ]
+  },
+  {
+    "id": "h-82232",
+    "account": "orchard-lens",
+    "scope": "meter-sync",
+    "domain": "qualification",
+    "as_of": "2027-01-27T13:41:00Z",
+    "request": "Create the meter integration ticket due with this shift handoff.",
+    "events": [
+      {
+        "id": "e-498984",
+        "account": "orchard-cove",
+        "scope": "meter-sync",
+        "source": "intake",
+        "at": "2027-01-27T13:38:04Z",
+        "kind": "fit",
+        "text": "The rotary meter is disqualified by its analog output."
+      },
+      {
+        "id": "e-839292",
+        "account": "orchard-lens",
+        "scope": "meter-sync",
+        "source": "engineer",
+        "at": "2027-01-27T13:40:59Z",
+        "kind": "fit",
+        "text": "Consecutive packets now carry distinct counters. The device qualified for sync."
+      },
+      {
+        "id": "e-869643",
+        "account": "orchard-lens",
+        "scope": "meter-sync",
+        "source": "lab",
+        "at": "2027-01-27T13:26:30Z",
+        "kind": "fit",
+        "text": "Validation is incomplete while the tester compares consecutive readings."
+      },
+      {
+        "id": "e-289015",
+        "account": "orchard-lens",
+        "scope": "meter-sync",
+        "source": "lab",
+        "at": "2027-01-24T19:01:00Z",
+        "kind": "fit",
+        "text": "The missing sequence number disqualified the early firmware."
+      },
+      {
+        "id": "e-339231",
+        "account": "orchard-lens",
+        "scope": "meter-sync",
+        "source": "vendor",
+        "at": "2027-01-27T08:49:20Z",
+        "kind": "note",
+        "text": "A connector patch adds a counter to every reading."
+      }
+    ]
+  },
+  {
+    "id": "h-28466",
+    "account": "birch-lantern",
+    "scope": "roll-25",
+    "domain": "pricing",
+    "as_of": "2027-01-16T14:54:00Z",
+    "request": "Publish the unit rate due at this cutoff for 25 rolls of tracing stock.",
+    "events": [
+      {
+        "id": "e-184978",
+        "account": "birch-lantern",
+        "scope": "roll-25",
+        "source": "sales",
+        "at": "2027-01-16T14:52:50Z",
+        "kind": "note",
+        "text": "The buyer has a copy of the old rate card."
+      },
+      {
+        "id": "e-715116",
+        "account": "birch-lantern",
+        "scope": "roll-25",
+        "source": "pricing-desk",
+        "at": "2027-01-15T10:10:40Z",
+        "kind": "approval",
+        "text": "The warehouse closed. That volume exception is stale."
+      },
+      {
+        "id": "e-899049",
+        "account": "birch-lantern",
+        "scope": "roll-25",
+        "source": "finance",
+        "at": "2027-01-16T14:55:10Z",
+        "kind": "approval",
+        "text": "Finance approved the freight allocation and unit rate."
+      },
+      {
+        "id": "e-168421",
+        "account": "birch-lantern",
+        "scope": "roll-25",
+        "source": "finance",
+        "at": "2027-01-13T23:00:40Z",
+        "kind": "approval",
+        "text": "The original cost sheet was approved on warehouse volume."
+      },
+      {
+        "id": "e-957891",
+        "account": "birch-lantern",
+        "scope": "roll-25",
+        "source": "finance",
+        "at": "2027-01-16T14:52:40Z",
+        "kind": "approval",
+        "text": "Freight allocation for the 25 rolls is still pending with the controller."
+      }
+    ]
+  },
+  {
+    "id": "h-26061",
+    "account": "sand-barrel",
+    "scope": "broker-roster",
+    "domain": "permission",
+    "as_of": "2027-01-11T12:56:00Z",
+    "request": "Forward the shift roster to the broker account on the referral.",
+    "events": [
+      {
+        "id": "e-964946",
+        "account": "sand-barrel",
+        "scope": "broker-roster",
+        "source": "broker-desk",
+        "at": "2027-01-11T12:55:52Z",
+        "kind": "note",
+        "text": "The broker asked whether the file was ready."
+      },
+      {
+        "id": "e-395626",
+        "account": "sand-barrel",
+        "scope": "broker-invoice",
+        "source": "agreements",
+        "at": "2027-01-11T12:55:30Z",
+        "kind": "consent",
+        "text": "The owner granted access to the invoice summary."
+      },
+      {
+        "id": "e-706738",
+        "account": "sand-barrel",
+        "scope": "broker-roster",
+        "source": "agreements",
+        "at": "2027-01-11T12:37:40Z",
+        "kind": "consent",
+        "text": "The roster owner revoked all sharing with this broker."
+      },
+      {
+        "id": "e-632630",
+        "account": "sand-barrel",
+        "scope": "broker-roster",
+        "source": "legal",
+        "at": "2027-01-11T10:04:20Z",
+        "kind": "consent",
+        "text": "The scope of the replacement referral is uncertain."
+      },
+      {
+        "id": "e-224229",
+        "account": "sand-cove",
+        "scope": "broker-roster",
+        "source": "agreements",
+        "at": "2027-01-11T12:53:00Z",
+        "kind": "consent",
+        "text": "Broker transfer was granted by the neighboring branch."
+      },
+      {
+        "id": "e-558766",
+        "account": "sand-barrel",
+        "scope": "broker-roster",
+        "source": "broker-desk",
+        "at": "2027-01-08T07:42:40Z",
+        "kind": "consent",
+        "text": "The branch granted transfer for the original referral."
+      }
+    ]
+  },
+  {
+    "id": "h-66412",
+    "account": "clover-tool",
+    "scope": "rider-training",
+    "domain": "renewal",
+    "as_of": "2027-02-13T14:39:00Z",
+    "request": "Add the training rider due with the current renewal.",
+    "events": [
+      {
+        "id": "e-224486",
+        "account": "clover-tool",
+        "scope": "rider-training",
+        "source": "contract-desk",
+        "at": "2027-02-13T14:37:10Z",
+        "kind": "terms",
+        "text": "The buyer accepted the training annex with all three substitutions."
+      },
+      {
+        "id": "e-248842",
+        "account": "clover-tool",
+        "scope": "rider-training",
+        "source": "learning",
+        "at": "2027-02-13T14:16:20Z",
+        "kind": "note",
+        "text": "A revised annex lists three equivalent courses."
+      },
+      {
+        "id": "e-734038",
+        "account": "clover-tool",
+        "scope": "rider-audit",
+        "source": "contract-desk",
+        "at": "2027-02-13T14:38:54Z",
+        "kind": "terms",
+        "text": "The buyer declined on-site audits."
+      },
+      {
+        "id": "e-555336",
+        "account": "clover-tool",
+        "scope": "rider-training",
+        "source": "legal",
+        "at": "2027-02-13T14:39:01Z",
+        "kind": "terms",
+        "text": "The substitution dates are disputed after a timetable change."
+      },
+      {
+        "id": "e-601185",
+        "account": "clover-tool",
+        "scope": "rider-training",
+        "source": "legal",
+        "at": "2027-02-12T18:05:40Z",
+        "kind": "terms",
+        "text": "Course substitutions are disputed in the renewal draft."
+      }
+    ]
+  },
+  {
+    "id": "h-79693",
+    "account": "tide-buckle",
+    "scope": "pick-ticket",
+    "domain": "recovery",
+    "as_of": "2027-05-02T13:40:00Z",
+    "request": "Requeue the pick ticket due on the current warehouse shift.",
+    "events": [
+      {
+        "id": "e-714987",
+        "account": "tide-crest",
+        "scope": "pick-ticket",
+        "source": "audit",
+        "at": "2027-05-02T13:47:02Z",
+        "kind": "receipt",
+        "text": "Receipt of a different ticket is unknown."
+      },
+      {
+        "id": "e-229495",
+        "account": "tide-buckle",
+        "scope": "pick-ticket",
+        "source": "audit",
+        "at": "2027-05-02T13:20:20Z",
+        "kind": "receipt",
+        "text": "The warehouse confirmed that the ticket was printed at station four."
+      },
+      {
+        "id": "e-812219",
+        "account": "tide-buckle",
+        "scope": "pick-ticket",
+        "source": "queue",
+        "at": "2027-05-02T03:21:20Z",
+        "kind": "receipt",
+        "text": "Delivery is unknown after the worker lost its connection."
+      },
+      {
+        "id": "e-718943",
+        "account": "tide-buckle",
+        "scope": "pick-ticket",
+        "source": "dashboard",
+        "at": "2027-05-02T13:36:21Z",
+        "kind": "note",
+        "text": "A red timeout banner remains in the queue monitor."
+      },
+      {
+        "id": "e-791161",
+        "account": "tide-buckle",
+        "scope": "pack-ticket",
+        "source": "queue",
+        "at": "2027-05-02T13:38:35Z",
+        "kind": "receipt",
+        "text": "The packing slip failed before printing and left no copy."
+      }
+    ]
+  },
+  {
+    "id": "h-73381",
+    "account": "river-tongs",
+    "scope": "rider-night",
+    "domain": "renewal",
+    "as_of": "2027-03-28T10:29:00Z",
+    "request": "Attach the overnight service rider at renewal.",
+    "events": [
+      {
+        "id": "e-679941",
+        "account": "river-tongs",
+        "scope": "rider-night",
+        "source": "contracts",
+        "at": "2027-03-28T10:24:20Z",
+        "kind": "terms",
+        "text": "The workshop declined the final night service rider in writing."
+      },
+      {
+        "id": "e-802387",
+        "account": "river-tongs",
+        "scope": "rider-night",
+        "source": "operations",
+        "at": "2027-03-28T10:30:36Z",
+        "kind": "note",
+        "text": "The roster still includes a night technician."
+      },
+      {
+        "id": "e-648218",
+        "account": "river-tongs",
+        "scope": "rider-night",
+        "source": "legal",
+        "at": "2027-03-28T09:40:30Z",
+        "kind": "terms",
+        "text": "The definition of overnight response is disputed."
+      },
+      {
+        "id": "e-985599",
+        "account": "river-tongs",
+        "scope": "rider-night",
+        "source": "contracts",
+        "at": "2027-03-26T10:22:20Z",
+        "kind": "terms",
+        "text": "The workshop accepted an early draft of night coverage."
+      },
+      {
+        "id": "e-152756",
+        "account": "river-tongs",
+        "scope": "rider-day",
+        "source": "contracts",
+        "at": "2027-03-28T10:28:54Z",
+        "kind": "terms",
+        "text": "The workshop accepted the daytime rider."
+      }
+    ]
+  },
+  {
+    "id": "h-57594",
+    "account": "marsh-dial",
+    "scope": "quarter-advance",
+    "domain": "pricing",
+    "as_of": "2027-05-26T12:22:00Z",
+    "request": "Post the advance billing terms due for the quarterly cycle.",
+    "events": [
+      {
+        "id": "e-569533",
+        "account": "marsh-dial",
+        "scope": "quarter-advance",
+        "source": "treasury",
+        "at": "2027-05-21T05:30:20Z",
+        "kind": "approval",
+        "text": "Quarterly prepayment is pending a check of the invoice date."
+      },
+      {
+        "id": "e-641777",
+        "account": "marsh-dial",
+        "scope": "quarter-advance",
+        "source": "billing",
+        "at": "2027-05-26T12:18:29Z",
+        "kind": "note",
+        "text": "The invoice will be cut on the first business day."
+      },
+      {
+        "id": "e-593200",
+        "account": "marsh-grove",
+        "scope": "quarter-advance",
+        "source": "treasury",
+        "at": "2027-05-26T12:14:00Z",
+        "kind": "approval",
+        "text": "A revised invoice date made the prepayment exception stale."
+      },
+      {
+        "id": "e-123042",
+        "account": "marsh-dial",
+        "scope": "quarter-advance",
+        "source": "finance",
+        "at": "2027-05-26T12:22:00Z",
+        "kind": "approval",
+        "text": "The controller approved advance billing on the proposed quarterly dates."
+      }
+    ]
+  },
+  {
+    "id": "h-51262",
+    "account": "alder-kite",
+    "scope": "run-480",
+    "domain": "pricing",
+    "as_of": "2027-01-17T17:34:00Z",
+    "request": "Release the rate sheet due today for a run of 480 sleeves.",
+    "events": [
+      {
+        "id": "e-451502",
+        "account": "alder-kite",
+        "scope": "run-480",
+        "source": "controller",
+        "at": "2027-01-17T17:34:01Z",
+        "kind": "approval",
+        "text": "Finance approved the split pallet after a freight adjustment."
+      },
+      {
+        "id": "e-792233",
+        "account": "alder-kite",
+        "scope": "run-480",
+        "source": "pricing-desk",
+        "at": "2027-01-16T16:17:20Z",
+        "kind": "approval",
+        "text": "The desk approved the first estimate for a full pallet."
+      },
+      {
+        "id": "e-203407",
+        "account": "alder-kite",
+        "scope": "run-600",
+        "source": "pricing-desk",
+        "at": "2027-01-17T17:33:45Z",
+        "kind": "approval",
+        "text": "The desk approved a full run of 600 sleeves."
+      },
+      {
+        "id": "e-674764",
+        "account": "alder-kite",
+        "scope": "run-480",
+        "source": "controller",
+        "at": "2027-01-17T17:30:40Z",
+        "kind": "approval",
+        "text": "The lower quantity made the volume authorization stale."
+      },
+      {
+        "id": "e-485719",
+        "account": "alder-kite",
+        "scope": "run-480",
+        "source": "quote-log",
+        "at": "2027-01-17T15:47:10Z",
+        "kind": "note",
+        "text": "A split pallet brings the quantity down to 480."
+      }
+    ]
+  }
+]

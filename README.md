@@ -309,6 +309,10 @@ The local 0.5.0-rc.2 candidate includes the installer, CSV tools and the offline
 
 [Compare two offline runners](docs/rehearsal.md) on 26 fictional schedules. The planner recovered three additional cases and exceeded the example cost allowance. Inspect the holds and replay every tool call.
 
+## Which record controls a decision?
+
+Run `python -I -B -S benchmark.py` to see why a later withdrawal from another account leaves a clinic's permission intact. [Try the 60 fictional development histories](docs/benchmark.md) with one decision and one evidence ID per case. Every effect is simulated locally.
+
 ## See an exception get resolved
 
 ```sh

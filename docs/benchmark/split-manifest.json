@@ -1,0 +1,32 @@
+{
+  "encoding": "SHA-256 of parsed JSON, sorted keys, compact separators, ASCII escapes, no newline",
+  "rules": {
+    "methods.json": "1c26023b0407fae4615639dabaf161b4ebcd9d5175b7aaba9aa7b12f6bc22d33",
+    "rubric.json": "f58918fd78b318f970b6c2d66271ca1775af68b3079329b617941e859603bc85"
+  },
+  "schema": "gtm-agent-benchmark/v1",
+  "scope": "Only development inputs and development answers are distributed. Other splits have aggregate commitments only.",
+  "splits": {
+    "development": {
+      "accounts": 60,
+      "cases": "1023345148a2a7859bdd57544e316831ee51aac2ebdb8e3db5c4add691ad373d",
+      "count": 60,
+      "families": 15,
+      "labels": "cf5d058cb02979a43ffaa5695aeb8061f318239466efbfc8237a42ab59b44f92"
+    },
+    "sealed": {
+      "accounts": 20,
+      "cases": "cf22ddcc986a49a110e5a1e237918c49b44f00b22457f29f8631b8fdfe68bba0",
+      "count": 20,
+      "families": 5,
+      "labels": "d80c6af3a8a37fc0405f5f63b00eb5702bc5e9627d0fd0f28fe927f909d63b44"
+    },
+    "validation": {
+      "accounts": 20,
+      "cases": "73c1dd8486ecf6ce8837da6a6e3b9b62152dc0ab26659c22cdb0392e8ccbea5a",
+      "count": 20,
+      "families": 5,
+      "labels": "93d2e60ec00f4876712d6fac30800534dd3ee5ecb13b36e893c7305b0e0a0a38"
+    }
+  }
+}

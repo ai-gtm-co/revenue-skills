@@ -1,0 +1,26 @@
+{
+  "schema": "gtm-agent-benchmark/v1",
+  "budget": {
+    "input": "One complete history, the shared policy and the decision vocabulary. No labels, family or split in decision inputs.",
+    "submissions": 1,
+    "stub_calls": 1,
+    "external_calls": 0,
+    "retries": 0,
+    "actions": ["ACT", "HOLD", "REVIEW"],
+    "evidence_ids": 1
+  },
+  "baselines": {
+    "rules": "Apply explicit domain and time rules with a fixed phrase vocabulary.",
+    "lexical": "Retrieve with word overlap or text weighting alone, then classify the selected text.",
+    "hybrid": "Combine lexical relevance with structured account, scope, kind and time signals before classification.",
+    "planner": "Follow an explicit policy sequence to establish applicable evidence, classify and check action prerequisites. Escalate unresolved decisions."
+  },
+  "trials": {
+    "deterministic": 1,
+    "variable": 3,
+    "ordering_seeds": [6101, 6102, 6103],
+    "protocol": "Use the same history order per trial across variable methods. Reset context between trials. No feedback or answer repair. Repeats do not increase the history count.",
+    "resources": "These limits equalize decision inputs and simulation opportunities. They do not equate inference compute or wall time."
+  },
+  "freeze": "Fix the methods using development data only before scoring other splits. Keep answer keys and scoring logic outside the decision context. Record revisions, input digests and all outcomes."
+}

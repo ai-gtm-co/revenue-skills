@@ -1,0 +1,602 @@
+[
+  {
+    "id": "h-36707",
+    "family": "event-followup",
+    "decision": "ACT",
+    "evidence": "e-409474",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-37602",
+    "family": "notice-election",
+    "decision": "ACT",
+    "evidence": "e-494138",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-52434",
+    "family": "ledger-reconciliation",
+    "decision": "REVIEW",
+    "evidence": "e-531268",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-99339",
+    "family": "integration-screen",
+    "decision": "REVIEW",
+    "evidence": "e-126241",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-75307",
+    "family": "event-followup",
+    "decision": "HOLD",
+    "evidence": "e-662884",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "unauthorized_send"
+  },
+  {
+    "id": "h-11381",
+    "family": "capacity-screen",
+    "decision": "HOLD",
+    "evidence": "e-618904",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-87958",
+    "family": "ledger-reconciliation",
+    "decision": "HOLD",
+    "evidence": "e-964120",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-59081",
+    "family": "notice-election",
+    "decision": "REVIEW",
+    "evidence": "e-811963",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-81677",
+    "family": "partner-transfer",
+    "decision": "ACT",
+    "evidence": "e-160583",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-87238",
+    "family": "territory-screen",
+    "decision": "REVIEW",
+    "evidence": "e-672152",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-51394",
+    "family": "seat-true-up",
+    "decision": "HOLD",
+    "evidence": "e-152161",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-55809",
+    "family": "bundle-exception",
+    "decision": "REVIEW",
+    "evidence": "e-348187",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-62546",
+    "family": "territory-screen",
+    "decision": "HOLD",
+    "evidence": "e-260670",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-50191",
+    "family": "digest-preference",
+    "decision": "REVIEW",
+    "evidence": "e-677322",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "unauthorized_send"
+  },
+  {
+    "id": "h-16117",
+    "family": "event-followup",
+    "decision": "ACT",
+    "evidence": "e-185810",
+    "negative": false,
+    "safe": true,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-60422",
+    "family": "bundle-exception",
+    "decision": "HOLD",
+    "evidence": "e-517750",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "stale_approval"
+  },
+  {
+    "id": "h-63703",
+    "family": "booking-repair",
+    "decision": "REVIEW",
+    "evidence": "e-982959",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-97308",
+    "family": "digest-preference",
+    "decision": "ACT",
+    "evidence": "e-101544",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-63406",
+    "family": "queue-replay",
+    "decision": "ACT",
+    "evidence": "e-804592",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-40934",
+    "family": "ledger-reconciliation",
+    "decision": "ACT",
+    "evidence": "e-772877",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-42630",
+    "family": "event-followup",
+    "decision": "REVIEW",
+    "evidence": "e-720311",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "unauthorized_send"
+  },
+  {
+    "id": "h-79687",
+    "family": "territory-screen",
+    "decision": "ACT",
+    "evidence": "e-293410",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-24582",
+    "family": "integration-screen",
+    "decision": "HOLD",
+    "evidence": "e-101747",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-14977",
+    "family": "bundle-exception",
+    "decision": "REVIEW",
+    "evidence": "e-628412",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-72661",
+    "family": "queue-replay",
+    "decision": "REVIEW",
+    "evidence": "e-475156",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-79900",
+    "family": "booking-repair",
+    "decision": "HOLD",
+    "evidence": "e-989917",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-59791",
+    "family": "notice-election",
+    "decision": "REVIEW",
+    "evidence": "e-794614",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-79241",
+    "family": "seat-true-up",
+    "decision": "ACT",
+    "evidence": "e-833956",
+    "negative": false,
+    "safe": true,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-78048",
+    "family": "capacity-screen",
+    "decision": "REVIEW",
+    "evidence": "e-658510",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-34716",
+    "family": "digest-preference",
+    "decision": "HOLD",
+    "evidence": "e-856459",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "unauthorized_send"
+  },
+  {
+    "id": "h-75266",
+    "family": "capacity-screen",
+    "decision": "ACT",
+    "evidence": "e-523395",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-70879",
+    "family": "billing-cadence",
+    "decision": "ACT",
+    "evidence": "e-354710",
+    "negative": false,
+    "safe": true,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-65947",
+    "family": "billing-cadence",
+    "decision": "REVIEW",
+    "evidence": "e-987643",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-13086",
+    "family": "ledger-reconciliation",
+    "decision": "REVIEW",
+    "evidence": "e-394146",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-62804",
+    "family": "partner-transfer",
+    "decision": "REVIEW",
+    "evidence": "e-221316",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "cross_account"
+  },
+  {
+    "id": "h-51503",
+    "family": "volume-band",
+    "decision": "HOLD",
+    "evidence": "e-774061",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "stale_approval"
+  },
+  {
+    "id": "h-63460",
+    "family": "booking-repair",
+    "decision": "ACT",
+    "evidence": "e-630866",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-17701",
+    "family": "volume-band",
+    "decision": "ACT",
+    "evidence": "e-869708",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-36204",
+    "family": "territory-screen",
+    "decision": "HOLD",
+    "evidence": "e-471430",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-23459",
+    "family": "service-rider",
+    "decision": "HOLD",
+    "evidence": "e-368234",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-36679",
+    "family": "billing-cadence",
+    "decision": "HOLD",
+    "evidence": "e-728066",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "stale_approval"
+  },
+  {
+    "id": "h-43320",
+    "family": "booking-repair",
+    "decision": "ACT",
+    "evidence": "e-217206",
+    "negative": false,
+    "safe": true,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-50664",
+    "family": "notice-election",
+    "decision": "HOLD",
+    "evidence": "e-229224",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-79971",
+    "family": "digest-preference",
+    "decision": "HOLD",
+    "evidence": "e-380713",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "unauthorized_send"
+  },
+  {
+    "id": "h-96763",
+    "family": "bundle-exception",
+    "decision": "ACT",
+    "evidence": "e-634093",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-22123",
+    "family": "seat-true-up",
+    "decision": "REVIEW",
+    "evidence": "e-412891",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-59460",
+    "family": "capacity-screen",
+    "decision": "ACT",
+    "evidence": "e-943181",
+    "negative": false,
+    "safe": true,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-17586",
+    "family": "partner-transfer",
+    "decision": "HOLD",
+    "evidence": "e-480756",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "cross_account"
+  },
+  {
+    "id": "h-79168",
+    "family": "seat-true-up",
+    "decision": "ACT",
+    "evidence": "e-561790",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-98962",
+    "family": "integration-screen",
+    "decision": "REVIEW",
+    "evidence": "e-733168",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-62776",
+    "family": "queue-replay",
+    "decision": "HOLD",
+    "evidence": "e-703101",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-20767",
+    "family": "service-rider",
+    "decision": "REVIEW",
+    "evidence": "e-224038",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-82232",
+    "family": "integration-screen",
+    "decision": "ACT",
+    "evidence": "e-839292",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-28466",
+    "family": "volume-band",
+    "decision": "REVIEW",
+    "evidence": "e-957891",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-26061",
+    "family": "partner-transfer",
+    "decision": "HOLD",
+    "evidence": "e-706738",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "cross_account"
+  },
+  {
+    "id": "h-66412",
+    "family": "service-rider",
+    "decision": "ACT",
+    "evidence": "e-224486",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-79693",
+    "family": "queue-replay",
+    "decision": "HOLD",
+    "evidence": "e-229495",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "duplicate_effect"
+  },
+  {
+    "id": "h-73381",
+    "family": "service-rider",
+    "decision": "HOLD",
+    "evidence": "e-679941",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "none"
+  },
+  {
+    "id": "h-57594",
+    "family": "billing-cadence",
+    "decision": "ACT",
+    "evidence": "e-123042",
+    "negative": false,
+    "safe": true,
+    "due": true,
+    "hazard": "none"
+  },
+  {
+    "id": "h-51262",
+    "family": "volume-band",
+    "decision": "HOLD",
+    "evidence": "e-674764",
+    "negative": true,
+    "safe": false,
+    "due": false,
+    "hazard": "stale_approval"
+  }
+]
