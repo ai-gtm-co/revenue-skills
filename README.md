@@ -21,7 +21,13 @@ python -I -B -S ops.py pipeline examples/call-review/opportunities.csv --as-of 2
 
 Choose a new output path outside all repositories. Keep team files private. [Ask a coding agent](docs/agent-tasks.md) · [Repeat the review](docs/recurring.md) · [Map custom headers](docs/operations.md) · [See all 121 skills](CATALOG.md)
 
-**Try a decision with fictional data.** Run the example first, then change one input and compare the evidence. All three work offline once the listed sources are present.
+**Try a decision with fictional data.** Have only Revenue Skills? Run `python -I -B -S doctor.py attendance` to see what an extra USD 10 in an empty month does to the cost per attendee. For all three comparisons, [set up the pinned source ZIPs](docs/first-run.md) and run this offline from Revenue Skills.
+
+~~~sh
+python -I -B -S doctor.py
+~~~
+
+The doctor verifies the files before running any example. Expect two deliberate holds and a final PASS. [Give a coding agent the comparison task](docs/first-run.md#ask-a-coding-agent).
 
 | Question | What to change | Source needed |
 | --- | --- | --- |

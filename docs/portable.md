@@ -17,12 +17,10 @@ extract source ZIPs, remove the revision suffix from each folder name.
 **If you downloaded only Revenue Skills**, get the [Approval Graph ZIP](https://github.com/MotiveGraph/approval-graph/archive/9a65acf21ad5934e86a001e3be392ef775986964.zip) and [Delivery Recovery ZIP](https://github.com/MotiveGraph/delivery-recovery/archive/5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429.zip) from the pinned sources above. Place `MotiveGraph` beside `ai-gtm-co`. Check the layout from the Revenue Skills root in PowerShell before running a simulation.
 
 ~~~powershell
-Test-Path ../../MotiveGraph/approval-graph/consent.py
-Test-Path ../../MotiveGraph/delivery-recovery/reviewed_flow.py
-python -I -B -S portable.py list
+python -I -B -S doctor.py consent
 ~~~
 
-Expect two `True` values and a list of four tools. If you see `CHECK_SOURCES` (2), verify both folder names, revisions and extracted contents. This preview runs offline once the sources are in place. It needs no account, secrets or previous run and leaves the release lock alone.
+Expect a verified readback and a refusal, then PASS (0). The [source doctor](first-run.md) checks the files and runs both simulations from verified copies. On `CHECK_SOURCES` (2), stop and repair the named path before continuing. The direct commands below load trusted local sources in place. This preview works offline and leaves the release lock alone.
 
 ## Change consent
 

@@ -81,9 +81,10 @@ def verify(folder):
         assert json.loads(call(folder, ENTRY + ["--folder", packet, *params], EXITS[changed["state"]])) == changed
     call(folder, PY + ["gtm.py", "check"])
     call(folder, PY + ["tools/sync_units.py"])
+    assert b"PASS - fictional comparisons" in call(folder, PY + ["doctor.py", "attendance"])
     for name in ("lifecycle", "import", "population", "workspace", "day_plan", "staffed", "roles",
                  "contracts", "intake", "handoff_reports", "marketing", "call_review", "standup", "week",
-                 "operator_tasks", "recurring", "operator_replay", "public_review"):
+                 "operator_tasks", "recurring", "operator_replay", "public_review", "attendance"):
         call(folder, PY + ["checks/check_" + name + ".py"])
     for case, stage, code in (("slot-release", "before", 3), ("slot-release", "after", 0),
                               ("renewal-terms", "before", 4), ("renewal-terms", "after", 3)):

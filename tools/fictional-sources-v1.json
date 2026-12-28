@@ -1,0 +1,41 @@
+{
+  "schema": "fictional-sources/1",
+  "sources": {
+    "ai-gtm-co/revenue-skills": {
+      "files": {
+        "attendance.py": "f7749b2ff00856ec73011633ad30c9ef875e6e197e70b833b23baf6ffe36cb32",
+        "examples/attendance.json": "e9bed9eb6a3565742821acd1a682c7883661eae3fff1178e82550867193d86b0",
+        "portable.py": "de99814ff4c3c96245b3be11ae2cfb21ccfaade84f0980196addf672606e1e4b",
+        "workflows/tool_stdio.py": "f8780b9e0c28a0ddbe5100bc8d6ff9e7e216de315da4476a8b2838f817f106b1"
+      }
+    },
+    "samuelgtm/crm-diff": {
+      "commit": "a974586b378e732b081a86857233e040e953a78a",
+      "files": {
+        "correction.py": "27205b7c0af6c080967e3a615575516ecee37cbe231f9f7fc944341ac18369e6",
+        "revisions.py": "11f192d71c4d8267599d30efd4079048379caf687ffa44664d0a13bf375a65b5",
+        "handoff.py": "e303f7ce12c60e339645ef204099144bdd5d1b99be3b2874907e2522219b099c",
+        "crm_reconcile/__init__.py": "07b347be4feee37b96f9b926f833d24494a43d4d50cf2d5e4279f63423d5ef39",
+        "crm_reconcile/inputs.py": "af694e443a81c89c689b7f8cbdfaa139143f5a46a0957ed4321ad21223c89c55",
+        "examples/correction.json": "07973d488ef71932a9881f5670e6a1b7051a6829ab3df4e7c83710aa12565e73"
+      }
+    },
+    "MotiveGraph/approval-graph": {
+      "commit": "9a65acf21ad5934e86a001e3be392ef775986964",
+      "files": {
+        "consent.py": "259a1a7d28806c3d179bce52aa555c71f57d4ded6f78886182468fdbaa96dafc",
+        "examples/consent.json": "79046e2325533eb6e4d6e0aba25aaa2910f007427d5947071b5e19dad7044c13"
+      }
+    },
+    "MotiveGraph/delivery-recovery": {
+      "commit": "5f46c1afb17b6064e2b5b1e614d1fb2ba2d03429",
+      "files": {
+        "reviewed_flow.py": "d6d5b107c648e9a615c4e2ddd1f45b094a3aa834558fe84d552ab4d23b96e486",
+        "simulator.py": "0e9dfb94ca0cf46123c4af54d68a0722a30ccd16407ee92c5da93d8d78086dfe",
+        "motivegraph_ledger/__init__.py": "dc42978984f7e6f6b7f6962b28035cec64c28839784779186d4d98f8f96a1abe",
+        "motivegraph_ledger/graph.py": "f3c55eb4622a5ae80bc4312f45fabd41f34c8b9af04f6fcd0136f86e54e9d006",
+        "motivegraph_ledger/provider.py": "478763498a078b0df4805819e1273fea46a714cad401673a7e1bb2abce8150de"
+      }
+    }
+  }
+}
