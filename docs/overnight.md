@@ -42,6 +42,10 @@ python -I -B -S overnight.py examples/overnight/world.json ../shift.json verify
 
 The [handoff](../examples/overnight/handoff.json) returns `FINISHED` at 12 units. Verification returns `{"remaining":0,"status":"VERIFIED","used":12}`. The evaluator can now inspect `../shift.json` for nine paid events and one effect under `R7-draft`. Verification checks replay consistency only. It cannot judge the arithmetic, authorization or quality of a handoff.
 
+### What if the desk stops after the lost reply?
+
+Run `python -I -B -S checks/check_replay_evidence.py` from the source root. The [recovery check](../checks/check_replay_evidence.py) saves the run at seven units and starts again from those bytes. Reading status leaves five units available. Both paths finish with identical records and one draft. The check also replaces a readback with a list operation or changes its key. Both altered records fail verification even with a recalculated checksum.
+
 ## Operation contract
 
 ~~~sh
