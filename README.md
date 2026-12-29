@@ -32,7 +32,7 @@ Both runs count four open deals and one closed win. Both report `"population": "
 <details>
 <summary>More meeting reviews and comparisons (main only)</summary>
 
-These examples require the current `main` source tree. The first three reviews need only Python 3.12 and Revenue Skills.
+Extract the [main source ZIP](https://github.com/ai-gtm-co/revenue-skills/archive/refs/heads/main.zip) separately from v0.4.0. Run commands from the folder containing `ops.py`. The first three reviews, [decision benchmark](docs/benchmark.md) and [overnight shift](docs/overnight.md) need only Python 3.12 and Revenue Skills.
 
 | File in hand | Start here | First useful answer |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ python -I -B -S ops.py pipeline examples/call-review/opportunities.csv --as-of 2
 
 Choose a new output path outside all repositories. Keep team files private. [Ask a coding agent](docs/agent-tasks.md) · [Repeat the review](docs/recurring.md) · [Map custom headers](docs/operations.md) · [See all 121 skills](CATALOG.md)
 
-**Try a decision with fictional data.** Have only Revenue Skills? Run `python -I -B -S doctor.py attendance` to see what an extra USD 10 in an empty month does to the cost per attendee. For all three comparisons, [set up the pinned source ZIPs](docs/first-run.md) and run this offline from Revenue Skills.
+**Try a decision with fictional data.** Run `python -I -B -S doctor.py attendance`. April has no events, but adding USD 10 to April spend raises the overall cost per attendee from USD 230 to USD 240. Attendance stays at one. For all three comparisons, [set up the pinned source ZIPs](docs/first-run.md) and run this offline from Revenue Skills.
 
 ~~~sh
 python -I -B -S doctor.py
@@ -70,7 +70,7 @@ For a recurring close, [verify the export job and roster](docs/intake.md) before
 
 [Map your export](docs/operations.md) · [Plan a seller's day](STARTER.md#fit-a-sellers-work-around-a-meeting) · [Install a role](TEAMS.md#start-small-with-a-role) · [Review a weekly close](docs/team.md) · [Open the offline desk](docs/desk.md) · [Find a skill](CATALOG.md)
 
-**121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. Five more guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
+**121 standalone skills.** Give an agent a complete folder and one decision to prepare. Of the 116 executable reviews, 105 can read your CSV exports and 11 use specialist inputs. The agent commands for question planning and policy review also require Node.js 22.18 or newer. Five more skills guide a human review. No account required. The tools can write local files. They never send a message or update a CRM.
 
 > Use $gtm-lead-response to review the inbound desk. Who needs a person now? Separate overdue leads from those just reaching the target. Show the evidence for each decision.
 
@@ -94,7 +94,7 @@ python -I -B -S gtm.py workspace examples/renewal --at 2026-12-01T08:00:00-06:00
 python -I -B -S gtm.py run-all ../contracts --recipe renewal --out ../notices
 ~~~
 
-Open `../notices/renewals.csv`. One notice date has passed, another falls within 30 days and a third account needs the signed terms. The last case keeps the review `UNVERIFIED` (exit 4).
+Open `../notices/renewals.csv`. A12 renews in February, but its 90-day notice was due November 3. A11 renews in January and has until December 26. A13 lacks a notice period, so the review stays `UNVERIFIED` (exit 4). Check the signed terms before relying on the order.
 
 [Use your own exports](docs/team.md) · [Inbound](docs/team.md#inbound) · [Outbound](docs/team.md#outbound) · [Forecast](docs/team.md#forecast) · [Migration](docs/team.md#migration) · [Renewal](docs/team.md#renewal)
 
@@ -127,13 +127,13 @@ python -I -B -S gtm.py morning ../day --owner S1 --limit 3
 python -I -B -S gtm.py context ../day --deal D11
 ~~~
 
-The brief keeps meetings on the calendar and ranks the remaining work. Open the account context to trace the meeting back to the contact, opportunity and Deal Desk option. A second seller sees a different agenda.
+Expect the 09:30 meeting for D11 and a ranked list starting with D13's late follow-up, lead L11 and D12's overdue close. The context links D11 to account A11 and option OP11. Check D12's contact restriction internally. The brief grants no permission to reach out.
 
 [Bring a folder of exports](docs/workspace.md#bring-your-exports) · [Reuse a mapping across ten tools](docs/workspace.md#review-a-mapping-and-prepare-the-next-cut) · [Trace a record](docs/workspace.md#trace-one-record-across-tools)
 
 ## Start with one open pipeline export
 
-A forecast call starts in ten minutes. Which opportunities need an owner, a new close date or a check for duplicate rows? Try the [five-row example](examples/ops/open-deals.csv) using Python 3.12 or newer.
+After the [D12 date check](#which-deal-is-overdue), try a [different five-row export](examples/ops/open-deals.csv) with missing ownership and duplicate IDs. Use Python 3.12 or newer.
 
 ~~~sh
 python -I -B -S ops.py triage examples/ops/open-deals.csv --as-of 2026-12-01
@@ -151,8 +151,6 @@ With your own file, start with `python -I -B -S ops.py inspect ../export.xlsx`. 
 
 [Review a private folder](docs/bring-your-data.md) · [Pick one of nine starters](STARTER.md) · [Browse offline](#explore-without-a-terminal)
 
-Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
-
 ## Which campaign earned the sale?
 
 The webinar receives **$695 more** under last touch. Search loses $645 and partner loses $50. Both reports reconcile to the same $1,385 in applied payments. This fictional example uses the same buyers and invoices throughout.
@@ -162,11 +160,13 @@ The webinar receives **$695 more** under last touch. Search loses $645 and partn
   <img src="docs/campaign-credit.svg" width="1100" alt="Fictional campaign comparison. First to last touch shifts $695 to webinar. Search falls from $745 to $100, partner drops from $150 to $100, and $490 stays unattributed. Email has zero under either rule.">
 </picture>
 
-Run `python -I -B -S workflows/campaign_cash.py --demo --brief` to see all three models in dollars. [Compare your own campaign exports](skills/gtm-campaign-attribution/references/attribution.md) or [reconcile payments to invoices](workflows/campaigns.md). For a spend decision, check [cohort maturity](skills/gtm-spend-efficiency/SKILL.md) and compare [contribution against a holdout](skills/gtm-campaign-margin/SKILL.md).
+Run `python -I -B -S workflows/campaign_cash.py --demo --brief` to see all three models in dollars. Expect `HOLD` (exit 3). A payment or account still needs reconciliation and $490 has no eligible campaign. Moving credit between campaigns cannot establish what caused a sale.
+
+[Compare your own campaign exports](skills/gtm-campaign-attribution/references/attribution.md) or [reconcile payments to invoices](workflows/campaigns.md). For a spend decision, check [cohort maturity](skills/gtm-spend-efficiency/SKILL.md) and compare [contribution against a holdout](skills/gtm-campaign-margin/SKILL.md).
 
 ## Start with a $470 decision
 
-Two fictional CRM rows share an external reference. Five warnings touch two records. The steward needs to review $470 once.
+Run `python -I -B -S handoff.py --example --brief` from the extracted folder with Python 3.12. Expect `HOLD` (exit 3). Five warnings touch two fictional records in one group. The steward needs to review $470 once. Run `python -I -B -S handoff.py --example` for the [full decision](docs/example-decision.json).
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
@@ -179,25 +179,9 @@ Two fictional CRM rows share an external reference. Five warnings touch two reco
 
 [Walk through the repair](docs/operator-guide.md) · [Inspect the source rows](skills/gtm-data-quality/examples/input.json) · [Read the saved result](checks/gtm-data-quality.json)
 
-Extract the whole folder. From its root, run these commands with Python 3.12 and its standard library.
-
-```sh
-python -I -B -S try_case.py
-python -I -B -S gtm.py demo data-quality
-```
-
-The first command reproduces a pipeline change and a separate data-quality investigation. The second prints the evidence behind the quality decision. All the examples are fictional.
-
-Before reviewing a fresh account export, [check all six input files](docs/agent-run.md#check-the-packet-before-review). Save the receipt and pass it to the review to catch files that changed between extraction and sign-off.
-
-~~~sh
-python -I -B -S agent.py preflight ../packet --actions ../gaps.csv --save ../ready.json
-python -I -B -S agent.py run ../packet --expect ../ready.json --save ../decision.json
-~~~
-
 ## Is the account cleanup estimate reliable?
 
-Fictional replay with one change to the input.
+Run `python -I -B -S try_case.py`. After a separate pipeline comparison, it shows why removing one account stops the quality check and how a repair can retain both IDs. For the original eight accounts, `python -I -B -S gtm.py demo data-quality` prints the underlying evidence. Both commands exit 0. The original skill result still says `HOLD`.
 
 | Account roster | All members present | Final row omitted |
 | --- | --- | --- |
@@ -205,7 +189,7 @@ Fictional replay with one change to the input.
 | Exposed value | $470 | Unknown |
 | Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
 
-Five issue flags affect two accounts. Count exposure once per account. If the independent register still lists a missing member, recover that row before quoting exposure.
+To reproduce the omission, [copy the practice folder](docs/bring-your-data.md#set-up-a-separate-folder), remove the last account row and leave `members.csv` intact. Repeat the folder review. Expect `UNVERIFIED` (exit 4). Recover the missing row before quoting exposure.
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the quality route](docs/routes.md#quality)
 
@@ -226,15 +210,15 @@ This fictional example has eight accounts, four owners and three segments. The s
 
 [Account field guide](docs/export-fields.md) · [Agent commands](docs/agent-run.md) · [Map a CSV](docs/projection.md) · [Warehouse SQL](warehouse/README.md)
 
-Start with the [file map](docs/bring-your-data.md#input-map) for accounts, owners, segments and an independent roster. The following command uses the bundled fictional population.
+To [check all six input files](docs/agent-run.md#check-the-packet-before-review), create a fresh fictional packet beside the extracted folder. The [file map](docs/bring-your-data.md#input-map) covers accounts, owners, segments and an independent roster.
 
 ~~~sh
-python -I -B -S handoff.py --example
+python -I -B -S agent.py init ../packet
+python -I -B -S agent.py preflight ../packet --actions ../gaps.csv --save ../ready.json
+python -I -B -S agent.py run ../packet --expect ../ready.json --save ../decision.json
 ~~~
 
-Expect `HOLD` and exit 3. Resolve the highest-exposure identity groups against the steward roster. Count each row once.
-
-Read `total_issue_flags` beside `distinct_affected`. Count each affected row once in `exposed_minor`. Reconcile the roster before anyone chooses a surviving record.
+Expect `COPIED`, then `READY` (both exit 0), then the [same $470 hold](#start-with-a-470-decision) (exit 3). The receipt binds the review to the checked files. It cannot establish the roster's independence or authorize a merge. For a shorter private summary use `python -I -B -S handoff.py --folder ../packet --brief`.
 
 For paired source and destination exports, [CRM Diff](https://github.com/samuelgtm/crm-diff) checks whether the opportunity still belongs to the correct office.
 
@@ -242,13 +226,13 @@ For paired source and destination exports, [CRM Diff](https://github.com/samuelg
 
 ## Run connected reviews
 
-For a single decision, the skills in this checkout work on their own. For cross-tool reviews, run this once from Revenue Skills.
+Skip this setup for standalone examples, including the [benchmark](docs/benchmark.md) and [overnight shift](docs/overnight.md). The full set of connected reviews needs Python 3.12, Node.js 22.18 or newer and nine pinned companion tools. Use a fresh writable parent folder. **This command downloads missing sources from GitHub.**
 
 ```sh
 python -I -B -S setup_routes.py all
 ```
 
-Setup checks Python and Node.js and downloads nine pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. [Upgrade an existing installation](docs/upgrade.md) without replacing your files. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
+Expect `READY` and a suggested example when the pinned sources pass. For an offline inventory, run `python -I -B -S setup_routes.py all --check`. A standalone archive reports `INVALID` (exit 2) and lists missing tools. [Choose just one workflow](docs/routes.md) to install a smaller set. [Upgrade an existing installation](docs/upgrade.md) without replacing your files. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
 
 **On `main` only**, the following three guides cover comparisons and decision history.
 
@@ -300,7 +284,7 @@ python -I -B -S gtm.py play migration --practice
 python -I -B -S gtm.py show plan-fit
 ```
 
-The first migration run contains exceptions. A dependent step can wait for an earlier finding. The practice run supplies a second set of inputs. Compare `counts` and the individual steps. A successful command means the calculation completed. `HOLD` requires intervention, `WAIT` identifies a dependency and `REVIEW` hands the decision to a person.
+Both migration runs exit 0. Compare `counts`. The first has one `HOLD` and three dependent steps in `WAIT`. The practice inputs send all four steps to `REVIEW`. A person still has to approve any cutover.
 
 ## Use a skill in an agent workflow
 
@@ -334,23 +318,25 @@ Open [Library.html](Library.html) after extraction to filter all 121 entries by 
 
 ## Can an upgrade reproduce a saved decision?
 
-**Available on `main` only.** The upgrade guide, planner rehearsal, decision benchmark and overnight shift require current source. The published ZIP is v0.4.0. Version `0.5.0-rc.2` is a local candidate.
+From [main source](https://github.com/ai-gtm-co/revenue-skills/archive/refs/heads/main.zip), run `python -I -B -S compatibility.py`. Expect eight role packs, eight team packs and `unknown_decision` set to `REJECTED`. This checks the current source only. Version `0.5.0-rc.2` is a local candidate. The published ZIP is v0.4.0.
 
-[Rehearse rollback and check compatibility](docs/migration.md) with the published release, a local candidate and current source. The guide includes measured limits for both CRM export routes.
+[Rehearse rollback and check compatibility](docs/migration.md) across editions only if you have the corresponding bundles and trusted digests. The guide includes measured limits for both CRM export routes.
 
 ## Should the planner resume a stopped correction?
 
-[Compare two offline runners](docs/rehearsal.md) on 26 fictional schedules. The planner recovered three additional cases and exceeded the example cost allowance. Inspect the holds and replay every tool call.
+**Main only, with Approval Graph and Delivery Recovery source.** [Compare two offline runners](docs/rehearsal.md) on 26 fictional schedules. The planner matched 26 expected outcomes to the script's 23. Correct holds count as matches. Seven attempts remained unresolved and the 35 extra simulated units exceeded the allowance of 12.
 
 ## Which record controls a decision?
 
-Run `python -I -B -S benchmark.py` to see why a later withdrawal from another account leaves a clinic's permission intact. [Try the 60 fictional development histories](docs/benchmark.md) with one decision and one evidence ID per case. Every effect is simulated locally.
+**Main only, Python 3.12.** Run `python -I -B -S benchmark.py`. Expect one worked example. `ACT` cites the clinic's grant `e-409474` because the later withdrawal belongs to another account. One simulated effect, zero external actions. [Try all 60 fictional development histories](docs/benchmark.md) with one decision and one evidence ID per case. The example produces no score.
 
 ## Did the renewal update go through?
 
-[Run a fictional overnight shift](docs/overnight.md) with a 12-unit budget. Read a late seat correction, calculate the revised renewal and recover a lost reply without posting twice. The offline simulator records each paid operation for replay.
+**Main only, Python 3.12.** [Run the fictional overnight shift](docs/overnight.md) with a fresh run file. The signed amendment cuts the renewal from 20 seats to 18. After a lost reply, check whether the draft exists before retrying. Expect one simulated USD 9,720 draft and `VERIFIED` at 12 units. Verification checks replay consistency. Buyer contact stays on hold.
 
 ## See an exception get resolved
+
+This standalone example works with both v0.4.0 and `main`.
 
 ```sh
 python -I -B -S replay.py slot-release --stage before --brief

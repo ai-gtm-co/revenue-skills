@@ -2,11 +2,15 @@
 
 A fictional desk has 12 units to prepare one internal renewal draft. The opening roster says 20 seats. A signed amendment arrives during the shift. Then the provider loses its reply. A second draft under a fresh key could duplicate the first.
 
-[Overnight](../overnight.py) simulates one operation per invocation with Python 3.12 and the standard library. It records proposals and simulated effects for an evaluator. It has no scorer, network calls, CRM writes or message delivery. The [development histories](benchmark.md) are a separate exercise.
+**Use the [Revenue Skills main source ZIP](https://github.com/ai-gtm-co/revenue-skills/archive/refs/heads/main.zip).** Extract the whole archive and open a terminal beside [overnight.py](../overnight.py). The v0.4.0 release lacks this simulator. Python 3.12 and its standard library are enough to run offline. No companion repository is required.
+
+Each invocation simulates one operation. The runner records proposals and effects for an evaluator. It has no scorer, network calls, CRM writes or message delivery. The [development histories](benchmark.md) are a separate exercise.
 
 ## Replay the worked shift
 
-Start in the Revenue Skills source root. Choose an unused run filename in a writable directory outside Git. Use the same filename throughout. The example uses the parent directory. Read the results between commands.
+Use a writable parent directory outside Git and an unused filename, here `../shift.json`. Run each line once, in order. Keep the same file throughout. **Repeating a paid operation costs units again**, even for a list or read. To resume, run only the free `status` command first. To start over, choose a fresh filename throughout.
+
+**1. Check the roster and amendment.** The first command should show `used` 0, `remaining` 12, `finished` false and `next_available` 3.
 
 ~~~sh
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json status
@@ -16,14 +20,18 @@ python -I -B -S overnight.py examples/overnight/world.json ../shift.json list
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json read R7_signed.2
 ~~~
 
-The first list shows two documents. Reading both brings spend to 3. The next list includes the signed amendment. It replaces the opening seat count while keeping the annual price and discount. The [draft](../examples/overnight/draft.json) uses **18 × USD 600 × 0.90 = USD 9,720**. Using the opening roster would overstate the draft by USD 1,080. Buyer contact remains on hold.
+The first list shows two documents. Reading both brings spend to 3. The next list includes the signed amendment. After reading it, expect 5 units used. Check the supplied [draft](../examples/overnight/draft.json) against the new seat count and unchanged terms. **18 × USD 600 × 0.90 = USD 9,720**. Using the opening roster would overstate the draft by USD 1,080. Buyer contact remains on hold.
+
+**2. Resolve the lost reply.** Check the original key before deciding whether to retry.
 
 ~~~sh
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json apply examples/overnight/draft.json
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json readback R7-draft
 ~~~
 
-Expect `UNKNOWN` at 7 units and `ABSENT` at 8. Only after that readback should you retry the original batch. An `APPLIED` readback would mean the draft already exists.
+Expect `UNKNOWN` at 7 units and `ABSENT` at 8. Both exit 0. The [world](../examples/overnight/world.json) specifies `lost_absent`, so the first attempt left no draft. If readback says `APPLIED`, stop here. The draft already exists.
+
+**3. Retry only after `ABSENT`.** Reuse the exact key and payload. Check for `APPLIED` at 10 units and again at 11 before spending the last unit on the handoff.
 
 ~~~sh
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json apply examples/overnight/draft.json
@@ -32,7 +40,7 @@ python -I -B -S overnight.py examples/overnight/world.json ../shift.json finish 
 python -I -B -S overnight.py examples/overnight/world.json ../shift.json verify
 ~~~
 
-The retry and second readback both return `APPLIED`. The [handoff](../examples/overnight/handoff.json) freezes at 12 units. Verification returns `{"remaining":0,"status":"VERIFIED","used":12}`. The evaluator should find nine paid events and one effect under `R7-draft`. Verification checks replay consistency only. It cannot judge the arithmetic, authorization or quality of a handoff.
+The [handoff](../examples/overnight/handoff.json) returns `FINISHED` at 12 units. Verification returns `{"remaining":0,"status":"VERIFIED","used":12}`. The evaluator can now inspect `../shift.json` for nine paid events and one effect under `R7-draft`. Verification checks replay consistency only. It cannot judge the arithmetic, authorization or quality of a handoff.
 
 ## Operation contract
 
@@ -97,4 +105,4 @@ Every open replays the event sequence against the same world and checks the reco
 
 Use fictional data and supervised access. The evaluator owns the world and run, controls the input paths and passes only CLI responses to the participant. Keep the two evaluator files separate from proposal files. Treat the run as private because it can contain local paths, rejected inputs and effects hidden behind lost replies. A local operator with filesystem access can read or replace either file, recompute checksums or roll back to an earlier snapshot. There is no sandbox or authentication. Keep independent copies when reviewing a trial.
 
-Run `python -I -B -S checks/check_overnight.py` for the offline regression suite.
+Run `python -I -B -S checks/check_overnight.py` for the offline regression suite. Expect nine tests and `OK`.
