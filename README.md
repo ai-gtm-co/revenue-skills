@@ -3,7 +3,36 @@
   <img src="docs/cover.svg" width="1200" alt="Revenue Skills · 121 GTM skills, 29 playbooks and 8 packs for revenue teams.">
 </picture></h1>
 
-**What do you need before the next meeting?** Run a local review with Python 3.12 from the current source tree. No account or companion download is needed for these three jobs.
+**[Download Revenue Skills v0.4.0 (ZIP)](https://github.com/ai-gtm-co/revenue-skills/releases/download/v0.4.0/revenue-skills-0.4.0.zip)** · [Latest published release](https://github.com/ai-gtm-co/revenue-skills/releases/tag/v0.4.0)
+
+## Which deal is overdue?
+
+Check five fictional deals before a pipeline call. Both checks run offline with Python 3.12 and its standard library. You need no account or companion downloads.
+
+Extract the entire ZIP into a new, writable folder outside Git. Open a terminal in the extracted `revenue-skills` folder that contains `ops.py`.
+
+**1. Check the original dates.** Run this on the [five-row example](examples/workspace/opportunities.csv) included in the ZIP.
+
+```sh
+python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv
+```
+
+Expect **`HOLD` (exit 3)** and `"flagged_rows": 1`. Open `../review.csv`. It lists row 3, deal **D12**, owner **S1**, with the issue `past_close`. The deal is still open and its November 28 close date has passed. Ask S1 to confirm the stage and next buyer commitment before moving the date.
+
+**2. Test a revised date.** In a text editor, open `examples/workspace/opportunities.csv`. On the line starting with `D12,`, change only `CloseDate` from `2026-11-28` to `2026-12-01`. Save a copy as `revised.csv` beside `review.csv`. Leave the original untouched and run the same check for December 1.
+
+```sh
+python -I -B -S ops.py triage ../revised.csv --as-of 2026-12-01 --out ../recheck.csv
+```
+
+Expect **`REVIEW` (exit 0)** and `"flagged_rows": 0`. The new `../recheck.csv` contains only the header. D12 is now due **on** the review date. An open deal triggers `past_close` only when its close date is earlier.
+
+Both runs count four open deals and one closed win. Both report `"population": "UNVERIFIED"` because the CSV alone cannot establish that every deal was exported. Keep the coverage summary with each report. Use fresh output filenames if you repeat the exercise.
+
+<details>
+<summary>More meeting reviews and comparisons (main only)</summary>
+
+These examples require the current `main` source tree. The first three reviews need only Python 3.12 and Revenue Skills.
 
 | File in hand | Start here | First useful answer |
 | --- | --- | --- |
@@ -35,9 +64,9 @@ The doctor verifies the files before running any example. Expect two deliberate 
 | [Which seat count was known at the time?](https://github.com/samuelgtm/crm-diff/blob/a974586b378e732b081a86857233e040e953a78a/docs/correction.md) | Move the recording cutoff by one second without changing the effective date. | CRM Diff |
 | [Can R-17 move from north to west?](docs/portable.md) | Withdraw consent and see who must review the hold. | Revenue Skills, Approval Graph and Delivery Recovery |
 
-For the original exception CSV, run `python -I -B -S ops.py triage examples/workspace/opportunities.csv --as-of 2026-12-01 --out ../review.csv`. The [five-row example](examples/workspace/opportunities.csv) flags D12 on row 3. Keep the coverage summary with that CSV.
-
 For a recurring close, [verify the export job and roster](docs/intake.md) before comparing weeks. The date you supply cannot establish when the source was captured. [Prepare a seller handoff](docs/team.md#prepare-a-dated-handoff) through the next meeting. For campaign reviews, [check holds, full results and register freshness](docs/marketing.md). Keep reports private and review the decision even when a command finishes successfully.
+
+</details>
 
 [Map your export](docs/operations.md) · [Plan a seller's day](STARTER.md#fit-a-sellers-work-around-a-meeting) · [Install a role](TEAMS.md#start-small-with-a-role) · [Review a weekly close](docs/team.md) · [Open the offline desk](docs/desk.md) · [Find a skill](CATALOG.md)
 
@@ -221,6 +250,8 @@ python -I -B -S setup_routes.py all
 
 Setup checks Python and Node.js and downloads nine pinned tools into sibling folders. [Choose just one workflow](docs/routes.md) to install a smaller set. [Upgrade an existing installation](docs/upgrade.md) without replacing your files. The [route diagrams](docs/routes.md#choose-the-decision) show which steps share evidence.
 
+**On `main` only**, the following three guides cover comparisons and decision history.
+
 [Compare two saved reviews](docs/routes.md#compare-two-saved-reviews) to see which tasks changed hands, which holds remain and who reviews the next step.
 
 [Compare retrieval rules and frozen rankings offline](docs/reliability.md) with Forecast Backtest. Inspect the fictional failure ledger and [record a decision](templates/comparison-card.md) before considering automation.
@@ -297,11 +328,13 @@ Download the raw [Workflow Explorer](Explorer.html) file and open it locally. Ch
 
 Open [Library.html](Library.html) after extraction to filter all 121 entries by task, area or runtime. [Review.html](Review.html) walks through the three starter decisions. The [workbench](docs/workbench.html) lets you change fictional inputs and trace them across reports. [Handbook.html](Handbook.html) collects the reading material for local search. On GitHub, use the [Markdown directory](CATALOG.md) for rendered links.
 
-The local 0.5.0-rc.2 candidate includes the installer, CSV tools and the offline desk. [v0.4.0](https://github.com/ai-gtm-co/revenue-skills/releases/tag/v0.4.0) remains the published release. [MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+[MIT license](LICENSE) for the original code, guides and examples. [Artwork and third-party notices](NOTICE.md). [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
 
 ## Can an upgrade reproduce a saved decision?
+
+**Available on `main` only.** The upgrade guide, planner rehearsal, decision benchmark and overnight shift require current source. The published ZIP is v0.4.0. Version `0.5.0-rc.2` is a local candidate.
 
 [Rehearse rollback and check compatibility](docs/migration.md) with the published release, a local candidate and current source. The guide includes measured limits for both CRM export routes.
 
